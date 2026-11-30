@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
+import { isServedState, localRobots } from "@/lib/seo-scope";
 import Link from "next/link";
 import {
   getCityBySlug,
@@ -89,6 +90,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: canonicalUrl,
     },
+    robots: localRobots(isServedState(state.slug)),
   };
 }
 

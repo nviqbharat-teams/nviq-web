@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
+import { vltdHrefForCode } from "@/data/vltd-india";
 import { rtoAgentHref } from "@/lib/rto-agent";
 import { getRtoOfficeDetails } from "@/data/rto-office-details";
 import QuickLeadForm from "@/components/quick-lead-form";
@@ -117,6 +118,7 @@ export default async function RtoCodePage({ params }: Props) {
   const neighbours = neighbourCodes(rto);
   const stateRtos = rtosInState(rto.stateSlug);
   const partner = partnerHref(rto);
+  const vltdHref = vltdHrefForCode(rto.stateSlug, rto.code) ?? "/vltd";
   const url = `${BASE}/rto-code/${canonical}`;
 
   const answer = `${spoken} is the RTO code of ${rto.rtoName}, in ${rto.cityName} ${area}, ${rto.stateName}. Vehicles with a number plate starting "${spoken}" were registered at this office.`;
@@ -411,7 +413,7 @@ export default async function RtoCodePage({ params }: Props) {
             for fitness, permit, RC transfer or NOC, with the total cost told upfront.
           </li>
           <li>
-            <Link href="/vltd" className={textLink}>
+            <Link href={vltdHref} className={textLink}>
               AIS 140 VLTD (GPS) fitment
             </Link>{" "}
             with the certificate on Vahan 4.0 in about an hour.

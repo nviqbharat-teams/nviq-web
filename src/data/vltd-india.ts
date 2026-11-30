@@ -249,3 +249,20 @@ export function getSiblingRtos(
   }
   return out;
 }
+
+/**
+ * The main buyer page for an RTO code: /vltd/{state}/{district}/{rto}. Every other page
+ * about the same office (RTO partner, RTO agent, RTO code lookup) links here, so one URL
+ * per RTO collects the links. Multi-RTO districts can ask for the district hub instead.
+ */
+export function vltdHrefForCode(stateSlug: string, code: string, preferDistrict = false): string | undefined {
+  const state = getStateBySlug(stateSlug);
+  const wanted = code.toUpperCase();
+  for (const city of state?.cities ?? []) {
+    const rto = city.rtos.find((r) => r.code.toUpperCase() === wanted);
+    if (!rto) continue;
+    if (preferDistrict && city.rtos.length > 1) return `/vltd/${state!.slug}/${city.slug}`;
+    return `/vltd/${state!.slug}/${city.slug}/${rto.slug}`;
+  }
+  return undefined;
+}

@@ -2,7 +2,6 @@
 import {
   ALL_INDIA_RTOS,
   ALL_INDIA_STATES,
-  getRtoFullSlug,
   getRtoRegionName,
   type FlattenedRto,
 } from "@/data/india-rto-master";
@@ -38,13 +37,10 @@ export function neighbourCodes(rto: FlattenedRto, span = 3): FlattenedRto[] {
   return list.slice(Math.max(0, i - span), i).concat(list.slice(i + 1, i + 1 + span));
 }
 
-/** Link to the RTO partner page for the same office. */
+/** Link to the RTO partner programme page for this office's state (partner pages stop at state level). */
 export function partnerHref(rto: FlattenedRto): string {
   const state = ALL_INDIA_STATES.find((s) => s.slug === rto.stateSlug);
-  const city = state?.cities.find((c) => c.slug === rto.citySlug);
-  const office = city?.rtos.find((o) => o.code === rto.code);
-  if (!state || !city || !office) return "/rto-partner";
-  return `/rto-partner/${state.slug}/${city.slug}/${getRtoFullSlug(office, city.name)}`;
+  return state ? `/rto-partner/${state.slug}` : "/rto-partner";
 }
 
 export const officeName = (rto: FlattenedRto) => getRtoRegionName(rto.rtoName, rto.cityName);
