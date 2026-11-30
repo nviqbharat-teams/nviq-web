@@ -79,6 +79,12 @@ export default function RtoAgentLeadForm({
       vehicleNo && `Vehicle no: ${vehicleNo}`,
       note && `Note: ${note}`,
     ].filter(Boolean);
+    // Open WhatsApp inside the tap itself: phones block window.open() after an await.
+    trackLead("whatsapp_click", `${source}_form`);
+    window.open(
+      whatsappHref(`Hi NViQ, I need an RTO agent in ${place}.\n${lines.join("\n")}\nMy number: ${digits}\n(Ref: ${getRefCode()})`),
+      "_blank"
+    );
     try {
       await submitInquiry({
         inquiryType: "product_inquiry",
@@ -94,11 +100,6 @@ export default function RtoAgentLeadForm({
     } finally {
       setLoading(false);
       setDone(true);
-      trackLead("whatsapp_click", `${source}_form`);
-      window.open(
-        whatsappHref(`Hi NViQ, I need an RTO agent in ${place}.\n${lines.join("\n")}\nMy number: ${digits}\n(Ref: ${getRefCode()})`),
-        "_blank"
-      );
     }
   };
 

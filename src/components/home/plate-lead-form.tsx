@@ -32,6 +32,14 @@ export default function PlateLeadForm({ variant = "card" }: { variant?: "card" |
     setLoading(true);
     const vehicles = fleet === "50+" ? 50 : Number(fleet.split("–").pop()) || 1;
     const vno = vehicleNo.trim();
+    // Open WhatsApp inside the tap itself: phones block window.open() after an await.
+    trackLead("whatsapp_click", "home_plate_form");
+    window.open(
+      whatsappHref(
+        `Hi NViQ, please send today's price for AIS 140 VLTD / GPS.\nVehicles: ${fleet}${vno ? `\nVehicle no: ${vno}` : ""}\nMy number: ${digits}\n(Ref: ${getRefCode()})`
+      ),
+      "_blank"
+    );
     try {
       await submitInquiry({
         inquiryType: "fleet_inquiry",
@@ -45,17 +53,10 @@ export default function PlateLeadForm({ variant = "card" }: { variant?: "card" |
         sourceElement: "home_plate_form",
       });
     } catch {
-      // WhatsApp still opens below, so the lead is not lost if the API is down.
+      // WhatsApp is already open, so the lead is not lost if the API is down.
     } finally {
       setLoading(false);
       setDone(true);
-      trackLead("whatsapp_click", "home_plate_form");
-      window.open(
-        whatsappHref(
-          `Hi NViQ, please send today's price for AIS 140 VLTD / GPS.\nVehicles: ${fleet}${vno ? `\nVehicle no: ${vno}` : ""}\nMy number: ${digits}\n(Ref: ${getRefCode()})`
-        ),
-        "_blank"
-      );
     }
   };
 

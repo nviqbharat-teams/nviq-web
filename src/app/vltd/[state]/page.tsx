@@ -9,6 +9,7 @@ import {
 import { TRUCK_CATEGORIES, RAJASTHAN_TRUCK_CITIES } from "@/data/rajasthan-trucks-master";
 import QuickLeadForm from "@/components/quick-lead-form";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
+import GuideLinksBand from "@/components/guides/guide-links-band";
 import { VltdCompareSection, VltdPartnerSection, VltdStateChips } from "@/components/vltd/vltd-kit-sections";
 import {
   KitPage,
@@ -240,6 +241,8 @@ export default async function StateDetailPage({ params }: Props) {
       </Section>
 
       <VltdPartnerSection locationName={state.name} />
+
+      <GuideLinksBand place={state.name} />
 
       <FaqSection faqs={state.stateFaqs} title={`${state.name} VLTD questions`} track="vltd_state_faq_call" />
 

@@ -50,7 +50,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const rtoCoverageText = city.rtos
     .map((r) => `${getRtoRegionName(r.name, city.name)} (${r.code})`)
     .join(", ");
-  const title = `Become an RTO Partner in ${city.name}: AIS 140 Dealer Rates for RTO Agents & Consultants`;
+  // City and state can share a name (Chandigarh, Delhi): add the state so the city
+  // page's title never duplicates the state page's.
+  const where = city.name === state.name ? `${city.name} city, ${state.name}` : city.name;
+  const title = `Become an RTO Partner in ${where}: AIS 140 Dealer Rates for RTO Agents & Consultants`;
   const description = `For RTO agents and consultants: join the authorized NViQ RTO Partner Network in ${city.name}, ${state.name}. Covering ${rtoCoverageText}. Instant Parivahan Sewa fitment certificates, doorstep installation, and high wholesale commissions for vehicle passing consultants.`;
 
   const keywords = [
@@ -203,19 +206,12 @@ export default async function RtoCityPartnerPage({ params }: Props) {
         ],
       },
       {
-        "@type": ["LocalBusiness", "ProfessionalService"],
+        "@type": "Service",
+        serviceType: "AIS 140 VLTD dealer program for RTO agents",
         "@id": `https://www.naviqbharat.com/rto-partner/${state.slug}/${city.slug}#service`,
         name: `NViQ RTO Partner Network — ${city.name}, ${state.name}`,
         description: `Official AIS 140 VLTD fitment and certificate generation network for RTO offices in ${city.name}, ${state.name}.`,
         url: `https://www.naviqbharat.com/rto-partner/${state.slug}/${city.slug}`,
-        telephone: "+91 92570 38713",
-        email: "team@naviqbharat.com",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: city.name,
-          addressRegion: state.name,
-          addressCountry: "IN",
-        },
         provider: {
           "@type": "Organization",
           name: "NVIQ BHARAT TECHNOLOGY PRIVATE LIMITED",

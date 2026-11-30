@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { CheckCircle2, PhoneCall, ShieldCheck, Zap, ArrowRight, Truck, Sparkles, Building2, Lock } from "lucide-react";
 import { submitInquiry } from "@/lib/api";
 import { getRefCode, trackLead } from "@/lib/lead-attribution";
+import { whatsappHref } from "@/lib/contact";
 
 interface VltdPricingCalculatorProps {
   locationName: string; // e.g. "Jaipur (RJ-14)" or "Rajasthan"
@@ -58,6 +59,10 @@ Phone: ${phoneNumber}
 ${vehicleNumber ? `Vehicle: ${vehicleNumber}` : ""}
 (Ref: ${getRefCode()})`;
 
+    // Open WhatsApp inside the tap itself: phones block window.open() after an await.
+    trackLead("whatsapp_click", `calculator_${selectedCount}_vehicles`);
+    window.open(whatsappHref(messageText), "_blank");
+
     try {
       await submitInquiry({
         inquiryType: "fleet_inquiry",
@@ -71,16 +76,10 @@ ${vehicleNumber ? `Vehicle: ${vehicleNumber}` : ""}
         sourceElement: `vltd_calculator_${locationName}`,
       });
     } catch {
-      // Non-blocking for WhatsApp redirection
+      // WhatsApp is already open; saving the inquiry is best-effort.
     } finally {
       setIsSubmitting(false);
       setSubmitSuccess(true);
-      const encodedMsg = encodeURIComponent(messageText);
-      const waUrl = `https://wa.me/919257038713?text=${encodedMsg}`;
-      if (typeof window !== "undefined") {
-        trackLead("whatsapp_click", `calculator_${selectedCount}_vehicles`);
-        window.open(waUrl, "_blank");
-      }
     }
   };
 

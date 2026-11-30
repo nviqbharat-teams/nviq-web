@@ -50,6 +50,8 @@ const COLUMNS = [
       { href: "/about", label: "About NViQ" },
       { href: "/contact", label: "Contact us" },
       { href: "/faq", label: "FAQ" },
+      { href: "/guides", label: "VLTD help guides" },
+      { href: "/guides/vltd-not-showing-in-vahan", label: "VLTD not showing in Vahan" },
       { href: "/rto-partner", label: "Become an RTO partner" },
       { href: "/partner-badge", label: "Partner badge" },
       { href: "/hi", label: "हिंदी में देखें" },

@@ -5,6 +5,7 @@
 import { SEGMENTS } from "@/data/segments";
 import { RTO_SERVICES } from "@/data/rto-services";
 import { HOME_FAQS } from "@/data/faqs";
+import { GUIDES, type Guide } from "@/data/guides";
 import { TOOLS } from "@/components/tools/tool-page";
 import { getAllStates, hasMiningIntegration } from "@/data/vltd-india";
 import { SALES_PHONE_DISPLAY, SUPPORT_PHONE_DISPLAY } from "@/lib/contact";
@@ -27,6 +28,25 @@ function link(title: string, path: string, note?: string) {
 
 function faqBlock(faqs: { q: string; a: string }[]) {
   return faqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n");
+}
+
+function guideBlock(g: Guide) {
+  const body = g.sections
+    .map((s) =>
+      [
+        `### ${s.h2}`,
+        ...(s.paras ?? []),
+        ...(s.list ?? []).map((li) => `- ${li}`),
+        ...(s.steps ?? []).map((st, i) => `${i + 1}. ${st.title}: ${st.text}`),
+      ].join("\n"),
+    )
+    .join("\n\n");
+  return `## ${g.title} (${BASE}/guides/${g.slug})
+${g.answer}
+
+${body}
+
+${faqBlock(g.faqs)}`;
 }
 
 function stateLinks() {
@@ -64,6 +84,9 @@ ${SEGMENTS.map((s) => link(s.h1, `/gps-tracking/${s.slug}`, s.needsVltdNote)).jo
 ## RTO work
 ${RTO_SERVICES.map((s) => link(s.name, `/rto-services/${s.slug}`, s.vltdNote)).join("\n")}
 
+## VLTD help guides
+${GUIDES.map((g) => link(g.title, `/guides/${g.slug}`, g.answer.split(". ")[0] + ".")).join("\n")}
+
 ## Free tools
 ${TOOLS.map((t) => link(t.name, t.href, t.text)).join("\n")}
 
@@ -85,6 +108,8 @@ ${CONTACT}
 
 ## General questions
 ${faqBlock(HOME_FAQS)}
+
+${GUIDES.map(guideBlock).join("\n\n")}
 
 ${SEGMENTS.map(
   (s) => `## ${s.name} (${BASE}/gps-tracking/${s.slug})

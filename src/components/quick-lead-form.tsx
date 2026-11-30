@@ -89,6 +89,15 @@ export default function QuickLeadForm({
     setError("");
     setLoading(true);
     const vehicles = fleet === "50+" ? 50 : Number(fleet.split("–").pop()) || 1;
+    // Open WhatsApp inside the tap itself: phones block window.open() once an
+    // await has run, which left visitors on "WhatsApp is opening…" with no chat.
+    trackLead("whatsapp_click", `${source}_form`);
+    window.open(
+      whatsappHref(
+        `Hi NViQ, please send today's price for ${topic}.\nVehicles: ${fleet}${vehicleNo ? `\nVehicle no: ${vehicleNo}` : ""}\nMy number: ${digits}\n(Ref: ${getRefCode()})`
+      ),
+      "_blank"
+    );
     try {
       await submitInquiry({
         inquiryType: "fleet_inquiry",
@@ -104,13 +113,6 @@ export default function QuickLeadForm({
     } finally {
       setLoading(false);
       setDone(true);
-      trackLead("whatsapp_click", `${source}_form`);
-      window.open(
-        whatsappHref(
-          `Hi NViQ, please send today's price for ${topic}.\nVehicles: ${fleet}${vehicleNo ? `\nVehicle no: ${vehicleNo}` : ""}\nMy number: ${digits}\n(Ref: ${getRefCode()})`
-        ),
-        "_blank"
-      );
     }
   };
 

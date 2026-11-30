@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy-policy" },
   title: "Privacy Policy — NViQ Bharat Fleet GPS Tracking",
   description:
     "Read NViQ Bharat's Privacy Policy to understand how we collect, use, store, and protect your information when you use our GPS tracking and fleet management services.",

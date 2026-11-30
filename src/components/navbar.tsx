@@ -24,6 +24,7 @@ const PRIMARY_EN: NavLink[] = [
   { href: "/tools", label: "Free Tools", hint: "VLTD checker, price calculator" },
 ];
 const MORE_EN: NavLink[] = [
+  { href: "/guides", label: "VLTD Guides", hint: "Vahan, certificate, renewal help" },
   { href: "/services", label: "All Services", hint: "Everything we do, in one page" },
   { href: "/case-studies", label: "Case Studies", hint: "Real fleets we've passed" },
   { href: "/about", label: "About NViQ", hint: "Who we are" },
@@ -38,6 +39,7 @@ const PRIMARY_HI: NavLink[] = [
   { href: "/tools", label: "फ्री टूल्स", hint: "VLTD चेकर, रेट कैलकुलेटर" },
 ];
 const MORE_HI: NavLink[] = [
+  { href: "/hi/guides/what-is-vltd", match: "/hi/guides", label: "VLTD गाइड", hint: "Vahan, सर्टिफिकेट, फिटनेस" },
   { href: "/case-studies", label: "केस स्टडी", hint: "जिन फ्लीट की पासिंग कराई" },
   { href: "/about", label: "हमारे बारे में", hint: "NViQ कौन है" },
   { href: "/contact", label: "संपर्क करें", hint: "कॉल, WhatsApp या विज़िट" },

@@ -170,18 +170,13 @@ export default async function RtoStatePartnerPage({ params }: Props) {
         ],
       },
       {
-        "@type": ["LocalBusiness", "ProfessionalService"],
+        "@type": "Service",
+        serviceType: "AIS 140 VLTD dealer program for RTO agents",
         "@id": `https://www.naviqbharat.com/rto-partner/${state.slug}#service`,
         name: `NViQ RTO Partner Network — ${state.name}`,
         description: `Official AIS 140 VLTD fitment and certificate generation network across ${state.name}, covering ${state.cities.length} cities and ${totalRtos} RTO offices.`,
         url: `https://www.naviqbharat.com/rto-partner/${state.slug}`,
-        telephone: "+91 92570 38713",
-        email: "team@naviqbharat.com",
-        address: {
-          "@type": "PostalAddress",
-          addressRegion: state.name,
-          addressCountry: "IN",
-        },
+        areaServed: { "@type": "State", name: state.name },
         provider: {
           "@type": "Organization",
           name: "NVIQ BHARAT TECHNOLOGY PRIVATE LIMITED",
