@@ -5,7 +5,7 @@ import TravelHero from "@/components/home/travel-hero";
 import AppPreview from "@/components/home/app-preview";
 import { SEGMENTS } from "@/data/segments";
 import { TOOLS } from "@/components/tools/tool-page";
-import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, whatsappHref } from "@/lib/contact";
+import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, whatsappHref, SAME_AS } from "@/lib/contact";
 import { HOME_FAQS as FAQS } from "@/data/faqs";
 
 // Home page. Written for a vehicle owner reading on a phone: say what we do in
@@ -153,6 +153,7 @@ const homeJsonLd = {
       url: "https://www.naviqbharat.com",
       logo: "https://www.naviqbharat.com/logo.jpeg",
       telephone: SALES_PHONE_DISPLAY,
+      ...(SAME_AS.length > 0 && { sameAs: SAME_AS }),
       contactPoint: [
         {
           "@type": "ContactPoint",

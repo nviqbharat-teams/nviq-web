@@ -1,4 +1,5 @@
 import React from "react";
+import { SALES_PHONE_E164 } from "@/lib/contact";
 
 interface JsonLdSchemaProps {
   pageTitle: string;
@@ -29,55 +30,30 @@ export default function JsonLdSchema({
     })),
   };
 
-  // Product & Service Schema
-  const productSchema = {
+  // Service schema. Deliberately no Product + aggregateRating (a fixed rating repeated
+  // on every page is "spammy structured data" to Google and can demote the whole site)
+  // and no LocalBusiness/AutoRepair (there is no office at each RTO; claiming one
+  // invites a doorway-page penalty). Ratings belong on the real Google Business Profile.
+  const serviceSchema = {
     "@context": "https://schema.org",
-    "@type": "Product",
-    name: `NViQ AIS 140 VLTD GPS Tracker - ${locationName}`,
-    image: "https://www.naviqbharat.com/logo.jpeg",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: pageTitle,
+    serviceType: "AIS 140 VLTD GPS fitment and Vahan certificate",
     description,
-    brand: {
-      "@type": "Brand",
-      name: "NViQ",
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "480",
-    },
-  };
-
-  // LocalBusiness / Automotive Service Schema
-  const localServiceSchema = {
-    "@context": "https://schema.org",
-    "@type": "AutoRepair",
-    name: `NViQ AIS 140 VLTD & Mines Fitment Center - ${locationName}`,
-    image: "https://www.naviqbharat.com/logo.jpeg",
-    "@id": url,
     url,
-    telephone: "+91 92570 38713",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: locationName,
-      addressCountry: "IN",
-    },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
-      opens: "08:00",
-      closes: "21:00",
-    },
-    serviceArea: {
+    areaServed: {
       "@type": "AdministrativeArea",
       name: locationName,
+    },
+    provider: {
+      "@type": "Organization",
+      "@id": "https://www.naviqbharat.com/#organization",
+      name: "NVIQ BHARAT TECHNOLOGY PRIVATE LIMITED",
+      alternateName: "NViQ",
+      url: "https://www.naviqbharat.com",
+      logo: "https://www.naviqbharat.com/logo.jpeg",
+      telephone: SALES_PHONE_E164,
     },
   };
 
@@ -103,11 +79,7 @@ export default function JsonLdSchema({
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localServiceSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
       {faqSchema && (
         <script

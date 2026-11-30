@@ -171,6 +171,8 @@ export async function submitInquiry(payload: {
   try {
     const response = await fetch(`${BASE_URL}/web/inquiries`, {
       method: "POST",
+      // The visitor is switching to WhatsApp at this moment; keep the request alive.
+      keepalive: true,
       headers: {
         "Content-Type": "application/json",
       },

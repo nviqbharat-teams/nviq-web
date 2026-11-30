@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms & Conditions — NViQ Bharat Fleet GPS Tracking",
   description:
     "Read the Terms & Conditions governing your use of NViQ Bharat's GPS tracking, fleet management, and telematics services.",

@@ -199,19 +199,12 @@ export default async function RtoCodePartnerPage({ params }: Props) {
         ],
       },
       {
-        "@type": ["LocalBusiness", "ProfessionalService"],
+        "@type": "Service",
+        serviceType: "AIS 140 VLTD dealer program for RTO agents",
         "@id": `https://www.naviqbharat.com/rto-partner/${state.slug}/${city.slug}/${canonicalSlug}#service`,
         name: `NViQ RTO Partner Network — ${regionName} (${rto.code})`,
         description: `Official AIS 140 VLTD fitment and certificate generation hub for ${regionName} (${rto.code} - ${rto.name}) in ${city.name}, ${state.name}. Certified Parivahan Sewa and Vahan 4.0 sync.`,
         url: `https://www.naviqbharat.com/rto-partner/${state.slug}/${city.slug}/${canonicalSlug}`,
-        telephone: "+91 92570 38713",
-        email: "team@naviqbharat.com",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: regionName || city.name,
-          addressRegion: state.name,
-          addressCountry: "IN",
-        },
         areaServed: {
           "@type": "AdministrativeArea",
           name: `${regionName} (${rto.code}), ${city.name}`,

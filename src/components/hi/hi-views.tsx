@@ -1,6 +1,7 @@
 // Hindi page views for /hi/*. Same structure and lead flow as the English pages,
 // wrapped in lang="hi" so browsers and Google read the content as Hindi.
 import Link from "next/link";
+import { GUIDES_HI } from "@/data/guides";
 import { rtoLabel } from "@/lib/rto-label";
 import { AlertTriangle, CheckCircle2, FileText, ListChecks, Info } from "lucide-react";
 import QuickLeadForm from "@/components/quick-lead-form";
@@ -313,6 +314,18 @@ export function HiRtoView({ state, city, rto }: { state: StateData; city: CityDa
           <span className="font-bold text-emerald-800">चेक करें →</span>
         </Link>
         <FaqList faqs={c.faqs} title="अक्सर पूछे जाने वाले सवाल" />
+        <section className="mt-12">
+          <h2 className="text-xl font-black text-gray-900 mb-3">{rto.code} में फिटनेस पर VLTD की दिक्कत?</h2>
+          <ul className="divide-y divide-gray-200 rounded-2xl border border-gray-200">
+            {GUIDES_HI.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/hi/guides/${g.slug}`} className="block p-4 text-sm font-bold text-blue-700 hover:underline">
+                  {g.title} →
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
         {nearby.length > 0 && (
           <section className="mt-12">
             <h2 className="text-lg font-black mb-4">{c.stName} के दूसरे RTO में VLTD फिटमेंट</h2>

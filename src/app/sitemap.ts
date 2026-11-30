@@ -3,13 +3,17 @@ import { getAllStates, getPriorityTier, getStateCode, MAIN_STATE_CODES, FOCUS_ST
 import { SEGMENTS } from "@/data/segments";
 import { RTO_SERVICES } from "@/data/rto-services";
 import { CASE_STUDIES } from "@/data/case-studies";
+import { GUIDES, GUIDES_HI } from "@/data/guides";
 import { ALL_INDIA_STATES, ALL_INDIA_RTOS, getRtoFullSlug } from "@/data/india-rto-master";
 import { TRUCK_CATEGORIES, RAJASTHAN_TRUCK_CITIES } from "@/data/rajasthan-trucks-master";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.naviqbharat.com";
-  // Stable date for dataset revisions so Googlebot trusts freshness
-  const masterDataLastUpdated = new Date("2026-10-10T00:00:00.000Z");
+  // Date of the last real content change. Google uses lastmod to decide what to
+  // recrawl, so bump it when page content changes (not on every deploy) and keep it
+  // truthful: Google learns to ignore a lastmod that changes without the page changing.
+  // 2026-11-30: page layout (Nov 24) + structured-data rewrite on every template.
+  const masterDataLastUpdated = new Date("2026-11-30T00:00:00.000Z");
 
   // Core static pages
   const staticPages: MetadataRoute.Sitemap = [
@@ -69,7 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]);
 
   // VLTD buyer pages now cover every RTO in India (data revision below).
-  const vltdDataLastUpdated = new Date("2026-11-23T00:00:00.000Z");
+  const vltdDataLastUpdated = new Date("2026-11-30T00:00:00.000Z");
   // Rajasthan = main market, UP/GJ/DL/HR/PB/BR = focus states, rest of India after.
   const VLTD_PRIORITY = { main: [1.0, 0.9, 0.9], focus: [0.9, 0.85, 0.85], other: [0.7, 0.6, 0.6] } as const;
 
@@ -246,6 +250,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   pushLanding("/tools/ais-140-checker", 0.95);
   pushLanding("/tools/fitness-checklist", 0.95);
   pushLanding("/tools/vltd-price", 0.9);
+  // Help guides: problem searches (Vahan, certificate, renewal) with the highest lead intent
+  pushLanding("/guides", 0.9);
+  GUIDES.forEach((g) => pushLanding(`/guides/${g.slug}`, 0.95));
   for (const seg of SEGMENTS) {
     pushLanding(`/gps-tracking/${seg.slug}`, 0.9);
     priorityStateSlugs.forEach((st, i) => pushLanding(`/gps-tracking/${seg.slug}/${st}`, i === 0 ? 0.9 : 0.85));
@@ -260,6 +267,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pushHi = (path: string, priority: number) =>
     hindiPages.push({ url: `${baseUrl}/hi${path}`, lastModified: vltdDataLastUpdated, changeFrequency: "weekly", priority });
   pushHi("", 0.9);
+  GUIDES_HI.forEach((g) => pushHi(`/guides/${g.slug}`, 0.9));
   for (const seg of SEGMENTS) {
     pushHi(`/gps-tracking/${seg.slug}`, 0.85);
     priorityStateSlugs.forEach((st) => pushHi(`/gps-tracking/${seg.slug}/${st}`, 0.8));

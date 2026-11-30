@@ -14,6 +14,8 @@ import QuickLeadForm from "@/components/quick-lead-form";
 import VltdPricingCalculator from "@/components/vltd/vltd-pricing-calculator";
 import CaseStudyStrip from "@/components/case-studies/case-study-strip";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
+import GuideLinksBand from "@/components/guides/guide-links-band";
+import { getRtoOfficeDetails } from "@/data/rto-office-details";
 import { VltdCompareSection, VltdPartnerSection, VltdStateChips } from "@/components/vltd/vltd-kit-sections";
 import {
   KitPage,
@@ -172,6 +174,9 @@ export default async function RtoDetailPage({ params }: Props) {
     { title: `Passing at ${rto.code}`, text: `Take the vehicle to ${rto.name} the same day.` },
   ];
 
+  // Verified government office details (address, phone, hours), when we have them.
+  const office = getRtoOfficeDetails(rto.code);
+
   return (
     <KitPage>
       <JsonLdSchema
@@ -218,8 +223,31 @@ export default async function RtoDetailPage({ params }: Props) {
             </h2>
             <p className="mt-5 flex items-start gap-2 leading-relaxed text-slate-700">
               <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#1D5BD8]" aria-hidden="true" />
-              {rto.officeAddress}
+              {office?.address ? `${office.address}${office.pincode ? ` ${office.pincode}` : ""}` : rto.officeAddress}
             </p>
+            {office && (office.phone || office.timings || office.jurisdiction?.length) && (
+              <dl className="mt-4 space-y-2 text-slate-700">
+                {office.phone && (
+                  <div>
+                    <dt className="inline font-semibold">Office phone: </dt>
+                    <dd className="inline">{office.phone}</dd>
+                  </div>
+                )}
+                {office.timings && (
+                  <div>
+                    <dt className="inline font-semibold">Timings: </dt>
+                    <dd className="inline">{office.timings}</dd>
+                  </div>
+                )}
+                {office.jurisdiction && office.jurisdiction.length > 0 && (
+                  <div>
+                    <dt className="inline font-semibold">Areas covered: </dt>
+                    <dd className="inline">{office.jurisdiction.join(", ")}</dd>
+                  </div>
+                )}
+                {office.checked && <p className="text-xs text-slate-500">Office details checked {office.checked}.</p>}
+              </dl>
+            )}
             <div className="mt-6 border-l-4 border-[#1D5BD8] bg-[#F2F4F7] p-5">
               <p className="text-sm font-semibold text-slate-500">Passing focus</p>
               <p className="mt-1 leading-relaxed text-slate-700">{rto.fitnessPassingFocus}</p>
@@ -259,6 +287,8 @@ export default async function RtoDetailPage({ params }: Props) {
         <Steps steps={steps} />
         <CaseStudyStrip stateSlug={state.slug} rtoCode={rto.code} title={`Success stories near ${rto.code}`} />
       </Section>
+
+      <GuideLinksBand place={rto.code} />
 
       <VltdCompareSection tone="grey" locationName={locationLabel} miningPortalName={state.miningPortal.name} hasMining={mining} />
 

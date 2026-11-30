@@ -12,3 +12,9 @@ export function whatsappHref(message: string): string {
 export const SUPPORT_PHONE_E164 = "+919257038712";
 export const SUPPORT_PHONE_DISPLAY = "+91 92570 38712";
 export const SUPPORT_TEL_HREF = `tel:${SUPPORT_PHONE_E164}`;
+
+// Official NViQ profiles on other sites (Google Business Profile, Justdial, IndiaMART,
+// LinkedIn, YouTube, Facebook...). Listed as `sameAs` in the Organization schema so
+// Google and AI assistants connect them to this site as one company. Add the real
+// profile URLs only; leave the list empty rather than guessing.
+export const SAME_AS: string[] = [];

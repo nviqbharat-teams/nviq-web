@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, SUPPORT_PHONE_DISPLAY, SUPPORT_TEL_HREF } from "@/lib/contact";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About NViQ — India's Fleet GPS Tracking Platform",
   description:
     "Learn about NViQ, our mission to modernise Indian fleet management, and the team building real-time GPS tracking for transport operators across India.",
