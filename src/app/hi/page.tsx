@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description,
   alternates: {
     canonical: "https://www.naviqbharat.com/hi",
-    languages: { "en-IN": "https://www.naviqbharat.com/", "hi-IN": "https://www.naviqbharat.com/hi" },
+    languages: { "en-IN": "https://www.naviqbharat.com/", "hi-IN": "https://www.naviqbharat.com/hi", "x-default": "https://www.naviqbharat.com/" },
   },
   openGraph: { title, description, url: "https://www.naviqbharat.com/hi", siteName: "NViQ", locale: "hi_IN", type: "website" },
 };

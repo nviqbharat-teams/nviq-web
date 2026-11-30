@@ -6,7 +6,6 @@ import {
   ALL_INDIA_STATES,
   searchAllIndiaRtos,
   PAN_INDIA_COVERAGE_STATS,
-  getRtoFullSlug,
   getRtoRegionName,
   FlattenedRto,
 } from "@/data/india-rto-master";
@@ -95,11 +94,10 @@ export default function RtoSearchSelector() {
             <div className="space-y-1">
               {searchResults.map((rto) => {
                 const regionName = getRtoRegionName(rto.rtoName, rto.cityName);
-                const fullSlug = getRtoFullSlug({ code: rto.code, name: rto.rtoName, slug: rto.slug }, rto.cityName);
                 return (
                   <Link
                     key={rto.code}
-                    href={`/rto-partner/${rto.stateSlug}/${rto.citySlug}/${fullSlug}`}
+                    href={`/rto-code/${rto.code.toLowerCase()}`}
                     className="flex items-center justify-between p-3 rounded-xl hover:bg-blue-50/70 transition-colors group"
                   >
                     <div className="flex items-center gap-3">
@@ -136,7 +134,7 @@ export default function RtoSearchSelector() {
           {POPULAR_BREAKOUT_QUERIES.map((item) => (
             <Link
               key={item.code}
-              href={`/rto-partner/${item.stateSlug}/${item.citySlug}/${item.slug}`}
+              href={`/rto-code/${item.code.toLowerCase()}`}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-gray-200 hover:border-blue-400 hover:bg-blue-50 text-gray-700 hover:text-blue-700 transition-all shadow-2xs"
             >
               <span className="font-mono text-blue-600 font-bold">{item.code}</span>

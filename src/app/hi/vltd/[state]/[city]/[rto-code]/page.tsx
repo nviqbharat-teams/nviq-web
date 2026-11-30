@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { isServedState, localRobots } from "@/lib/seo-scope";
 import { HiRtoView, hiRtoCopy } from "@/components/hi/hi-views";
 import { getRtoByCode } from "@/data/vltd-india";
 import { hasHindiState, hiAlternates } from "@/lib/hreflang";
@@ -25,6 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: c.title,
     description: c.description,
     alternates: hiAlternates(path),
+    robots: localRobots(isServedState(m.state.slug)),
     openGraph: { title: c.title, description: c.description, url: `https://www.naviqbharat.com/hi${path}`, siteName: "NViQ", locale: "hi_IN", type: "website" },
   };
 }

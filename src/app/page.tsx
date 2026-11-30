@@ -7,6 +7,20 @@ import { SEGMENTS } from "@/data/segments";
 import { TOOLS } from "@/components/tools/tool-page";
 import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, whatsappHref, SAME_AS } from "@/lib/contact";
 import { HOME_FAQS as FAQS } from "@/data/faqs";
+import type { Metadata } from "next";
+
+// Title and description come from the root layout. This adds the hreflang pair with
+// the Hindi homepage, which points back here (src/app/hi/page.tsx).
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://www.naviqbharat.com",
+    languages: {
+      "en-IN": "https://www.naviqbharat.com/",
+      "hi-IN": "https://www.naviqbharat.com/hi",
+      "x-default": "https://www.naviqbharat.com/",
+    },
+  },
+};
 
 // Home page. Written for a vehicle owner reading on a phone: say what we do in
 // plain words, let them find their own problem, show exactly what they get and
@@ -85,16 +99,16 @@ const DIRECTORY = [
   {
     title: "Top transport states",
     links: [
-      ["Rajasthan", "/rto-partner/rajasthan"],
+      // One link per state, always to its /vltd buyer hub: the states we fit in.
+      ["Rajasthan", "/vltd/rajasthan"],
       ["Gujarat", "/vltd/gujarat"],
-      ["Maharashtra", "/rto-partner/maharashtra"],
-      ["Delhi NCR", "/rto-partner/delhi"],
-      ["Haryana", "/vltd/haryana"],
       ["Madhya Pradesh", "/vltd/madhya-pradesh"],
-      ["Uttar Pradesh", "/rto-partner/uttar-pradesh"],
-      ["Punjab", "/rto-partner/punjab"],
-      ["Karnataka", "/rto-partner/karnataka"],
-      ["Tamil Nadu", "/rto-partner/tamil-nadu"],
+      ["Haryana", "/vltd/haryana"],
+      ["Uttar Pradesh", "/vltd/uttar-pradesh"],
+      ["Delhi NCR", "/vltd/delhi"],
+      ["Punjab", "/vltd/punjab"],
+      ["Bihar", "/vltd/bihar"],
+      ["All India", "/vltd"],
     ],
   },
   {

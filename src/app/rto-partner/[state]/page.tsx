@@ -3,11 +3,11 @@ import { notFound } from "next/navigation";
 import {
   getStateBySlug,
   getAllStateParams,
-  getRtoFullSlug,
   getRtoRegionName,
   ALL_INDIA_STATES,
 } from "@/data/india-rto-master";
 import { RtoPartnerLocalView } from "@/components/rto/rto-partner-local-view";
+import { vltdHrefForCode } from "@/data/vltd-india";
 
 export const dynamicParams = true;
 export const revalidate = 604800;
@@ -217,10 +217,7 @@ export default async function RtoStatePartnerPage({ params }: Props) {
         sub: "Pick your city to see the RTO offices, doorstep fitting coverage and local passing lanes.",
         cols: 3,
         items: state.cities.map((city) => ({
-          href:
-            city.rtos.length === 1
-              ? `/rto-partner/${state.slug}/${city.slug}/${getRtoFullSlug(city.rtos[0], city.name)}`
-              : `/rto-partner/${state.slug}/${city.slug}`,
+          href: vltdHrefForCode(state.slug, city.rtos[0].code, true) ?? `/rto-code/${city.rtos[0].code.toLowerCase()}`,
           name: city.name,
           tag: `${city.rtos.length} ${city.rtos.length > 1 ? "RTOs" : "RTO"}`,
           text: city.rtos.map((r) => `${getRtoRegionName(r.name, city.name)} (${r.code})`).join(", "),

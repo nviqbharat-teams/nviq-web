@@ -40,6 +40,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "*", allow: "/", disallow: DISALLOW },
       { userAgent: AI_BOTS, allow: "/", disallow: DISALLOW },
     ],
+    // Index of the per-family sitemaps (sitemap-vltd.xml, sitemap-guides.xml, ...).
     sitemap: `${baseUrl}/sitemap.xml`,
     host: baseUrl,
   };

@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { enAlternates, hasHindiState } from "@/lib/hreflang";
+import { isServedState, localRobots } from "@/lib/seo-scope";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
@@ -15,6 +16,8 @@ import CaseStudyStrip from "@/components/case-studies/case-study-strip";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
 import GuideLinksBand from "@/components/guides/guide-links-band";
 import { getRtoOfficeDetails } from "@/data/rto-office-details";
+import { getRtoLocal } from "@/data/rto-local";
+import RtoLocalSection from "@/components/vltd/rto-local-section";
 import { VltdCompareSection, VltdPartnerSection, VltdStateChips } from "@/components/vltd/vltd-kit-sections";
 import {
   KitPage,
@@ -88,6 +91,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "website",
     },
     alternates: enAlternates(`/vltd/${state.slug}/${city.slug}/${rto.slug}`, hasHindiState(state.slug)),
+    robots: localRobots(isServedState(state.slug)),
   };
 }
 
@@ -103,8 +107,11 @@ export default async function RtoDetailPage({ params }: Props) {
   const mining = hasMiningIntegration(state);
   const locationLabel = `${rto.code} (${city.name}, ${state.name})`;
   const nearbyRtos = getSiblingRtos(state, rto.code, 8);
+  // First-hand local content (technician, photos, reviews, local FAQs), when we have it.
+  const local = getRtoLocal(rto.code);
 
   const faqs = [
+    ...(local?.localFaqs ?? []),
     {
       q: `How quickly can I get the AIS 140 certificate for vehicle passing at ${rto.code} (${rto.name})?`,
       a: `Fitment certificates are generated and synced to the Vahan 4.0 portal within 60 minutes after our certified technician installs and tests the panic button and SOS telemetry. Your passing inspection can proceed immediately.`,
@@ -224,6 +231,11 @@ export default async function RtoDetailPage({ params }: Props) {
               <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#1D5BD8]" aria-hidden="true" />
               {office?.address ? `${office.address}${office.pincode ? ` ${office.pincode}` : ""}` : rto.officeAddress}
             </p>
+            {local?.officeMapUrl && (
+              <a href={local.officeMapUrl} target="_blank" rel="noopener noreferrer" className={`mt-2 inline-block text-sm ${textLink}`}>
+                Open {rto.code} office in Maps
+              </a>
+            )}
             {office && (office.phone || office.timings || office.jurisdiction?.length) && (
               <dl className="mt-4 space-y-2 text-slate-700">
                 {office.phone && (
@@ -286,6 +298,8 @@ export default async function RtoDetailPage({ params }: Props) {
         <Steps steps={steps} />
         <CaseStudyStrip stateSlug={state.slug} rtoCode={rto.code} title={`Success stories near ${rto.code}`} />
       </Section>
+
+      {local && <RtoLocalSection local={local} rtoCode={rto.code} cityName={city.name} />}
 
       <GuideLinksBand place={rto.code} />
 

@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { isServedState, localRobots } from "@/lib/seo-scope";
 import RtoAgentLeadForm from "@/components/rto/rto-agent-lead-form";
 import { RTO_SERVICES } from "@/data/rto-services";
 import { getStateBySlug as getServiceState } from "@/data/vltd-india";
@@ -57,6 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ...city.rtos.map((r) => `${spokenCode(r.code).toLowerCase()} rto agent`),
     ],
     alternates: { canonical: url },
+    robots: localRobots(isServedState(state.slug)),
     openGraph: { title, description, url, siteName: "NViQ Bharat", locale: "en_IN", type: "website" },
   };
 }
