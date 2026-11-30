@@ -5,7 +5,7 @@ import RtoAgentLeadForm from "@/components/rto/rto-agent-lead-form";
 import { RTO_SERVICES } from "@/data/rto-services";
 import { getStateBySlug as getServiceState } from "@/data/vltd-india";
 import { SALES_PHONE_DISPLAY } from "@/lib/contact";
-import { allAgentCityParams, getAgentCity, rtoAgentHref } from "@/lib/rto-agent";
+import { getAgentCity, rtoAgentHref } from "@/lib/rto-agent";
 import { rtoCodeSlug, spokenCode } from "@/lib/rto-code";
 import {
   KitPage,
@@ -30,10 +30,10 @@ type Props = { params: Promise<{ state: string; city: string }> };
 export const dynamicParams = true;
 export const revalidate = 604800;
 
-export async function generateStaticParams() {
-  // Pre-build the high-volume states; the rest render on first visit.
-  const priority = new Set(["uttar-pradesh", "rajasthan", "madhya-pradesh", "bihar", "haryana", "gujarat", "maharashtra", "delhi"]);
-  return allAgentCityParams().filter((p) => priority.has(p.state));
+// Rendered on first visit, then cached (ISR), not at build time: prebuilding every
+// city/RTO page made the build output 1.4 GB, over Amplify's 230 MB limit.
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

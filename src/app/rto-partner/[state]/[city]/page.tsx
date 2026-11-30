@@ -18,21 +18,10 @@ type Props = {
   }>;
 };
 
-export async function generateStaticParams() {
-  const priorityStateCodes = ["DL", "KA", "TN", "MH", "UP", "RJ", "GJ", "HR", "MP", "PB"];
-  const params: { state: string; city: string }[] = [];
-
-  for (const s of ALL_INDIA_STATES) {
-    if (priorityStateCodes.includes(s.code)) {
-      for (const c of s.cities.slice(0, 5)) {
-        params.push({
-          state: s.slug,
-          city: c.slug,
-        });
-      }
-    }
-  }
-  return params;
+// Rendered on first visit, then cached (ISR), not at build time: prebuilding every
+// city/RTO page made the build output 1.4 GB, over Amplify's 230 MB limit.
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

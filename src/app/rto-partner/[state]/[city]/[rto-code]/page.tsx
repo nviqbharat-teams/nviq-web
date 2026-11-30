@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import {
   getRtoDetail,
-  getPriorityRtoParams,
   getRtoFullSlug,
   getRtoRegionName,
 } from "@/data/india-rto-master";
@@ -19,8 +18,10 @@ type Props = {
   }>;
 };
 
-export async function generateStaticParams() {
-  return getPriorityRtoParams(120);
+// Rendered on first visit, then cached (ISR), not at build time: prebuilding every
+// city/RTO page made the build output 1.4 GB, over Amplify's 230 MB limit.
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

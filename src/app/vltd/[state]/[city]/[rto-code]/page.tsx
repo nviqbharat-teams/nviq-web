@@ -6,7 +6,6 @@ import { MapPin } from "lucide-react";
 import { rtoLabel } from "@/lib/rto-label";
 import {
   getRtoByCode,
-  getPrebuiltRtoParams,
   getSiblingRtos,
   hasMiningIntegration,
 } from "@/data/vltd-india";
@@ -42,10 +41,10 @@ type Props = {
 export const dynamicParams = true;
 export const revalidate = 604800;
 
-// Main + focus states (RJ, UP, GJ, DL, HR, PB, BR) and rich states are built ahead;
-// every other RTO in India renders on first request and is cached (dynamicParams + ISR).
-export async function generateStaticParams() {
-  return getPrebuiltRtoParams();
+// Rendered on first visit, then cached (ISR), not at build time: prebuilding every
+// city/RTO page made the build output 1.4 GB, over Amplify's 230 MB limit.
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

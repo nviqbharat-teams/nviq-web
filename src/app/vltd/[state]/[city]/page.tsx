@@ -3,7 +3,6 @@ import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import {
   getCityBySlug,
-  getAllCityParams,
   hasMiningIntegration,
 } from "@/data/vltd-india";
 import { rtoLabel } from "@/lib/rto-label";
@@ -33,8 +32,10 @@ type Props = {
 export const dynamicParams = true;
 export const revalidate = 604800;
 
-export async function generateStaticParams() {
-  return getAllCityParams();
+// Rendered on first visit, then cached (ISR), not at build time: prebuilding every
+// city/RTO page made the build output 1.4 GB, over Amplify's 230 MB limit.
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

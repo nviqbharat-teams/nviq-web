@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getTruckAreaBySlug, getAllTruckPassingAreaParams } from "@/data/rajasthan-trucks-master";
+import { getTruckAreaBySlug } from "@/data/rajasthan-trucks-master";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
 import { KitPage, Section, SectionHead, LinkRows, FaqSection, FinalCta, DirectoryBand } from "@/components/landing/kit";
 import { VltdPartnerSection } from "@/components/vltd/vltd-kit-sections";
@@ -15,8 +15,13 @@ type Props = {
   }>;
 };
 
-export async function generateStaticParams() {
-  return getAllTruckPassingAreaParams();
+export const dynamicParams = true;
+export const revalidate = 604800;
+
+// Rendered on first visit, then cached (ISR), not at build time: prebuilding every
+// city/RTO page made the build output 1.4 GB, over Amplify's 230 MB limit.
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

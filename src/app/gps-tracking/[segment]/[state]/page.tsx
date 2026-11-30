@@ -2,18 +2,19 @@ import { Metadata } from "next";
 import { enAlternates, hasHindiState } from "@/lib/hreflang";
 import { notFound } from "next/navigation";
 import SegmentView, { segmentUrl } from "@/components/landing/segment-view";
-import { BASE_URL, getPriorityStates } from "@/components/landing/landing-shared";
-import { SEGMENTS, getSegment } from "@/data/segments";
+import { BASE_URL } from "@/components/landing/landing-shared";
+import { getSegment } from "@/data/segments";
 import { getStateBySlug } from "@/data/vltd-india";
 
 type Props = { params: Promise<{ segment: string; state: string }> };
 
-// Built for the main + focus states (RJ, UP, GJ, DL, HR, PB, BR); other states render on demand.
 export const dynamicParams = true;
 export const revalidate = 604800;
 
+// Rendered on first visit, then cached (ISR), not at build time: prebuilding every
+// city/RTO page made the build output 1.4 GB, over Amplify's 230 MB limit.
 export function generateStaticParams() {
-  return SEGMENTS.flatMap((seg) => getPriorityStates().map((st) => ({ segment: seg.slug, state: st.slug })));
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
