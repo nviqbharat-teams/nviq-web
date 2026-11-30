@@ -25,7 +25,7 @@ export default function VltdHero({
   miningPortalName,
   hasMining = true,
 }: VltdHeroProps) {
-  const whatsappQuoteUrl = `https://wa.me/919257038711?text=${encodeURIComponent(
+  const whatsappQuoteUrl = `https://wa.me/919257038713?text=${encodeURIComponent(
     `Hi NViQ, I need AIS 140 ${hasMining ? "& Mines " : ""}VLTD fitment quotation for ${locationName}. Please share details.`
   )}`;
 
@@ -85,11 +85,11 @@ export default function VltdHero({
           </Link>
 
           <a
-            href="tel:+919257038711"
+            href="tel:+919257038713"
             className="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl font-semibold text-gray-700 bg-white hover:bg-gray-50 border border-gray-200 transition-all text-sm"
           >
             <PhoneCall className="h-4 w-4 text-blue-600" />
-            <span>Call +91 92570 38711</span>
+            <span>Call +91 92570 38713</span>
           </a>
         </div>
 

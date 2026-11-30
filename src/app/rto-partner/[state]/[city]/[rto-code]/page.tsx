@@ -204,7 +204,7 @@ export default async function RtoCodePartnerPage({ params }: Props) {
         name: `NViQ RTO Partner Network — ${regionName} (${rto.code})`,
         description: `Official AIS 140 VLTD fitment and certificate generation hub for ${regionName} (${rto.code} - ${rto.name}) in ${city.name}, ${state.name}. Certified Parivahan Sewa and Vahan 4.0 sync.`,
         url: `https://www.naviqbharat.com/rto-partner/${state.slug}/${city.slug}/${canonicalSlug}`,
-        telephone: "+91 92570 38711",
+        telephone: "+91 92570 38713",
         email: "team@naviqbharat.com",
         address: {
           "@type": "PostalAddress",
@@ -271,19 +271,19 @@ export default async function RtoCodePartnerPage({ params }: Props) {
       rtoSection={
         city.rtos.length > 1
           ? {
-              title: `Other RTO offices in ${city.name}`,
-              cols: city.rtos.length > 4 ? 3 : 2,
-              items: city.rtos.map((n) => ({
-                href: `/rto-partner/${state.slug}/${city.slug}/${getRtoFullSlug(n, city.name)}`,
-                name: getRtoRegionName(n.name, city.name),
-                tag: n.code,
-                strong: true,
-                text: n.name,
-                current: n.slug === rto.slug,
-              })),
-              moreHref: `/rto-partner/${state.slug}`,
-              moreLabel: `View all ${state.name} RTOs`,
-            }
+            title: `Other RTO offices in ${city.name}`,
+            cols: city.rtos.length > 4 ? 3 : 2,
+            items: city.rtos.map((n) => ({
+              href: `/rto-partner/${state.slug}/${city.slug}/${getRtoFullSlug(n, city.name)}`,
+              name: getRtoRegionName(n.name, city.name),
+              tag: n.code,
+              strong: true,
+              text: n.name,
+              current: n.slug === rto.slug,
+            })),
+            moreHref: `/rto-partner/${state.slug}`,
+            moreLabel: `View all ${state.name} RTOs`,
+          }
           : undefined
       }
       faqs={faqs}

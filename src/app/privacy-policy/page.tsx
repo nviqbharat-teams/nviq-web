@@ -188,8 +188,8 @@ export default function PrivacyPolicyPage() {
               </a>
               <br />
               Phone:{" "}
-              <a href="tel:+919257038711" className="text-blue-600 hover:underline">
-                +91 92570 38711
+              <a href="tel:+919257038713" className="text-blue-600 hover:underline">
+                +91 92570 38713
               </a>
             </p>
           </section>

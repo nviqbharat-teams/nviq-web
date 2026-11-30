@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : `${state.name} AIS 140 VLTD GPS Fitment | All ${rtoCount} RTOs`;
   const description = mining
     ? `Govt-certified AIS 140 VLTD fitment across ${state.name}. Whitelisted for ${state.miningPortal.name} & Vahan 4.0. Guaranteed 1-hour certificate, doorstep fitment, and wholesale RTO consultant partnership.`
-    : `AIS 140 VLTD with panic buttons for fitness, permit & registration at all ${rtoCount} RTOs in ${state.name}. Vahan 4.0 certificate in about 1 hour. Fleet & RTO agent rates. Call +91 92570 38711 for today's price.`;
+    : `AIS 140 VLTD with panic buttons for fitness, permit & registration at all ${rtoCount} RTOs in ${state.name}. Vahan 4.0 certificate in about 1 hour. Fleet & RTO agent rates. Call +91 92570 38713 for today's price.`;
 
   return {
     title,

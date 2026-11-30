@@ -1,7 +1,7 @@
 # Google Business Profile + Backlinks Playbook (Steps 6 & 8)
 
 These steps happen outside the codebase. The website side is ready: UTM-tagged landing URLs, the partner badge page, lead tracking by source.
-Sales number everywhere: **+91 92570 38711** (calls + WhatsApp).
+Sales number everywhere: **+91 92570 38713** (calls + WhatsApp).
 
 ---
 
@@ -11,7 +11,7 @@ Sales number everywhere: **+91 92570 38711** (calls + WhatsApp).
 - Create a profile **only for a real address where you or a partner actually serve customers** (fitment centre, partner RTO consultancy office). No virtual offices, no fake addresses.
 - Business name = your real name on signage (e.g. "NViQ VLTD Fitment Centre"). Do not stuff keywords into the name.
 - Primary category: **GPS supplier**. Secondary: *Vehicle inspection service*, *Car security system installer*, *Auto electrical service*.
-- Phone: +91 92570 38711 (or the partner's own number for partner locations).
+- Phone: +91 92570 38713 (or the partner's own number for partner locations).
 - Website: the city link from the table below (it carries `utm_source=gbp`, so leads show up as GBP in GA4 and the backend `attribution.channel`).
 
 ### Profile checklist (each location)

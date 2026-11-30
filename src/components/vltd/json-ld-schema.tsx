@@ -55,7 +55,7 @@ export default function JsonLdSchema({
     image: "https://www.naviqbharat.com/logo.jpeg",
     "@id": url,
     url,
-    telephone: "+91 92570 38711",
+    telephone: "+91 92570 38713",
     address: {
       "@type": "PostalAddress",
       addressLocality: locationName,

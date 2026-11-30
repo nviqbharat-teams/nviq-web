@@ -104,7 +104,7 @@ export default function ContactPage() {
         alternateName: "NViQ Bharat",
         url: "https://www.naviqbharat.com",
         logo: "https://www.naviqbharat.com/logo.jpeg",
-        telephone: "+91 92570 38711",
+        telephone: "+91 92570 38713",
         email: "team@naviqbharat.com",
         address: {
           "@type": "PostalAddress",
@@ -125,7 +125,7 @@ export default function ContactPage() {
         contactPoint: [
           {
             "@type": "ContactPoint",
-            telephone: "+91 92570 38711",
+            telephone: "+91 92570 38713",
             contactType: "sales",
             areaServed: "IN",
             availableLanguage: ["en", "Hindi"],

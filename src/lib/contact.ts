@@ -1,8 +1,8 @@
 // Single source for the sales number (calls + WhatsApp). Change it here only.
-export const SALES_PHONE_E164 = "+919257038711";
-export const SALES_PHONE_DISPLAY = "+91 92570 38711";
+export const SALES_PHONE_E164 = "+919257038713";
+export const SALES_PHONE_DISPLAY = "+91 92570 38713";
 export const SALES_TEL_HREF = `tel:${SALES_PHONE_E164}`;
-const SALES_WA_NUMBER = "919257038711";
+const SALES_WA_NUMBER = "919257038713";
 
 export function whatsappHref(message: string): string {
   return `https://wa.me/${SALES_WA_NUMBER}?text=${encodeURIComponent(message)}`;

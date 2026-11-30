@@ -56,9 +56,8 @@ function HiStateChips({ hrefFor, current }: { hrefFor: (s: string) => string; cu
         <Link
           key={s.slug}
           href={hrefFor(s.slug)}
-          className={`rounded-full border px-4 py-1.5 text-sm font-semibold ${
-            s.slug === current ? "border-blue-600 bg-blue-600 text-white" : "border-gray-300 text-gray-800 hover:border-blue-400"
-          }`}
+          className={`rounded-full border px-4 py-1.5 text-sm font-semibold ${s.slug === current ? "border-blue-600 bg-blue-600 text-white" : "border-gray-300 text-gray-800 hover:border-blue-400"
+            }`}
         >
           {stateHi(s.slug, s.name)}
         </Link>
@@ -262,7 +261,7 @@ export function hiRtoCopy(state: StateData, city: CityData, rto: RtoOffice) {
     mining,
     stName,
     title: `${rto.code} (${city.name}) में AIS 140 VLTD फिटमेंट | 1 घंटे में Vahan सर्टिफिकेट`,
-    description: `${rto.name} (${rto.code}), ${stName} में फिटनेस, परमिट और रजिस्ट्रेशन के लिए पैनिक बटन वाला AIS 140 VLTD। लगभग 1 घंटे में Vahan सर्टिफिकेट${mining ? ` और ${state.miningPortal.name} व्हाइटलिस्ट` : ""}। आज का रेट: +91 92570 38711`,
+    description: `${rto.name} (${rto.code}), ${stName} में फिटनेस, परमिट और रजिस्ट्रेशन के लिए पैनिक बटन वाला AIS 140 VLTD। लगभग 1 घंटे में Vahan सर्टिफिकेट${mining ? ` और ${state.miningPortal.name} व्हाइटलिस्ट` : ""}। आज का रेट: +91 92570 38713`,
     h1: `${rto.code} (${city.name}) में AIS 140 ${mining ? "और माइनिंग " : ""}VLTD फिटमेंट`,
     intro: `${rto.name} में फिटनेस, परमिट या रजिस्ट्रेशन का काम है? पैनिक बटन वाला AIS 140 VLTD लगवाएं और लगभग 1 घंटे में फिटमेंट सर्टिफिकेट Vahan पर अपडेट पाएं${mining ? `, साथ में ${state.miningPortal.name} पर ट्रांजिट पास के लिए व्हाइटलिस्ट` : ""}।`,
     faqs: [

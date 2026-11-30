@@ -1,0 +1,24 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        # Next.js 16 needs Node >= 20.9; Amplify's default image can be older.
+        - nvm install 22
+        - nvm use 22
+        - node -v
+        - npm ci --cache .npm --prefer-offline
+    build:
+      commands:
+        # NEXT_PUBLIC_* values are inlined at build time. Set them in
+        # Amplify Console → Hosting → Environment variables:
+        #   NEXT_PUBLIC_API_URL, NEXT_PUBLIC_SOCKET_URL, NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - .next/cache/**/*
+      - .npm/**/*

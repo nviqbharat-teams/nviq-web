@@ -175,7 +175,7 @@ export default async function RtoStatePartnerPage({ params }: Props) {
         name: `NViQ RTO Partner Network — ${state.name}`,
         description: `Official AIS 140 VLTD fitment and certificate generation network across ${state.name}, covering ${state.cities.length} cities and ${totalRtos} RTO offices.`,
         url: `https://www.naviqbharat.com/rto-partner/${state.slug}`,
-        telephone: "+91 92570 38711",
+        telephone: "+91 92570 38713",
         email: "team@naviqbharat.com",
         address: {
           "@type": "PostalAddress",

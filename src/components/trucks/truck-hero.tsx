@@ -24,7 +24,7 @@ export default function TruckHero({
   locationTag,
   truckTypeTag,
 }: TruckHeroProps) {
-  const whatsappUrl = `https://wa.me/919257038711?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/919257038713?text=${encodeURIComponent(
     whatsappMessage || `Hi NViQ, I need AIS 140 VLTD fitment & certificate for ${truckTypeTag || "truck"} in ${locationTag || "Rajasthan"}.`
   )}`;
 
@@ -75,11 +75,11 @@ export default function TruckHero({
               </a>
 
               <a
-                href="tel:+919257038711"
+                href="tel:+919257038713"
                 className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-medium text-gray-600 hover:text-gray-900 text-xs sm:text-sm transition-colors"
               >
                 <PhoneCall className="h-3.5 w-3.5 text-gray-400" />
-                <span>+91 92570 38711</span>
+                <span>+91 92570 38713</span>
               </a>
             </div>
           </div>
