@@ -62,7 +62,7 @@ export default function TruckQuoteForm({
     }
   };
 
-  const whatsappUrl = `https://wa.me/919257038711?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/919257038713?text=${encodeURIComponent(
     `Hi NViQ, I need AIS 140 VLTD fitment & certificate for ${vehicleType} in ${defaultLocation || "Rajasthan"}. Please share price & fitment time.`
   )}`;
 

@@ -249,11 +249,11 @@ export default function RtoPartnerPage() {
         alternateName: "NViQ Bharat",
         url: "https://www.naviqbharat.com",
         logo: "https://www.naviqbharat.com/logo.jpeg",
-        telephone: "+91 92570 38711",
+        telephone: "+91 92570 38713",
         contactPoint: [
           {
             "@type": "ContactPoint",
-            telephone: "+91 92570 38711",
+            telephone: "+91 92570 38713",
             contactType: "customer service",
             areaServed: "IN",
             availableLanguage: ["en", "Hindi"],

@@ -114,7 +114,7 @@ export default async function RtoAgentCityPage({ params }: Props) {
         "@type": "ProfessionalService",
         name: `NViQ RTO Agent Services — ${city.name}`,
         url,
-        telephone: "+91 92570 38711",
+        telephone: "+91 92570 38713",
         areaServed: { "@type": "City", name: city.name, containedInPlace: { "@type": "State", name: state.name } },
         address: { "@type": "PostalAddress", addressLocality: city.name, addressRegion: state.name, addressCountry: "IN" },
         openingHours: "Mo-Sa 09:00-19:00",

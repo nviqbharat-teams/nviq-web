@@ -35,8 +35,8 @@ export default function RtoPartnerForm({
     (defaultLocationName
       ? `Apply for ${defaultLocationName} Dealership`
       : defaultRtoCode
-      ? `Apply for ${defaultRtoCode} Dealership`
-      : "Apply for Partner Dealership");
+        ? `Apply for ${defaultRtoCode} Dealership`
+        : "Apply for Partner Dealership");
 
   const headingSubtitle =
     subtitle || "Receive your broker portal credentials within 30 minutes.";
@@ -101,7 +101,7 @@ export default function RtoPartnerForm({
 
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
-            href={`https://wa.me/919257038711?text=${encodeURIComponent(`Hi NViQ Team, I just submitted an RTO Partner application for ${name.trim()} (${phone.replace(/\D/g, "").slice(-10)})${assignedRto ? ` in RTO zone: ${assignedRto}` : ""}. Please expedite my partner portal access.`)}`}
+            href={`https://wa.me/919257038713?text=${encodeURIComponent(`Hi NViQ Team, I just submitted an RTO Partner application for ${name.trim()} (${phone.replace(/\D/g, "").slice(-10)})${assignedRto ? ` in RTO zone: ${assignedRto}` : ""}. Please expedite my partner portal access.`)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-xs transition-colors text-xs sm:text-sm cursor-pointer"
@@ -110,7 +110,7 @@ export default function RtoPartnerForm({
             <ArrowRight className="h-4 w-4" />
           </a>
           <a
-            href="tel:+919257038711"
+            href="tel:+919257038713"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-medium text-gray-700 hover:text-gray-900 bg-white hover:bg-gray-50 border border-gray-200 transition-colors text-xs sm:text-sm"
           >
             <PhoneCall className="h-4 w-4 text-gray-500" />

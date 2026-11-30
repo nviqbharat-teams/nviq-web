@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `AIS 140 ${mining ? "& Mines " : ""}VLTD Fitment Center in ${city.name} (${titleCodes})`;
   const description = mining
     ? `Govt-approved AIS 140 GPS installation in ${city.name}. Same-day fitment across ${city.majorIndustries.join(", ")}, 1-hour Vahan & ${state.miningPortal.name} certificate. RTO Consultant wholesale rates.`
-    : `AIS 140 VLTD fitment for all ${city.rtos.length} RTOs in ${city.name} (${rtoCodesStr}). Vahan 4.0 certificate in about 1 hour for fitness & permit. Fleet & RTO agent rates. Call +91 92570 38711 for today's price.`;
+    : `AIS 140 VLTD fitment for all ${city.rtos.length} RTOs in ${city.name} (${rtoCodesStr}). Vahan 4.0 certificate in about 1 hour for fitness & permit. Fleet & RTO agent rates. Call +91 92570 38713 for today's price.`;
 
   const isSingleRto = city.rtos.length === 1;
   const canonicalUrl = isSingleRto
@@ -120,13 +120,13 @@ export default async function CityDetailPage({ params }: Props) {
     },
     mining
       ? {
-          q: `Is NViQ certified for ${state.miningPortal.name}?`,
-          a: `Yes, all NViQ AIS 140 devices come pre-configured with emergency panic buttons and are fully whitelisted for e-Transit Pass generation under ${state.miningPortal.name}.`,
-        }
+        q: `Is NViQ certified for ${state.miningPortal.name}?`,
+        a: `Yes, all NViQ AIS 140 devices come pre-configured with emergency panic buttons and are fully whitelisted for e-Transit Pass generation under ${state.miningPortal.name}.`,
+      }
       : {
-          q: `Which vehicles in ${city.name} need an AIS 140 VLTD?`,
-          a: `Public service vehicles (buses, school buses, taxis, cabs) and national-permit goods vehicles need an AIS 140 VLTD with emergency panic buttons under CMVR Rule 125H, active on Vahan 4.0 before fitness or permit work at any ${city.name} RTO.`,
-        },
+        q: `Which vehicles in ${city.name} need an AIS 140 VLTD?`,
+        a: `Public service vehicles (buses, school buses, taxis, cabs) and national-permit goods vehicles need an AIS 140 VLTD with emergency panic buttons under CMVR Rule 125H, active on Vahan 4.0 before fitness or permit work at any ${city.name} RTO.`,
+      },
     {
       q: `How can local RTO agents in ${city.name} get wholesale dealer margins?`,
       a: `RTO agents in ${city.name} can register for the NViQ RTO Partner Program to unlock confidential wholesale dealer pricing, earn strong margins per fitment, and issue verified fitment certificates via mobile app.`,

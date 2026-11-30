@@ -89,7 +89,7 @@ Still manual: submit the sitemap and run URL Inspection on the top 50 pages. Min
 - `/gps-tracking/[segment]` (+ `/[state]` for RJ, UP, GJ, DL, HR, PB, BR) covers 10 buyer types: taxi-cab, school-bus, college-bus, bus-operator, truck-transporter, vehicle-dealer, ambulance, tanker, staff-transport and mining-tipper. Content lives in `src/data/segments.ts`.
 - `/rto-services/[service]` (+ `/[state]`) covers 10 RTO jobs: fitness certificate, national permit, tourist permit, taxi permit, bus permit, goods permit, new commercial registration, RC transfer, NOC and hypothecation removal. Content lives in `src/data/rto-services.ts`. Each page bundles VLTD where the RTO work needs it.
 - Every page has a 2-field quick lead form (`src/components/quick-lead-form.tsx`) that saves the inquiry and opens WhatsApp.
-- No prices anywhere: they're unlocked on WhatsApp or by phone. Sales number (calls + WhatsApp) is +91 92570 38711, set in `src/lib/contact.ts`.
+- No prices anywhere: they're unlocked on WhatsApp or by phone. Sales number (calls + WhatsApp) is +91 92570 38713, set in `src/lib/contact.ts`.
 
 ---
 

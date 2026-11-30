@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : `AIS 140 VLTD GPS Fitment in ${rto.code} (${city.name}) | Vahan Certificate in 1 Hour`;
   const description = mining
     ? `Get approved AIS 140 VLTD fitment near ${rto.name} (${rto.code}). Same-day doorstep installation in ${city.name}, instant Vahan 4.0 certificate upload, & ${state.miningPortal.name} whitelist. RTO Consultant wholesale rates available.`
-    : `AIS 140 VLTD with panic buttons for fitness, permit & registration at ${rto.name} (${rto.code}), ${state.name}. Fitment certificate on Vahan 4.0 in about 1 hour. Call +91 92570 38711 for today's price. Fleet & RTO agent rates.`;
+    : `AIS 140 VLTD with panic buttons for fitness, permit & registration at ${rto.name} (${rto.code}), ${state.name}. Fitment certificate on Vahan 4.0 in about 1 hour. Call +91 92570 38713 for today's price. Fleet & RTO agent rates.`;
 
   return {
     title,
@@ -110,16 +110,16 @@ export default async function RtoDetailPage({ params }: Props) {
     },
     mining
       ? {
-          q: `Is NViQ GPS whitelisted for ${state.miningPortal.name}?`,
-          a: `Yes, NViQ devices are whitelisted and pre-integrated with ${state.miningPortal.name}. Once fitted, your vehicle is approved for e-Transit Pass (e-Ravanna) generation across all mining zones in ${state.name}.`,
-        }
+        q: `Is NViQ GPS whitelisted for ${state.miningPortal.name}?`,
+        a: `Yes, NViQ devices are whitelisted and pre-integrated with ${state.miningPortal.name}. Once fitted, your vehicle is approved for e-Transit Pass (e-Ravanna) generation across all mining zones in ${state.name}.`,
+      }
       : {
-          q: `Which vehicles registered at ${rto.code} need an AIS 140 VLTD?`,
-          a: `Public service vehicles (buses, school buses, taxis, cabs) and national-permit goods vehicles need an AIS 140 VLTD with emergency panic buttons under CMVR Rule 125H. It must be fitted and active on Vahan 4.0 before fitness, permit or registration work at ${rto.name}.`,
-        },
+        q: `Which vehicles registered at ${rto.code} need an AIS 140 VLTD?`,
+        a: `Public service vehicles (buses, school buses, taxis, cabs) and national-permit goods vehicles need an AIS 140 VLTD with emergency panic buttons under CMVR Rule 125H. It must be fitted and active on Vahan 4.0 before fitness, permit or registration work at ${rto.name}.`,
+      },
     {
       q: `What is the price of AIS 140 VLTD fitment at ${rto.code}?`,
-      a: `It is one all-inclusive package: device, 2 panic buttons, installation, 1-year SIM and the Vahan certificate. The price depends on how many vehicles you fit, and fleets and RTO agents get a lower slab. Select your vehicle count in the calculator on this page or call +91 92570 38711, and we send your exact price within minutes.`,
+      a: `It is one all-inclusive package: device, 2 panic buttons, installation, 1-year SIM and the Vahan certificate. The price depends on how many vehicles you fit, and fleets and RTO agents get a lower slab. Select your vehicle count in the calculator on this page or call +91 92570 38713, and we send your exact price within minutes.`,
     },
     {
       q: `Can a technician come to my transport depot in ${city.name} for fitment?`,
@@ -152,13 +152,13 @@ export default async function RtoDetailPage({ params }: Props) {
     },
     mining
       ? {
-          title: `Whitelisted on ${state.miningPortal.name}`,
-          text: "e-Transit Pass and e-Ravanna generation approved right after fitment, for dumpers and tippers.",
-        }
+        title: `Whitelisted on ${state.miningPortal.name}`,
+        text: "e-Transit Pass and e-Ravanna generation approved right after fitment, for dumpers and tippers.",
+      }
       : {
-          title: "Fleet and RTO agent rates",
-          text: "One all-inclusive package: device, 2 panic buttons, fitting, 1-year SIM and the certificate.",
-        },
+        title: "Fleet and RTO agent rates",
+        text: "One all-inclusive package: device, 2 panic buttons, fitting, 1-year SIM and the certificate.",
+      },
     {
       title: "ARAI / ICAT certified device",
       text: "AIS 140 VLTD with 2 emergency panic buttons and dual-SIM failover.",
