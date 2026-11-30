@@ -1,18 +1,20 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { HiSegmentView } from "@/components/hi/hi-views";
-import { getPriorityStates } from "@/components/landing/landing-shared";
-import { SEGMENTS, getSegment } from "@/data/segments";
+import { getSegment } from "@/data/segments";
 import { SEGMENTS_HI } from "@/data/hi/segments-hi";
 import { stateHi } from "@/data/hi/places-hi";
 import { getStateBySlug } from "@/data/vltd-india";
 import { hasHindiState, hiAlternates } from "@/lib/hreflang";
 
 type Props = { params: Promise<{ segment: string; state: string }> };
-export const dynamicParams = false;
+export const dynamicParams = true;
+export const revalidate = 604800;
 
+// Rendered on first visit, then cached (ISR), not at build time: prebuilding every
+// city/RTO page made the build output 1.4 GB, over Amplify's 230 MB limit.
 export function generateStaticParams() {
-  return SEGMENTS.flatMap((s) => getPriorityStates().map((st) => ({ segment: s.slug, state: st.slug })));
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

@@ -1,16 +1,18 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { HiRtoView, hiRtoCopy } from "@/components/hi/hi-views";
-import { getPrebuiltRtoParams, getRtoByCode } from "@/data/vltd-india";
+import { getRtoByCode } from "@/data/vltd-india";
 import { hasHindiState, hiAlternates } from "@/lib/hreflang";
 
 type Props = { params: Promise<{ state: string; city: string; "rto-code": string }> };
 
-// Hindi RTO pages: main + focus states (RJ, UP, GJ, DL, HR, PB, BR) only.
-export const dynamicParams = false;
+export const dynamicParams = true;
+export const revalidate = 604800;
 
+// Rendered on first visit, then cached (ISR), not at build time: prebuilding every
+// city/RTO page made the build output 1.4 GB, over Amplify's 230 MB limit.
 export function generateStaticParams() {
-  return getPrebuiltRtoParams().filter((p) => hasHindiState(p.state));
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

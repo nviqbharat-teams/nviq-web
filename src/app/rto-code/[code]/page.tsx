@@ -1,7 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ALL_INDIA_RTOS } from "@/data/india-rto-master";
 import { rtoAgentHref } from "@/lib/rto-agent";
 import { getRtoOfficeDetails } from "@/data/rto-office-details";
 import QuickLeadForm from "@/components/quick-lead-form";
@@ -36,9 +35,12 @@ const BASE = "https://www.naviqbharat.com";
 type Props = { params: Promise<{ code: string }> };
 
 export const dynamicParams = true;
+export const revalidate = 604800;
 
-export async function generateStaticParams() {
-  return ALL_INDIA_RTOS.map((r) => ({ code: rtoCodeSlug(r.code) }));
+// Rendered on first visit, then cached (ISR), not at build time: prebuilding every
+// city/RTO page made the build output 1.4 GB, over Amplify's 230 MB limit.
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
