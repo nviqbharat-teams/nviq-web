@@ -354,7 +354,7 @@ export async function submitRtoPartnerLead(
 export async function fetchRtoPartnerLeads(
   queryParams: Record<string, string | number | boolean> = {},
   token?: string
-): Promise<{ success: boolean; data?: any[]; pagination?: any; message?: string }> {
+): Promise<{ success: boolean; data?: unknown[]; pagination?: unknown; message?: string }> {
   const params = new URLSearchParams();
   Object.entries(queryParams).forEach(([k, v]) => {
     if (v !== undefined && v !== null && v !== "") params.append(k, String(v));
@@ -378,9 +378,9 @@ export async function fetchRtoPartnerLeads(
 
 export async function updateRtoPartnerLead(
   id: string,
-  updates: Record<string, any>,
+  updates: Record<string, unknown>,
   token?: string
-): Promise<{ success: boolean; data?: any; message?: string }> {
+): Promise<{ success: boolean; data?: unknown; message?: string }> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (token) headers["Authorization"] = `Bearer ${token}`;
 
