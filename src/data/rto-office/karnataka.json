@@ -1,0 +1,655 @@
+{
+ "KA-01": {
+  "address": "Regional Transport Office, 21st Main Road, Agara village, 1st Sector, H.S.R. Layout, Bengaluru",
+  "pincode": "560102",
+  "phone": "080-25533525",
+  "email": "rtobngc-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-02": {
+  "address": "Regional Transport Office, Bengaluru (West), Rajajinagar shopping Complex, Bengaluru",
+  "pincode": "560010",
+  "phone": "080-23324388",
+  "email": "rtobngw-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-03": {
+  "address": "Regional Transport Office, Bengaluru (East), CA-15, N.G.E.F, East, Kasturi Nagar, Bengaluru",
+  "pincode": "560043",
+  "phone": "080-29735218",
+  "email": "rtobnge-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-04": {
+  "address": "Regional Transport Office, Bengaluru (North), 3rd Floor, Shopping Complex, Railway Station Road, Yashwanthapura, Bengaluru",
+  "pincode": "560022",
+  "phone": "080-23376039",
+  "email": "rtobngn-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-05": {
+  "address": "Regional Transport Office, Bengaluru(South), Survey No. 64/1, Anjanapura, Uttharahalli Hobli, J.P. Nagara 9 th Stage, Bangalore",
+  "pincode": "560108",
+  "phone": "080-26630989",
+  "email": "rtobngs-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-41": {
+  "address": "Regional Transport Office, Railway Men Layout, Near Upkar Layout, Malathalli, Bengaluru",
+  "pincode": "560056",
+  "phone": "080-23286712",
+  "email": "rtojnbt-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-43": {
+  "address": "Assistant Regional Transport Office, Rani Cross, NH-7, Devanahalli",
+  "pincode": "562110",
+  "phone": "080-29780046",
+  "email": "artodhalli-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-50": {
+  "address": "Regional Transport Office, Survey No:111, Singanayakanahalli Village, Yelahanka Hobli, Bengaluru (North)",
+  "pincode": "560064",
+  "phone": "080-29729909",
+  "email": "rtoylnk-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-51": {
+  "address": "Regional Transport Office, Electronic City, Vijaya Bank Layout, BTM 4 th stage, 2 nd Main, Deverachikkanahalli, Bengaluru",
+  "pincode": "560076",
+  "phone": "080-29911921",
+  "email": "rtoecity-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-53": {
+  "address": "Regional Transport Office, 5/4, Bhattarahalli, Old Madras Road, K.R.Puram, Bengaluru.",
+  "pincode": "560049",
+  "phone": "080-25617951",
+  "email": "rtokrpur-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-57": {
+  "address": "Regional Transport Office, STU and Autorickshaw, Shanthinagar, Bengaluru",
+  "pincode": "560027",
+  "phone": "080-22230051",
+  "email": "rtoarstu-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-59": {
+  "address": "Regional Transport Office, Chandapura, Survey No 194 & 195, Chandapura Anekal Main road, Marasuru Village, Bengaluru",
+  "pincode": "562106",
+  "phone": "080-27827265",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-06": {
+  "address": "Regional Transport Office, B.H.Road, Tumakuru",
+  "pincode": "572101",
+  "phone": "0816-2278473",
+  "email": "rtotmkr-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-07": {
+  "address": "Regional Transport Office, Saarige Soudha, Bangarpet Main Road, Kolar",
+  "pincode": "563101",
+  "phone": "08152-222039",
+  "email": "rtoklr-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-08": {
+  "address": "Assistant Regional Transport Office, Kormondal, K.G.F",
+  "pincode": "563122",
+  "phone": "08153-260214",
+  "email": "artokgf-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-40": {
+  "address": "Regional Transport Office, Near Honnehalli Gate, Chithravathi, NH44, Chikkaballapura",
+  "pincode": "562101",
+  "phone": "08156-270446",
+  "email": "rtocbpr-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-42": {
+  "address": "Regional Transport Office, Near Ghousia College, Mysuru Road, Ramanagara",
+  "pincode": "562159",
+  "email": "rtormgm-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-44": {
+  "address": "Assistant Regional Transport Office, Revenue Dept. Employees Society Building, Honnavara Road, Tiptur",
+  "pincode": "572201",
+  "phone": "08134-254799",
+  "email": "artotpt-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-52": {
+  "address": "Regional Transport Office, Svy No 63 Gowdahalli Village, Dasanapura Hobli Bangalore North, Nelamangala., Bengaluru",
+  "pincode": "562162",
+  "phone": "080-29511295",
+  "email": "rtonmg-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-64": {
+  "address": "Assistant Regional Transport Office, APMC Yard, Gowribidanur Road, Madhugiri",
+  "pincode": "572132",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-67": {
+  "address": "Assistant Regional Transport Office, A.No 780/744, W.No.8, Kannampalli, Dist : Chikkaballapur, Chintamani",
+  "pincode": "563125",
+  "phone": "08154-298977",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-09": {
+  "address": "Regional Transport Office, Chamaraja Puram, Mysuru (West)",
+  "pincode": "570005",
+  "phone": "0821-2330364",
+  "email": "rtomysw-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-55": {
+  "address": "Regional Transport Office, Rajeev nagar, Mysuru (East)",
+  "pincode": "570019",
+  "phone": "0821-2570700",
+  "email": "rtomyse-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-10": {
+  "address": "Regional Transport Office, Galipura extension malliahanapura, Chamarajanagar",
+  "pincode": "571313",
+  "phone": "08226-222444",
+  "email": "rtochmgr-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-11": {
+  "address": "Regional Transport Office, Subash Nagar, RTO Road, Near Deputy Commissioner's Office, Mandya",
+  "pincode": "571401",
+  "phone": "08232-220031",
+  "email": "rtomndy-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-12": {
+  "address": "Regional Transport Office, Sunny Side, General Thimmaiah Road, Madikeri",
+  "pincode": "571201",
+  "phone": "08272-225785",
+  "email": "rtomdkr-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-13": {
+  "address": "Regional Transport Office, B.Kathihalli, Arasikere Road, Hassan",
+  "pincode": "573201",
+  "phone": "08172-240660",
+  "email": "rtohsn-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-45": {
+  "address": "Assistant Regional Transport Office, Cauvery Irrigation Nigama, No.1, HRBC Building, Hunsur",
+  "pincode": "571105",
+  "phone": "0822-2252699",
+  "email": "artohnsr-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-46": {
+  "address": "Assistant Regional Transport Office, Baalegadde, Raghavendra Nagar, B.M Road, N H .48 Sakaleshpura",
+  "pincode": "573134",
+  "phone": "08173-230746",
+  "email": "artoskpura-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-54": {
+  "address": "Assistant Regional Transport Office, Nagamangala, Mandya Dist.",
+  "pincode": "571432",
+  "phone": "08234-285598",
+  "email": "artongmg-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-14": {
+  "address": "Regional Transport Office, Sowlang Road, Old D.C Office Compound., Shivamogga",
+  "pincode": "577201",
+  "phone": "0812-222209",
+  "email": "dctsmg-tran-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-15": {
+  "address": "Assistant Regional Transport Office, Yallare Road, Behind SMP polytechnic College, Sagar, Shivamogga district. Sagar",
+  "pincode": "577401",
+  "phone": "08183-226276",
+  "email": "artosgr-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-16": {
+  "address": "Regional Transport Office, NH-4, Deviation Road, Chitradurga",
+  "pincode": "577501",
+  "phone": "08194-200300",
+  "email": "rtoctg-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-17": {
+  "address": "Regional Transport Office, Devaraj Urs Layout, Davanagere",
+  "pincode": "577006",
+  "phone": "08192-259848",
+  "email": "rtodvg-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-18": {
+  "address": "Regional Transport Office, Near ZillaPanchayath Office K M Road, Chikkamagaluru",
+  "pincode": "577102",
+  "phone": "08262-220366",
+  "email": "rtockm-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-19": {
+  "address": "Regional Transport Office, Hampankatta, Nehru Maidan Road, East A.B. Shetty Circle, Mangaluru",
+  "pincode": "575001",
+  "phone": "0824-2220577",
+  "email": "rtomng-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-20": {
+  "address": "Regional Transport Office, “SarigeSowdha”, Rajatadri, Manipal, Udupi Dist",
+  "pincode": "576103",
+  "phone": "0820-2575137",
+  "email": "rtoudp-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-21": {
+  "address": "Regional Transport Office, Puttur D K. Opp: K.E.B Office Bannur, Puttur",
+  "pincode": "574203",
+  "phone": "08251-230729",
+  "email": "rtoptr-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-66": {
+  "address": "Assistant Regional Transport Office Raitha Bhavana, Taluk Agriculture Produce Co-operative marketing Society, Beside DySp Office, Bengaluru-Shivamogga Road, Tarikere, Chikkamangaluru",
+  "pincode": "577102",
+  "phone": "08261-295370",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-70": {
+  "address": "Assistant Regional Transport Office No. 21-65/2, Birwa Tower, Melkar, Bantwala Tq & Post, Dakshina Kannada Dist",
+  "pincode": "574231",
+  "phone": "08255-280504",
+  "email": "artobantwal@karnataka.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-22": {
+  "address": "Regional Transport Office, Belagavi Sangolli Rayanna Circle, Shivaji Nagar, Belagavi",
+  "pincode": "590016",
+  "phone": "0831-2465503",
+  "email": "rtobgm-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-23": {
+  "address": "Regional Transport Office, N M Road.Chikkodi",
+  "pincode": "591201",
+  "phone": "08338-272241",
+  "email": "rtockd-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-24": {
+  "address": "Assistant Regional Transport Office, Devalapur Road, Near Carmel Convent, Bailhongal",
+  "pincode": "591102",
+  "phone": "08288-233288",
+  "email": "artoblng-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-25": {
+  "address": "Deputy Commissioner for Transport & Senior Regional Transport Office, Navanagar Post, Hubli-Dharwad Road, Dharwad(West)",
+  "pincode": "580001",
+  "phone": "0836-2233929",
+  "email": "rtodwd-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-63": {
+  "address": "Regional Transport Office, Dharwad (East), Gabbur Cross, P.B. Road, Hubballi",
+  "phone": "0836-2244550",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-26": {
+  "address": "Regional Transport Office, Haveri Road, Near Anjuman College, Gadag",
+  "pincode": "582102",
+  "phone": "08372-297219",
+  "email": "rtogdg-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-27": {
+  "address": "Regional Transport Office, Hubballi road, Haveri",
+  "pincode": "581110",
+  "phone": "08375-232299",
+  "email": "rtohvr-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-28": {
+  "address": "Regional Transport Office, Bagalkot Road, Vijayapura",
+  "pincode": "586101",
+  "phone": "08352-276228",
+  "email": "rtobjp-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-65": {
+  "address": "Assistant Regional Transport Office, BombayChawl, Dandeli Ferro Alloys Premises, Dandeli",
+  "phone": "08284-230916",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-29": {
+  "address": "Regional Transport Office, Station Road Extention Area, Navanagar, Bagalkot",
+  "pincode": "577101",
+  "phone": "08354-235275",
+  "email": "rtobgkt-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-30": {
+  "address": "Regional Transport Office, Near PWD Inspection Bungalow, Karwar",
+  "pincode": "581301",
+  "phone": "08382-226364",
+  "email": "rtokwr-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-31": {
+  "address": "Regional Transport Office, Basattikere, Basaveshwara colony, Uttara Kannada, Sirsi",
+  "pincode": "581402",
+  "phone": "08384-233090",
+  "email": "rtosrs-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-47": {
+  "address": "Assistant Regional Transport Office, V.G.PaiBuilding, Ganapathi Tower, No.1267, Near N.H.7, Honnavara-Kumata Road, Honnavara",
+  "pincode": "571105",
+  "phone": "08387-220033",
+  "email": "artohnr-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-48": {
+  "address": "Assistant Regional Transport Office, SriDeepakBasavaraj Katagi's Building, L.T.S. No.4941, APMC Yard, Jamakhandi, Bagalkot Dist.",
+  "pincode": "587301",
+  "phone": "08353-238040",
+  "email": "artojmkd-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-49": {
+  "address": "Assistant Regional Transport Office, A/P Arabhavi Near GTTC College Arabhavi TQ Gokak Dist Belgavi",
+  "pincode": "591218",
+  "phone": "08332-224728",
+  "email": "artogkk-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-68": {
+  "address": "Assistant Regional Transport Office Reg.No. 304-A/1A/1, Plot No.103, Siddeshwara Nagara, Ranebennur., Haveri District",
+  "phone": "08373-260020",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-69": {
+  "address": "Assistant Regional Transport Office, 1st Floor, PWD Building, Behind Mini VidhanaSoudha, Ramadurga, Belagavi District",
+  "phone": "08335-242131",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-71": {
+  "address": "Assistant Regional Transport Office, NO 1219/A/2A/4H, Athani - Gokak Opposite to Yellamma Temple, Athani",
+  "phone": "08289-297048",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-32": {
+  "address": "Deputy Commissioner for Transport & Senior Regional Transport Office, Rajpur Cross, SedamRoad, Kalaburgi",
+  "pincode": "585105",
+  "phone": "08272-248805",
+  "email": "rtoglb-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-33": {
+  "address": "Regional Transport Office, Near KSRTC Bus Depot, Station Area, Yadagiri",
+  "pincode": "585201",
+  "phone": "08473-252580",
+  "email": "rtoydgr-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-34": {
+  "address": "Regional Transport Office, Bellary-Hospet Road, Contonment, Bellari",
+  "pincode": "583101",
+  "phone": "08392-240048",
+  "email": "rtoblr-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-35": {
+  "address": "Regional Transport Office, No.180, Near Harihara Road, Amaravathi, Hosapete",
+  "pincode": "583201",
+  "phone": "08394-230766",
+  "email": "rtohsp-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-36": {
+  "address": "Regional Transport Office, Near KSRTC Depot, Mantralaya Road, Raichur",
+  "pincode": "584101",
+  "phone": "08532-223329",
+  "email": "rtorcr-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-37": {
+  "address": "Regional Transport Office, APMC Yaard, Koppal",
+  "pincode": "583231",
+  "phone": "08539-220829",
+  "email": "rtokpl-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-38": {
+  "address": "Regional Transport Office, Pratap nagar, Naubad Bidar",
+  "pincode": "585401",
+  "phone": "08482-226361",
+  "email": "rtobdr-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-39": {
+  "address": "Assistant Regional Transport Office, Lokhande Building opp.Bheemanna Khandre Institute of Technology, Bidar Dist, Bhalki",
+  "pincode": "585328",
+  "phone": "08484-262582",
+  "email": "artoblk-ka@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ },
+ "KA-56": {
+  "address": "Assistant Regional Transport Office, Basavakalyana, Sastapura Bangare, NH9, Basavakalyan",
+  "pincode": "585327",
+  "phone": "08481-256996",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en"
+  ]
+ }
+}

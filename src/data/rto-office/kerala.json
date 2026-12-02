@@ -1,0 +1,797 @@
+{
+ "KL-01": {
+  "address": "5th Floor, KSRTC Terminal, Thampanoor, TVM",
+  "pincode": "695001",
+  "phone": "0471-2339223",
+  "email": "kl01.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-02": {
+  "address": "Civil Station, Anandavalleeswaram",
+  "pincode": "695013",
+  "phone": "0474-2793499",
+  "email": "kl02.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-03": {
+  "address": "Parayil Building, College Rd, Makamkunnu PO",
+  "pincode": "689645",
+  "phone": "0468-2222426",
+  "email": "kl03.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-04": {
+  "address": "Civil Station, Civil Station P.O., Alappuzha",
+  "pincode": "688001",
+  "phone": "0477-2253160",
+  "email": "kl04.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-05": {
+  "address": "Civil Station, Collectorate PO",
+  "pincode": "686002",
+  "phone": "0481-2560429",
+  "email": "kl05.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-06": {
+  "address": "Civil Station, Kuyilimala, Pinav PO",
+  "pincode": "685603",
+  "phone": "04862-232244",
+  "email": "kl06.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-07": {
+  "address": "2nd Floor, Civil Station, Kakkanad, Thrikakkara PO",
+  "pincode": "682030",
+  "phone": "0484-2422246",
+  "email": "kl07.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-08": {
+  "address": "Civil Station, Ayyanthole PO, Thrissur",
+  "pincode": "680003",
+  "phone": "0487-2360262",
+  "email": "kl08.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-09": {
+  "address": "Civil Station, S Fort Rd, Kenathuparambu, Kunathurmedu",
+  "pincode": "678002",
+  "phone": "0491-2505741",
+  "email": "kl09.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-10": {
+  "address": "Civil Station, Uphill, Malappuram",
+  "pincode": "676505",
+  "phone": "0483-2734924",
+  "email": "kl10.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-11": {
+  "address": "Civil Station, Malaparamba",
+  "pincode": "673020",
+  "phone": "0495-2371705",
+  "email": "kl11.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-12": {
+  "address": "Civil Station, Kalpetta, North Kalpetta PO",
+  "pincode": "673122",
+  "phone": "04936-202607",
+  "email": "kl12.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-13": {
+  "address": "Civil Station, Edapally-Panvel Highway, Kannur",
+  "pincode": "670002",
+  "phone": "0497-2700566",
+  "email": "kl13.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-14": {
+  "address": "Civil Station, Vidyanagar PO",
+  "pincode": "671123",
+  "phone": "04994-255290",
+  "email": "kl14.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-16": {
+  "address": "AMC 16/218(1), Avittam Complex, Mamam, Attingal",
+  "pincode": "695104",
+  "phone": "0470-2626400",
+  "email": "kl16.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-17": {
+  "address": "Mini Civil Station, Pazhapally, Mudavoor PO",
+  "pincode": "686669",
+  "phone": "0485-2814959",
+  "email": "kl17.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-18": {
+  "address": "Mini Civil Station, Vadakkara Town, Kozhikkode",
+  "pincode": "673101",
+  "phone": "0496-2526234",
+  "email": "kl18.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-19": {
+  "address": "Mini Civil Station, Parassala, Trivandrum",
+  "pincode": "695502",
+  "phone": "0471-2200026",
+  "email": "kl19.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-20": {
+  "address": "Mini Civil Station, Opp. Neyyattinkara Taluk Office, Trivandrum",
+  "pincode": "695121",
+  "phone": "0471-2223643",
+  "email": "kl20.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-21": {
+  "address": "3rd Floor, Revenue Tower, Nedumangadu, Trivandrum",
+  "pincode": "695541",
+  "phone": "0472-2813177",
+  "email": "kl21.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-22": {
+  "address": "2TC 3/1885/4, Vengal, Kattaikonam P.O",
+  "pincode": "695584",
+  "phone": "0471-2411400",
+  "email": "kl22.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-23": {
+  "address": "Mini Civil Station, Karunagapally, Kollam",
+  "pincode": "690518",
+  "phone": "0476-2625041",
+  "email": "kl23.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-24": {
+  "phone": "0474-2455699",
+  "email": "kl24.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-25": {
+  "address": "Ayyappas Building, 1st Floor, Nellipally, Punalur",
+  "pincode": "691305",
+  "phone": "0475-2228420",
+  "email": "kl25.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-26": {
+  "address": "Revenue Tower, Adoor",
+  "pincode": "691523",
+  "phone": "04734-227475",
+  "email": "kl26.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-27": {
+  "address": "4th Floor, Revenue Tower, Thiruvalla",
+  "pincode": "689101",
+  "phone": "0469-2635577",
+  "email": "kl27.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-28": {
+  "address": "Mini Civil Station, Mallappally",
+  "pincode": "689585",
+  "phone": "0469-2681900",
+  "email": "kl28.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-29": {
+  "address": "Mini Civil Station, Near KSRTC Bus Stand, Kayamkulam",
+  "pincode": "690101",
+  "phone": "0479-2447760",
+  "email": "kl29.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-30": {
+  "address": "Mini Civil Station, Chengannur",
+  "pincode": "689121",
+  "phone": "0479-2450800",
+  "email": "kl30.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-31": {
+  "phone": "0479-2306200",
+  "email": "kl31.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-32": {
+  "address": "Mini Civil Station, Cherthala PO",
+  "pincode": "688524",
+  "phone": "0478-2816248",
+  "email": "kl32.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-33": {
+  "address": "Revenue Tower, Changanassery PO, Kottayam",
+  "pincode": "686101",
+  "phone": "0481-2411930",
+  "email": "kl33.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-34": {
+  "address": "2 nd Floor l, Ponkunnam Mini Civil Station, Ponkunnam P O, Kanjirappally, Kottayam",
+  "pincode": "686506",
+  "phone": "04828-223090",
+  "email": "kl34.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-35": {
+  "address": "15/168-C, Chethimattam, Pala, Kottayam",
+  "pincode": "686575",
+  "phone": "04822-216455",
+  "email": "kl35.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-36": {
+  "address": "Municipal Building, Kochukavala, Vaikom PO, Kottayam",
+  "pincode": "686141",
+  "phone": "04829-224141",
+  "email": "kl36.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-37": {
+  "address": "3rd Floor, Mini Civil Station, Peerumedu PO, Idukki",
+  "pincode": "685531",
+  "phone": "04869-233600",
+  "email": "kl37.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-38": {
+  "address": "Thoduppuzha, Idukki",
+  "pincode": "685584",
+  "phone": "04862-225564",
+  "email": "kl38.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-39": {
+  "address": "1st Floor, Mini Civil Station, Near Old Bus Stand, Tripunithura",
+  "pincode": "682301",
+  "phone": "0484-2774166",
+  "email": "kl39.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-40": {
+  "address": "Municipal Shopping Complex, Pattal, Iringole PO, Perumbavoor, Ernakulam",
+  "pincode": "683548",
+  "phone": "0484-2525573",
+  "email": "kl40.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-41": {
+  "address": "6/1293, Mini Civil Station, Goods Shed Road, Aluva, Ernakulam",
+  "pincode": "683101",
+  "phone": "0484-2622006",
+  "email": "kl41.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-42": {
+  "address": "Abul Memorial Shopping Complex, Perumpadana, North Parur, Ernakulam",
+  "pincode": "683513",
+  "phone": "0484-2442522",
+  "email": "kl42.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-43": {
+  "address": "Chemeens Jn., Thoppumpady PO, Kochi",
+  "pincode": "682005",
+  "phone": "0484-2229200",
+  "email": "kl43.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-44": {
+  "address": "3rd Floor, Mini Civil Station, Kothamangalam PO, Ernakulam",
+  "pincode": "686691",
+  "phone": "0485-2862826",
+  "email": "kl44.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-45": {
+  "address": "Mini Civil Station, Irinjalakkuda, Thrissur",
+  "pincode": "680121",
+  "phone": "0480-2825666",
+  "email": "kl45.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-46": {
+  "address": "Manjulal Shopping Complex, East Nada, Guruvayoor PO, Thrissur",
+  "pincode": "680101",
+  "phone": "0487-2551666",
+  "email": "kl46.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-47": {
+  "address": "Mini Civil Station, West Nada, Kodungallur, Thrissur",
+  "pincode": "680664",
+  "phone": "0480-2807666",
+  "email": "kl47.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-48": {
+  "phone": "04884-233666",
+  "email": "kl48.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-49": {
+  "address": "Mini Civil Station Alathur, Palakkad",
+  "pincode": "678541",
+  "phone": "04922-224909",
+  "email": "kl49.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-50": {
+  "address": "Mini Civil Station, Kunthipuzha, Mannarkkad, Palakkad",
+  "phone": "04924-223090",
+  "email": "kl50.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-51": {
+  "address": "Mini Civil Station, Kanniyampuram Post, Ottapalam, Palakkad",
+  "pincode": "679104",
+  "phone": "0466-2247064",
+  "email": "kl51.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-52": {
+  "address": "Mini Civil Station, Pattambi PO, Palakkad",
+  "pincode": "679303",
+  "phone": "0466-2214182",
+  "email": "kl52.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-53": {
+  "address": "Ward18, Building No 609/60 C, D, E, F& G, Tharayil Bus Stand Building, Perinthalmanna PO, Malappuram",
+  "pincode": "679322",
+  "phone": "04933-220856",
+  "email": "kl53.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-54": {
+  "address": "1st Floor, Mini Civil Station, Ponnani Nagar, Ponnani, Malappuram",
+  "pincode": "679583",
+  "phone": "0494-2667511",
+  "email": "kl54.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-55": {
+  "address": "Mini Civil Station, Tirur, Malappuram",
+  "pincode": "676101",
+  "phone": "0494-2423700",
+  "email": "kl55.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-56": {
+  "address": "Dream Mall, East Road, Opposite New Bus stand, Koyilandy",
+  "pincode": "673305",
+  "phone": "0496-2623215",
+  "email": "kl56.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-57": {
+  "address": "Mini Civil Station, Koduvally PO, Kozhikkode",
+  "pincode": "673572",
+  "phone": "0495-2210280",
+  "email": "kl57.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-58": {
+  "address": "2nd Floor, KINFRA PARK, 3rd mile Eranholi PO, Thalassery, Kannur",
+  "pincode": "670107",
+  "phone": "0490-2353100",
+  "email": "kl58.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-59": {
+  "address": "6/140 N, Katti Complex, Manna, Thaliparamba, Kannur",
+  "pincode": "670141",
+  "phone": "0460-2206580",
+  "email": "kl59.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-60": {
+  "address": "Mini Civil Station, Hosdurg, Kanhangad PO, Kasaragod",
+  "pincode": "671315",
+  "phone": "0467-2207766",
+  "email": "kl60.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-61": {
+  "phone": "9188917361",
+  "email": "kl61.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-62": {
+  "address": "Cheriyamoozhiyil Building, Pulimukku Angadi PO, Ranni, Pathanamthitta",
+  "pincode": "689674",
+  "phone": "0473-5228866",
+  "email": "kl62.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-63": {
+  "address": "IIV Buildings, Manjapara Road, Angamaly, Ernakulam",
+  "pincode": "683572",
+  "phone": "0484-2456333",
+  "email": "kl63.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-64": {
+  "address": "Mini Civil Station, Chalakkudy, Thrissur",
+  "pincode": "680307",
+  "phone": "0480-2700064",
+  "email": "kl64.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-65": {
+  "address": "Mini Civil Station, Block Road, Chemmadu, Tirurangadi",
+  "pincode": "676300",
+  "phone": "0494-2463000",
+  "email": "kl65.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-66": {
+  "phone": "0477-2706060",
+  "email": "kl66.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-67": {
+  "address": "Theruvathu Building, Uzhavoor PO",
+  "pincode": "686634",
+  "phone": "04822-249967",
+  "email": "kl67.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-68": {
+  "address": "Near Police Station, Adimali, Idukki",
+  "pincode": "685561",
+  "phone": "04864-222628",
+  "email": "kl68.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-69": {
+  "phone": "0486-8233646",
+  "email": "kl69.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-70": {
+  "address": "Mini Civil Station, Chittur, palakkad",
+  "pincode": "678101",
+  "phone": "04923-222677",
+  "email": "kl70.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-71": {
+  "phone": "04931-226008",
+  "email": "kl71.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-73": {
+  "address": "St. Mary's Jacobite Soonoro Church Building, Cheeral Road, Sulthan Bathery, Wayanad",
+  "pincode": "673592",
+  "phone": "04936-227273",
+  "email": "kl73.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-74": {
+  "phone": "0471-2293553",
+  "email": "kl74.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-75": {
+  "phone": "9188917375",
+  "email": "kl75.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-76": {
+  "phone": "0495-2857700",
+  "email": "kl76.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-77": {
+  "phone": "0496-2615077",
+  "email": "kl77.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-78": {
+  "address": "Falcon Plaza NP Road, Iritty, Kannur",
+  "pincode": "670703",
+  "phone": "0490-2490001",
+  "email": "kl78.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-79": {
+  "address": "Third Floor, Mini Civil Station, Vellarikundu, Kasargod",
+  "pincode": "671534",
+  "phone": "0467-2986042",
+  "email": "kl79.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-81": {
+  "phone": "04702-613344",
+  "email": "kl81.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-83": {
+  "address": "Building No. XVIII/400A, Ground Floor, B & B Apartment, Near Aanakoode, Konni - Chandanappally Road, Konni, Pathanamthitta",
+  "pincode": "689691",
+  "phone": "0468-2242244",
+  "email": "kl83.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-84": {
+  "address": "EVVY Mall, Musliyarangadi, Nediyirippu P.O, Kondotty",
+  "pincode": "673638",
+  "phone": "0483-2960084",
+  "email": "kl84.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-85": {
+  "address": "Imax Tower, Chungam, Feroke P O, Kozhikode",
+  "pincode": "673631",
+  "phone": "0495-2486002",
+  "email": "kl85.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ },
+ "KL-86": {
+  "address": "H R PLAZA BUILDING, Near Vellur Post office, Vellur, Payyannur",
+  "pincode": "670307",
+  "phone": "04985-293000",
+  "email": "kl86.mvd@kerala.gov.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "mvd.kerala.gov.in/en/directory"
+  ]
+ }
+}

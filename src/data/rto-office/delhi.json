@@ -1,0 +1,106 @@
+{
+ "DL-01": {
+  "address": "Transport Department, North Zone, Mall Road, Delhi",
+  "phone": "011-23819191",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.delhi.gov.in: Location of Zonal Offices (new_zonal_office_informations_0.pdf)"
+  ]
+ },
+ "DL-02": {
+  "address": "Transport Department, New Delhi Zonal Office, IP Estate, Near DTC Depot, New Delhi",
+  "phone": "011-23378886",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.delhi.gov.in: Location of Zonal Offices (new_zonal_office_informations_0.pdf)"
+  ]
+ },
+ "DL-03": {
+  "address": "South Delhi Zonal Office, Transport Department, 2nd Floor, DDA Market, Sheikh Sarai",
+  "phone": "011-29259800",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.delhi.gov.in: Location of Zonal Offices (new_zonal_office_informations_0.pdf)"
+  ]
+ },
+ "DL-04": {
+  "address": "West Delhi Zonal Office, Transport Department, Community Center, B-Block, Ground Floor, Janakpuri",
+  "phone": "011-25551618",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.delhi.gov.in: Location of Zonal Offices (new_zonal_office_informations_0.pdf)"
+  ]
+ },
+ "DL-05": {
+  "address": "North East Delhi Zonal Office, Transport Department, Loni Road, Near Power House, Shahdara",
+  "phone": "011-22813475",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.delhi.gov.in: Location of Zonal Offices (new_zonal_office_informations_0.pdf)"
+  ]
+ },
+ "DL-06": {
+  "address": "Transport Department, Central Delhi Zonal Office, ISBT, Sarai Kale Khan",
+  "phone": "011-24351100",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.delhi.gov.in: Location of Zonal Offices (new_zonal_office_informations_0.pdf)"
+  ]
+ },
+ "DL-07": {
+  "address": "Transport Department, East Zonal Office, DTC Depot, Mayur Vihar Phase-I, Delhi",
+  "phone": "011-22753800",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.delhi.gov.in: Location of Zonal Offices (new_zonal_office_informations_0.pdf)"
+  ]
+ },
+ "DL-08": {
+  "address": "Transport Department, North-West Zonal Office, DTC Depot, Wazirpur Delhi",
+  "phone": "011-27217642",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.delhi.gov.in: Location of Zonal Offices (new_zonal_office_informations_0.pdf)"
+  ]
+ },
+ "DL-09": {
+  "address": "South West Delhi Zonal Office, Transport Department, B-Block, Community Center, 1st Floor, Janakpuri",
+  "phone": "011-25624064",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.delhi.gov.in: Location of Zonal Offices (new_zonal_office_informations_0.pdf)"
+  ]
+ },
+ "DL-10": {
+  "address": "Transport Department, DTC Depot, Raja Garden",
+  "phone": "011-25163616",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.delhi.gov.in: Location of Zonal Offices (new_zonal_office_informations_0.pdf)"
+  ]
+ },
+ "DL-11": {
+  "address": "Transport Department, DTC Depot, Rohini",
+  "phone": "011-27563535",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.delhi.gov.in: Location of Zonal Offices (new_zonal_office_informations_0.pdf)"
+  ]
+ },
+ "DL-12": {
+  "address": "Transport Department, South-West District, DTC Depot, Vasant Vihar, Delhi",
+  "phone": "011-26146498",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.delhi.gov.in: Location of Zonal Offices (new_zonal_office_informations_0.pdf)"
+  ]
+ },
+ "DL-13": {
+  "address": "Transport Department, CBD Ground, Surajmal Vihar",
+  "phone": "011-22383900",
+  "checked": "2026-12-01",
+  "sources": [
+   "transport.delhi.gov.in: Location of Zonal Offices (new_zonal_office_informations_0.pdf)"
+  ]
+ }
+}

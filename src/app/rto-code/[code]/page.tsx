@@ -28,6 +28,8 @@ import {
   officeLocality,
   officeTitle,
   compactCode,
+  officePlace,
+  findRtoByPlaceParam,
 } from "@/lib/rto-code";
 import { getRtoService } from "@/data/rto-services";
 
@@ -47,7 +49,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code } = await params;
   const rto = findRtoByCodeParam(code);
-  if (!rto) return { title: "RTO code not found | NViQ" };
+  if (!rto) return { title: "RTO code not found" };
 
   const spoken = spokenCode(rto.code);
   const area = rto.isUt ? "union territory" : "district";
@@ -56,15 +58,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const others = rtosInDistrict(rto).filter((r) => r.code !== rto.code);
   const heading = officeTitle(rto, locality);
   const compact = compactCode(rto.code);
+  const place = officePlace(rto, locality);
+  const former = details?.formerCodes ?? [];
   const have = [details?.address && "Address", details?.phone && "Phone", details?.timings && "Timings"].filter(Boolean) as string[];
+  // Titles lead with "<place> RTO code", the way people search ("haldwani rto code").
   const title = details?.address
-    ? `${heading} (${spoken}): ${have.length > 1 ? `${have.slice(0, -1).join(", ")} & ${have[have.length - 1]}` : have[0]}`
-    : `${heading} ${spoken}: Which District, Passing & Code`;
+    ? `${place} RTO Code ${spoken} (${compact}): Office ${have.length > 1 ? `${have.slice(0, -1).join(", ")} & ${have[have.length - 1]}` : have[0]}`
+    : `${place} RTO Code: ${spoken} (${compact})${place.toLowerCase() !== rto.cityName.toLowerCase() ? `, ${rto.cityName} District` : ""}, ${rto.stateName}`;
   const description = details?.address
-    ? `${heading} (${spoken}), ${rto.cityName}: ${details.address}${details.pincode ? ` ${details.pincode}` : ""}.${
-        details.phone ? ` Phone ${details.phone}.` : ""
-      } Timings, vehicle passing, AIS 140 GPS and other ${rto.cityName} RTO codes.`
-    : `${spoken} (${compact}) is the code of ${rto.rtoName}, ${rto.cityName} ${area}, ${rto.stateName}. Vehicle passing steps, documents, AIS 140 GPS portal${
+    ? `${place} RTO code is ${spoken} (${compact})${former.length ? `, old code ${former.join(", ")}` : ""}. ${heading}, ${rto.cityName}: ${details.address}${
+        details.pincode ? ` ${details.pincode}` : ""
+      }.${details.phone ? ` Phone ${details.phone}.` : ""} Passing, AIS 140 GPS and other ${rto.cityName} RTO codes.`
+    : `${place} RTO code is ${spoken} (${compact}): ${rto.rtoName}, ${rto.cityName} ${area}, ${rto.stateName}. Vehicle passing steps, documents, AIS 140 GPS${
         others.length ? ` and other ${rto.cityName} codes: ${others.slice(0, 4).map((r) => spokenCode(r.code)).join(", ")}` : ""
       }.`;
   const url = `${BASE}/rto-code/${rtoCodeSlug(rto.code)}`;
@@ -73,6 +78,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     keywords: [
+      `${place.toLowerCase()} rto code`,
+      `rto code of ${place.toLowerCase()}`,
+      `${place.toLowerCase()} rto code number`,
+      `${place.toLowerCase()} rto`,
+      ...former.flatMap((c) => [`${c.toLowerCase()} rto`, `${c.toLowerCase()} which district`]),
       ...(locality
         ? [`${locality.toLowerCase()} rto office`, `${locality.toLowerCase()} rto`, `rto office ${locality.toLowerCase()}`, `${locality.toLowerCase()} rto office address`, `${locality.toLowerCase()} rto timings`]
         : []),
@@ -97,7 +107,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function RtoCodePage({ params }: Props) {
   const { code } = await params;
   const rto = findRtoByCodeParam(code);
-  if (!rto) notFound();
+  if (!rto) {
+    const byPlace = findRtoByPlaceParam(code);
+    if (byPlace) permanentRedirect(`/rto-code/${rtoCodeSlug(byPlace.code)}`);
+    notFound();
+  }
 
   const canonical = rtoCodeSlug(rto.code);
   if (code !== canonical) permanentRedirect(`/rto-code/${canonical}`);
@@ -109,9 +123,11 @@ export default async function RtoCodePage({ params }: Props) {
   const details = getRtoOfficeDetails(rto.code);
   const locality = officeLocality(rto, details);
   const fullAddress = details?.address ? `${details.address}${details.pincode ? ` ${details.pincode}` : ""}, ${rto.stateName}` : undefined;
-  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${rto.rtoName} ${fullAddress ?? `${rto.cityName} ${rto.stateName}`}`)}`;
+  const mapsHref = details?.mapsUrl ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${rto.rtoName} ${fullAddress ?? `${rto.cityName} ${rto.stateName}`}`)}`;
   const label = officeTitle(rto, locality);
   const compact = compactCode(rto.code);
+  const place = officePlace(rto, locality);
+  const former = details?.formerCodes ?? [];
   const fitness = getRtoService("fitness-certificate");
   const districtRtos = rtosInDistrict(rto);
   const otherInDistrict = districtRtos.filter((r) => r.code !== rto.code);
@@ -121,7 +137,13 @@ export default async function RtoCodePage({ params }: Props) {
   const vltdHref = vltdHrefForCode(rto.stateSlug, rto.code) ?? "/vltd";
   const url = `${BASE}/rto-code/${canonical}`;
 
-  const answer = `${spoken} is the RTO code of ${rto.rtoName}, in ${rto.cityName} ${area}, ${rto.stateName}. Vehicles with a number plate starting "${spoken}" were registered at this office.`;
+  // First sentence answers the query outright, for snippets and AI answers.
+  const answer = `The ${place} RTO code is ${spoken} (also written ${compact}). It belongs to ${rto.rtoName}, in ${rto.cityName} ${area}, ${rto.stateName}. Vehicles with a number plate starting "${spoken}" were registered at this office.`;
+  const formerAnswer = former.length
+    ? `Before ${rto.stateName} got its own codes, ${place} registered vehicles under ${former.join(", ")}. Older vehicles may still carry ${
+        former.length > 1 ? "these" : "this"
+      } series; new registrations get ${spoken}.`
+    : undefined;
 
   const officeFaqs = [
     ...(fullAddress ? [{ q: `What is the address of ${label}?`, a: `${label} (${spoken}) is at ${fullAddress}.` }] : []),
@@ -146,6 +168,8 @@ export default async function RtoCodePage({ params }: Props) {
   ];
 
   const faqs = [
+    { q: `What is the RTO code of ${place}?`, a: answer },
+    ...(formerAnswer ? [{ q: `What was the old RTO code of ${place}?`, a: formerAnswer }] : []),
     ...officeFaqs,
     ...passingFaqs,
     { q: `${spoken} which district?`, a: answer },
@@ -191,7 +215,7 @@ export default async function RtoCodePage({ params }: Props) {
       {
         "@type": "GovernmentOffice",
         name: rto.rtoName,
-        alternateName: locality ? `${locality} RTO Office` : undefined,
+        alternateName: [`${place} RTO Office`, `${place} RTO ${spoken}`, ...former.map((c) => `${place} RTO ${c}`)],
         identifier: rto.code,
         telephone: details?.phone,
         email: details?.email,
@@ -209,7 +233,8 @@ export default async function RtoCodePage({ params }: Props) {
   };
 
   const facts: [string, string][] = [
-    ["RTO code", spoken],
+    ["RTO code", `${spoken} (${compact})`],
+    ...(former.length ? ([["Old code (before the state was formed)", former.join(", ")]] as [string, string][]) : []),
     ["RTO office", rto.rtoName],
     ...(locality ? ([["Area", locality]] as [string, string][]) : []),
     [rto.isUt ? "Union territory" : "District", rto.cityName],
@@ -228,10 +253,12 @@ export default async function RtoCodePage({ params }: Props) {
           { name: rto.stateName, href: `/rto-code#${rto.stateSlug}` },
           { name: locality ? `${locality} (${spoken})` : spoken },
         ]}
-        eyebrow={`${rto.stateName} RTO code`}
-        title={`${label} (${spoken}), ${rto.cityName} ${area}`}
-        highlight={label}
-        intro={fullAddress ? `${label} is at ${fullAddress}.${details?.phone ? ` Phone: ${details.phone}.` : ""} ${answer}` : answer}
+        eyebrow={`${label}, ${rto.cityName} ${area}, ${rto.stateName}`}
+        title={`${place} RTO code: ${spoken}`}
+        highlight={spoken}
+        intro={`${answer}${formerAnswer ? ` ${formerAnswer}` : ""}${
+          fullAddress ? ` The office is at ${fullAddress}.${details?.phone ? ` Phone: ${details.phone}.` : ""}` : ""
+        }`}
         points={[`Office: ${office}`, `${area[0].toUpperCase()}${area.slice(1)}: ${rto.cityName}`, `State: ${rto.stateName}`, `${districtRtos.length} RTO code${districtRtos.length > 1 ? "s" : ""} in ${rto.cityName}`]}
       >
         <QuickLeadForm

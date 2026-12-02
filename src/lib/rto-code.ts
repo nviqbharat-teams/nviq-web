@@ -87,3 +87,19 @@ export function officeTitle(rto: FlattenedRto, locality?: string): string {
 
 /** "GJ-38" -> "GJ38", as many people type it. */
 export const compactCode = (code: string) => code.replace("-", "");
+
+const placeSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/**
+ * "/rto-code/haldwani" -> UK-04, for people who type the place instead of the code.
+ * Matches the office's place name first, then a district with a single RTO; returns
+ * nothing when the name is ambiguous, so the page 404s rather than guessing.
+ */
+export function findRtoByPlaceParam(param: string): FlattenedRto | undefined {
+  const want = placeSlug(decodeURIComponent(param).replace(/-?rto(-code|-office)?$/, ""));
+  if (!want) return undefined;
+  const byPlace = ALL_INDIA_RTOS.filter((r) => placeSlug(officePlace(r, officeLocality(r))) === want);
+  if (byPlace.length === 1) return byPlace[0];
+  const byDistrict = ALL_INDIA_RTOS.filter((r) => r.citySlug === want);
+  return byDistrict.length === 1 ? byDistrict[0] : undefined;
+}

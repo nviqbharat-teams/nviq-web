@@ -1,0 +1,216 @@
+{
+ "UK-01": {
+  "address": "Regional Transport Office, Kosi, Matela, Almora",
+  "pincode": "263601",
+  "phone": "05962-298435",
+  "email": "rtoalm-trans-uk@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-almora/"
+  ]
+ },
+ "UK-02": {
+  "address": "Sub Regional Transport Office, Kanda Road, Bageshwar",
+  "phone": "05963-220099",
+  "email": "artobag-trans-uk@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-bageshwar/"
+  ]
+ },
+ "UK-03": {
+  "address": "Sub Regional Transport Office, Nayak Goth, Tanakpur, Champawat",
+  "pincode": "262309",
+  "phone": "05943-266498",
+  "email": "artochp-trans-uk@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-tanakpur/"
+  ]
+ },
+ "UK-04": {
+  "address": "Regional Transport Office, Kusumkhera, Post Haripur Nayak, Haldwani, Nainital",
+  "pincode": "263139",
+  "phone": "05946-260207",
+  "email": "rtohal-trans-uk@nic.in",
+  "formerCodes": [
+   "UP 02D"
+  ],
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-haldwani/"
+  ],
+  "locality": "Haldwani"
+ },
+ "UK-05": {
+  "address": "Sub Regional Transport Office, Silpata, near Doon Bosco School, Rai, Pithoragarh",
+  "pincode": "262501",
+  "phone": "9411112152",
+  "email": "artopit-trans-uk@nic.in",
+  "formerCodes": [
+   "UP 03"
+  ],
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-pithoragarh/"
+  ]
+ },
+ "UK-06": {
+  "address": "Sub Regional Transport Office, Village Jagatpura, Tehsil Rudrapur, near District Magistrate Campus, Udham Singh Nagar",
+  "pincode": "263153",
+  "phone": "05944-297642",
+  "email": "artoausn-trans-uk@nic.in",
+  "formerCodes": [
+   "UP 04"
+  ],
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-udhamsinghnagar/"
+  ]
+ },
+ "UK-07": {
+  "address": "Regional Transport Office, 105 Rajpur Road, Dehradun",
+  "pincode": "248001",
+  "phone": "0135-2743432",
+  "email": "rtodeh-trans-uk@nic.in",
+  "formerCodes": [
+   "UP 07"
+  ],
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-dehradun/"
+  ]
+ },
+ "UK-08": {
+  "address": "Sub Regional Transport Office, Collectorate, Roshnabad, Haridwar",
+  "phone": "01334-239767",
+  "email": "artoahar-trans-uk@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-haridwar/"
+  ]
+ },
+ "UK-09": {
+  "address": "Sub Regional Transport Office, near Bus Stand, Baurari, New Tehri",
+  "pincode": "249001",
+  "phone": "01376-233623",
+  "email": "artoteh-trans-uk@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-tehri/"
+  ]
+ },
+ "UK-10": {
+  "address": "Sub Regional Transport Office, Manera, Uttarkashi",
+  "pincode": "249193",
+  "phone": "01374-297910",
+  "email": "artoutt-trans-uk@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-uttarkashi/"
+  ]
+ },
+ "UK-11": {
+  "address": "Sub Regional Transport Office, Vill. Kaleshwar, Post Umatta, Badrinath Road, Karanprayag, Chamoli",
+  "phone": "01363-241568",
+  "email": "artokar-trans-uk@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-karanprayag/"
+  ]
+ },
+ "UK-12": {
+  "address": "Near Main Treasury, Pauri",
+  "pincode": "246001",
+  "phone": "01368-223003",
+  "email": "rtopau-trans-uk@nic.in",
+  "formerCodes": [
+   "UP 06"
+  ],
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-pauri/"
+  ]
+ },
+ "UK-13": {
+  "address": "Sub Regional Transport Office, Gulabray, Badrinath Road, Rudraprayag",
+  "phone": "01364-233914",
+  "email": "artorud-trans-uk@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-rudraprayag/"
+  ]
+ },
+ "UK-14": {
+  "address": "Sub Regional Transport Office, Rishikesh-Haridwar Bypass Road, near THDC, Bibiwala, Rishikesh, Dehradun",
+  "pincode": "249201",
+  "phone": "0135-2430623",
+  "email": "artoris-trans-uk@nic.in",
+  "formerCodes": [
+   "UP 07C"
+  ],
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-rishikesh/"
+  ]
+ },
+ "UK-15": {
+  "address": "Sub Regional Transport Office, Simalchor, Post Padampur, Kotdwar, Pauri",
+  "pincode": "246149",
+  "phone": "01382-229412",
+  "email": "artokot-trans-uk@nic.in",
+  "formerCodes": [
+   "UP 06"
+  ],
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-kotdwar/"
+  ]
+ },
+ "UK-16": {
+  "address": "Sub Regional Transport Office, Irrigation Colony, Dhalipur, Herbertpur, Vikasnagar, Dehradun",
+  "pincode": "248142",
+  "phone": "01360-224004",
+  "email": "artovks-trans-uk@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-vikasnagar/"
+  ]
+ },
+ "UK-17": {
+  "address": "Sub Regional Transport Office, Vill. Beldi, Salahpur, Roorkee, Haridwar",
+  "phone": "01332-276767",
+  "email": "artorrk-trans-uk@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-roorkee/"
+  ]
+ },
+ "UK-18": {
+  "address": "Sub Regional Transport Office, Gangapur, Gusai Kundeshwari Road, Adharsh Nagar Phase-I, Kashipur, Udham Singh Nagar",
+  "phone": "05962-254009",
+  "email": "artokas-usn-uk@nic.in",
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-kashipur/"
+  ]
+ },
+ "UK-19": {
+  "address": "Sub Regional Transport Office, Shankarpur Bhull, Ramnagar, Nainital",
+  "pincode": "244715",
+  "phone": "05947-252234",
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-ramnagar/"
+  ]
+ },
+ "UK-20": {
+  "address": "Sub Regional Transport Office, Tadikhet, Ranikhet, Almora",
+  "pincode": "263663",
+  "phone": "05966-299435",
+  "checked": "2026-12-01",
+  "sources": [
+   "https://transport.uk.gov.in/organization/office-ranikhet/"
+  ]
+ }
+}
