@@ -6066,41 +6066,41 @@ export const ALL_INDIA_STATES: MasterState[] = [
             "code": "OD-33",
             "slug": "od-33",
             "name": "Bhubaneswar-II RTO"
+          },
+          {
+            "code": "OD-02K",
+            "slug": "od-02k",
+            "name": "Khordha ARTO"
           }
         ],
         "slug": "bhubaneswar"
       },
       {
-        "name": "Sambalpur",
+        "name": "Balangir",
         "rtos": [
           {
             "code": "OD-03",
             "slug": "od-03",
-            "name": "Sambalpur RTO"
+            "name": "Balangir RTO"
           }
         ],
-        "slug": "sambalpur"
+        "slug": "balangir"
       },
       {
-        "name": "Ganjam",
+        "name": "Jajpur",
         "rtos": [
           {
             "code": "OD-04",
             "slug": "od-04",
-            "name": "Berhampur (Ganjam) RTO"
+            "name": "Chandikhol RTO"
           },
           {
-            "code": "OD-07",
-            "slug": "od-07",
-            "name": "Ganjam RTO"
-          },
-          {
-            "code": "OD-31",
-            "slug": "od-31",
-            "name": "Bhanjanagar RTO"
+            "code": "OD-34",
+            "slug": "od-34",
+            "name": "Jajpur RTO"
           }
         ],
-        "slug": "ganjam"
+        "slug": "jajpur"
       },
       {
         "name": "Cuttack",
@@ -6114,15 +6114,31 @@ export const ALL_INDIA_STATES: MasterState[] = [
         "slug": "cuttack"
       },
       {
-        "name": "Mayurbhanj",
+        "name": "Dhenkanal",
         "rtos": [
           {
             "code": "OD-06",
             "slug": "od-06",
-            "name": "Baripada (Mayurbhanj) RTO"
+            "name": "Dhenkanal RTO"
           }
         ],
-        "slug": "mayurbhanj"
+        "slug": "dhenkanal"
+      },
+      {
+        "name": "Ganjam",
+        "rtos": [
+          {
+            "code": "OD-07",
+            "slug": "od-07",
+            "name": "Ganjam RTO"
+          },
+          {
+            "code": "OD-32",
+            "slug": "od-32",
+            "name": "Bhanjanagar RTO"
+          }
+        ],
+        "slug": "ganjam"
       },
       {
         "name": "Kalahandi",
@@ -6130,21 +6146,26 @@ export const ALL_INDIA_STATES: MasterState[] = [
           {
             "code": "OD-08",
             "slug": "od-08",
-            "name": "Bhawanipatna (Kalahandi) RTO"
+            "name": "Kalahandi RTO"
           }
         ],
         "slug": "kalahandi"
       },
       {
-        "name": "Dhenkanal",
+        "name": "Keonjhar",
         "rtos": [
           {
             "code": "OD-09",
             "slug": "od-09",
-            "name": "Dhenkanal RTO"
+            "name": "Keonjhar RTO"
+          },
+          {
+            "code": "OD-09B",
+            "slug": "od-09b",
+            "name": "Barbil ARTO"
           }
         ],
-        "slug": "dhenkanal"
+        "slug": "keonjhar"
       },
       {
         "name": "Koraput",
@@ -6158,64 +6179,64 @@ export const ALL_INDIA_STATES: MasterState[] = [
         "slug": "koraput"
       },
       {
-        "name": "Rourkela",
+        "name": "Mayurbhanj",
         "rtos": [
           {
             "code": "OD-11",
             "slug": "od-11",
-            "name": "Rourkela Steel Hub RTO"
+            "name": "Mayurbhanj RTO"
+          },
+          {
+            "code": "OD-11R",
+            "slug": "od-11r",
+            "name": "Rairangpur ARTO"
           }
         ],
-        "slug": "rourkela"
+        "slug": "mayurbhanj"
+      },
+      {
+        "name": "Kandhamal",
+        "rtos": [
+          {
+            "code": "OD-12",
+            "slug": "od-12",
+            "name": "Phulbani (Kandhamal) RTO"
+          }
+        ],
+        "slug": "kandhamal"
       },
       {
         "name": "Puri",
         "rtos": [
           {
-            "code": "OD-12",
-            "slug": "od-12",
+            "code": "OD-13",
+            "slug": "od-13",
             "name": "Puri RTO"
           }
         ],
         "slug": "puri"
       },
       {
-        "name": "Keonjhar",
-        "rtos": [
-          {
-            "code": "OD-13",
-            "slug": "od-13",
-            "name": "Keonjhar Iron Ore Mining Hub RTO"
-          }
-        ],
-        "slug": "keonjhar"
-      },
-      {
-        "name": "Angul",
+        "name": "Rourkela",
         "rtos": [
           {
             "code": "OD-14",
             "slug": "od-14",
-            "name": "Angul Coal Mining RTO"
-          },
-          {
-            "code": "OD-35",
-            "slug": "od-35",
-            "name": "Talcher Coal Belt RTO"
+            "name": "Rourkela RTO"
           }
         ],
-        "slug": "angul"
+        "slug": "rourkela"
       },
       {
-        "name": "Subarnapur",
+        "name": "Sambalpur",
         "rtos": [
           {
             "code": "OD-15",
             "slug": "od-15",
-            "name": "Sonepur (Subarnapur) RTO"
+            "name": "Sambalpur RTO"
           }
         ],
-        "slug": "subarnapur"
+        "slug": "sambalpur"
       },
       {
         "name": "Sundargarh",
@@ -6251,42 +6272,42 @@ export const ALL_INDIA_STATES: MasterState[] = [
         "slug": "rayagada"
       },
       {
-        "name": "Jagatsinghpur",
+        "name": "Angul",
         "rtos": [
           {
             "code": "OD-19",
             "slug": "od-19",
-            "name": "Jagatsinghpur (Paradeep Port) RTO"
+            "name": "Angul RTO"
+          },
+          {
+            "code": "OD-35",
+            "slug": "od-35",
+            "name": "Talcher RTO"
           }
         ],
-        "slug": "jagatsinghpur"
+        "slug": "angul"
       },
       {
-        "name": "Kendrapara",
+        "name": "Gajapati",
         "rtos": [
           {
             "code": "OD-20",
             "slug": "od-20",
-            "name": "Kendrapara RTO"
+            "name": "Gajapati RTO"
           }
         ],
-        "slug": "kendrapara"
+        "slug": "gajapati"
       },
       {
-        "name": "Jajpur",
+        "name": "Jagatsinghpur",
         "rtos": [
           {
             "code": "OD-21",
             "slug": "od-21",
-            "name": "Jajpur RTO"
-          },
-          {
-            "code": "OD-34",
-            "slug": "od-34",
-            "name": "Jajpur Road (Kalinganagar) RTO"
+            "name": "Jagatsinghpur RTO"
           }
         ],
-        "slug": "jajpur"
+        "slug": "jagatsinghpur"
       },
       {
         "name": "Bhadrak",
@@ -6305,7 +6326,7 @@ export const ALL_INDIA_STATES: MasterState[] = [
           {
             "code": "OD-23",
             "slug": "od-23",
-            "name": "Jharsuguda Industrial RTO"
+            "name": "Jharsuguda RTO"
           }
         ],
         "slug": "jharsuguda"
@@ -6366,26 +6387,37 @@ export const ALL_INDIA_STATES: MasterState[] = [
         "slug": "deogarh"
       },
       {
-        "name": "Malkangiri",
+        "name": "Kendrapara",
         "rtos": [
           {
             "code": "OD-29",
             "slug": "od-29",
+            "name": "Kendrapara RTO"
+          }
+        ],
+        "slug": "kendrapara"
+      },
+      {
+        "name": "Malkangiri",
+        "rtos": [
+          {
+            "code": "OD-30",
+            "slug": "od-30",
             "name": "Malkangiri RTO"
           }
         ],
         "slug": "malkangiri"
       },
       {
-        "name": "Gajapati",
+        "name": "Subarnapur",
         "rtos": [
           {
-            "code": "OD-30",
-            "slug": "od-30",
-            "name": "Paralakhemundi (Gajapati) RTO"
+            "code": "OD-31",
+            "slug": "od-31",
+            "name": "Sonepur (Subarnapur) RTO"
           }
         ],
-        "slug": "gajapati"
+        "slug": "subarnapur"
       }
     ],
     "slug": "odisha"
@@ -7844,7 +7876,7 @@ export const ALL_INDIA_STATES: MasterState[] = [
           {
             "code": "TN-91",
             "slug": "tn-91",
-            "name": "Neyveli Mining Hub RTO"
+            "name": "Chidambaram RTO"
           }
         ],
         "slug": "cuddalore"
@@ -8803,13 +8835,19 @@ export const ALL_INDIA_STATES: MasterState[] = [
         "slug": "amroha"
       },
       {
-        "name": "Sambhal",
+        "name": "Budaun",
         "rtos": [
           {
             "code": "UP-24",
             "slug": "up-24",
-            "name": "Sambhal (Chandausi) ARTO"
-          },
+            "name": "Budaun ARTO"
+          }
+        ],
+        "slug": "budaun"
+      },
+      {
+        "name": "Sambhal",
+        "rtos": [
           {
             "code": "UP-38",
             "slug": "up-38",
@@ -9697,37 +9735,37 @@ export const ALL_INDIA_STATES: MasterState[] = [
           {
             "code": "WB-01",
             "slug": "wb-01",
-            "name": "Kolkata North (Beltala) RTO"
+            "name": "Kolkata PVD (Beltala) RTO"
           },
           {
             "code": "WB-02",
             "slug": "wb-02",
-            "name": "Kolkata Central (Beltala) RTO"
+            "name": "Kolkata PVD (Beltala) RTO"
           },
           {
             "code": "WB-03",
             "slug": "wb-03",
-            "name": "Kolkata Central RTO"
+            "name": "Kolkata PVD (Beltala) RTO"
           },
           {
             "code": "WB-04",
             "slug": "wb-04",
-            "name": "Kolkata South (Beltala) RTO"
+            "name": "Kolkata PVD (Beltala) RTO"
           },
           {
             "code": "WB-05",
             "slug": "wb-05",
-            "name": "Kolkata Commercial RTO"
+            "name": "Kolkata PVD (Beltala) RTO"
           },
           {
             "code": "WB-06",
             "slug": "wb-06",
-            "name": "Kolkata South West (Behala) RTO"
+            "name": "Kolkata PVD (Beltala) RTO"
           },
           {
             "code": "WB-07",
             "slug": "wb-07",
-            "name": "Kolkata East (Salt Lake) RTO"
+            "name": "Kolkata PVD (Beltala) RTO"
           },
           {
             "code": "WB-08",
@@ -9743,12 +9781,12 @@ export const ALL_INDIA_STATES: MasterState[] = [
           {
             "code": "WB-11",
             "slug": "wb-11",
-            "name": "Howrah City RTO"
+            "name": "Howrah RTO"
           },
           {
             "code": "WB-12",
             "slug": "wb-12",
-            "name": "Howrah Rural (Uluberia) RTO"
+            "name": "Howrah RTO"
           },
           {
             "code": "WB-13",
@@ -9774,17 +9812,17 @@ export const ALL_INDIA_STATES: MasterState[] = [
           {
             "code": "WB-16",
             "slug": "wb-16",
-            "name": "Arambagh ARTO"
+            "name": "Hooghly (Chinsurah) RTO"
+          },
+          {
+            "code": "WB-18",
+            "slug": "wb-18",
+            "name": "Hooghly (Chinsurah) RTO"
           },
           {
             "code": "WB-17",
             "slug": "wb-17",
             "name": "Hooghly Commercial RTO"
-          },
-          {
-            "code": "WB-18",
-            "slug": "wb-18",
-            "name": "Dankuni Logistics Hub ARTO"
           }
         ],
         "slug": "hooghly"
@@ -9795,12 +9833,12 @@ export const ALL_INDIA_STATES: MasterState[] = [
           {
             "code": "WB-19",
             "slug": "wb-19",
-            "name": "Alipore (South 24 Parganas) RTO"
+            "name": "Alipore RTO"
           },
           {
             "code": "WB-20",
             "slug": "wb-20",
-            "name": "Diamond Harbour ARTO"
+            "name": "Alipore RTO"
           },
           {
             "code": "WB-22",
@@ -9821,17 +9859,17 @@ export const ALL_INDIA_STATES: MasterState[] = [
           {
             "code": "WB-24",
             "slug": "wb-24",
-            "name": "Barasat RTO"
+            "name": "Barrackpore RTO"
           },
           {
             "code": "WB-25",
             "slug": "wb-25",
-            "name": "Basirhat ARTO"
+            "name": "Barasat RTO"
           },
           {
             "code": "WB-26",
             "slug": "wb-26",
-            "name": "Bongaon (Petrapole Border) ARTO"
+            "name": "Barasat RTO"
           }
         ],
         "slug": "north-24-parganas"
@@ -9847,17 +9885,17 @@ export const ALL_INDIA_STATES: MasterState[] = [
           {
             "code": "WB-30",
             "slug": "wb-30",
-            "name": "Haldia Port Hub RTO"
+            "name": "Tamluk RTO"
           },
           {
             "code": "WB-31",
             "slug": "wb-31",
-            "name": "Contai ARTO"
+            "name": "Contai RTO"
           },
           {
             "code": "WB-32",
             "slug": "wb-32",
-            "name": "Egra ARTO"
+            "name": "Contai RTO"
           }
         ],
         "slug": "purba-medinipur"
@@ -9873,7 +9911,7 @@ export const ALL_INDIA_STATES: MasterState[] = [
           {
             "code": "WB-34",
             "slug": "wb-34",
-            "name": "Kharagpur Logistics RTO"
+            "name": "Midnapore RTO"
           },
           {
             "code": "WB-36",
@@ -9889,22 +9927,22 @@ export const ALL_INDIA_STATES: MasterState[] = [
           {
             "code": "WB-37",
             "slug": "wb-37",
-            "name": "Asansol Industrial Hub RTO"
+            "name": "Asansol RTO"
           },
           {
             "code": "WB-38",
             "slug": "wb-38",
-            "name": "Asansol Commercial RTO"
+            "name": "Asansol RTO"
           },
           {
             "code": "WB-39",
             "slug": "wb-39",
-            "name": "Durgapur Steel Hub RTO"
+            "name": "Durgapur RTO"
           },
           {
             "code": "WB-40",
             "slug": "wb-40",
-            "name": "Durgapur Commercial RTO"
+            "name": "Durgapur RTO"
           },
           {
             "code": "WB-44",
@@ -9925,7 +9963,7 @@ export const ALL_INDIA_STATES: MasterState[] = [
           {
             "code": "WB-42",
             "slug": "wb-42",
-            "name": "Kalna ARTO"
+            "name": "Burdwan (Bardhaman) RTO"
           },
           {
             "code": "WB-43",
@@ -9936,8 +9974,34 @@ export const ALL_INDIA_STATES: MasterState[] = [
         "slug": "purba-bardhaman"
       },
       {
+        "name": "Nadia",
+        "rtos": [
+          {
+            "code": "WB-51",
+            "slug": "wb-51",
+            "name": "Nadia (Krishnanagar) RTO"
+          },
+          {
+            "code": "WB-52",
+            "slug": "wb-52",
+            "name": "Nadia (Krishnanagar) RTO"
+          }
+        ],
+        "slug": "nadia"
+      },
+      {
         "name": "Birbhum",
         "rtos": [
+          {
+            "code": "WB-53",
+            "slug": "wb-53",
+            "name": "Birbhum (Suri) RTO"
+          },
+          {
+            "code": "WB-54",
+            "slug": "wb-54",
+            "name": "Birbhum (Suri) RTO"
+          },
           {
             "code": "WB-47",
             "slug": "wb-47",
@@ -9957,53 +10021,48 @@ export const ALL_INDIA_STATES: MasterState[] = [
         "slug": "birbhum"
       },
       {
-        "name": "Nadia",
+        "name": "Purulia",
         "rtos": [
           {
-            "code": "WB-51",
-            "slug": "wb-51",
-            "name": "Krishnanagar (Nadia) RTO"
+            "code": "WB-55",
+            "slug": "wb-55",
+            "name": "Purulia RTO"
           },
           {
-            "code": "WB-52",
-            "slug": "wb-52",
-            "name": "Ranaghat ARTO"
+            "code": "WB-56",
+            "slug": "wb-56",
+            "name": "Purulia RTO"
           },
           {
-            "code": "WB-53",
-            "slug": "wb-53",
-            "name": "Tehatta ARTO"
+            "code": "WB-82",
+            "slug": "wb-82",
+            "name": "Raghunathpur ARTO"
           },
           {
-            "code": "WB-54",
-            "slug": "wb-54",
-            "name": "Kalyani Industrial ARTO"
+            "code": "WB-89",
+            "slug": "wb-89",
+            "name": "Purulia RTO"
+          },
+          {
+            "code": "WB-90",
+            "slug": "wb-90",
+            "name": "Raghunathpur Commercial ARTO"
           }
         ],
-        "slug": "nadia"
+        "slug": "purulia"
       },
       {
         "name": "Murshidabad",
         "rtos": [
           {
-            "code": "WB-55",
-            "slug": "wb-55",
-            "name": "Berhampore (Murshidabad) RTO"
-          },
-          {
-            "code": "WB-56",
-            "slug": "wb-56",
-            "name": "Jangipur ARTO"
-          },
-          {
             "code": "WB-57",
             "slug": "wb-57",
-            "name": "Kandi ARTO"
+            "name": "Baharampur (Murshidabad) RTO"
           },
           {
             "code": "WB-58",
             "slug": "wb-58",
-            "name": "Lalbagh ARTO"
+            "name": "Baharampur (Murshidabad) RTO"
           }
         ],
         "slug": "murshidabad"
@@ -10014,12 +10073,12 @@ export const ALL_INDIA_STATES: MasterState[] = [
           {
             "code": "WB-59",
             "slug": "wb-59",
-            "name": "Raiganj (North Dinajpur) RTO"
+            "name": "Raiganj RTO"
           },
           {
             "code": "WB-60",
             "slug": "wb-60",
-            "name": "Islampur ARTO"
+            "name": "Raiganj RTO"
           }
         ],
         "slug": "uttar-dinajpur"
@@ -10030,135 +10089,66 @@ export const ALL_INDIA_STATES: MasterState[] = [
           {
             "code": "WB-61",
             "slug": "wb-61",
-            "name": "Balurghat (South Dinajpur) RTO"
+            "name": "Balurghat RTO"
           },
           {
             "code": "WB-62",
             "slug": "wb-62",
-            "name": "Gangarampur ARTO"
+            "name": "Balurghat RTO"
           }
         ],
         "slug": "dakshin-dinajpur"
       },
       {
-        "name": "Malda",
+        "name": "Cooch Behar",
         "rtos": [
           {
             "code": "WB-63",
             "slug": "wb-63",
-            "name": "English Bazar (Malda) RTO"
+            "name": "Cooch Behar RTO"
           },
           {
             "code": "WB-64",
             "slug": "wb-64",
-            "name": "Chanchal ARTO"
-          }
-        ],
-        "slug": "malda"
-      },
-      {
-        "name": "Darjeeling",
-        "rtos": [
-          {
-            "code": "WB-65",
-            "slug": "wb-65",
-            "name": "Siliguri Commercial RTO"
+            "name": "Cooch Behar RTO"
           },
-          {
-            "code": "WB-66",
-            "slug": "wb-66",
-            "name": "Siliguri RTO"
-          },
-          {
-            "code": "WB-74",
-            "slug": "wb-74",
-            "name": "Darjeeling RTO"
-          },
-          {
-            "code": "WB-76",
-            "slug": "wb-76",
-            "name": "Kurseong ARTO"
-          },
-          {
-            "code": "WB-78",
-            "slug": "wb-78",
-            "name": "Mirik ARTO"
-          }
-        ],
-        "slug": "darjeeling"
-      },
-      {
-        "name": "Jalpaiguri",
-        "rtos": [
-          {
-            "code": "WB-67",
-            "slug": "wb-67",
-            "name": "Jalpaiguri RTO"
-          },
-          {
-            "code": "WB-70",
-            "slug": "wb-70",
-            "name": "Malbazar ARTO"
-          }
-        ],
-        "slug": "jalpaiguri"
-      },
-      {
-        "name": "Alipurduar",
-        "rtos": [
-          {
-            "code": "WB-68",
-            "slug": "wb-68",
-            "name": "Alipurduar RTO"
-          },
-          {
-            "code": "WB-69",
-            "slug": "wb-69",
-            "name": "Alipurduar Commercial RTO"
-          }
-        ],
-        "slug": "alipurduar"
-      },
-      {
-        "name": "Cooch Behar",
-        "rtos": [
           {
             "code": "WB-71",
             "slug": "wb-71",
             "name": "Cooch Behar RTO"
-          },
-          {
-            "code": "WB-72",
-            "slug": "wb-72",
-            "name": "Mathabhanga ARTO"
-          },
-          {
-            "code": "WB-73",
-            "slug": "wb-73",
-            "name": "Dinhata ARTO"
           }
         ],
         "slug": "cooch-behar"
       },
       {
-        "name": "Kalimpong",
+        "name": "Malda",
         "rtos": [
           {
-            "code": "WB-77",
-            "slug": "wb-77",
-            "name": "Kalimpong RTO"
+            "code": "WB-65",
+            "slug": "wb-65",
+            "name": "Malda RTO"
           },
           {
-            "code": "WB-79",
-            "slug": "wb-79",
-            "name": "Kalimpong Sub-Divisional RTO"
+            "code": "WB-66",
+            "slug": "wb-66",
+            "name": "Malda RTO"
           }
         ],
-        "slug": "kalimpong"
+        "slug": "malda"
       },
       {
         "name": "Bankura",
         "rtos": [
+          {
+            "code": "WB-67",
+            "slug": "wb-67",
+            "name": "Bankura RTO"
+          },
+          {
+            "code": "WB-68",
+            "slug": "wb-68",
+            "name": "Bankura RTO"
+          },
           {
             "code": "WB-85",
             "slug": "wb-85",
@@ -10178,25 +10168,73 @@ export const ALL_INDIA_STATES: MasterState[] = [
         "slug": "bankura"
       },
       {
-        "name": "Purulia",
+        "name": "Alipurduar",
         "rtos": [
           {
-            "code": "WB-82",
-            "slug": "wb-82",
-            "name": "Raghunathpur ARTO"
+            "code": "WB-69",
+            "slug": "wb-69",
+            "name": "Alipurduar RTO"
           },
           {
-            "code": "WB-89",
-            "slug": "wb-89",
-            "name": "Purulia RTO"
-          },
-          {
-            "code": "WB-90",
-            "slug": "wb-90",
-            "name": "Raghunathpur Commercial ARTO"
+            "code": "WB-70",
+            "slug": "wb-70",
+            "name": "Alipurduar RTO"
           }
         ],
-        "slug": "purulia"
+        "slug": "alipurduar"
+      },
+      {
+        "name": "Jalpaiguri",
+        "rtos": [
+          {
+            "code": "WB-72",
+            "slug": "wb-72",
+            "name": "Jalpaiguri RTO"
+          }
+        ],
+        "slug": "jalpaiguri"
+      },
+      {
+        "name": "Darjeeling",
+        "rtos": [
+          {
+            "code": "WB-73",
+            "slug": "wb-73",
+            "name": "Siliguri RTO"
+          },
+          {
+            "code": "WB-74",
+            "slug": "wb-74",
+            "name": "Siliguri RTO"
+          },
+          {
+            "code": "WB-76",
+            "slug": "wb-76",
+            "name": "Darjeeling RTO"
+          },
+          {
+            "code": "WB-77",
+            "slug": "wb-77",
+            "name": "Darjeeling RTO"
+          }
+        ],
+        "slug": "darjeeling"
+      },
+      {
+        "name": "Kalimpong",
+        "rtos": [
+          {
+            "code": "WB-78",
+            "slug": "wb-78",
+            "name": "Kalimpong RTO"
+          },
+          {
+            "code": "WB-79",
+            "slug": "wb-79",
+            "name": "Kalimpong RTO"
+          }
+        ],
+        "slug": "kalimpong"
       },
       {
         "name": "Jhargram",
@@ -18481,11 +18519,22 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
     "isUt": false
   },
   {
+    "code": "OD-02K",
+    "slug": "od-02k",
+    "rtoName": "Khordha ARTO",
+    "cityName": "Bhubaneswar",
+    "citySlug": "bhubaneswar",
+    "stateName": "Odisha",
+    "stateSlug": "odisha",
+    "stateCode": "OD",
+    "isUt": false
+  },
+  {
     "code": "OD-03",
     "slug": "od-03",
-    "rtoName": "Sambalpur RTO",
-    "cityName": "Sambalpur",
-    "citySlug": "sambalpur",
+    "rtoName": "Balangir RTO",
+    "cityName": "Balangir",
+    "citySlug": "balangir",
     "stateName": "Odisha",
     "stateSlug": "odisha",
     "stateCode": "OD",
@@ -18494,31 +18543,20 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "OD-04",
     "slug": "od-04",
-    "rtoName": "Berhampur (Ganjam) RTO",
-    "cityName": "Ganjam",
-    "citySlug": "ganjam",
+    "rtoName": "Chandikhol RTO",
+    "cityName": "Jajpur",
+    "citySlug": "jajpur",
     "stateName": "Odisha",
     "stateSlug": "odisha",
     "stateCode": "OD",
     "isUt": false
   },
   {
-    "code": "OD-07",
-    "slug": "od-07",
-    "rtoName": "Ganjam RTO",
-    "cityName": "Ganjam",
-    "citySlug": "ganjam",
-    "stateName": "Odisha",
-    "stateSlug": "odisha",
-    "stateCode": "OD",
-    "isUt": false
-  },
-  {
-    "code": "OD-31",
-    "slug": "od-31",
-    "rtoName": "Bhanjanagar RTO",
-    "cityName": "Ganjam",
-    "citySlug": "ganjam",
+    "code": "OD-34",
+    "slug": "od-34",
+    "rtoName": "Jajpur RTO",
+    "cityName": "Jajpur",
+    "citySlug": "jajpur",
     "stateName": "Odisha",
     "stateSlug": "odisha",
     "stateCode": "OD",
@@ -18538,9 +18576,31 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "OD-06",
     "slug": "od-06",
-    "rtoName": "Baripada (Mayurbhanj) RTO",
-    "cityName": "Mayurbhanj",
-    "citySlug": "mayurbhanj",
+    "rtoName": "Dhenkanal RTO",
+    "cityName": "Dhenkanal",
+    "citySlug": "dhenkanal",
+    "stateName": "Odisha",
+    "stateSlug": "odisha",
+    "stateCode": "OD",
+    "isUt": false
+  },
+  {
+    "code": "OD-07",
+    "slug": "od-07",
+    "rtoName": "Ganjam RTO",
+    "cityName": "Ganjam",
+    "citySlug": "ganjam",
+    "stateName": "Odisha",
+    "stateSlug": "odisha",
+    "stateCode": "OD",
+    "isUt": false
+  },
+  {
+    "code": "OD-32",
+    "slug": "od-32",
+    "rtoName": "Bhanjanagar RTO",
+    "cityName": "Ganjam",
+    "citySlug": "ganjam",
     "stateName": "Odisha",
     "stateSlug": "odisha",
     "stateCode": "OD",
@@ -18549,7 +18609,7 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "OD-08",
     "slug": "od-08",
-    "rtoName": "Bhawanipatna (Kalahandi) RTO",
+    "rtoName": "Kalahandi RTO",
     "cityName": "Kalahandi",
     "citySlug": "kalahandi",
     "stateName": "Odisha",
@@ -18560,9 +18620,20 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "OD-09",
     "slug": "od-09",
-    "rtoName": "Dhenkanal RTO",
-    "cityName": "Dhenkanal",
-    "citySlug": "dhenkanal",
+    "rtoName": "Keonjhar RTO",
+    "cityName": "Keonjhar",
+    "citySlug": "keonjhar",
+    "stateName": "Odisha",
+    "stateSlug": "odisha",
+    "stateCode": "OD",
+    "isUt": false
+  },
+  {
+    "code": "OD-09B",
+    "slug": "od-09b",
+    "rtoName": "Barbil ARTO",
+    "cityName": "Keonjhar",
+    "citySlug": "keonjhar",
     "stateName": "Odisha",
     "stateSlug": "odisha",
     "stateCode": "OD",
@@ -18582,9 +18653,20 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "OD-11",
     "slug": "od-11",
-    "rtoName": "Rourkela Steel Hub RTO",
-    "cityName": "Rourkela",
-    "citySlug": "rourkela",
+    "rtoName": "Mayurbhanj RTO",
+    "cityName": "Mayurbhanj",
+    "citySlug": "mayurbhanj",
+    "stateName": "Odisha",
+    "stateSlug": "odisha",
+    "stateCode": "OD",
+    "isUt": false
+  },
+  {
+    "code": "OD-11R",
+    "slug": "od-11r",
+    "rtoName": "Rairangpur ARTO",
+    "cityName": "Mayurbhanj",
+    "citySlug": "mayurbhanj",
     "stateName": "Odisha",
     "stateSlug": "odisha",
     "stateCode": "OD",
@@ -18593,6 +18675,17 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "OD-12",
     "slug": "od-12",
+    "rtoName": "Phulbani (Kandhamal) RTO",
+    "cityName": "Kandhamal",
+    "citySlug": "kandhamal",
+    "stateName": "Odisha",
+    "stateSlug": "odisha",
+    "stateCode": "OD",
+    "isUt": false
+  },
+  {
+    "code": "OD-13",
+    "slug": "od-13",
     "rtoName": "Puri RTO",
     "cityName": "Puri",
     "citySlug": "puri",
@@ -18602,33 +18695,11 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
     "isUt": false
   },
   {
-    "code": "OD-13",
-    "slug": "od-13",
-    "rtoName": "Keonjhar Iron Ore Mining Hub RTO",
-    "cityName": "Keonjhar",
-    "citySlug": "keonjhar",
-    "stateName": "Odisha",
-    "stateSlug": "odisha",
-    "stateCode": "OD",
-    "isUt": false
-  },
-  {
     "code": "OD-14",
     "slug": "od-14",
-    "rtoName": "Angul Coal Mining RTO",
-    "cityName": "Angul",
-    "citySlug": "angul",
-    "stateName": "Odisha",
-    "stateSlug": "odisha",
-    "stateCode": "OD",
-    "isUt": false
-  },
-  {
-    "code": "OD-35",
-    "slug": "od-35",
-    "rtoName": "Talcher Coal Belt RTO",
-    "cityName": "Angul",
-    "citySlug": "angul",
+    "rtoName": "Rourkela RTO",
+    "cityName": "Rourkela",
+    "citySlug": "rourkela",
     "stateName": "Odisha",
     "stateSlug": "odisha",
     "stateCode": "OD",
@@ -18637,9 +18708,9 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "OD-15",
     "slug": "od-15",
-    "rtoName": "Sonepur (Subarnapur) RTO",
-    "cityName": "Subarnapur",
-    "citySlug": "subarnapur",
+    "rtoName": "Sambalpur RTO",
+    "cityName": "Sambalpur",
+    "citySlug": "sambalpur",
     "stateName": "Odisha",
     "stateSlug": "odisha",
     "stateCode": "OD",
@@ -18681,9 +18752,20 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "OD-19",
     "slug": "od-19",
-    "rtoName": "Jagatsinghpur (Paradeep Port) RTO",
-    "cityName": "Jagatsinghpur",
-    "citySlug": "jagatsinghpur",
+    "rtoName": "Angul RTO",
+    "cityName": "Angul",
+    "citySlug": "angul",
+    "stateName": "Odisha",
+    "stateSlug": "odisha",
+    "stateCode": "OD",
+    "isUt": false
+  },
+  {
+    "code": "OD-35",
+    "slug": "od-35",
+    "rtoName": "Talcher RTO",
+    "cityName": "Angul",
+    "citySlug": "angul",
     "stateName": "Odisha",
     "stateSlug": "odisha",
     "stateCode": "OD",
@@ -18692,9 +18774,9 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "OD-20",
     "slug": "od-20",
-    "rtoName": "Kendrapara RTO",
-    "cityName": "Kendrapara",
-    "citySlug": "kendrapara",
+    "rtoName": "Gajapati RTO",
+    "cityName": "Gajapati",
+    "citySlug": "gajapati",
     "stateName": "Odisha",
     "stateSlug": "odisha",
     "stateCode": "OD",
@@ -18703,20 +18785,9 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "OD-21",
     "slug": "od-21",
-    "rtoName": "Jajpur RTO",
-    "cityName": "Jajpur",
-    "citySlug": "jajpur",
-    "stateName": "Odisha",
-    "stateSlug": "odisha",
-    "stateCode": "OD",
-    "isUt": false
-  },
-  {
-    "code": "OD-34",
-    "slug": "od-34",
-    "rtoName": "Jajpur Road (Kalinganagar) RTO",
-    "cityName": "Jajpur",
-    "citySlug": "jajpur",
+    "rtoName": "Jagatsinghpur RTO",
+    "cityName": "Jagatsinghpur",
+    "citySlug": "jagatsinghpur",
     "stateName": "Odisha",
     "stateSlug": "odisha",
     "stateCode": "OD",
@@ -18736,7 +18807,7 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "OD-23",
     "slug": "od-23",
-    "rtoName": "Jharsuguda Industrial RTO",
+    "rtoName": "Jharsuguda RTO",
     "cityName": "Jharsuguda",
     "citySlug": "jharsuguda",
     "stateName": "Odisha",
@@ -18802,6 +18873,17 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "OD-29",
     "slug": "od-29",
+    "rtoName": "Kendrapara RTO",
+    "cityName": "Kendrapara",
+    "citySlug": "kendrapara",
+    "stateName": "Odisha",
+    "stateSlug": "odisha",
+    "stateCode": "OD",
+    "isUt": false
+  },
+  {
+    "code": "OD-30",
+    "slug": "od-30",
     "rtoName": "Malkangiri RTO",
     "cityName": "Malkangiri",
     "citySlug": "malkangiri",
@@ -18811,11 +18893,11 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
     "isUt": false
   },
   {
-    "code": "OD-30",
-    "slug": "od-30",
-    "rtoName": "Paralakhemundi (Gajapati) RTO",
-    "cityName": "Gajapati",
-    "citySlug": "gajapati",
+    "code": "OD-31",
+    "slug": "od-31",
+    "rtoName": "Sonepur (Subarnapur) RTO",
+    "cityName": "Subarnapur",
+    "citySlug": "subarnapur",
     "stateName": "Odisha",
     "stateSlug": "odisha",
     "stateCode": "OD",
@@ -20947,7 +21029,7 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "TN-91",
     "slug": "tn-91",
-    "rtoName": "Neyveli Mining Hub RTO",
+    "rtoName": "Chidambaram RTO",
     "cityName": "Cuddalore",
     "citySlug": "cuddalore",
     "stateName": "Tamil Nadu",
@@ -22058,9 +22140,9 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "UP-24",
     "slug": "up-24",
-    "rtoName": "Sambhal (Chandausi) ARTO",
-    "cityName": "Sambhal",
-    "citySlug": "sambhal",
+    "rtoName": "Budaun ARTO",
+    "cityName": "Budaun",
+    "citySlug": "budaun",
     "stateName": "Uttar Pradesh",
     "stateSlug": "uttar-pradesh",
     "stateCode": "UP",
@@ -22971,7 +23053,7 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "WB-01",
     "slug": "wb-01",
-    "rtoName": "Kolkata North (Beltala) RTO",
+    "rtoName": "Kolkata PVD (Beltala) RTO",
     "cityName": "Kolkata",
     "citySlug": "kolkata",
     "stateName": "West Bengal",
@@ -22982,7 +23064,7 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "WB-02",
     "slug": "wb-02",
-    "rtoName": "Kolkata Central (Beltala) RTO",
+    "rtoName": "Kolkata PVD (Beltala) RTO",
     "cityName": "Kolkata",
     "citySlug": "kolkata",
     "stateName": "West Bengal",
@@ -22993,7 +23075,7 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "WB-03",
     "slug": "wb-03",
-    "rtoName": "Kolkata Central RTO",
+    "rtoName": "Kolkata PVD (Beltala) RTO",
     "cityName": "Kolkata",
     "citySlug": "kolkata",
     "stateName": "West Bengal",
@@ -23004,7 +23086,7 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "WB-04",
     "slug": "wb-04",
-    "rtoName": "Kolkata South (Beltala) RTO",
+    "rtoName": "Kolkata PVD (Beltala) RTO",
     "cityName": "Kolkata",
     "citySlug": "kolkata",
     "stateName": "West Bengal",
@@ -23015,7 +23097,7 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "WB-05",
     "slug": "wb-05",
-    "rtoName": "Kolkata Commercial RTO",
+    "rtoName": "Kolkata PVD (Beltala) RTO",
     "cityName": "Kolkata",
     "citySlug": "kolkata",
     "stateName": "West Bengal",
@@ -23026,7 +23108,7 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "WB-06",
     "slug": "wb-06",
-    "rtoName": "Kolkata South West (Behala) RTO",
+    "rtoName": "Kolkata PVD (Beltala) RTO",
     "cityName": "Kolkata",
     "citySlug": "kolkata",
     "stateName": "West Bengal",
@@ -23037,9 +23119,559 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "WB-07",
     "slug": "wb-07",
-    "rtoName": "Kolkata East (Salt Lake) RTO",
+    "rtoName": "Kolkata PVD (Beltala) RTO",
     "cityName": "Kolkata",
     "citySlug": "kolkata",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-11",
+    "slug": "wb-11",
+    "rtoName": "Howrah RTO",
+    "cityName": "Howrah",
+    "citySlug": "howrah",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-12",
+    "slug": "wb-12",
+    "rtoName": "Howrah RTO",
+    "cityName": "Howrah",
+    "citySlug": "howrah",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-15",
+    "slug": "wb-15",
+    "rtoName": "Hooghly (Chinsurah) RTO",
+    "cityName": "Hooghly",
+    "citySlug": "hooghly",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-16",
+    "slug": "wb-16",
+    "rtoName": "Hooghly (Chinsurah) RTO",
+    "cityName": "Hooghly",
+    "citySlug": "hooghly",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-18",
+    "slug": "wb-18",
+    "rtoName": "Hooghly (Chinsurah) RTO",
+    "cityName": "Hooghly",
+    "citySlug": "hooghly",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-19",
+    "slug": "wb-19",
+    "rtoName": "Alipore RTO",
+    "cityName": "South 24 Parganas",
+    "citySlug": "south-24-parganas",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-20",
+    "slug": "wb-20",
+    "rtoName": "Alipore RTO",
+    "cityName": "South 24 Parganas",
+    "citySlug": "south-24-parganas",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-23",
+    "slug": "wb-23",
+    "rtoName": "Barrackpore RTO",
+    "cityName": "North 24 Parganas",
+    "citySlug": "north-24-parganas",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-24",
+    "slug": "wb-24",
+    "rtoName": "Barrackpore RTO",
+    "cityName": "North 24 Parganas",
+    "citySlug": "north-24-parganas",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-25",
+    "slug": "wb-25",
+    "rtoName": "Barasat RTO",
+    "cityName": "North 24 Parganas",
+    "citySlug": "north-24-parganas",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-26",
+    "slug": "wb-26",
+    "rtoName": "Barasat RTO",
+    "cityName": "North 24 Parganas",
+    "citySlug": "north-24-parganas",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-29",
+    "slug": "wb-29",
+    "rtoName": "Tamluk RTO",
+    "cityName": "Purba Medinipur",
+    "citySlug": "purba-medinipur",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-30",
+    "slug": "wb-30",
+    "rtoName": "Tamluk RTO",
+    "cityName": "Purba Medinipur",
+    "citySlug": "purba-medinipur",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-31",
+    "slug": "wb-31",
+    "rtoName": "Contai RTO",
+    "cityName": "Purba Medinipur",
+    "citySlug": "purba-medinipur",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-32",
+    "slug": "wb-32",
+    "rtoName": "Contai RTO",
+    "cityName": "Purba Medinipur",
+    "citySlug": "purba-medinipur",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-33",
+    "slug": "wb-33",
+    "rtoName": "Midnapore RTO",
+    "cityName": "Paschim Medinipur",
+    "citySlug": "paschim-medinipur",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-34",
+    "slug": "wb-34",
+    "rtoName": "Midnapore RTO",
+    "cityName": "Paschim Medinipur",
+    "citySlug": "paschim-medinipur",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-37",
+    "slug": "wb-37",
+    "rtoName": "Asansol RTO",
+    "cityName": "Paschim Bardhaman",
+    "citySlug": "paschim-bardhaman",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-38",
+    "slug": "wb-38",
+    "rtoName": "Asansol RTO",
+    "cityName": "Paschim Bardhaman",
+    "citySlug": "paschim-bardhaman",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-39",
+    "slug": "wb-39",
+    "rtoName": "Durgapur RTO",
+    "cityName": "Paschim Bardhaman",
+    "citySlug": "paschim-bardhaman",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-40",
+    "slug": "wb-40",
+    "rtoName": "Durgapur RTO",
+    "cityName": "Paschim Bardhaman",
+    "citySlug": "paschim-bardhaman",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-41",
+    "slug": "wb-41",
+    "rtoName": "Burdwan (Bardhaman) RTO",
+    "cityName": "Purba Bardhaman",
+    "citySlug": "purba-bardhaman",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-42",
+    "slug": "wb-42",
+    "rtoName": "Burdwan (Bardhaman) RTO",
+    "cityName": "Purba Bardhaman",
+    "citySlug": "purba-bardhaman",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-51",
+    "slug": "wb-51",
+    "rtoName": "Nadia (Krishnanagar) RTO",
+    "cityName": "Nadia",
+    "citySlug": "nadia",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-52",
+    "slug": "wb-52",
+    "rtoName": "Nadia (Krishnanagar) RTO",
+    "cityName": "Nadia",
+    "citySlug": "nadia",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-53",
+    "slug": "wb-53",
+    "rtoName": "Birbhum (Suri) RTO",
+    "cityName": "Birbhum",
+    "citySlug": "birbhum",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-54",
+    "slug": "wb-54",
+    "rtoName": "Birbhum (Suri) RTO",
+    "cityName": "Birbhum",
+    "citySlug": "birbhum",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-55",
+    "slug": "wb-55",
+    "rtoName": "Purulia RTO",
+    "cityName": "Purulia",
+    "citySlug": "purulia",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-56",
+    "slug": "wb-56",
+    "rtoName": "Purulia RTO",
+    "cityName": "Purulia",
+    "citySlug": "purulia",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-57",
+    "slug": "wb-57",
+    "rtoName": "Baharampur (Murshidabad) RTO",
+    "cityName": "Murshidabad",
+    "citySlug": "murshidabad",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-58",
+    "slug": "wb-58",
+    "rtoName": "Baharampur (Murshidabad) RTO",
+    "cityName": "Murshidabad",
+    "citySlug": "murshidabad",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-59",
+    "slug": "wb-59",
+    "rtoName": "Raiganj RTO",
+    "cityName": "Uttar Dinajpur",
+    "citySlug": "uttar-dinajpur",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-60",
+    "slug": "wb-60",
+    "rtoName": "Raiganj RTO",
+    "cityName": "Uttar Dinajpur",
+    "citySlug": "uttar-dinajpur",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-61",
+    "slug": "wb-61",
+    "rtoName": "Balurghat RTO",
+    "cityName": "Dakshin Dinajpur",
+    "citySlug": "dakshin-dinajpur",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-62",
+    "slug": "wb-62",
+    "rtoName": "Balurghat RTO",
+    "cityName": "Dakshin Dinajpur",
+    "citySlug": "dakshin-dinajpur",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-63",
+    "slug": "wb-63",
+    "rtoName": "Cooch Behar RTO",
+    "cityName": "Cooch Behar",
+    "citySlug": "cooch-behar",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-64",
+    "slug": "wb-64",
+    "rtoName": "Cooch Behar RTO",
+    "cityName": "Cooch Behar",
+    "citySlug": "cooch-behar",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-65",
+    "slug": "wb-65",
+    "rtoName": "Malda RTO",
+    "cityName": "Malda",
+    "citySlug": "malda",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-66",
+    "slug": "wb-66",
+    "rtoName": "Malda RTO",
+    "cityName": "Malda",
+    "citySlug": "malda",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-67",
+    "slug": "wb-67",
+    "rtoName": "Bankura RTO",
+    "cityName": "Bankura",
+    "citySlug": "bankura",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-68",
+    "slug": "wb-68",
+    "rtoName": "Bankura RTO",
+    "cityName": "Bankura",
+    "citySlug": "bankura",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-69",
+    "slug": "wb-69",
+    "rtoName": "Alipurduar RTO",
+    "cityName": "Alipurduar",
+    "citySlug": "alipurduar",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-70",
+    "slug": "wb-70",
+    "rtoName": "Alipurduar RTO",
+    "cityName": "Alipurduar",
+    "citySlug": "alipurduar",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-72",
+    "slug": "wb-72",
+    "rtoName": "Jalpaiguri RTO",
+    "cityName": "Jalpaiguri",
+    "citySlug": "jalpaiguri",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-73",
+    "slug": "wb-73",
+    "rtoName": "Siliguri RTO",
+    "cityName": "Darjeeling",
+    "citySlug": "darjeeling",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-74",
+    "slug": "wb-74",
+    "rtoName": "Siliguri RTO",
+    "cityName": "Darjeeling",
+    "citySlug": "darjeeling",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-76",
+    "slug": "wb-76",
+    "rtoName": "Darjeeling RTO",
+    "cityName": "Darjeeling",
+    "citySlug": "darjeeling",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-77",
+    "slug": "wb-77",
+    "rtoName": "Darjeeling RTO",
+    "cityName": "Darjeeling",
+    "citySlug": "darjeeling",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-78",
+    "slug": "wb-78",
+    "rtoName": "Kalimpong RTO",
+    "cityName": "Kalimpong",
+    "citySlug": "kalimpong",
+    "stateName": "West Bengal",
+    "stateSlug": "west-bengal",
+    "stateCode": "WB",
+    "isUt": false
+  },
+  {
+    "code": "WB-79",
+    "slug": "wb-79",
+    "rtoName": "Kalimpong RTO",
+    "cityName": "Kalimpong",
+    "citySlug": "kalimpong",
     "stateName": "West Bengal",
     "stateSlug": "west-bengal",
     "stateCode": "WB",
@@ -23051,28 +23683,6 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
     "rtoName": "Kolkata South East (Kasba) RTO",
     "cityName": "Kolkata",
     "citySlug": "kolkata",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-11",
-    "slug": "wb-11",
-    "rtoName": "Howrah City RTO",
-    "cityName": "Howrah",
-    "citySlug": "howrah",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-12",
-    "slug": "wb-12",
-    "rtoName": "Howrah Rural (Uluberia) RTO",
-    "cityName": "Howrah",
-    "citySlug": "howrah",
     "stateName": "West Bengal",
     "stateSlug": "west-bengal",
     "stateCode": "WB",
@@ -23101,66 +23711,11 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
     "isUt": false
   },
   {
-    "code": "WB-15",
-    "slug": "wb-15",
-    "rtoName": "Hooghly (Chinsurah) RTO",
-    "cityName": "Hooghly",
-    "citySlug": "hooghly",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-16",
-    "slug": "wb-16",
-    "rtoName": "Arambagh ARTO",
-    "cityName": "Hooghly",
-    "citySlug": "hooghly",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
     "code": "WB-17",
     "slug": "wb-17",
     "rtoName": "Hooghly Commercial RTO",
     "cityName": "Hooghly",
     "citySlug": "hooghly",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-18",
-    "slug": "wb-18",
-    "rtoName": "Dankuni Logistics Hub ARTO",
-    "cityName": "Hooghly",
-    "citySlug": "hooghly",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-19",
-    "slug": "wb-19",
-    "rtoName": "Alipore (South 24 Parganas) RTO",
-    "cityName": "South 24 Parganas",
-    "citySlug": "south-24-parganas",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-20",
-    "slug": "wb-20",
-    "rtoName": "Diamond Harbour ARTO",
-    "cityName": "South 24 Parganas",
-    "citySlug": "south-24-parganas",
     "stateName": "West Bengal",
     "stateSlug": "west-bengal",
     "stateCode": "WB",
@@ -23178,116 +23733,6 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
     "isUt": false
   },
   {
-    "code": "WB-23",
-    "slug": "wb-23",
-    "rtoName": "Barrackpore RTO",
-    "cityName": "North 24 Parganas",
-    "citySlug": "north-24-parganas",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-24",
-    "slug": "wb-24",
-    "rtoName": "Barasat RTO",
-    "cityName": "North 24 Parganas",
-    "citySlug": "north-24-parganas",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-25",
-    "slug": "wb-25",
-    "rtoName": "Basirhat ARTO",
-    "cityName": "North 24 Parganas",
-    "citySlug": "north-24-parganas",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-26",
-    "slug": "wb-26",
-    "rtoName": "Bongaon (Petrapole Border) ARTO",
-    "cityName": "North 24 Parganas",
-    "citySlug": "north-24-parganas",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-29",
-    "slug": "wb-29",
-    "rtoName": "Tamluk RTO",
-    "cityName": "Purba Medinipur",
-    "citySlug": "purba-medinipur",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-30",
-    "slug": "wb-30",
-    "rtoName": "Haldia Port Hub RTO",
-    "cityName": "Purba Medinipur",
-    "citySlug": "purba-medinipur",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-31",
-    "slug": "wb-31",
-    "rtoName": "Contai ARTO",
-    "cityName": "Purba Medinipur",
-    "citySlug": "purba-medinipur",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-32",
-    "slug": "wb-32",
-    "rtoName": "Egra ARTO",
-    "cityName": "Purba Medinipur",
-    "citySlug": "purba-medinipur",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-33",
-    "slug": "wb-33",
-    "rtoName": "Midnapore RTO",
-    "cityName": "Paschim Medinipur",
-    "citySlug": "paschim-medinipur",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-34",
-    "slug": "wb-34",
-    "rtoName": "Kharagpur Logistics RTO",
-    "cityName": "Paschim Medinipur",
-    "citySlug": "paschim-medinipur",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
     "code": "WB-36",
     "slug": "wb-36",
     "rtoName": "Ghatal ARTO",
@@ -23299,77 +23744,11 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
     "isUt": false
   },
   {
-    "code": "WB-37",
-    "slug": "wb-37",
-    "rtoName": "Asansol Industrial Hub RTO",
-    "cityName": "Paschim Bardhaman",
-    "citySlug": "paschim-bardhaman",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-38",
-    "slug": "wb-38",
-    "rtoName": "Asansol Commercial RTO",
-    "cityName": "Paschim Bardhaman",
-    "citySlug": "paschim-bardhaman",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-39",
-    "slug": "wb-39",
-    "rtoName": "Durgapur Steel Hub RTO",
-    "cityName": "Paschim Bardhaman",
-    "citySlug": "paschim-bardhaman",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-40",
-    "slug": "wb-40",
-    "rtoName": "Durgapur Commercial RTO",
-    "cityName": "Paschim Bardhaman",
-    "citySlug": "paschim-bardhaman",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
     "code": "WB-44",
     "slug": "wb-44",
     "rtoName": "Raniganj Coal Belt ARTO",
     "cityName": "Paschim Bardhaman",
     "citySlug": "paschim-bardhaman",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-41",
-    "slug": "wb-41",
-    "rtoName": "Burdwan (Bardhaman) RTO",
-    "cityName": "Purba Bardhaman",
-    "citySlug": "purba-bardhaman",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-42",
-    "slug": "wb-42",
-    "rtoName": "Kalna ARTO",
-    "cityName": "Purba Bardhaman",
-    "citySlug": "purba-bardhaman",
     "stateName": "West Bengal",
     "stateSlug": "west-bengal",
     "stateCode": "WB",
@@ -23420,308 +23799,11 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
     "isUt": false
   },
   {
-    "code": "WB-51",
-    "slug": "wb-51",
-    "rtoName": "Krishnanagar (Nadia) RTO",
-    "cityName": "Nadia",
-    "citySlug": "nadia",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-52",
-    "slug": "wb-52",
-    "rtoName": "Ranaghat ARTO",
-    "cityName": "Nadia",
-    "citySlug": "nadia",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-53",
-    "slug": "wb-53",
-    "rtoName": "Tehatta ARTO",
-    "cityName": "Nadia",
-    "citySlug": "nadia",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-54",
-    "slug": "wb-54",
-    "rtoName": "Kalyani Industrial ARTO",
-    "cityName": "Nadia",
-    "citySlug": "nadia",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-55",
-    "slug": "wb-55",
-    "rtoName": "Berhampore (Murshidabad) RTO",
-    "cityName": "Murshidabad",
-    "citySlug": "murshidabad",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-56",
-    "slug": "wb-56",
-    "rtoName": "Jangipur ARTO",
-    "cityName": "Murshidabad",
-    "citySlug": "murshidabad",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-57",
-    "slug": "wb-57",
-    "rtoName": "Kandi ARTO",
-    "cityName": "Murshidabad",
-    "citySlug": "murshidabad",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-58",
-    "slug": "wb-58",
-    "rtoName": "Lalbagh ARTO",
-    "cityName": "Murshidabad",
-    "citySlug": "murshidabad",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-59",
-    "slug": "wb-59",
-    "rtoName": "Raiganj (North Dinajpur) RTO",
-    "cityName": "Uttar Dinajpur",
-    "citySlug": "uttar-dinajpur",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-60",
-    "slug": "wb-60",
-    "rtoName": "Islampur ARTO",
-    "cityName": "Uttar Dinajpur",
-    "citySlug": "uttar-dinajpur",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-61",
-    "slug": "wb-61",
-    "rtoName": "Balurghat (South Dinajpur) RTO",
-    "cityName": "Dakshin Dinajpur",
-    "citySlug": "dakshin-dinajpur",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-62",
-    "slug": "wb-62",
-    "rtoName": "Gangarampur ARTO",
-    "cityName": "Dakshin Dinajpur",
-    "citySlug": "dakshin-dinajpur",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-63",
-    "slug": "wb-63",
-    "rtoName": "English Bazar (Malda) RTO",
-    "cityName": "Malda",
-    "citySlug": "malda",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-64",
-    "slug": "wb-64",
-    "rtoName": "Chanchal ARTO",
-    "cityName": "Malda",
-    "citySlug": "malda",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-65",
-    "slug": "wb-65",
-    "rtoName": "Siliguri Commercial RTO",
-    "cityName": "Darjeeling",
-    "citySlug": "darjeeling",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-66",
-    "slug": "wb-66",
-    "rtoName": "Siliguri RTO",
-    "cityName": "Darjeeling",
-    "citySlug": "darjeeling",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-74",
-    "slug": "wb-74",
-    "rtoName": "Darjeeling RTO",
-    "cityName": "Darjeeling",
-    "citySlug": "darjeeling",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-76",
-    "slug": "wb-76",
-    "rtoName": "Kurseong ARTO",
-    "cityName": "Darjeeling",
-    "citySlug": "darjeeling",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-78",
-    "slug": "wb-78",
-    "rtoName": "Mirik ARTO",
-    "cityName": "Darjeeling",
-    "citySlug": "darjeeling",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-67",
-    "slug": "wb-67",
-    "rtoName": "Jalpaiguri RTO",
-    "cityName": "Jalpaiguri",
-    "citySlug": "jalpaiguri",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-70",
-    "slug": "wb-70",
-    "rtoName": "Malbazar ARTO",
-    "cityName": "Jalpaiguri",
-    "citySlug": "jalpaiguri",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-68",
-    "slug": "wb-68",
-    "rtoName": "Alipurduar RTO",
-    "cityName": "Alipurduar",
-    "citySlug": "alipurduar",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-69",
-    "slug": "wb-69",
-    "rtoName": "Alipurduar Commercial RTO",
-    "cityName": "Alipurduar",
-    "citySlug": "alipurduar",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
     "code": "WB-71",
     "slug": "wb-71",
     "rtoName": "Cooch Behar RTO",
     "cityName": "Cooch Behar",
     "citySlug": "cooch-behar",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-72",
-    "slug": "wb-72",
-    "rtoName": "Mathabhanga ARTO",
-    "cityName": "Cooch Behar",
-    "citySlug": "cooch-behar",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-73",
-    "slug": "wb-73",
-    "rtoName": "Dinhata ARTO",
-    "cityName": "Cooch Behar",
-    "citySlug": "cooch-behar",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-77",
-    "slug": "wb-77",
-    "rtoName": "Kalimpong RTO",
-    "cityName": "Kalimpong",
-    "citySlug": "kalimpong",
-    "stateName": "West Bengal",
-    "stateSlug": "west-bengal",
-    "stateCode": "WB",
-    "isUt": false
-  },
-  {
-    "code": "WB-79",
-    "slug": "wb-79",
-    "rtoName": "Kalimpong Sub-Divisional RTO",
-    "cityName": "Kalimpong",
-    "citySlug": "kalimpong",
     "stateName": "West Bengal",
     "stateSlug": "west-bengal",
     "stateCode": "WB",

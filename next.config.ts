@@ -38,6 +38,10 @@ const nextConfig: NextConfig = {
         destination: "/rto-partner/:state",
         statusCode: 301,
       },
+      // UP-24 is Budaun (official uptransport list), not Sambhal: keep the old URLs' equity.
+      { source: "/vltd/uttar-pradesh/sambhal/up-24", destination: "/vltd/uttar-pradesh/budaun/up-24", statusCode: 301 },
+      { source: "/hi/vltd/uttar-pradesh/sambhal/up-24", destination: "/hi/vltd/uttar-pradesh/budaun/up-24", statusCode: 301 },
+      { source: "/truck-passing/uttar-pradesh/sambhal/:area/up-24", destination: "/vltd/uttar-pradesh/budaun/up-24", statusCode: 301 },
     ];
   },
 };
