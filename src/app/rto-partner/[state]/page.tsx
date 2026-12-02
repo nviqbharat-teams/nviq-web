@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { fitTitle } from "@/lib/vltd-titles";
 import { notFound } from "next/navigation";
 import {
   getStateBySlug,
@@ -34,7 +35,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const totalRtos = state.cities.reduce((acc, c) => acc + c.rtos.length, 0);
-  const title = `Become an RTO Partner in ${state.name}: AIS 140 Dealer Rates for RTO Agents & Consultants`;
+  const title = fitTitle(
+    `VLTD Distributorship in ${state.name}: AIS 140 Dealer Program`,
+    `VLTD Dealer & Distributor Program in ${state.name}`,
+    `VLTD Distributor in ${state.name}`,
+  );
   const description = `For RTO agents and consultants: join NViQ authorized RTO consultant and dealer network across ${state.name}. Covering ${state.cities.length} cities and ${totalRtos} RTO offices. Instant 15-minute Parivahan Sewa / Vahan 4.0 certificates, doorstep fitment, and wholesale agent margins.`;
 
   const keywords = [
@@ -44,6 +49,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     `vltd device price ${state.name.toLowerCase()}`,
     `commercial vehicle fitness passing ${state.name.toLowerCase()}`,
     `aitp permit gps ${state.name.toLowerCase()}`,
+    `vltd distributor in ${state.name.toLowerCase()}`,
+    `vltd dealership ${state.name.toLowerCase()}`,
     ...state.cities.slice(0, 8).map((c) => `rto agent in ${c.name.toLowerCase()}`),
   ];
 

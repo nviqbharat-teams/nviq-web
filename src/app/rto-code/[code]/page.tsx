@@ -430,7 +430,7 @@ export default async function RtoCodePage({ params }: Props) {
             <Link href={rtoAgentHref(rto.stateSlug, rto.citySlug)} className={textLink}>
               RTO agent in {rto.cityName}
             </Link>{" "}
-            for fitness, permit, RC transfer or NOC, with the total cost told upfront.
+            for fitness, RC transfer or NOC, with the total cost told upfront.
           </li>
           <li>
             <Link href={vltdHref} className={textLink}>

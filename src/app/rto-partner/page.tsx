@@ -19,9 +19,9 @@ import {
 } from "@/components/landing/kit";
 
 export const metadata: Metadata = {
-  title: "RTO Partner Program | AIS 140 VLTD for RTO Consultants & Agents | Parivahan Vahan 4.0",
+  title: "Become a VLTD Dealer or Distributor: AIS 140 Partner",
   description:
-    "Join the NViQ RTO Partner Program for RTO consultants, agents, and RTO services near every RTO office in India. Instant Parivahan Sewa & Vahan 4.0 fitness passing certificate generation via mobile app, zero rejections, and doorstep fitment support.",
+    "Become an AIS 140 VLTD dealer or distributor with no inventory lock-in. Join the NViQ RTO Partner Program for RTO consultants, agents, and RTO services near every RTO office in India. Instant Parivahan Sewa & Vahan 4.0 fitness passing certificate generation via mobile app, zero rejections, and doorstep fitment support.",
   keywords: [
     "rto consultant near me",
     "rto agent near me",
@@ -41,6 +41,16 @@ export const metadata: Metadata = {
     "Vahan 4.0 VLTD certificate portal",
     "commercial vehicle fitness passing rto agent",
     "AIS 140 GPS dealer near me",
+    "VLTD distributorship apply online",
+    "how to become RTO approved VLTD dealer",
+    "AIS 140 GPS dealership",
+    "VLTD distributor in Rajasthan",
+    "commercial GPS franchise business India",
+    "RTO vendor registration for GPS devices",
+    "VLTD fitment center license",
+    "VLTD retro fitment center registration",
+    "wholesale VLTD panic button supplier",
+    "VLTD certificate generation software for dealers",
   ],
   openGraph: {
     title: "RTO Partner Program | AIS 140 VLTD for RTO Consultants & Agents",
@@ -86,6 +96,22 @@ export const metadata: Metadata = {
 };
 
 const RTO_FAQS = [
+  {
+    q: "How do I become an RTO-approved VLTD dealer?",
+    a: "Under the Vahan SOP, a VLTD dealer is authorised by a device manufacturer, which gives the dealer its access on Vahan and the state backend. As an NViQ partner you do not need your own manufacturer tie-up or stock: you bring the vehicles, NViQ supplies the certified device and you issue the fitment certificate once the device is verified.",
+  },
+  {
+    q: "Can I take a VLTD distributorship in Rajasthan or my state?",
+    a: "Yes. NViQ is an approved vendor on the Rajasthan VLTS portal and takes partners across Rajasthan and the other states we serve. Share your town and the RTOs you work at, and we tell you how the programme runs there.",
+  },
+  {
+    q: "What margin does a VLTD dealer make?",
+    a: "Dealer rates depend on your volume and state, so we share them on a call or WhatsApp rather than on the website.",
+  },
+  {
+    q: "Do I need a fitment centre licence or retro-fitment centre registration?",
+    a: "It depends on the state: some register fitment centres, most do not ask an agent for one. When you join, we tell you what your state asks for.",
+  },
   {
     q: "How does NViQ help an RTO agent or RTO consultant near me with vehicle fitness passing?",
     a: "NViQ connects directly with RTO consultants, agents, and RTO service desks near every RTO office across India. You get priority doorstep technician fitment at your client's yard or transport depot, and fast fitment certificate sync directly to Parivahan Sewa and Vahan 4.0.",
