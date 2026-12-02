@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { enAlternates, hasHindiState } from "@/lib/hreflang";
-import { isServedState, localRobots } from "@/lib/seo-scope";
+import { isIndexedRtoPage, localRobots } from "@/lib/seo-scope";
+import { vltdRtoTitle } from "@/lib/vltd-titles";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
@@ -18,7 +19,7 @@ import GuideLinksBand from "@/components/guides/guide-links-band";
 import { getRtoOfficeDetails } from "@/data/rto-office-details";
 import { getRtoLocal } from "@/data/rto-local";
 import RtoLocalSection from "@/components/vltd/rto-local-section";
-import { VltdCompareSection, VltdPartnerSection, VltdStateChips } from "@/components/vltd/vltd-kit-sections";
+import { VltdStateChips } from "@/components/vltd/vltd-kit-sections";
 import {
   KitPage,
   PageHero,
@@ -63,9 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const { state, city, rto } = match;
   const mining = hasMiningIntegration(state);
-  const title = mining
-    ? `AIS 140 & Mines VLTD Fitment in ${rto.code} (${city.name}) | 1-Hour Certificate`
-    : `AIS 140 VLTD GPS Fitment in ${rto.code} (${city.name}) | Vahan Certificate in 1 Hour`;
+  const title = vltdRtoTitle(city, rto);
   const description = mining
     ? `Get approved AIS 140 VLTD fitment near ${rto.name} (${rto.code}). Same-day doorstep installation in ${city.name}, instant Vahan 4.0 certificate upload, & ${state.miningPortal.name} whitelist. RTO Consultant wholesale rates available.`
     : `AIS 140 VLTD with panic buttons for fitness, permit & registration at ${rto.name} (${rto.code}), ${state.name}. Fitment certificate on Vahan 4.0 in about 1 hour. Call +91 92570 38713 for today's price. Fleet & RTO agent rates.`;
@@ -91,7 +90,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "website",
     },
     alternates: enAlternates(`/vltd/${state.slug}/${city.slug}/${rto.slug}`, hasHindiState(state.slug)),
-    robots: localRobots(isServedState(state.slug)),
+    robots: localRobots(isIndexedRtoPage(state.slug, city.rtos.length)),
   };
 }
 
@@ -110,32 +109,26 @@ export default async function RtoDetailPage({ params }: Props) {
   // First-hand local content (technician, photos, reviews, local FAQs), when we have it.
   const local = getRtoLocal(rto.code);
 
+  // Kept short on purpose: long template answers made every RTO page read the same.
+  // The full answers live in the guides, linked further down the page.
   const faqs = [
     ...(local?.localFaqs ?? []),
     {
-      q: `How quickly can I get the AIS 140 certificate for vehicle passing at ${rto.code} (${rto.name})?`,
-      a: `Fitment certificates are generated and synced to the Vahan 4.0 portal within 60 minutes after our certified technician installs and tests the panic button and SOS telemetry. Your passing inspection can proceed immediately.`,
+      q: `How fast is the VLTD certificate for passing at ${rto.code}?`,
+      a: `About an hour after fitting. Then ${rto.name} can go ahead with fitness or permit work.`,
     },
     mining
       ? {
-        q: `Is NViQ GPS whitelisted for ${state.miningPortal.name}?`,
-        a: `Yes, NViQ devices are whitelisted and pre-integrated with ${state.miningPortal.name}. Once fitted, your vehicle is approved for e-Transit Pass (e-Ravanna) generation across all mining zones in ${state.name}.`,
+        q: `Does the device work for ${state.miningPortal.name} at ${rto.code}?`,
+        a: `Yes. It is registered for ${state.miningPortal.name} at fitment, so mining vehicles from ${city.name} can get their transit pass.`,
       }
       : {
-        q: `Which vehicles registered at ${rto.code} need an AIS 140 VLTD?`,
-        a: `Public service vehicles (buses, school buses, taxis, cabs) and national-permit goods vehicles need an AIS 140 VLTD with emergency panic buttons under CMVR Rule 125H. It must be fitted and active on Vahan 4.0 before fitness, permit or registration work at ${rto.name}.`,
+        q: `Which ${rto.code} vehicles need an AIS 140 VLTD?`,
+        a: `Buses, school vehicles, taxis, cabs and national-permit goods vehicles, under CMVR Rule 125H.`,
       },
     {
-      q: `What is the price of AIS 140 VLTD fitment at ${rto.code}?`,
-      a: `It is one all-inclusive package: device, 2 panic buttons, installation, 1-year SIM and the Vahan certificate. The price depends on how many vehicles you fit, and fleets and RTO agents get a lower slab. Select your vehicle count in the calculator on this page or call +91 92570 38713, and we send your exact price within minutes.`,
-    },
-    {
-      q: `Can a technician come to my transport depot in ${city.name} for fitment?`,
-      a: `Yes! We offer doorstep fitment across ${city.majorIndustries.join(", ")} and nearby transport yards within ${city.installationTurnaround}. No need to bring your truck to a distant workshop.`,
-    },
-    {
-      q: `How can RTO consultants in ${rto.code} earn wholesale dealer margins?`,
-      a: `RTO agents can register on our RTO Partner portal to access confidential wholesale dealer pricing, earn strong margins per client, and generate verified fitment certificates via mobile app.`,
+      q: `What does VLTD fitment cost at ${rto.code}?`,
+      a: `One price covers device, 2 panic buttons, fitting, 1-year SIM and the Vahan certificate. It depends on your vehicle count; use the calculator above.`,
     },
   ];
 
@@ -203,7 +196,7 @@ export default async function RtoDetailPage({ params }: Props) {
           { name: rto.code },
         ]}
         eyebrow={`Approved for ${rto.code} fitness passing`}
-        title={`AIS 140 ${mining ? "& mines " : ""}VLTD fitment in ${rto.code} (${city.name})`}
+        title={`VLTD fitment in ${city.name} (${rto.code})`}
         intro={
           mining
             ? `Fitness passing or mining transit pass due at ${rto.name}? Doorstep installation ${city.installationTurnaround.toLowerCase()}, certificate synced to Vahan 4.0 and ${state.miningPortal.name} in about an hour.`
@@ -301,11 +294,36 @@ export default async function RtoDetailPage({ params }: Props) {
 
       {local && <RtoLocalSection local={local} rtoCode={rto.code} cityName={city.name} />}
 
-      <GuideLinksBand place={rto.code} />
+      {/* Where we fit around this office: specific to each RTO, unlike the template copy. */}
+      {rto.majorHubs.length > 0 && (
+        <Section tone="grey" labelledBy="hubs-title">
+          <SectionHead
+            id="hubs-title"
+            title={`Where we fit VLTD around ${rto.code}`}
+            sub={`Our technician comes to these ${city.name} areas, ${city.installationTurnaround.toLowerCase()}. Not listed? Send your location on WhatsApp.`}
+          />
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {rto.majorHubs.map((h) => (
+              <li key={h} className="border border-[#D9DEE6] bg-white px-3.5 py-2 text-[15px] font-semibold">
+                {h}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-slate-600">
+            Is the old VLTD dead, or has its company shut down?{" "}
+            <Link href="/guides/vltd-replacement" className={textLink}>
+              Replace it the same day
+            </Link>
+            . Fleets and RTO agents in {city.name}:{" "}
+            <Link href={`/vltd/${state.slug}`} className={textLink}>
+              see {state.name} VLTD rules and fleet rates
+            </Link>
+            .
+          </p>
+        </Section>
+      )}
 
-      <VltdCompareSection tone="grey" locationName={locationLabel} miningPortalName={state.miningPortal.name} hasMining={mining} />
-
-      <VltdPartnerSection locationName={rto.code} />
+      <GuideLinksBand place={rto.code} stateSlug={state.slug} />
 
       <FaqSection faqs={faqs} title={`${rto.code} VLTD questions`} track="vltd_rto_faq_call" />
 

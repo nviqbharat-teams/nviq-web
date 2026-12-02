@@ -5,7 +5,7 @@
 // pages stay live for visitors but carry "noindex, follow" and leave the sitemaps.
 import type { Metadata } from "next";
 import { ALL_INDIA_STATES } from "@/data/india-rto-master";
-import { getStateCode } from "@/data/vltd-india";
+import { getStateCode, isPushState } from "@/data/vltd-india";
 
 const NOT_SERVED: readonly string[] = [];
 
@@ -24,4 +24,14 @@ export function isServedState(stateSlug: string): boolean {
 /** `robots` metadata for a local page: indexed when served, otherwise noindex, follow. */
 export function localRobots(served: boolean): Metadata["robots"] {
   return served ? { index: true, follow: true } : { index: false, follow: true };
+}
+
+/**
+ * RTO-level VLTD pages (English and Hindi). They are near-identical across districts,
+ * so Google only gets them where we push hardest (main + focus + north-belt states).
+ * Elsewhere the state and district hubs carry the search; a single-RTO district's RTO
+ * page is its district page, so it stays indexed everywhere we serve.
+ */
+export function isIndexedRtoPage(stateSlug: string, cityRtoCount: number): boolean {
+  return isServedState(stateSlug) && (isPushState(stateSlug) || cityRtoCount === 1);
 }

@@ -12,6 +12,8 @@ import { SEGMENTS_HI } from "@/data/hi/segments-hi";
 import { RTO_SERVICES_HI } from "@/data/hi/rto-services-hi";
 import { stateHi } from "@/data/hi/places-hi";
 import { getSiblingRtos, hasMiningIntegration, type StateData, type CityData, type RtoOffice } from "@/data/vltd-india";
+import { vltdRtoTitleHi } from "@/lib/vltd-titles";
+import VltdStateRules from "@/components/vltd/vltd-state-rules";
 
 const HERO_LABELS = { callLabel: "कॉल करें", whatsappLabel: "WhatsApp पर रेट पाएं" };
 
@@ -261,9 +263,9 @@ export function hiRtoCopy(state: StateData, city: CityData, rto: RtoOffice) {
   return {
     mining,
     stName,
-    title: `${rto.code} (${city.name}) में AIS 140 VLTD फिटमेंट | 1 घंटे में Vahan सर्टिफिकेट`,
+    title: vltdRtoTitleHi(city, rto),
     description: `${rto.name} (${rto.code}), ${stName} में फिटनेस, परमिट और रजिस्ट्रेशन के लिए पैनिक बटन वाला AIS 140 VLTD। लगभग 1 घंटे में Vahan सर्टिफिकेट${mining ? ` और ${state.miningPortal.name} व्हाइटलिस्ट` : ""}। आज का रेट: +91 92570 38713`,
-    h1: `${rto.code} (${city.name}) में AIS 140 ${mining ? "और माइनिंग " : ""}VLTD फिटमेंट`,
+    h1: `${city.name} (${rto.code}) में VLTD फिटमेंट`,
     intro: `${rto.name} में फिटनेस, परमिट या रजिस्ट्रेशन का काम है? पैनिक बटन वाला AIS 140 VLTD लगवाएं और लगभग 1 घंटे में फिटमेंट सर्टिफिकेट Vahan पर अपडेट पाएं${mining ? `, साथ में ${state.miningPortal.name} पर ट्रांजिट पास के लिए व्हाइटलिस्ट` : ""}।`,
     faqs: [
       { q: `${rto.code} में VLTD सर्टिफिकेट कितनी जल्दी मिलता है?`, a: "सर्टिफाइड टेक्नीशियन द्वारा डिवाइस और पैनिक बटन टेस्ट करने के बाद लगभग 60 मिनट में फिटमेंट सर्टिफिकेट Vahan पर अपडेट हो जाता है, ताकि आपकी जांच तुरंत हो सके।" },
@@ -279,7 +281,7 @@ export function HiRtoView({ state, city, rto }: { state: StateData; city: CityDa
   const path = `/hi/vltd/${state.slug}/${city.slug}/${rto.slug}`;
   const crumbs: { name: string; href?: string }[] = [
     { name: "होम", href: "/hi" },
-    { name: `${c.stName} VLTD`, href: `/hi#${state.slug}` },
+    { name: `${c.stName} VLTD`, href: `/hi/vltd/${state.slug}` },
     { name: rto.code },
   ];
   const nearby = getSiblingRtos(state, rto.code, 8);
@@ -350,6 +352,84 @@ export function HiRtoView({ state, city, rto }: { state: StateData; city: CityDa
           </div>
         </section>
         <EnglishLink href={`/vltd/${state.slug}/${city.slug}/${rto.slug}`} />
+      </div>
+    </main>
+  );
+}
+
+// ── State VLTD hub (/hi/vltd/[state]) ────────────────────────────────────────
+
+export function hiStateCopy(state: StateData) {
+  const stName = stateHi(state.slug, state.name);
+  const n = rtoCount(state);
+  return {
+    stName,
+    title: `${stName} में VLTD फिटमेंट: AIS 140 GPS, सभी ${n} RTO`,
+    description: `${stName} के सभी ${n} RTO में पैनिक बटन वाला AIS 140 VLTD, आपकी जगह पर फिटिंग और लगभग 1 घंटे में Vahan सर्टिफिकेट। ${stName} के VLTD नियम, स्रोत के साथ। आज का रेट: +91 92570 38713`,
+    faqs: [
+      { q: `${stName} में किन गाड़ियों को VLTD चाहिए?`, a: "बस, स्कूल वाहन, टैक्सी, कैब जैसे पब्लिक सर्विस व्हीकल और नेशनल परमिट गुड्स व्हीकल में CMVR नियम 125H के तहत पैनिक बटन वाला AIS 140 VLTD ज़रूरी है। फिटनेस, परमिट या रजिस्ट्रेशन से पहले यह Vahan पर चालू होना चाहिए।" },
+      { q: `${stName} में VLTD लगवाने में कितना समय लगता है?`, a: "फिटिंग में लगभग 30 से 45 मिनट लगते हैं और सर्टिफिकेट लगभग 1 घंटे में Vahan पर अपडेट हो जाता है। टेक्नीशियन आपके घर, यार्ड या ट्रांसपोर्ट नगर में आता है।" },
+      { q: "VLTD का रेट क्या है?", a: "डिवाइस, 2 पैनिक बटन, फिटिंग, SIM और Vahan सर्टिफिकेट एक ही पैकेज में। रेट गाड़ियों की संख्या पर निर्भर है; फ्लीट और RTO एजेंट को कम रेट मिलता है। गाड़ी नंबर WhatsApp करें, कुछ मिनट में रेट भेजेंगे।" },
+      { q: "पुराना VLTD बंद है या कंपनी बंद हो गई, क्या करें?", a: "अगर कंपनी आपके राज्य में सर्विस नहीं दे रही तो नया अप्रूव्ड डिवाइस लगवाना सबसे जल्दी हल है। हम उसी दिन लगाकर Vahan पर अपडेट करते हैं।" },
+    ],
+  };
+}
+
+export function HiStateView({ state }: { state: StateData }) {
+  const c = hiStateCopy(state);
+  const path = `/hi/vltd/${state.slug}`;
+  const crumbs: { name: string; href?: string }[] = [{ name: "होम", href: "/hi" }, { name: `${c.stName} VLTD` }];
+  return (
+    <main lang="hi" className="min-h-screen bg-white text-gray-900">
+      <FaqJsonLd faqs={c.faqs} breadcrumbs={crumbs.map((x) => ({ name: x.name, item: `${BASE_URL}${x.href ?? path}` }))} />
+      <Breadcrumbs items={crumbs} />
+      <LandingHero
+        badge={`${c.stName} के सभी ${rtoCount(state)} RTO`}
+        title={`${c.stName} में VLTD फिटमेंट`}
+        intro={`फिटनेस, परमिट या रजिस्ट्रेशन के लिए पैनिक बटन वाला ARAI / ICAT अप्रूव्ड AIS 140 VLTD, आपकी जगह पर फिटिंग, और लगभग 1 घंटे में Vahan पर सर्टिफिकेट।`}
+        whatsappMessage={`नमस्ते NViQ, मुझे ${c.stName} में AIS 140 VLTD फिटमेंट चाहिए। आज का रेट भेजें।`}
+        {...HERO_LABELS}
+      >
+        <QuickLeadForm lang="hi" topic={`AIS 140 VLTD in ${state.name} (Hindi state page)`} source={`hi_vltd_state_${state.slug}`} />
+      </LandingHero>
+      <VltdStateRules stateSlug={state.slug} stateName={c.stName} lang="hi" tone="grey" />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+        <section>
+          <h2 className="text-xl font-black text-gray-900 mb-1">{c.stName} में अपना RTO चुनें</h2>
+          <p className="text-sm text-gray-600 mb-4">हर RTO पर टेक्नीशियन आपके पास आता है।</p>
+          <div className="space-y-5">
+            {state.cities.map((city) => (
+              <div key={city.slug}>
+                <h3 className="text-sm font-bold text-gray-800">{city.name}</h3>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {city.rtos.map((r) => (
+                    <Link key={r.code} href={`/hi/vltd/${state.slug}/${city.slug}/${r.slug}`} className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm hover:border-blue-400">
+                      <span className="font-black text-blue-700">{r.code}</span> <span className="text-gray-700">{rtoLabel(r, city.name, "hi")}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+        <FaqList faqs={c.faqs} title="अक्सर पूछे जाने वाले सवाल" />
+        <section className="mt-12">
+          <h2 className="text-xl font-black text-gray-900 mb-3">फिटनेस पर VLTD की दिक्कत?</h2>
+          <ul className="divide-y divide-gray-200 rounded-2xl border border-gray-200">
+            {GUIDES_HI.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/hi/guides/${g.slug}`} className="block p-4 text-sm font-bold text-blue-700 hover:underline">
+                  {g.title} →
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="mt-12">
+          <h2 className="text-lg font-black mb-3">दूसरे राज्य</h2>
+          <HiStateChips hrefFor={(s) => `/hi/vltd/${s}`} current={state.slug} />
+        </section>
+        <EnglishLink href={`/vltd/${state.slug}`} />
       </div>
     </main>
   );

@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { isServedState, localRobots } from "@/lib/seo-scope";
+import { vltdCityTitle } from "@/lib/vltd-titles";
 import Link from "next/link";
 import {
   getCityBySlug,
@@ -53,12 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { state, city } = match;
   const mining = hasMiningIntegration(state);
   const rtoCodesStr = city.rtos.map((r) => r.code).join(", ");
-  // Keep titles short: "HR-26, HR-55, HR-72 +4" instead of all 7 codes. Layout template appends "| NViQ".
-  const titleCodes =
-    city.rtos.length > 3
-      ? `${city.rtos.slice(0, 3).map((r) => r.code).join(", ")} +${city.rtos.length - 3}`
-      : rtoCodesStr;
-  const title = `AIS 140 ${mining ? "& Mines " : ""}VLTD Fitment Center in ${city.name} (${titleCodes})`;
+  const title = vltdCityTitle(city);
   const description = mining
     ? `Govt-approved AIS 140 GPS installation in ${city.name}. Same-day fitment across ${city.majorIndustries.join(", ")}, 1-hour Vahan & ${state.miningPortal.name} certificate. RTO Consultant wholesale rates.`
     : `AIS 140 VLTD fitment for all ${city.rtos.length} RTOs in ${city.name} (${rtoCodesStr}). Vahan 4.0 certificate in about 1 hour for fitness & permit. Fleet & RTO agent rates. Call +91 92570 38713 for today's price.`;

@@ -9,7 +9,7 @@ export function isHindiPath(pathname: string): boolean {
 
 /**
  * The same page in the other language, when it exists; else that language's home.
- * Hindi pages exist for: /hi, /hi/vltd/[state]/[city]/[rto] (main + focus states),
+ * Hindi pages exist for: /hi, /hi/vltd/[state] and /hi/vltd/[state]/[city]/[rto] (main + focus + north belt),
  * /hi/gps-tracking/[segment](/[state]) and /hi/rto-services/[service](/[state]).
  */
 export function languageTwinHref(pathname: string): string {
@@ -19,6 +19,7 @@ export function languageTwinHref(pathname: string): string {
   const geo = getPageGeo(pathname);
   const hindiState = geo.priorityTier !== "other";
 
+  if (seg[0] === "vltd" && seg.length === 2 && hindiState) return `/hi${pathname}`;
   if (seg[0] === "vltd" && seg.length === 4 && geo.rtoCode && hindiState) return `/hi${pathname}`;
   if ((seg[0] === "gps-tracking" || seg[0] === "rto-services") && seg.length === 2) return `/hi${pathname}`;
   if ((seg[0] === "gps-tracking" || seg[0] === "rto-services") && seg.length === 3 && hindiState) return `/hi${pathname}`;

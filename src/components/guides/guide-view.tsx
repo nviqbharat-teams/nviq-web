@@ -78,7 +78,7 @@ export default function GuideView({ guide }: { guide: Guide }) {
           logo: `${BASE_URL}/logo.jpeg`,
         },
         about: ["AIS 140", "Vehicle Location Tracking Device", "Vahan"],
-        citation: GUIDE_SOURCES.map((s) => s.url),
+        citation: [...(guide.sources ?? []), ...GUIDE_SOURCES].map((s) => s.url),
       },
       {
         "@type": "FAQPage",
@@ -169,7 +169,7 @@ export default function GuideView({ guide }: { guide: Guide }) {
             <h2 className="font-display text-2xl font-semibold">{t.sources}</h2>
             <p className="mt-2 text-sm text-slate-600">{t.sourcesNote}</p>
             <ul className="mt-4 space-y-2 text-sm">
-              {GUIDE_SOURCES.map((s) => (
+              {[...(guide.sources ?? []), ...GUIDE_SOURCES].map((s) => (
                 <li key={s.url}>
                   <a href={s.url} rel="noopener" target="_blank" className={textLink}>
                     {s.name}

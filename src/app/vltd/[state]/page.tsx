@@ -5,11 +5,15 @@ import {
   getStateBySlug,
   getAllStateParams,
   hasMiningIntegration,
+  vltdHrefForCity,
 } from "@/data/vltd-india";
 import { TRUCK_CATEGORIES, RAJASTHAN_TRUCK_CITIES } from "@/data/rajasthan-trucks-master";
 import QuickLeadForm from "@/components/quick-lead-form";
+import { vltdStateTitle } from "@/lib/vltd-titles";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
 import GuideLinksBand from "@/components/guides/guide-links-band";
+import VltdStateRules from "@/components/vltd/vltd-state-rules";
+import { hasHindiState, enAlternates } from "@/lib/hreflang";
 import { VltdCompareSection, VltdPartnerSection, VltdStateChips } from "@/components/vltd/vltd-kit-sections";
 import {
   KitPage,
@@ -49,9 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const mining = hasMiningIntegration(state);
   const rtoCount = state.cities.reduce((n, c) => n + c.rtos.length, 0);
-  const title = mining
-    ? `${state.name} AIS 140 & Mines VLTD GPS | ${state.miningPortal.name} Approved`
-    : `${state.name} AIS 140 VLTD GPS Fitment | All ${rtoCount} RTOs`;
+  const title = vltdStateTitle(state, rtoCount, mining);
   const description = mining
     ? `Govt-certified AIS 140 VLTD fitment across ${state.name}. Whitelisted for ${state.miningPortal.name} & Vahan 4.0. Guaranteed 1-hour certificate, doorstep fitment, and wholesale RTO consultant partnership.`
     : `AIS 140 VLTD with panic buttons for fitness, permit & registration at all ${rtoCount} RTOs in ${state.name}. Vahan 4.0 certificate in about 1 hour. Fleet & RTO agent rates. Call +91 92570 38713 for today's price.`;
@@ -75,9 +77,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "en_IN",
       type: "website",
     },
-    alternates: {
-      canonical: `https://www.naviqbharat.com/vltd/${state.slug}`,
-    },
+    alternates: enAlternates(`/vltd/${state.slug}`, hasHindiState(state.slug)),
   };
 }
 
@@ -143,7 +143,7 @@ export default async function StateDetailPage({ params }: Props) {
       <PageHero
         crumbs={[{ name: "Home", href: "/" }, { name: "AIS 140 VLTD", href: "/vltd" }, { name: state.name }]}
         eyebrow={mining ? `Whitelisted on ${state.miningPortal.name} · Vahan 4.0` : `Vahan 4.0 certificate · All ${rtoCount} ${state.name} RTOs`}
-        title={`AIS 140 ${mining ? "& mines " : ""}VLTD fitment in ${state.name}`}
+        title={`VLTD fitment in ${state.name}`}
         intro={
           mining
             ? `ARAI-certified AIS 140 devices with panic buttons, fitted at your yard or mine pit anywhere in ${state.name}. Certificate synced to Vahan 4.0 and ${state.miningPortal.name} in about an hour.`
@@ -194,8 +194,10 @@ export default async function StateDetailPage({ params }: Props) {
         </div>
       </Section>
 
+      <VltdStateRules stateSlug={state.slug} stateName={state.name} tone="grey" />
+
       {/* CITIES */}
-      <Section tone="grey" labelledBy="cities-title">
+      <Section labelledBy="cities-title">
         <SectionHead
           id="cities-title"
           title={`Pick your city in ${state.name}`}
@@ -213,10 +215,10 @@ export default async function StateDetailPage({ params }: Props) {
         </div>
       </Section>
 
-      <VltdCompareSection locationName={state.name} miningPortalName={state.miningPortal.name} hasMining={mining} />
+      <VltdCompareSection tone="grey" locationName={state.name} miningPortalName={state.miningPortal.name} hasMining={mining} />
 
       {/* TRUCKS */}
-      <Section tone="grey" labelledBy="trucks-title">
+      <Section labelledBy="trucks-title">
         <SectionHead
           id="trucks-title"
           title="Fitment for your kind of truck"
@@ -233,7 +235,7 @@ export default async function StateDetailPage({ params }: Props) {
             <h3 className="mt-14 font-display text-2xl font-semibold">Rajasthan trucking and RTO hubs</h3>
             <div className="mt-5">
               <ChipLinks
-                items={RAJASTHAN_TRUCK_CITIES.map((c) => ({ href: `/truck-passing/${c.stateSlug}/${c.slug}`, name: c.name }))}
+                items={RAJASTHAN_TRUCK_CITIES.map((c) => ({ href: vltdHrefForCity(c.stateSlug, c.slug) ?? `/truck-passing/${c.stateSlug}/${c.slug}`, name: c.name }))}
               />
             </div>
           </>
@@ -242,7 +244,7 @@ export default async function StateDetailPage({ params }: Props) {
 
       <VltdPartnerSection locationName={state.name} />
 
-      <GuideLinksBand place={state.name} />
+      <GuideLinksBand place={state.name} stateSlug={state.slug} />
 
       <FaqSection faqs={state.stateFaqs} title={`${state.name} VLTD questions`} track="vltd_state_faq_call" />
 

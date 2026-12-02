@@ -32,7 +32,7 @@ const MORE_EN: NavLink[] = [
 ];
 
 const PRIMARY_HI: NavLink[] = [
-  { href: "/hi#rajasthan", match: "/hi/vltd", label: "VLTD फिटमेंट", hint: "AIS 140 + 1 घंटे में Vahan सर्टिफिकेट" },
+  { href: "/hi/vltd/rajasthan", match: "/hi/vltd", label: "VLTD फिटमेंट", hint: "AIS 140 + 1 घंटे में Vahan सर्टिफिकेट" },
   { href: "/hi#gps", match: "/hi/gps-tracking", label: "GPS ट्रैकिंग", hint: "ट्रक, बस, स्कूल वैन, कैब" },
   { href: "/hi#rto-services", match: "/hi/rto-services", label: "RTO सेवाएं", hint: "फिटनेस, परमिट, पासिंग" },
   { href: "/rto-partner", label: "RTO पार्टनर", hint: "RTO एजेंट के लिए होलसेल रेट", badge: "कमाएं" },
