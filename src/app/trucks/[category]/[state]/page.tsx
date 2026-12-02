@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolved = await params;
   if (resolved.state !== "rajasthan") {
     return {
-      title: "Commercial Truck GPS Fitment | NViQ",
+      title: "Commercial Truck GPS Fitment",
       description: "State-approved AIS 140 VLTD fitment for commercial vehicles.",
     };
   }
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = getTruckCategoryBySlug(resolved.category);
   if (!cat) {
     return {
-      title: "Rajasthan Truck AIS 140 GPS | NViQ",
+      title: "Rajasthan Truck AIS 140 GPS",
       description: "Govt-approved AIS 140 GPS fitment across Rajasthan.",
     };
   }

@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!match) {
     return {
-      title: "RTO Fitness Passing & AIS 140 VLTD | NViQ",
+      title: "RTO Fitness Passing & AIS 140 VLTD",
       description: "Doorstep AIS 140 GPS fitment for commercial trucks.",
     };
   }

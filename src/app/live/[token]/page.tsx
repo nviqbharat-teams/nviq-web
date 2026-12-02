@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     follow: false,
   },
   openGraph: {
-    title: "Live Vehicle Location | NViQ",
+    title: "Live Vehicle Location",
     description: "Tap to see this vehicle moving live on the map. No app needed.",
     images: [{ url: "/logo.jpeg", width: 800, height: 600, alt: "NViQ Live Location" }],
   },

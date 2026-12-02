@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import InviteContent from "./invite-content";
 
 export const metadata: Metadata = {
-  title: "RTO Partner Invitation | NViQ",
+  title: "RTO Partner Invitation",
   description: "Accept your NViQ RTO Partner invitation and get started on the NViQ platform.",
   robots: {
     index: false,

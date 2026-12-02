@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolved = await params;
   if (resolved.state !== "rajasthan") {
     return {
-      title: "Commercial Truck Passing & AIS 140 VLTD | NViQ",
+      title: "Commercial Truck Passing & AIS 140 VLTD",
       description: "Doorstep AIS 140 GPS fitment and RTO fitness passing for commercial trucks.",
     };
   }

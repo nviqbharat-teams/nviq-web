@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!city) {
     return {
-      title: "Commercial Truck Passing Hub | NViQ",
+      title: "Commercial Truck Passing Hub",
       description: "Doorstep AIS 140 GPS fitment for commercial trucks.",
     };
   }

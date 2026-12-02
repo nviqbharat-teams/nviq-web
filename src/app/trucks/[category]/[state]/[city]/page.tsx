@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!city || !cat) {
     return {
-      title: "City Truck GPS Fitment | NViQ",
+      title: "City Truck GPS Fitment",
       description: "Approved AIS 140 VLTD fitment for commercial trucks.",
     };
   }

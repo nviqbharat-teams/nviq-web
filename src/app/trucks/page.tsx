@@ -6,7 +6,7 @@ import { VltdPartnerSection } from "@/components/vltd/vltd-kit-sections";
 import { TruckPageHero, TruckCategoryRows, RajasthanCityRows } from "@/components/trucks/truck-kit";
 
 export const metadata: Metadata = {
-  title: "Commercial Truck GPS & AIS 140 VLTD Passing Centers | NViQ",
+  title: "Commercial Truck GPS & AIS 140 VLTD Passing Centers",
   description: "Govt-approved AIS 140 GPS fitment for marble trollas, mining dumpers, bajri tippers, cement bulkers, and oil tankers. 1-hour Vahan 4.0 certificate & doorstep installation.",
   keywords: [
     "truck gps passing",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     "container trailer gps rajasthan",
   ],
   openGraph: {
-    title: "Commercial Truck GPS & AIS 140 VLTD Passing Centers | NViQ",
+    title: "Commercial Truck GPS & AIS 140 VLTD Passing Centers",
     description: "Doorstep AIS 140 fitment for heavy commercial trucks with instant Vahan 4.0 passing certificates.",
     url: "https://www.naviqbharat.com/trucks",
     siteName: "NViQ Bharat",

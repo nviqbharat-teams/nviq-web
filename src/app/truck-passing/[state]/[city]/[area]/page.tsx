@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!match) {
     return {
-      title: "Transport Nagar Truck Passing Fitment Center | NViQ",
+      title: "Transport Nagar Truck Passing Fitment Center",
       description: "Doorstep AIS 140 GPS fitment for commercial trucks.",
     };
   }

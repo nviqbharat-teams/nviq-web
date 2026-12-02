@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!state) {
     return {
-      title: "State RTO Partner Network | NViQ",
+      title: "State RTO Partner Network",
       description: "State-level authorized AIS 140 VLTD dealers and RTO agent network across India.",
     };
   }

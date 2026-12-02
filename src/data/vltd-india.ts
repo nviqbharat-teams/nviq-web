@@ -26,7 +26,8 @@ export const FOCUS_STATE_CODES = ["UP", "GJ", "DL", "HR", "PB", "BR"];
 // North belt (decided 2026-12-02): the states NViQ pushes hardest for VLTD searches.
 export const NORTH_BELT_STATE_CODES = ["RJ", "DL", "HR", "PB", "CH", "UP", "UK", "HP", "JK", "LA"];
 /** Main + focus + north belt: RTO-level VLTD pages are indexed and have Hindi twins here. */
-export const PUSH_STATE_CODES = [...new Set([...MAIN_STATE_CODES, ...FOCUS_STATE_CODES, ...NORTH_BELT_STATE_CODES])];
+// MP added 2026-12-02 (VLTD state/vehicle brief focus list); Hindi-speaking, so it gets Hindi pages too.
+export const PUSH_STATE_CODES = [...new Set([...MAIN_STATE_CODES, ...FOCUS_STATE_CODES, ...NORTH_BELT_STATE_CODES, "MP"])];
 const PRIORITY_ORDER = PUSH_STATE_CODES;
 
 export type PriorityTier = "main" | "focus" | "other";

@@ -19,7 +19,7 @@ const STATE_CODES: Record<string, string> = {
 // Market priority: Rajasthan is the main market; these are the focus states.
 const MAIN_STATES = new Set(["RJ"]);
 // Keep in step with PUSH_STATE_CODES in src/data/vltd-india.ts (not imported: this file stays small for the client).
-const FOCUS_STATES = new Set(["UP", "GJ", "DL", "HR", "PB", "BR", "CH", "UK", "HP", "JK", "LA"]);
+const FOCUS_STATES = new Set(["UP", "GJ", "DL", "HR", "PB", "BR", "CH", "UK", "HP", "JK", "LA", "MP"]);
 
 export type PriorityTier = "main" | "focus" | "other";
 

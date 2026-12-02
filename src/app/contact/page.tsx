@@ -1,3 +1,4 @@
+import { SAME_AS } from "@/lib/contact";
 import { Metadata } from "next";
 import ContactClient from "./contact-client";
 
@@ -106,6 +107,7 @@ export default function ContactPage() {
         logo: "https://www.naviqbharat.com/logo.jpeg",
         telephone: "+91 92570 38713",
         email: "team@naviqbharat.com",
+        ...(SAME_AS.length > 0 && { sameAs: SAME_AS }),
         address: {
           "@type": "PostalAddress",
           streetAddress: "320, 3rd floor, Wonder Mall, Company Bagh Road, Katla, Sector 7",

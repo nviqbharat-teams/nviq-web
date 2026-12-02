@@ -68,8 +68,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = details?.address
     ? `${place} RTO code is ${spoken} (${compact})${former.length ? `, old code ${former.join(", ")}` : ""}. ${heading}, ${rto.cityName}: ${details.address}${
         details.pincode ? ` ${details.pincode}` : ""
-      }.${details.phone ? ` Phone ${details.phone}.` : ""} Passing, AIS 140 GPS and other ${rto.cityName} RTO codes.`
-    : `${place} RTO code is ${spoken} (${compact}): ${rto.rtoName}, ${rto.cityName} ${area}, ${rto.stateName}. Vehicle passing steps, documents, AIS 140 GPS${
+      }.${details.phone ? ` Phone ${details.phone}.` : ""} Passing steps and other ${rto.cityName} RTO codes.`
+    : `${place} RTO code is ${spoken} (${compact}): ${rto.rtoName}, ${rto.cityName} ${area}, ${rto.stateName}. Vehicle passing steps, documents${
         others.length ? ` and other ${rto.cityName} codes: ${others.slice(0, 4).map((r) => spokenCode(r.code)).join(", ")}` : ""
       }.`;
   const url = `${BASE}/rto-code/${rtoCodeSlug(rto.code)}`;
@@ -90,7 +90,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `rto office ${officeTitle(rto, locality).split(" RTO")[0].toLowerCase()}`,
       `${compact.toLowerCase()} passing`,
       `${spoken.toLowerCase()} passing`,
-      `ais 140 portal ${rto.cityName.toLowerCase()}`,
       `${spoken.toLowerCase()} which district`,
       `${spoken.toLowerCase()} rto`,
       `${rto.code.toLowerCase()} rto code`,
@@ -135,6 +134,8 @@ export default async function RtoCodePage({ params }: Props) {
   const stateRtos = rtosInState(rto.stateSlug);
   const partner = partnerHref(rto);
   const vltdHref = vltdHrefForCode(rto.stateSlug, rto.code) ?? "/vltd";
+  // The district VLTD page is the one page that targets VLTD searches for this place.
+  const vltdCityHref = vltdHrefForCode(rto.stateSlug, rto.code, true) ?? vltdHref;
   const url = `${BASE}/rto-code/${canonical}`;
 
   // First sentence answers the query outright, for snippets and AI answers.
@@ -161,10 +162,6 @@ export default async function RtoCodePage({ params }: Props) {
       q: `How do I get vehicle passing done at ${spoken} (${compact})?`,
       a: `Passing at ${rto.rtoName} is the fitness inspection for commercial vehicles (or the inspection of a new vehicle). Keep RC, insurance, PUC, tax receipt and permit ready, and for buses, taxis, school vehicles and national-permit trucks an active AIS 140 VLTD on Vahan. Book the slot on Vahan, then take the vehicle for inspection.`,
     },
-    {
-      q: `Is there an AIS 140 (VLTD) portal for ${rto.cityName} / ${spoken}?`,
-      a: `There is no separate portal for the vehicle owner. After an approved AIS 140 VLTD is fitted, the device maker's dealer activates it and updates the fitment on Vahan 4.0, where ${rto.rtoName} sees it during passing. NViQ fits the device and updates Vahan in about an hour.`,
-    },
   ];
 
   const faqs = [
@@ -189,10 +186,6 @@ export default async function RtoCodePage({ params }: Props) {
     {
       q: `How is a ${spoken} number plate written?`,
       a: `As ${spoken} followed by a series and a number, for example ${spoken} AB 1234. The first part (${spoken}) always shows the registering RTO.`,
-    },
-    {
-      q: `Does a ${spoken} commercial vehicle need an AIS 140 GPS (VLTD)?`,
-      a: `Public service vehicles (buses, school buses, taxis) and national-permit goods vehicles registered at ${spoken} need an AIS 140 VLTD with emergency panic buttons, active on Vahan 4.0, before fitness or permit work at the RTO.`,
     },
   ];
 
@@ -380,13 +373,13 @@ export default async function RtoCodePage({ params }: Props) {
               title={`Vehicle passing at ${spoken} (${compact})`}
               sub={`"Passing" at ${rto.rtoName} is the fitness inspection for commercial vehicles, or the inspection of a new vehicle before registration.`}
             />
-            <div className="mt-8 border-l-4 border-[#1D5BD8] bg-white p-6">
-              <h3 className="font-display text-xl font-semibold">AIS 140 GPS (VLTD) portal</h3>
-              <p className="mt-2 leading-relaxed text-slate-700">
-                Buses, taxis, school vehicles and national-permit trucks need an active AIS 140 VLTD on Vahan before passing at {spoken}. There is no
-                separate owner portal: the approved dealer fits the device and updates Vahan 4.0. We do this in about an hour.
-              </p>
-            </div>
+            <p className="mt-8 leading-relaxed text-slate-700">
+              Buses, taxis, school vehicles and national-permit trucks also need an active VLTD on Vahan before passing.{" "}
+              <Link href={vltdCityHref} className={textLink}>
+                VLTD fitment in {rto.cityName}
+              </Link>
+              .
+            </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href={rtoAgentHref(rto.stateSlug, rto.citySlug)}

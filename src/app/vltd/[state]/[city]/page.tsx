@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!match) {
     return {
-      title: "AIS 140 VLTD Fitment Center | NViQ",
+      title: "AIS 140 VLTD Fitment Center",
       description: "Government-approved AIS 140 GPS fitment with instant certificate.",
     };
   }
