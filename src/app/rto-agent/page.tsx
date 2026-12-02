@@ -1,14 +1,15 @@
 import { Metadata } from "next";
 import { ALL_INDIA_STATES } from "@/data/india-rto-master";
-import { SALES_PHONE_DISPLAY } from "@/lib/contact";
 import { rtoAgentHref } from "@/lib/rto-agent";
-import { KitPage, PageHero, Section, ChipLinks, CallButton, WhatsAppButton } from "@/components/landing/kit";
+import { KitPage, PageHero, Section, ChipLinks } from "@/components/landing/kit";
+import RtoServiceInquiryForm from "@/components/rto/rto-service-inquiry-form";
+import { SERVICE_OPTIONS } from "@/components/landing/rto-service-view";
 
 const BASE = "https://www.naviqbharat.com";
 
 export const metadata: Metadata = {
-  title: "RTO Agent Near Me: Contact Number for Every City",
-  description: `Find an RTO agent in your city for fitness, permit, RC transfer, NOC and loan removal. Call ${SALES_PHONE_DISPLAY} or WhatsApp. Total cost told before any work starts.`,
+  title: "RTO Agent Near Me: Every City, Cost Told Upfront",
+  description: "Find an RTO agent in your city for fitness, permit, RC transfer, NOC and loan removal. Send a 20-second inquiry. Total cost told before any work starts.",
   alternates: { canonical: `${BASE}/rto-agent` },
 };
 
@@ -21,14 +22,10 @@ export default function RtoAgentIndexPage() {
         eyebrow="RTO agent near you"
         title="Find an RTO agent in your city"
         highlight="RTO agent"
-        intro="Fitness, permit, RC transfer, NOC or loan removal. Pick your city, or just call: we tell you the total cost and documents before anything starts."
-        actions={
-          <>
-            <CallButton label={`Call ${SALES_PHONE_DISPLAY}`} track="rto_agent_index_call" />
-            <WhatsAppButton message="Hi NViQ, I need an RTO agent. My city and work: " track="rto_agent_index_whatsapp" />
-          </>
-        }
-      />
+        intro="Fitness, permit, RC transfer, NOC or loan removal. Pick your city, or send an inquiry here: we tell you the total cost and documents before anything starts."
+      >
+        <RtoServiceInquiryForm services={SERVICE_OPTIONS} source="rto_agent_index" heading="What do you need done?" />
+      </PageHero>
       <Section>
         <div className="space-y-12">
           {states.map((st) => (

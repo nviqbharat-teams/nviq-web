@@ -4,9 +4,9 @@
 // Hidden inside the mobile app (html.is-app) and on the live-share page.
 // Clicks are tracked by instrumentation-client.
 import { usePathname } from "next/navigation";
-import { PhoneCall, MessageCircle, Tag, Handshake } from "lucide-react";
+import { PhoneCall, MessageCircle, Tag, Handshake, Send } from "lucide-react";
 import { SALES_TEL_HREF } from "@/lib/contact";
-import { isHindiPath, pageWhatsappHref } from "@/lib/nav-context";
+import { isHindiPath, isInquiryOnlyPath, pageWhatsappHref } from "@/lib/nav-context";
 import { useLeadModal } from "@/context/lead-modal-context";
 
 export default function StickyContactBar() {
@@ -17,9 +17,10 @@ export default function StickyContactBar() {
   const hindi = isHindiPath(pathname);
   const wa = pageWhatsappHref(pathname, hindi);
   const isPartner = pathname.startsWith("/rto-partner");
+  const inquiryOnly = isInquiryOnlyPath(pathname);
   const t = hindi
-    ? { call: "कॉल करें", wa: "WhatsApp", price: "रेट पाएं", join: "पार्टनर बनें" }
-    : { call: "Call", wa: "WhatsApp", price: "Get Price", join: "Join" };
+    ? { call: "कॉल करें", wa: "WhatsApp", price: "रेट पाएं", join: "पार्टनर बनें", inquiry: "पूछताछ भेजें", apply: "पार्टनर फॉर्म भरें" }
+    : { call: "Call", wa: "WhatsApp", price: "Get Price", join: "Join", inquiry: "Send RTO inquiry", apply: "Apply as RTO partner" };
 
   const onPrice = () => {
     // Prefer the page's own form (it captures the lead with vehicle count / partner details).
@@ -32,6 +33,30 @@ export default function StickyContactBar() {
       openLeadModal("starter");
     }
   };
+
+  // RTO services and RTO partner pages take inquiries through the form only.
+  if (inquiryOnly) {
+    return (
+      <>
+        <div className="h-16 xl:hidden sticky-contact-spacer" aria-hidden="true" />
+        <nav
+          aria-label="Send inquiry"
+          className="sticky-contact-bar fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 p-2 backdrop-blur shadow-[0_-4px_16px_rgba(0,0,0,0.06)] xl:hidden"
+          style={{ paddingBottom: "calc(0.5rem + env(safe-area-inset-bottom))" }}
+        >
+          <button
+            type="button"
+            data-track={isPartner ? "sticky_partner_apply" : "sticky_rto_inquiry"}
+            onClick={onPrice}
+            className="flex min-h-12 w-full items-center justify-center gap-2 bg-[#1D5BD8] text-sm font-bold text-white active:bg-[#164BB5]"
+          >
+            {isPartner ? <Handshake className="h-5 w-5" aria-hidden="true" /> : <Send className="h-5 w-5" aria-hidden="true" />}
+            {isPartner ? t.apply : t.inquiry}
+          </button>
+        </nav>
+      </>
+    );
+  }
 
   return (
     <>

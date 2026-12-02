@@ -105,12 +105,11 @@ export default async function RtoStatePartnerPage({ params }: Props) {
 
   const totalRtos = state.cities.reduce((acc, c) => acc + c.rtos.length, 0);
 
-  const waMessage = `Hi NViQ Team, I am an RTO Agent/Consultant in ${state.name}. I want to partner with NViQ for vehicle fitness passing and instant VLTD certificates across ${state.name}.`;
 
   const stateFaqs = [
     {
       q: `How can RTO consultants and fitness passing agents in ${state.name} join the NViQ partner network?`,
-      a: `Any vehicle fitness broker, auto consultant, or transport service desk in ${state.name} can register instantly by filling out the partner form or contacting our WhatsApp desk. Portal login credentials and wholesale dealer access are activated in under 30 minutes.`,
+      a: `Any vehicle fitness broker, auto consultant, or transport service desk in ${state.name} can register instantly by filling out the short partner form on this page. Portal login credentials and wholesale dealer access are activated in under 30 minutes.`,
     },
     {
       q: `How long does it take to sync VLTD fitment certificates with Parivahan Sewa in ${state.name}?`,
@@ -209,9 +208,8 @@ export default async function RtoStatePartnerPage({ params }: Props) {
       points={["15-min Parivahan certificate sync", "Wholesale rates, best agent margins", "Fitting at your client's yard", `${totalRtos} RTO offices covered`]}
       place={state.name}
       stateName={state.name}
-      waMessage={waMessage}
       track="rto_state"
-      form={{ defaultLocationName: state.name }}
+      form={{ defaultLocationName: state.name, defaultStateSlug: state.slug }}
       rtoSection={{
         title: `All cities and RTO passing lanes in ${state.name}`,
         sub: "Pick your city to see the RTO offices, doorstep fitting coverage and local passing lanes.",

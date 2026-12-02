@@ -202,6 +202,42 @@ export async function submitInquiry(payload: {
   }
 }
 
+/**
+ * Optional documents (ID proof, RC, insurance...) for an inquiry that already exists.
+ * Sent as multipart/form-data: fields idType, vehicleNumber, and one or more "files".
+ * The inquiry itself is always saved first by submitInquiry, so a failed upload never
+ * loses the lead.
+ * Backend: nviqbackend modules/fleet/inquiry/inquiryDocuments.ts. Max 5 files, 5 MB
+ * each (JPEG, PNG, WEBP, HEIC, PDF); only the same sessionId that created the inquiry,
+ * within 1 hour of it.
+ */
+export async function uploadInquiryDocuments(
+  inquiryId: string,
+  data: { idType?: string; vehicleNumber?: string; files: File[] }
+): Promise<{ success: boolean; message: string }> {
+  const form = new FormData();
+  form.append("sessionId", getSessionId());
+  if (data.idType) form.append("idType", data.idType);
+  if (data.vehicleNumber) form.append("vehicleNumber", data.vehicleNumber);
+  data.files.forEach((f) => form.append("files", f, f.name));
+
+  try {
+    const response = await fetch(`${BASE_URL}/web/inquiries/${encodeURIComponent(inquiryId)}/documents`, {
+      method: "POST",
+      body: form,
+    });
+    const json = await response.json().catch(() => ({}));
+    if (response.ok && json.success !== false) {
+      trackLead("documents_upload", "rto_service_inquiry");
+      return { success: true, message: json.message || "Documents uploaded." };
+    }
+    return { success: false, message: json.message || "Upload failed." };
+  } catch (err) {
+    console.error("❌ Error uploading inquiry documents:", err);
+    return { success: false, message: "Network error." };
+  }
+}
+
 // Subscribe Newsletter
 export async function subscribeNewsletter(email: string): Promise<{ success: boolean; message: string }> {
   const sessionId = getSessionId();
@@ -310,7 +346,7 @@ export async function submitRtoPartnerLead(
     console.error("❌ Error submitting RTO partner lead:", err);
     return {
       success: false,
-      message: "Network error. Please try again later or reach out via WhatsApp.",
+      message: "Network error. Please check your internet and try again.",
     };
   }
 }

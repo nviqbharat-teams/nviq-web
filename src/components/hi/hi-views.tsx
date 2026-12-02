@@ -5,6 +5,7 @@ import { GUIDES_HI } from "@/data/guides";
 import { rtoLabel } from "@/lib/rto-label";
 import { AlertTriangle, CheckCircle2, FileText, ListChecks, Info } from "lucide-react";
 import QuickLeadForm from "@/components/quick-lead-form";
+import RtoServiceInquiryForm from "@/components/rto/rto-service-inquiry-form";
 import { BASE_URL, Breadcrumbs, FaqJsonLd, FaqList, LandingHero, getPriorityStates } from "@/components/landing/landing-shared";
 import { SEGMENTS, type Segment } from "@/data/segments";
 import { RTO_SERVICES, type RtoService } from "@/data/rto-services";
@@ -187,7 +188,7 @@ export function HiServiceView({ svc, state }: { svc: RtoService; state?: StateDa
   const where = state ? ` (${stName})` : "";
   const faqs = [
     ...t.faqs,
-    { q: `NViQ के साथ ${t.short} का काम कैसे शुरू करें?`, a: `WhatsApp पर गाड़ी नंबर भेजें या कॉल करें। हम Vahan पर गाड़ी चेक करके बताते हैं कौन से कागज़ बाकी हैं और कुल खर्च कितना है${svc.vltdNeeded ? ", और ज़रूरत हो तो उसी विज़िट में VLTD लगाते हैं" : ""}।` },
+    { q: `NViQ के साथ ${t.short} का काम कैसे शुरू करें?`, a: `इस पेज पर छोटा सा पूछताछ फॉर्म भरें: काम, नाम और मोबाइल नंबर। गाड़ी नंबर और कागज़ अभी या बाद में दे सकते हैं। हमारी RTO डेस्क Vahan पर गाड़ी चेक करके बताती है कौन से कागज़ बाकी हैं और कुल खर्च कितना है${svc.vltdNeeded ? ", और ज़रूरत हो तो उसी विज़िट में VLTD लगाते हैं" : ""}।` },
   ];
   const path = `/hi/rto-services/${svc.slug}${state ? `/${state.slug}` : ""}`;
   const crumbs = [
@@ -203,17 +204,17 @@ export function HiServiceView({ svc, state }: { svc: RtoService; state?: StateDa
         badge={svc.vltdNeeded ? "ज़रूरत हो तो VLTD फिटिंग शामिल" : "कमर्शियल गाड़ी का RTO काम"}
         title={`${t.name}${where}`}
         intro={t.intro}
-        whatsappMessage={`नमस्ते NViQ, मुझे ${t.short}${where} में मदद चाहिए। मेरा गाड़ी नंबर है: `}
-        {...HERO_LABELS}
       >
-        <QuickLeadForm
-          lang="hi"
-          topic={`${svc.short}${state ? ` in ${state.name}` : ""} (Hindi page)`}
-          source={`hi_rto_service_${svc.slug}${state ? `_${state.slug}` : ""}`}
-          productOfInterest={svc.vltdNeeded ? "ais_140_vltd" : "general"}
-          heading={`${t.short}${where} करवाएं`}
-          subheading="अपना नंबर और गाड़ी बताएं। हम Vahan चेक करके WhatsApp पर सही खर्च और बाकी कागज़ों की लिस्ट भेजेंगे।"
-        />
+        <div id="quick-lead" className="scroll-mt-24">
+          <RtoServiceInquiryForm
+            lang="hi"
+            services={RTO_SERVICES.map((s) => ({ slug: s.slug, label: RTO_SERVICES_HI[s.slug]?.short || s.short, vltd: s.vltdNeeded }))}
+            defaultService={svc.slug}
+            defaultStateSlug={state?.slug}
+            source={`hi_rto_service_${svc.slug}${state ? `_${state.slug}` : ""}`}
+            heading={`${t.short}${where} करवाएं`}
+          />
+        </div>
       </LandingHero>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
         <section className={`rounded-2xl border p-6 ${svc.vltdNeeded ? "border-blue-300 bg-blue-50/60" : "border-blue-200 bg-blue-50/50"}`}>

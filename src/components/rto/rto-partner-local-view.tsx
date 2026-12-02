@@ -16,7 +16,6 @@ import {
   FaqSection,
   FinalCta,
   AnchorButton,
-  WhatsAppButton,
   DirectoryBand,
   textLink,
   type Crumb,
@@ -142,7 +141,6 @@ export function RtoPartnerLocalView({
   points,
   place,
   stateName,
-  waMessage,
   track,
   form,
   office,
@@ -167,9 +165,8 @@ export function RtoPartnerLocalView({
   /** Short place label used in copy, e.g. "Kota" or "Kota (RJ-20)" */
   place: string;
   stateName: string;
-  waMessage: string;
   track: string;
-  form: { defaultLocationName?: string; defaultRtoCode?: string };
+  form: { defaultLocationName?: string; defaultRtoCode?: string; defaultStateSlug?: string; defaultCitySlug?: string };
   /** Optional office facts shown under the hero (RTO page). */
   office?: { title: string; text: string; facts: { label: string; value: string }[]; codeHref?: string; codeLabel?: string };
   rtoSection?: { title: string; sub?: string; items: LinkItem[]; cols?: 2 | 3 | 4; moreHref?: string; moreLabel?: string };
@@ -215,7 +212,7 @@ export function RtoPartnerLocalView({
   ];
 
   const onboarding = [
-    { title: "Submit details", text: `Fill the partner form or send your ${place} RTO agency details to our team on WhatsApp.` },
+    { title: "Submit details", text: `Choose your city in ${place} and the work you handle, then your name and mobile. Takes 30 seconds.` },
     { title: "Get portal access", text: "Receive authorised dealer credentials for the mobile certificate issuance app." },
     { title: "Order devices", text: "Receive AIS 140 VLTD units with express delivery and zero inventory lock-in." },
     { title: "Issue verified certificates", text: "Complete fitment, verify telemetry in the app, and download the Vahan passing certificate." },
@@ -244,7 +241,6 @@ export function RtoPartnerLocalView({
         highlight={highlight}
         intro={intro}
         points={points}
-        actions={<WhatsAppButton label="WhatsApp RTO desk" message={waMessage} track={`${track}_hero_whatsapp`} />}
         formId="apply"
       >
         <RtoPartnerForm variant="kit" {...form} />
@@ -351,14 +347,13 @@ export function RtoPartnerLocalView({
 
       <TruckDirectorySection tone="white" showRajasthanHubs={showRajasthanHubs} />
 
-      <FaqSection faqs={faqs} title={faqTitle} track={`${track}_faq_call`} />
+      <FaqSection faqs={faqs} title={faqTitle} showCall={false} />
 
       <FinalCta
         title={`Ready to grow your RTO passing business in ${place}?`}
         sub="Dealer rates, priority certificate approvals and doorstep technicians for every commercial vehicle."
-        whatsappMessage={waMessage}
-        track={`${track}_final`}
-        primary={<AnchorButton href="#apply">Apply for partner dealership</AnchorButton>}
+        showCall={false}
+        primary={<AnchorButton href="#apply">Send partner application</AnchorButton>}
       />
 
       <DirectoryBand title={directoryTitle}>

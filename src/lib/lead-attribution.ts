@@ -187,7 +187,7 @@ export function getRefCode(geo: PageGeo = getPageGeo(window.location.pathname)):
   return `${geo.pageType.toUpperCase()}-${where}`;
 }
 
-export type LeadEvent = "call_click" | "whatsapp_click" | "quote_submit" | "partner_lead_submit";
+export type LeadEvent = "call_click" | "whatsapp_click" | "quote_submit" | "partner_lead_submit" | "documents_upload";
 
 // Same as the gtag() defined in layout.tsx: it only pushes the `arguments` object onto
 // dataLayer, so this works even before the GA script (afterInteractive) has loaded.

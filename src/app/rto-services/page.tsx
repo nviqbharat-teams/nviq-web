@@ -1,8 +1,9 @@
 import { Metadata } from "next";
 import { X } from "lucide-react";
-import QuickLeadForm from "@/components/quick-lead-form";
+import RtoServiceInquiryForm from "@/components/rto/rto-service-inquiry-form";
+import { SERVICE_OPTIONS } from "@/components/landing/rto-service-view";
 import { BASE_URL, getPriorityStates } from "@/components/landing/landing-shared";
-import { KitPage, PageHero, Section, SectionHead, Steps, LinkRows, ChipLinks, FinalCta } from "@/components/landing/kit";
+import { KitPage, PageHero, Section, SectionHead, Steps, LinkRows, ChipLinks, FinalCta, AnchorButton } from "@/components/landing/kit";
 import { RTO_SERVICES } from "@/data/rto-services";
 
 const title = "RTO Services for Commercial Vehicles | Fitness, Permit, Transfer";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 const STEPS = [
-  { title: "Send your vehicle number", text: "On WhatsApp, a call or the form above. Tell us what the RTO is asking for." },
+  { title: "Send an inquiry", text: "Choose your state, city and the work, add your name and mobile. Documents are optional." },
   { title: "We check Vahan", text: "You get the list of pending documents and the total cost before anything starts." },
   { title: "VLTD fitted if needed", text: "When the work needs a tracker, our technician fits it in the same visit and updates Vahan." },
   { title: "Work filed for you", text: "Our RTO partner network handles the filing while your vehicle stays on the road." },
@@ -37,17 +38,10 @@ export default function RtoServicesHub() {
         eyebrow="Commercial vehicle RTO work"
         title="RTO work for trucks, buses & taxis, done without running around"
         highlight="done without running around"
-        intro="Fitness, permits, registration and transfers. Send your vehicle number, we check Vahan, tell you what is pending and the total cost, and fit the AIS 140 VLTD in the same visit when the work needs it."
+        intro="Fitness, permits, registration and transfers. Send a short inquiry, we check Vahan, tell you what is pending and the total cost, and fit the AIS 140 VLTD in the same visit when the work needs it."
         points={["Vahan checked before you pay", "Exact cost upfront", "VLTD in the same visit", "Across every RTO in the state"]}
       >
-        <QuickLeadForm
-          variant="kit"
-          topic="RTO work (services hub)"
-          source="rto_service_hub"
-          productOfInterest="general"
-          heading="Tell us your RTO work"
-          subheading="Share your number and vehicle. We check Vahan and send the exact cost and pending documents on WhatsApp."
-        />
+        <RtoServiceInquiryForm services={SERVICE_OPTIONS} source="rto_service_hub" />
       </PageHero>
 
       {/* SERVICES */}
@@ -96,10 +90,10 @@ export default function RtoServicesHub() {
       </Section>
 
       <FinalCta
-        title="Fitness or permit due? Send the number, we'll tell you what's pending."
-        sub="Exact cost and document list on WhatsApp, usually within minutes."
-        whatsappMessage="Hi NViQ, I need help with RTO work. My vehicle number is: "
-        track="rto_services_final"
+        title="Fitness or permit due? Send an inquiry, we'll tell you what's pending."
+        sub="Exact cost and document list before any work starts."
+        showCall={false}
+        primary={<AnchorButton href="#quick-lead">Send RTO inquiry</AnchorButton>}
       />
     </KitPage>
   );

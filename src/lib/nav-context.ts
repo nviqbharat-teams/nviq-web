@@ -26,6 +26,16 @@ export function languageTwinHref(pathname: string): string {
   return "/hi";
 }
 
+/**
+ * Pages that take inquiries through their own form only: no call or WhatsApp
+ * links in the navbar or the mobile sticky bar. RTO services (English + Hindi),
+ * RTO agent and the RTO partner programme.
+ */
+export function isInquiryOnlyPath(pathname: string): boolean {
+  const path = pathname.replace(/^\/hi(?=\/|$)/, "") || "/";
+  return /^\/(rto-services|rto-agent|rto-partner)(\/|$)/.test(path);
+}
+
 export type NavCta =
   | { kind: "lead"; label: string }
   | { kind: "link"; label: string; href: string };
@@ -38,6 +48,9 @@ export function pageCta(pathname: string, hindi: boolean): NavCta {
 
   if (root === "rto-partner") {
     return { kind: "link", href: "#apply", label: hindi ? "पार्टनर बनें" : "Become a Partner" };
+  }
+  if (root === "rto-services" || root === "rto-agent") {
+    return { kind: "link", href: "#quick-lead", label: hindi ? "पूछताछ भेजें" : "Send Inquiry" };
   }
   if (root === "vltd" && rtoCode) {
     return { kind: "lead", label: hindi ? `${rtoCode} का रेट पाएं` : `Get ${rtoCode} Price` };
