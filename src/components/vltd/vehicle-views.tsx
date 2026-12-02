@@ -82,6 +82,40 @@ const CHECKS: Record<Kind, { title: string; text: string }[]> = {
   ],
 };
 
+// Permit searches ("taxi permit", "national permit", "bus permit") are VLTD deals: the
+// permit is issued only with the VLTD on Vahan, and the old RTO permit pages now 308 here
+// (VLTD_PERMIT_SERVICES in src/data/rto-services.ts). Title words + the phrase for prose.
+const PERMIT_TERM: Record<string, { title: string; phrase: string }> = {
+  "national-permit-truck": { title: "National Permit", phrase: "national permit" },
+  taxi: { title: "Taxi & Tourist Permit", phrase: "taxi or tourist permit" },
+  "private-bus": { title: "Bus Permit", phrase: "bus (stage carriage) permit" },
+  "tourist-bus": { title: "Tourist Bus Permit", phrase: "tourist or contract carriage bus permit" },
+  "maxi-cab": { title: "Maxi Cab Permit", phrase: "maxi cab permit" },
+  "school-bus": { title: "School Bus Permit", phrase: "school bus permit" },
+};
+
+/** "Do I need a VLTD for my permit?" FAQ, for vehicles people search by permit. */
+function permitFaq(v: Vehicle): { q: string; a: string }[] {
+  const term = PERMIT_TERM[v.slug];
+  if (!term) return [];
+  return [{ q: `Do I need a VLTD for a ${term.phrase}?`, a: `${CHECKS[kindOf(v)][0].text} We fit the VLTD and update Vahan before you apply or renew.` }];
+}
+
+/** Link to the permit guide on vehicles people search by permit. */
+function PermitGuideLink({ v }: { v: Vehicle }) {
+  const term = PERMIT_TERM[v.slug];
+  if (!term) return null;
+  return (
+    <p className="mt-6 text-slate-600">
+      Applying for or renewing a {term.phrase}? See{" "}
+      <Link href="/guides/vltd-for-permit" className={textLink}>
+        VLTD for permit: what to fit first and why renewals get stuck
+      </Link>
+      .
+    </p>
+  );
+}
+
 const DOCS_BASE = ["RC, insurance and PUC", "The owner's mobile number, for the OTP during tagging"];
 // The permit to keep ready, by vehicle; public vehicles not listed use the generic line.
 const PERMIT_DOC: Record<string, string> = {
@@ -119,8 +153,16 @@ function statesWith(v: Vehicle, wanted: Status[]) {
 
 export function vehicleMeta(v: Vehicle): Metadata {
   const required = statesWith(v, ["enforced", "yes"]).length;
-  const title = fitTitle(`VLTD for ${v.short}: Rules in 9 States & Fitment`, `VLTD for ${v.short}: Rules & Fitment`, `${v.short} VLTD Rules`);
-  const description = `Does a ${v.short.toLowerCase()} need an AIS 140 VLTD? ${v.why} Required in ${required} of ${MATRIX_STATES.length} states we cover; state-by-state status, what gets checked and documents. Updated ${formatFactDate(RULES_AS_OF)}.`;
+  const term = PERMIT_TERM[v.slug];
+  const title = fitTitle(
+    ...(term ? [`${term.title} VLTD: AIS 140 Rules in 9 States`, `${term.title} VLTD: AIS 140 Rules & Fitment`] : []),
+    `VLTD for ${v.short}: Rules in 9 States & Fitment`,
+    `VLTD for ${v.short}: Rules & Fitment`,
+    `${v.short} VLTD Rules`,
+  );
+  const description = term
+    ? `Applying for or renewing a ${term.phrase}? ${CHECKS[kindOf(v)][0].text} Required in ${required} of ${MATRIX_STATES.length} states we cover; fitted at your yard.`
+    : `Does a ${v.short.toLowerCase()} need an AIS 140 VLTD? ${v.why} Required in ${required} of ${MATRIX_STATES.length} states we cover; state-by-state status, what gets checked and documents. Updated ${formatFactDate(RULES_AS_OF)}.`;
   const url = `${BASE}${vehicleHref(v)}`;
   return {
     title,
@@ -148,6 +190,7 @@ export function VehicleView({ v }: { v: Vehicle }) {
     enforced.length
       ? { q: `Which states are actively checking it in 2026?`, a: `For ${v.short.toLowerCase()} owners: ${enforced.map((s) => s.name).join(", ")}. Fit before your next ${v.short.toLowerCase()} fitness or permit date there.` }
       : { q: `Is any state checking it strictly?`, a: `We have not found a state actively checking it in 2026. Confirm the rule for your case with your RTO.` },
+    ...permitFaq(v),
   ];
   const url = `${BASE}${vehicleHref(v)}`;
   const crumbs = [
@@ -188,7 +231,10 @@ export function VehicleView({ v }: { v: Vehicle }) {
       <Section labelledBy="checks-title">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
           <SectionHead id="checks-title" title="What gets checked, and when" sub={`For ${v.name.toLowerCase()}.`} />
-          <TickList cols={1} items={CHECKS[kind]} />
+          <div>
+            <TickList cols={1} items={CHECKS[kind]} />
+            <PermitGuideLink v={v} />
+          </div>
         </div>
       </Section>
 
@@ -242,13 +288,15 @@ export function VehicleView({ v }: { v: Vehicle }) {
 
 export function stateVehicleMeta(s: StateMatrixData, v: Vehicle): Metadata {
   const st = statusOf(v.slug, s.code);
+  const term = PERMIT_TERM[v.slug];
   const title = fitTitle(
+    ...(term ? [`${term.title} VLTD in ${s.name}: AIS 140 Fitment`, `${term.title} VLTD in ${s.name}`] : []),
     `VLTD for ${v.short} in ${s.name}: Rules & Fitment`,
     `${v.short} VLTD in ${s.name}: Rules & Fitment`,
     `${v.short} VLTD in ${s.name}`,
   );
   const latest = stateFacts(s, v.slug)[0];
-  const description = `${STATUS_TEXT[st].label}: ${v.short.toLowerCase()} in ${s.name} need an AIS 140 VLTD. ${
+  const description = `${STATUS_TEXT[st].label}: ${v.short.toLowerCase()} in ${s.name} need an AIS 140 VLTD${term ? ` for the ${term.phrase}` : ""}. ${
     latest ? `${latest.text.slice(0, 90).replace(/\s\S*$/, "")}…` : v.why
   } Fitment across ${s.cities.slice(0, 3).map((c) => c.name).join(", ")}.`;
   const url = `${BASE}${stateVehicleHref(s, v)}`;
@@ -284,6 +332,7 @@ export function StateVehicleView({ s, v }: { s: StateMatrixData; v: Vehicle }) {
       q: `Where in ${s.name} do you fit it?`,
       a: `We fit at your yard, depot or ${kind === "mining" ? "mine or crusher" : "transport nagar"}, including ${places.map((p) => p.name).join(", ")}.`,
     },
+    ...permitFaq(v),
     ...(approval ? [{ q: `Are you approved in ${s.name}?`, a: approval.en }] : []),
   ];
   const url = `${BASE}${stateVehicleHref(s, v)}`;

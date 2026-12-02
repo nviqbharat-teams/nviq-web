@@ -8,6 +8,7 @@
 // about 60 in search results. The first candidate that fits wins; the last one is used
 // even if it is longer.
 import type { CityData, RtoOffice, StateData } from "@/data/vltd-india";
+import { rtoLabel } from "@/lib/rto-label";
 
 export const TITLE_BUDGET = 53;
 
@@ -38,8 +39,29 @@ export function vltdCityTitle(city: CityData): string {
   );
 }
 
+/**
+ * The town an RTO sits in when it is not the district town ("Bhiwadi" for RJ-40 in
+ * Alwar district): people search "VLTD dealer in Bhiwadi", not "in Alwar". Only plain
+ * town names: many master names are invented ("Gurugram Commercial", "Ajmer Central"),
+ * so labels with zone words, brackets or the district name stay out of titles.
+ */
+export function rtoTown(city: CityData, rto: RtoOffice): string | undefined {
+  const label = rtoLabel(rto, city.name);
+  if (label === city.name || label.startsWith(city.name) || /[()]/.test(label)) return undefined;
+  if (/\b(Hub|Commercial|Central|North|South|East|West|City|Cantt|Rural|Urban|Zone|Area)\b/i.test(label)) return undefined;
+  return label;
+}
+
 export function vltdRtoTitle(city: CityData, rto: RtoOffice): string {
+  const town = rtoTown(city, rto);
   return fitTitle(
+    ...(town
+      ? [
+          `VLTD Dealer in ${town} (${rto.code}), ${city.name}: AIS 140 GPS`,
+          `VLTD Dealer in ${town} (${rto.code}): AIS 140 GPS Fitment`,
+          `VLTD Dealer in ${town} (${rto.code}): AIS 140 GPS`,
+        ]
+      : []),
     `VLTD Dealer in ${city.name} (${rto.code}): AIS 140 GPS, Same-Day Vahan`,
     `VLTD Dealer in ${city.name} (${rto.code}): AIS 140 GPS Fitment`,
     `VLTD in ${city.name} (${rto.code}): AIS 140 GPS Fitment`,

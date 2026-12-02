@@ -1,7 +1,8 @@
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { permitServiceTarget } from "@/lib/vltd-canonical";
 import { HiServiceView } from "@/components/hi/hi-views";
-import { RTO_SERVICES, getRtoService } from "@/data/rto-services";
+import { RTO_SERVICES, VLTD_PERMIT_SERVICES, getRtoService } from "@/data/rto-services";
 import { RTO_SERVICES_HI } from "@/data/hi/rto-services-hi";
 import { hiAlternates } from "@/lib/hreflang";
 
@@ -9,7 +10,7 @@ type Props = { params: Promise<{ service: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return RTO_SERVICES.map((s) => ({ service: s.slug }));
+  return [...RTO_SERVICES.map((s) => s.slug), ...Object.keys(VLTD_PERMIT_SERVICES)].map((service) => ({ service }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -20,7 +21,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  const svc = getRtoService((await params).service);
+  const slug = (await params).service;
+  const moved = permitServiceTarget(slug, undefined, "hi");
+  if (moved) permanentRedirect(moved);
+  const svc = getRtoService(slug);
   if (!svc) notFound();
   return <HiServiceView svc={svc} />;
 }

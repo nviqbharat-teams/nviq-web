@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { enAlternates, hasHindiState } from "@/lib/hreflang";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { permitServiceTarget } from "@/lib/vltd-canonical";
 import RtoServiceView, { serviceUrl } from "@/components/landing/rto-service-view";
 import { BASE_URL } from "@/components/landing/landing-shared";
 import { getRtoService } from "@/data/rto-services";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const state = getStateBySlug(p.state);
   if (!svc || !state) return {};
   const title = `${svc.name} in ${state.name}${svc.vltdNeeded ? " | With VLTD" : ""}`;
-  const description = `${svc.short} in ${state.name} for trucks, buses and taxis: documents, steps and ${svc.vltdNeeded ? "AIS 140 VLTD fitment, " : ""}help at all ${state.name} RTOs. Send an inquiry for the exact cost.`;
+  const description = `${svc.short} in ${state.name} for commercial vehicles: documents, steps and ${svc.vltdNeeded ? "AIS 140 VLTD fitment, " : ""}help at all ${state.name} RTOs. Send an inquiry for the exact cost.`;
   const url = `${BASE_URL}${serviceUrl(svc.slug, state.slug)}`;
   return {
     title,
@@ -36,6 +37,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function RtoServiceStatePage({ params }: Props) {
   const p = await params;
+  const moved = permitServiceTarget(p.service, p.state);
+  if (moved) permanentRedirect(moved);
   const svc = getRtoService(p.service);
   const state = getStateBySlug(p.state);
   if (!svc || !state) notFound();

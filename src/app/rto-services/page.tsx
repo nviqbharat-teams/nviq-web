@@ -3,12 +3,13 @@ import { X } from "lucide-react";
 import RtoServiceInquiryForm from "@/components/rto/rto-service-inquiry-form";
 import { SERVICE_OPTIONS } from "@/components/landing/rto-service-view";
 import { BASE_URL, getPriorityStates } from "@/components/landing/landing-shared";
-import { KitPage, PageHero, Section, SectionHead, Steps, LinkRows, ChipLinks, FinalCta, AnchorButton } from "@/components/landing/kit";
+import Link from "next/link";
+import { KitPage, PageHero, Section, SectionHead, Steps, LinkRows, ChipLinks, FinalCta, AnchorButton, textLink } from "@/components/landing/kit";
 import { RTO_SERVICES } from "@/data/rto-services";
 
-const title = "RTO Services for Commercial Vehicles | Fitness, Permit, Transfer";
+const title = "RTO Services for Commercial Vehicles | Fitness, RC Transfer, NOC";
 const description =
-  "Fitness certificate, national permit, tourist permit, taxi and bus permits, new registration, RC transfer and NOC for trucks, buses and taxis. VLTD fitted in the same visit when needed.";
+  "Fitness certificate, goods permit, new registration, RC transfer, NOC and loan removal for commercial vehicles. Vahan checked and the total cost told before any work starts.";
 
 export const metadata: Metadata = {
   title,
@@ -36,9 +37,9 @@ export default function RtoServicesHub() {
       <PageHero
         crumbs={[{ name: "Home", href: "/" }, { name: "RTO services" }]}
         eyebrow="Commercial vehicle RTO work"
-        title="RTO work for trucks, buses & taxis, done without running around"
+        title="RTO work for commercial vehicles, done without running around"
         highlight="done without running around"
-        intro="Fitness, permits, registration and transfers. Send a short inquiry, we check Vahan, tell you what is pending and the total cost, and fit the AIS 140 VLTD in the same visit when the work needs it."
+        intro="Fitness, registration, transfers and NOC. Send a short inquiry, we check Vahan, tell you what is pending and the total cost, and fit the AIS 140 VLTD in the same visit when the work needs it."
         points={["Vahan checked before you pay", "Exact cost upfront", "VLTD in the same visit", "Across every RTO in the state"]}
       >
         <RtoServiceInquiryForm services={SERVICE_OPTIONS} source="rto_service_hub" />
@@ -51,6 +52,14 @@ export default function RtoServicesHub() {
           title="What do you need done?"
           sub="Pick the work. Each page lists the documents, the steps and whether VLTD is needed."
         />
+        <p className="mt-6 text-slate-600">
+          National permit, tourist permit, taxi or bus permit? These need an AIS 140 VLTD on Vahan first, so they are
+          handled on the <Link href="/vltd" className={textLink}>VLTD pages</Link>: see{" "}
+          <Link href="/vltd/vehicle/national-permit-truck" className={textLink}>national-permit trucks</Link>,{" "}
+          <Link href="/vltd/vehicle/taxi" className={textLink}>taxis</Link> and{" "}
+          <Link href="/vltd/vehicle/private-bus" className={textLink}>buses</Link>, or read{" "}
+          <Link href="/guides/vltd-for-permit" className={textLink}>VLTD for permit</Link>.
+        </p>
         <div className="mt-10">
           <LinkRows
             items={RTO_SERVICES.map((s) => ({
@@ -90,7 +99,7 @@ export default function RtoServicesHub() {
       </Section>
 
       <FinalCta
-        title="Fitness or permit due? Send an inquiry, we'll tell you what's pending."
+        title="Fitness or transfer due? Send an inquiry, we'll tell you what's pending."
         sub="Exact cost and document list before any work starts."
         showCall={false}
         primary={<AnchorButton href="#quick-lead">Send RTO inquiry</AnchorButton>}
