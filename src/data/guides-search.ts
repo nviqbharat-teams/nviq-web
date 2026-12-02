@@ -38,6 +38,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
     metaDescription:
       "Applying for or renewing a national permit, All India Tourist Permit, taxi or bus permit? Since the Supreme Court order of 13 May 2026 no public vehicle gets a permit without a VLTD on Vahan. What to fit first and why renewals get stuck.",
     keywords: [
+      "heavy truck national permit renewal online", "tourist bus All India Permit online apply", "sleeper bus permit renewal VLTD", "tempo traveller tourist permit", "staff bus contract carriage permit apply", "luxury cab AITP permit online payment", "container truck interstate permit", "goods carrier permit renewal", "commercial car yellow plate permit", "Ola Uber taxi permit VLTD rules",
       "VLTD mandatory for national permit renewal",
       "permit renewal stuck due to VLTD",
       "AIS 140 GPS mandatory for All India Permit",
@@ -118,6 +119,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
     metaDescription:
       "How a VLTD gets linked to your vehicle in Vahan: who registers the device, who tags it to your chassis number, the OTP to your mobile, state activation, and why the owner cannot upload VLTD details himself.",
     keywords: [
+      "Vahan VLTD dealer mapping process", "Vahan 4 GPS update",
       "VLTD tagging on Vahan portal",
       "how to link VLTD with Vahan",
       "how to upload VLTD details in Vahan 4",
@@ -178,6 +180,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
     metaDescription:
       "Vahan VLTD maker login, state VLTS portals (Rajasthan, Uttarakhand, Goa) and dealer logins explained: who gets credentials, how a password is reset, and what a vehicle owner can check without a login.",
     keywords: [
+      "VLTD maker login ID creation process", "how to add new RTO in VLTD maker portal", "VLTD online complaint",
       "Vahan VLTD maker login",
       "VLTS Rajasthan login",
       "VLTS Rajasthan permit holder login",
@@ -237,6 +240,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
     metaDescription:
       "VLTD device offline, data packets not received on Vahan, panic button error or SIM validity over? What each fault means, what a technician checks, and how to get the device live before fitness or permit.",
     keywords: [
+      "VLTD SIM expired how to recharge online", "how to check AIS 140 SIM validity by ICCID", "VLTD device GPS signal not working fix",
       "VLTD device offline problem solution",
       "VLTD data packet not receiving on Vahan",
       "Vahan VLTD data not showing",
@@ -272,12 +276,127 @@ export const SEARCH_GUIDES_EN: Guide[] = [
       },
     ],
     faqs: [
-      { q: "How do I check AIS 140 SIM validity?", a: "The SIM comes with the device and its plan is part of the maker's subscription. Ask the maker or dealer with your device IMEI; they see the expiry on their backend." },
+      { q: "How do I check AIS 140 SIM validity?", a: "The SIM comes with the device and its plan is part of the maker's subscription. Ask the maker or dealer with your device IMEI or the SIM ICCID; they see the expiry on their backend." },
       { q: "Why is the VLTD data packet not received on Vahan?", a: "Vahan only gets the activation; the data goes to the state backend. If the backend receives no packets, check power, antenna and subscription. If it receives data but Vahan shows nothing, the tagging or activation is the problem." },
       { q: "Can I fix a panic button error myself?", a: "Check that the button is not stuck or visibly broken, but wiring and the backend test need the dealer, because the button must pass the state's test before activation." },
     ],
     leadTopic: "VLTD offline / not sending data",
     related: ["vltd-not-showing-in-vahan", "vltd-renewal", "vltd-replacement", "vltd-panic-buttons"],
+    reviewed: REVIEWED,
+  },
+  {
+    slug: "vltd-goods-and-small-vehicles",
+    lang: "en",
+    title: "VLTD for pickups, Tata Ace, tractors, tankers, autos and ambulances: who needs one",
+    searchTitle: "VLTD for Pickup, Tata Ace, Tanker, Auto: Who Needs It",
+    metaDescription:
+      "Does a Bolero Pickup, Tata Ace, tractor-trolley, 10-wheeler, tanker, dumper, JCB, auto, e-rickshaw or ambulance need an AIS 140 VLTD? The Rule 125H answer for each, the state exceptions, and when fitting one is still worth it.",
+    keywords: [
+      "AIS 140 GPS for Bolero Pickup",
+      "VLTD device for Tata Ace",
+      "tractor trolley GPS rules Rajasthan",
+      "tanker hazmat vehicle VLTD requirements",
+      "commercial GPS tracker for 10 wheeler truck",
+      "dump truck VLTD certificate",
+      "e-rickshaw VLTD rules",
+      "three wheeler goods auto VLTD",
+      "ambulance VLTD exemption",
+      "JCB construction vehicle GPS rules",
+      "mini truck fitness and VLTD",
+      "container truck VLTD",
+    ],
+    eyebrow: "Goods and small vehicles",
+    answer:
+      "Rule 125H asks for a VLTD on public service vehicles (buses, taxis, maxi cabs, school vehicles) and on goods vehicles running on a national permit. A pickup, Tata Ace, mini truck or tractor-trolley on a state or local permit does not need one under that rule, unless it carries minerals (the state mines department then requires a tracker) or the state adds its own rule. A truck, 10-wheeler, container or tanker on a national permit needs one. Autos and e-rickshaws are exempt under Rule 125H, with some state exceptions, and ambulances are not clearly covered.",
+    points: ["National permit: yes", "Minerals: yes, by the mines department", "Local goods: usually no"],
+    sections: [
+      {
+        h2: "Vehicle by vehicle",
+        list: [
+          "Bolero Pickup, Tata Ace, Dost, mini trucks on a state permit: not under Rule 125H, unless carrying minerals or your state says so",
+          "10-wheelers, trailers and containers on a national permit: yes; Rajasthan checks it at national permit issue and renewal",
+          "Tankers: yes on a national permit; oil companies and hazardous-goods contracts often ask for tracking too, so check your contract",
+          "Dumpers, tippers and tractor-trolleys carrying sand, bajri, stone or other minerals: the mines department requires a tracker (in Rajasthan no rawanna without one)",
+          "Tractor-trolleys on farm work: not under Rule 125H",
+          "JCBs, cranes and other construction equipment: not goods carriages on a permit, so Rule 125H does not list them; the mines rule applies if they carry minerals",
+          "Autos, goods autos and e-rickshaws: exempt under Rule 125H, with state exceptions",
+          "Ambulances: not clearly a public service vehicle under Rule 125H; confirm with your RTO",
+        ],
+      },
+      {
+        h2: "When it is worth fitting anyway",
+        paras: [
+          "If the vehicle may move to a national permit, carry minerals, or be sold to an operator who needs one, an AIS 140 device fitted now avoids a second fitment later. Fleet owners also use the same device for live tracking and halt reports.",
+          "Not sure about your vehicle? Send the RC on WhatsApp and we tell you whether your state and load need a VLTD before you spend anything.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Does a Bolero Pickup need an AIS 140 GPS for fitness?", a: "Not under Rule 125H if it runs on a state or local goods permit. It does if it carries minerals or your state adds a rule. Ask us with the vehicle number and we confirm for your state." },
+      { q: "Is VLTD mandatory for a Tata Ace?", a: "Usually not: it is a small goods vehicle on a local permit. It becomes needed if it carries minerals or runs on a national permit." },
+      { q: "Do tankers carrying hazardous goods need a VLTD?", a: "On a national permit, yes. Otherwise it depends on the state and the contract: oil companies and hazardous-goods clients often require tracking." },
+      { q: "Is VLTD needed for an ambulance?", a: "Ambulances are not clearly public service vehicles under Rule 125H, so most RTOs do not ask. Confirm with your RTO before fitness." },
+    ],
+    leadTopic: "Does my goods / small vehicle need a VLTD?",
+    related: ["which-vehicles-need-vltd", "mining-vltd-rawanna", "vltd-for-permit"],
+    reviewed: REVIEWED,
+  },
+  {
+    slug: "vltd-vahan-errors",
+    lang: "en",
+    title: "VLTD errors on Vahan: inactive status, IMEI already registered, wrong chassis, device change",
+    searchTitle: "VLTD Inactive on Vahan? IMEI & Chassis Errors Fixed",
+    metaDescription:
+      "Vahan shows the VLTD as inactive, says the IMEI is already registered, the certificate has a wrong chassis number, or you need to change the device? What each one means and who fixes it, before fitness or permit.",
+    keywords: [
+      "Vahan VLTD status showing inactive",
+      "VLTD IMEI number already registered error",
+      "wrong chassis number in VLTD certificate correction",
+      "how to change VLTD device in Vahan portal",
+      "VLTD device warranty replacement Vahan update",
+      "VLTD data not reflecting on Vahan 4.0",
+      "Vahan VLTD backend integration error",
+      "VLTD health packet and emergency packet check",
+      "how to download old VLTD installation certificate",
+      "RTO fitness appointment blocked due to VLTD",
+    ],
+    eyebrow: "Vahan error? Start here",
+    answer:
+      "Every VLTD error on Vahan comes back to one record: which device (IMEI) is tagged to which vehicle (chassis number), and whether the state backend has activated it. \"Inactive\" means no activation, or the device stopped sending data. \"IMEI already registered\" means that device is still tagged to another vehicle. A wrong chassis number on the certificate means the tagging itself is wrong. All three are fixed by the device's manufacturer or its authorised dealer, not the RTO, and a fitness appointment stays blocked until Vahan shows an active VLTD.",
+    points: ["Owner cannot edit the record", "Maker or dealer corrects it", "Replacement = de-tag old, tag new"],
+    sections: [
+      {
+        h2: "Error by error",
+        steps: [
+          { title: "Status inactive", text: "Activation never reached Vahan, or the device stopped sending data (power, signal, expired subscription). The dealer checks the live status on the state backend and re-triggers activation once data flows." },
+          { title: "IMEI already registered", text: "The device is still tagged to another vehicle, for example a previous fitment or a test tag. The maker has to release it before it can be tagged to yours." },
+          { title: "Wrong chassis number", text: "The device was tagged to a mistyped chassis or registration number. The maker or dealer corrects the tagging, and a fresh certificate is issued with the right number." },
+          { title: "Device changed or replaced under warranty", text: "The old device is de-tagged, the new one is tagged to your chassis number and activated by the state backend. Until that is done Vahan still shows the old device." },
+          { title: "Backend integration error", text: "The maker's server is not passing the device's data to your state backend, or the maker is not enlisted in your state. Only the maker can fix the first; the second needs an enlisted maker's device." },
+          { title: "Old certificate lost", text: "The maker or dealer who fitted the device can download it again. If they are gone, a new approved device and certificate is the fastest route." },
+        ],
+      },
+      {
+        h2: "Health and emergency packets",
+        paras: [
+          "An AIS 140 device sends regular location packets, periodic health packets (power, battery, signal) and an emergency packet when a panic button is pressed. The state backend uses them to decide activation: no health data or a failed emergency test keeps the device inactive.",
+        ],
+      },
+      {
+        h2: "Fitness appointment blocked?",
+        paras: [
+          "Send your vehicle number on WhatsApp. NViQ checks what Vahan shows, and where the old maker cannot fix it in time, fits and activates an approved device, usually in about an hour.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why does Vahan show my VLTD as inactive?", a: "The state backend has not activated it, or the device stopped sending data. Ask the dealer to check the live status; most cases are power, signal or an expired subscription." },
+      { q: "What does \"IMEI already registered\" mean?", a: "That device is still tagged to another vehicle on Vahan. The manufacturer has to release it before it can be tagged to yours." },
+      { q: "How do I correct a wrong chassis number on the VLTD certificate?", a: "The maker or dealer corrects the tagging on Vahan and issues a new certificate. Check the chassis number against your RC before fitness." },
+      { q: "How do I change the VLTD device in Vahan?", a: "You don't do it yourself: the dealer de-tags the old device and tags and activates the new one. NViQ does this when it replaces a device." },
+    ],
+    leadTopic: "VLTD error on Vahan",
+    related: ["vltd-vahan-tagging", "vltd-device-offline", "vltd-replacement", "vltd-not-showing-in-vahan"],
     reviewed: REVIEWED,
   },
 ];
@@ -291,6 +410,7 @@ export const SEARCH_GUIDES_HI: Guide[] = [
     metaDescription:
       "नेशनल परमिट, टूरिस्ट परमिट, टैक्सी या बस परमिट बनवाना या रिन्यू कराना है? 13 मई 2026 के सुप्रीम कोर्ट आदेश के बाद Vahan पर VLTD के बिना पब्लिक गाड़ी का परमिट नहीं बनता। पहले क्या करें, जानें।",
     keywords: [
+      "truck ka national permit kaise renew kare", "all india permit ke liye kya documents chahiye", "national permit tax online kaise bhare", "gadi ka permit online kaise nikale PDF", "rajasthan me commercial gadi ka permit kaise banaye", "bus ka permit renewal fees kitni hai", "taxi permit banwane me kitna kharcha aata hai",
       "नेशनल परमिट कैसे बनवाए ऑनलाइन",
       "national permit kaise banwaye online",
       "bus permit online apply kaise kare",
@@ -345,7 +465,8 @@ export const SEARCH_GUIDES_HI: Guide[] = [
     searchTitle: "Vahan में VLTD कैसे जोड़ें: टैगिंग और एक्टिवेशन",
     metaDescription:
       "Vahan में VLTD कौन जोड़ता है, OTP क्यों आता है, एक्टिवेशन कहां से आता है, और गाड़ी मालिक खुद VLTD की जानकारी क्यों अपलोड नहीं कर सकता। फिटनेस या परमिट से पहले जानें।",
-    keywords: ["Vahan me VLTD kaise jode", "Vahan में VLTD कैसे जोड़ें", "VLTD टैगिंग", "VLTD एक्टिवेशन", "commercial gadi ka GPS certificate kaise nikale"],
+    keywords: [
+      "vahan portal par VLTD certificate kaise check kare", "VLTD certificate download karne ki website", "vahan 4 me GPS update kaise kare","Vahan me VLTD kaise jode", "Vahan में VLTD कैसे जोड़ें", "VLTD टैगिंग", "VLTD एक्टिवेशन", "commercial gadi ka GPS certificate kaise nikale"],
     eyebrow: "Vahan, आसान भाषा में",
     answer:
       "गाड़ी मालिक खुद Vahan में VLTD नहीं जोड़ सकता। डिवाइस की कंपनी या उसका अधिकृत डीलर डिवाइस को आपकी गाड़ी के चेसिस या इंजन नंबर से Vahan पर जोड़ता (टैग करता) है। आपके मोबाइल पर OTP आता है, राज्य बैकएंड डेटा और पैनिक बटन जांचकर एक्टिवेशन Vahan को भेजता है, और फिर फिटमेंट सर्टिफिकेट निकलता है। इसके बाद ही RTO में फिटनेस या परमिट का काम आगे बढ़ता है।",

@@ -89,8 +89,9 @@ const PERMIT_TERM: Record<string, { title: string; phrase: string }> = {
   "national-permit-truck": { title: "National Permit", phrase: "national permit" },
   taxi: { title: "Taxi & Tourist Permit", phrase: "taxi or tourist permit" },
   "private-bus": { title: "Bus Permit", phrase: "bus (stage carriage) permit" },
-  "tourist-bus": { title: "Tourist Bus Permit", phrase: "tourist or contract carriage bus permit" },
-  "maxi-cab": { title: "Maxi Cab Permit", phrase: "maxi cab permit" },
+  "tourist-bus": { title: "Tourist Bus Permit", phrase: "tourist, sleeper or staff bus (contract carriage) permit" },
+  "maxi-cab": { title: "Tempo Traveller Permit", phrase: "tempo traveller or maxi cab permit" },
+  "app-cab": { title: "Ola/Uber Cab Permit", phrase: "Ola, Uber or other app cab permit" },
   "school-bus": { title: "School Bus Permit", phrase: "school bus permit" },
 };
 
