@@ -639,12 +639,13 @@ const EN: Guide[] = [
       {
         h2: "Fitment anywhere in Rajasthan",
         paras: [
-          "NViQ fits ARAI / ICAT certified AIS 140 devices at your yard, depot or mine across all Rajasthan RTOs, and updates the certificate on Vahan in about 1 hour. Send your vehicle number on WhatsApp for today's price.",
+          "NViQ is an approved vendor on the Rajasthan VLTS portal, so the devices we fit activate on the Rajasthan backend. We fit ARAI / ICAT certified AIS 140 devices at your yard, depot or mine across all Rajasthan RTOs, and update the certificate on Vahan in about 1 hour. Send your vehicle number on WhatsApp for today's price.",
         ],
       },
     ],
     faqs: [
       { q: "What is the Rajasthan VLTD portal?", a: "vlts.rajasthan.gov.in, the Rajasthan Transport Department's VLT & EAS portal. Device makers enlist there; vehicle owners deal with an authorised dealer of an enlisted maker." },
+      { q: "Is NViQ approved in Rajasthan?", a: "Yes. NViQ is an approved vendor on the Rajasthan VLTS portal, so devices we fit activate on the Rajasthan backend and show on Vahan." },
       { q: "Is VLTD mandatory for trucks in Rajasthan?", a: "For national-permit goods vehicles and for vehicles carrying minerals, yes. Other goods vehicles depend on their permit; check with the free AIS 140 checker or ask us." },
       { q: "Can I use a VLTD bought in another state?", a: "Only if its maker is enlisted on the Rajasthan backend. Otherwise it cannot be activated for a Rajasthan vehicle." },
       { q: "Why is a rawanna not being issued for my truck?", a: "Under the January 2025 amendment, no rawanna is issued for a vehicle without a vehicle location tracking device. Get an approved device fitted and registered first." },
@@ -693,7 +694,7 @@ const EN: Guide[] = [
       {
         h2: "Fitted at the mine or crusher",
         paras: [
-          "NViQ fits AIS 140 devices at your mine pit, crusher or yard, with the panic button and covered wiring, and updates Vahan in about 1 hour. Send the vehicle numbers on WhatsApp and we quote for the whole fleet.",
+          "NViQ is an approved vendor on the Rajasthan VLTS portal. We fit AIS 140 devices at your mine pit, crusher or yard, with the panic button and covered wiring, and update Vahan in about 1 hour. Send the vehicle numbers on WhatsApp and we quote for the whole fleet.",
         ],
       },
     ],
@@ -1154,10 +1155,11 @@ const HI: Guide[] = [
       },
       {
         h2: "पूरे राजस्थान में फिटमेंट",
-        paras: ["NViQ राजस्थान के सभी RTO क्षेत्रों में आपके यार्ड, डिपो या खदान पर ARAI / ICAT सर्टिफाइड AIS 140 डिवाइस लगाता है और लगभग 1 घंटे में Vahan पर सर्टिफिकेट अपडेट करता है। आज के रेट के लिए गाड़ी नंबर WhatsApp करें।"],
+        paras: ["NViQ राजस्थान VLTS पोर्टल पर अप्रूव्ड वेंडर है, इसलिए हमारे लगाए डिवाइस राजस्थान बैकएंड पर एक्टिवेट होते हैं। हम राजस्थान के सभी RTO क्षेत्रों में आपके यार्ड, डिपो या खदान पर ARAI / ICAT सर्टिफाइड AIS 140 डिवाइस लगाते हैं और लगभग 1 घंटे में Vahan पर सर्टिफिकेट अपडेट करते हैं। आज के रेट के लिए गाड़ी नंबर WhatsApp करें।"],
       },
     ],
     faqs: [
+      { q: "क्या NViQ राजस्थान में अप्रूव्ड है?", a: "हां। NViQ राजस्थान VLTS पोर्टल पर अप्रूव्ड वेंडर है, इसलिए हमारे लगाए डिवाइस राजस्थान बैकएंड पर एक्टिवेट होकर Vahan पर दिखते हैं।" },
       { q: "राजस्थान का VLTD पोर्टल कौन सा है?", a: "vlts.rajasthan.gov.in, राजस्थान परिवहन विभाग का VLT & EAS पोर्टल। कंपनियां वहां एनलिस्ट होती हैं; वाहन मालिक एनलिस्टेड कंपनी के अधिकृत डीलर से काम कराते हैं।" },
       { q: "क्या राजस्थान में ट्रक के लिए VLTD ज़रूरी है?", a: "नेशनल परमिट गुड्स व्हीकल और खनिज ढोने वाली गाड़ियों के लिए हां। बाकी गुड्स व्हीकल उनके परमिट पर निर्भर हैं; हमसे पूछें।" },
       { q: "मेरे ट्रक का रवन्ना क्यों नहीं बन रहा?", a: "जनवरी 2025 के संशोधन के बाद बिना व्हीकल लोकेशन ट्रैकिंग डिवाइस वाली गाड़ी को रवन्ना नहीं मिलता। पहले अप्रूव्ड डिवाइस लगवाकर रजिस्टर कराएं।" },

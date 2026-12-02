@@ -179,6 +179,16 @@ const homeJsonLd = {
       url: "https://www.naviqbharat.com",
       logo: "https://www.naviqbharat.com/logo.jpeg",
       telephone: SALES_PHONE_DISPLAY,
+      // Same address as the footer, Contact page and Google Business Profile (keep all four identical).
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "320, 3rd floor, Wonder Mall, Company Bagh Road, Katla, Sector 7",
+        addressLocality: "Alwar",
+        addressRegion: "Rajasthan",
+        postalCode: "301001",
+        addressCountry: "IN",
+      },
+      areaServed: ["Rajasthan", "Delhi", "Haryana", "Punjab", "Chandigarh", "Uttar Pradesh", "Uttarakhand", "Himachal Pradesh", "Jammu and Kashmir", "Ladakh", "Gujarat", "Bihar", "India"],
       ...(SAME_AS.length > 0 && { sameAs: SAME_AS }),
       contactPoint: [
         {
@@ -385,7 +395,7 @@ export default function Home() {
             </div>
             <div>
               <dt className="font-display text-xl font-semibold">Approved where it matters</dt>
-              <dd className="mt-2 leading-relaxed text-slate-300">Vahan 4.0, Rajasthan DMG, MP Khanij, Gujarat i-Khanij and Haryana e-Ravanna.</dd>
+              <dd className="mt-2 leading-relaxed text-slate-300">Approved vendor on the Rajasthan VLTS portal. Vahan 4.0, Rajasthan DMG, MP Khanij, Gujarat i-Khanij and Haryana e-Ravanna.</dd>
             </div>
             <div>
               <dt className="font-display text-xl font-semibold">A device that&apos;s covered for life</dt>

@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { enAlternates, hasHindiState } from "@/lib/hreflang";
 import { isIndexedRtoPage, localRobots } from "@/lib/seo-scope";
 import { vltdRtoTitle } from "@/lib/vltd-titles";
+import { stateApproval } from "@/lib/approvals";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
@@ -65,9 +66,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { state, city, rto } = match;
   const mining = hasMiningIntegration(state);
   const title = vltdRtoTitle(city, rto);
-  const description = mining
+  const approved = stateApproval(state.slug) ? `Approved vendor on ${stateApproval(state.slug)!.portal}. ` : "";
+  const description = approved + (mining
     ? `Get approved AIS 140 VLTD fitment near ${rto.name} (${rto.code}). Same-day doorstep installation in ${city.name}, instant Vahan 4.0 certificate upload, & ${state.miningPortal.name} whitelist. RTO Consultant wholesale rates available.`
-    : `AIS 140 VLTD with panic buttons for fitness, permit & registration at ${rto.name} (${rto.code}), ${state.name}. Fitment certificate on Vahan 4.0 in about 1 hour. Call +91 92570 38713 for today's price. Fleet & RTO agent rates.`;
+    : `AIS 140 VLTD with panic buttons for fitness, permit & registration at ${rto.name} (${rto.code}), ${state.name}. Fitment certificate on Vahan 4.0 in about 1 hour. Call +91 92570 38713 for today's price. Fleet & RTO agent rates.`);
 
   return {
     title,
@@ -160,10 +162,12 @@ export default async function RtoDetailPage({ params }: Props) {
         title: "Fleet and RTO agent rates",
         text: "One all-inclusive package: device, 2 panic buttons, fitting, 1-year SIM and the certificate.",
       },
-    {
-      title: "ARAI / ICAT certified device",
-      text: "AIS 140 VLTD with 2 emergency panic buttons and dual-SIM failover.",
-    },
+    stateApproval(state.slug)
+      ? { title: `Approved on ${stateApproval(state.slug)!.portal}`, text: stateApproval(state.slug)!.en }
+      : {
+        title: "ARAI / ICAT certified device",
+        text: "AIS 140 VLTD with 2 emergency panic buttons and dual-SIM failover.",
+      },
   ];
 
   const steps = [
@@ -195,8 +199,8 @@ export default async function RtoDetailPage({ params }: Props) {
           ...(city.rtos.length > 1 ? [{ name: city.name, href: `/vltd/${state.slug}/${city.slug}` }] : []),
           { name: rto.code },
         ]}
-        eyebrow={`Approved for ${rto.code} fitness passing`}
-        title={`VLTD fitment in ${city.name} (${rto.code})`}
+        eyebrow={stateApproval(state.slug) ? `Approved vendor on ${stateApproval(state.slug)!.portal}` : `Approved for ${rto.code} fitness passing`}
+        title={`VLTD dealer and fitment in ${city.name} (${rto.code})`}
         intro={
           mining
             ? `Fitness passing or mining transit pass due at ${rto.name}? Doorstep installation ${city.installationTurnaround.toLowerCase()}, certificate synced to Vahan 4.0 and ${state.miningPortal.name} in about an hour.`

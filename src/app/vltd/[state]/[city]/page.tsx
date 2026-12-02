@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { isServedState, localRobots } from "@/lib/seo-scope";
 import { vltdCityTitle } from "@/lib/vltd-titles";
+import { stateApproval } from "@/lib/approvals";
 import Link from "next/link";
 import {
   getCityBySlug,
@@ -55,9 +56,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const mining = hasMiningIntegration(state);
   const rtoCodesStr = city.rtos.map((r) => r.code).join(", ");
   const title = vltdCityTitle(city);
-  const description = mining
+  const description = (stateApproval(state.slug) ? `Approved vendor on ${stateApproval(state.slug)!.portal}. ` : "") + (mining
     ? `Govt-approved AIS 140 GPS installation in ${city.name}. Same-day fitment across ${city.majorIndustries.join(", ")}, 1-hour Vahan & ${state.miningPortal.name} certificate. RTO Consultant wholesale rates.`
-    : `AIS 140 VLTD fitment for all ${city.rtos.length} RTOs in ${city.name} (${rtoCodesStr}). Vahan 4.0 certificate in about 1 hour for fitness & permit. Fleet & RTO agent rates. Call +91 92570 38713 for today's price.`;
+    : `AIS 140 VLTD fitment for all ${city.rtos.length} RTOs in ${city.name} (${rtoCodesStr}). Vahan 4.0 certificate in about 1 hour for fitness & permit. Fleet & RTO agent rates. Call +91 92570 38713 for today's price.`);
 
   const isSingleRto = city.rtos.length === 1;
   const canonicalUrl = isSingleRto
@@ -174,8 +175,8 @@ export default async function CityDetailPage({ params }: Props) {
           { name: state.name, href: `/vltd/${state.slug}` },
           { name: city.name },
         ]}
-        eyebrow={`Serving ${rtoCodesStr}`}
-        title={`AIS 140 ${mining ? "& mines " : ""}VLTD fitment in ${city.name}`}
+        eyebrow={stateApproval(state.slug) ? `Approved vendor on ${stateApproval(state.slug)!.portal} · ${rtoCodesStr}` : `Serving ${rtoCodesStr}`}
+        title={`VLTD dealer and fitment in ${city.name}`}
         intro={
           mining
             ? `Doorstep fitment across ${city.name} ${city.installationTurnaround.toLowerCase()}. Certificate synced to Vahan 4.0 and ${state.miningPortal.name} in about an hour.`

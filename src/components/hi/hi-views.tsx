@@ -14,6 +14,7 @@ import { stateHi } from "@/data/hi/places-hi";
 import { getSiblingRtos, hasMiningIntegration, type StateData, type CityData, type RtoOffice } from "@/data/vltd-india";
 import { vltdRtoTitleHi } from "@/lib/vltd-titles";
 import VltdStateRules from "@/components/vltd/vltd-state-rules";
+import { stateApproval } from "@/lib/approvals";
 
 const HERO_LABELS = { callLabel: "कॉल करें", whatsappLabel: "WhatsApp पर रेट पाएं" };
 
@@ -265,8 +266,8 @@ export function hiRtoCopy(state: StateData, city: CityData, rto: RtoOffice) {
     stName,
     title: vltdRtoTitleHi(city, rto),
     description: `${rto.name} (${rto.code}), ${stName} में फिटनेस, परमिट और रजिस्ट्रेशन के लिए पैनिक बटन वाला AIS 140 VLTD। लगभग 1 घंटे में Vahan सर्टिफिकेट${mining ? ` और ${state.miningPortal.name} व्हाइटलिस्ट` : ""}। आज का रेट: +91 92570 38713`,
-    h1: `${city.name} (${rto.code}) में VLTD फिटमेंट`,
-    intro: `${rto.name} में फिटनेस, परमिट या रजिस्ट्रेशन का काम है? पैनिक बटन वाला AIS 140 VLTD लगवाएं और लगभग 1 घंटे में फिटमेंट सर्टिफिकेट Vahan पर अपडेट पाएं${mining ? `, साथ में ${state.miningPortal.name} पर ट्रांजिट पास के लिए व्हाइटलिस्ट` : ""}।`,
+    h1: `${city.name} (${rto.code}) में VLTD डीलर और फिटमेंट`,
+    intro: `${stateApproval(state.slug) ? `${stateApproval(state.slug)!.hi} ` : ""}${rto.name} में फिटनेस, परमिट या रजिस्ट्रेशन का काम है? पैनिक बटन वाला AIS 140 VLTD लगवाएं और लगभग 1 घंटे में फिटमेंट सर्टिफिकेट Vahan पर अपडेट पाएं${mining ? `, साथ में ${state.miningPortal.name} पर ट्रांजिट पास के लिए व्हाइटलिस्ट` : ""}।`,
     faqs: [
       { q: `${rto.code} में VLTD सर्टिफिकेट कितनी जल्दी मिलता है?`, a: "सर्टिफाइड टेक्नीशियन द्वारा डिवाइस और पैनिक बटन टेस्ट करने के बाद लगभग 60 मिनट में फिटमेंट सर्टिफिकेट Vahan पर अपडेट हो जाता है, ताकि आपकी जांच तुरंत हो सके।" },
       { q: `${rto.code} में किन गाड़ियों को AIS 140 VLTD चाहिए?`, a: `पब्लिक सर्विस व्हीकल (बस, स्कूल बस, टैक्सी, कैब) और नेशनल परमिट गुड्स व्हीकल में CMVR नियम 125H के तहत पैनिक बटन वाला AIS 140 VLTD ज़रूरी है। ${rto.name} में फिटनेस, परमिट या रजिस्ट्रेशन से पहले यह Vahan पर चालू होना चाहिए।` },
@@ -364,7 +365,7 @@ export function hiStateCopy(state: StateData) {
   const n = rtoCount(state);
   return {
     stName,
-    title: `${stName} में VLTD फिटमेंट: AIS 140 GPS, सभी ${n} RTO`,
+    title: `${stName} में VLTD डीलर: AIS 140 GPS फिटमेंट, सभी ${n} RTO`,
     description: `${stName} के सभी ${n} RTO में पैनिक बटन वाला AIS 140 VLTD, आपकी जगह पर फिटिंग और लगभग 1 घंटे में Vahan सर्टिफिकेट। ${stName} के VLTD नियम, स्रोत के साथ। आज का रेट: +91 92570 38713`,
     faqs: [
       { q: `${stName} में किन गाड़ियों को VLTD चाहिए?`, a: "बस, स्कूल वाहन, टैक्सी, कैब जैसे पब्लिक सर्विस व्हीकल और नेशनल परमिट गुड्स व्हीकल में CMVR नियम 125H के तहत पैनिक बटन वाला AIS 140 VLTD ज़रूरी है। फिटनेस, परमिट या रजिस्ट्रेशन से पहले यह Vahan पर चालू होना चाहिए।" },
@@ -385,7 +386,7 @@ export function HiStateView({ state }: { state: StateData }) {
       <Breadcrumbs items={crumbs} />
       <LandingHero
         badge={`${c.stName} के सभी ${rtoCount(state)} RTO`}
-        title={`${c.stName} में VLTD फिटमेंट`}
+        title={`${c.stName} में VLTD डीलर और फिटमेंट`}
         intro={`फिटनेस, परमिट या रजिस्ट्रेशन के लिए पैनिक बटन वाला ARAI / ICAT अप्रूव्ड AIS 140 VLTD, आपकी जगह पर फिटिंग, और लगभग 1 घंटे में Vahan पर सर्टिफिकेट।`}
         whatsappMessage={`नमस्ते NViQ, मुझे ${c.stName} में AIS 140 VLTD फिटमेंट चाहिए। आज का रेट भेजें।`}
         {...HERO_LABELS}

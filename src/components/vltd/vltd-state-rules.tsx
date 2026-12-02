@@ -2,6 +2,7 @@
 // Used on /vltd/[state] (English) and /hi/vltd/[state] (Hindi).
 import { Section, SectionHead } from "@/components/landing/kit";
 import { NATIONAL, getStateRules } from "@/data/vltd-state-rules";
+import { stateApproval } from "@/lib/approvals";
 
 export default function VltdStateRules({
   stateSlug,
@@ -15,6 +16,7 @@ export default function VltdStateRules({
   tone?: "white" | "grey";
 }) {
   const rules = getStateRules(stateSlug);
+  const approval = stateApproval(stateSlug);
   const hi = lang === "hi";
   const points = [...(rules?.points.map((p) => p[lang]) ?? []), ...NATIONAL[lang]];
   const sources = [...(rules?.sources ?? []), ...NATIONAL.sources];
@@ -30,6 +32,11 @@ export default function VltdStateRules({
       <div lang={lang} className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
         <SectionHead id="state-rules-title" title={title} sub={sub} />
         <div>
+          {approval && (
+            <p className="mb-6 border-l-4 border-[#0F8A4B] bg-emerald-50 p-4 font-semibold leading-relaxed text-emerald-950">
+              {approval[lang]}
+            </p>
+          )}
           <ul className="border-t border-[#D9DEE6]">
             {points.map((p) => (
               <li key={p} className="border-b border-[#D9DEE6] py-4 leading-relaxed text-slate-700">

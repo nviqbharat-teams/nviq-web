@@ -10,6 +10,7 @@ import {
 import { TRUCK_CATEGORIES, RAJASTHAN_TRUCK_CITIES } from "@/data/rajasthan-trucks-master";
 import QuickLeadForm from "@/components/quick-lead-form";
 import { vltdStateTitle } from "@/lib/vltd-titles";
+import { stateApproval } from "@/lib/approvals";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
 import GuideLinksBand from "@/components/guides/guide-links-band";
 import VltdStateRules from "@/components/vltd/vltd-state-rules";
@@ -54,9 +55,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const mining = hasMiningIntegration(state);
   const rtoCount = state.cities.reduce((n, c) => n + c.rtos.length, 0);
   const title = vltdStateTitle(state, rtoCount, mining);
-  const description = mining
+  const description = (stateApproval(state.slug) ? `Approved vendor on ${stateApproval(state.slug)!.portal}. ` : "") + (mining
     ? `Govt-certified AIS 140 VLTD fitment across ${state.name}. Whitelisted for ${state.miningPortal.name} & Vahan 4.0. Guaranteed 1-hour certificate, doorstep fitment, and wholesale RTO consultant partnership.`
-    : `AIS 140 VLTD with panic buttons for fitness, permit & registration at all ${rtoCount} RTOs in ${state.name}. Vahan 4.0 certificate in about 1 hour. Fleet & RTO agent rates. Call +91 92570 38713 for today's price.`;
+    : `AIS 140 VLTD with panic buttons for fitness, permit & registration at all ${rtoCount} RTOs in ${state.name}. Vahan 4.0 certificate in about 1 hour. Fleet & RTO agent rates. Call +91 92570 38713 for today's price.`);
 
   return {
     title,
@@ -142,8 +143,14 @@ export default async function StateDetailPage({ params }: Props) {
 
       <PageHero
         crumbs={[{ name: "Home", href: "/" }, { name: "AIS 140 VLTD", href: "/vltd" }, { name: state.name }]}
-        eyebrow={mining ? `Whitelisted on ${state.miningPortal.name} · Vahan 4.0` : `Vahan 4.0 certificate · All ${rtoCount} ${state.name} RTOs`}
-        title={`VLTD fitment in ${state.name}`}
+        eyebrow={
+          stateApproval(state.slug)
+            ? `Approved vendor on ${stateApproval(state.slug)!.portal} · Vahan 4.0`
+            : mining
+              ? `Whitelisted on ${state.miningPortal.name} · Vahan 4.0`
+              : `Vahan 4.0 certificate · All ${rtoCount} ${state.name} RTOs`
+        }
+        title={`VLTD dealer and fitment in ${state.name}`}
         intro={
           mining
             ? `ARAI-certified AIS 140 devices with panic buttons, fitted at your yard or mine pit anywhere in ${state.name}. Certificate synced to Vahan 4.0 and ${state.miningPortal.name} in about an hour.`
