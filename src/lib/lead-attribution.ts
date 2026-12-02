@@ -18,9 +18,34 @@ const STATE_CODES: Record<string, string> = {
 
 // Market priority: Rajasthan is the main market; these are the focus states.
 const MAIN_STATES = new Set(["RJ"]);
-const FOCUS_STATES = new Set(["UP", "GJ", "DL", "HR", "PB", "BR"]);
+// Keep in step with PUSH_STATE_CODES in src/data/vltd-india.ts (not imported: this file stays small for the client).
+const FOCUS_STATES = new Set(["UP", "GJ", "DL", "HR", "PB", "BR", "CH", "UK", "HP", "JK", "LA", "MP"]);
 
 export type PriorityTier = "main" | "focus" | "other";
+
+// Vehicle slug -> short code for ref codes (VLTD-RJ-NPTRUCK). A copy of the `code` field in
+// src/data/vltd-matrix.ts, kept here so this client file stays small;
+// scripts/check-vltd-data.ts fails if the two drift apart.
+export const VEHICLE_REF_CODES: Record<string, string> = {
+  "school-bus": "SCHOOLBUS",
+  "private-bus": "ROUTEBUS",
+  "tourist-bus": "TOURBUS",
+  "govt-bus": "GOVTBUS",
+  taxi: "TAXI",
+  "maxi-cab": "MAXICAB",
+  "app-cab": "APPCAB",
+  "national-permit-truck": "NPTRUCK",
+  "mining-truck": "MINING",
+  "pre-2019-psv": "PRE2019",
+  "ev-permit-exempt": "EV",
+  ambulance: "AMBULANCE",
+  auto: "AUTO",
+  "local-goods": "LOCALGOODS",
+  "private-as-taxi": "PVTTAXI",
+};
+
+/** What kind of page this is, for GA4 `page_type` and ref codes. */
+export type PageKind = "state_hub" | "vehicle" | "state_vehicle" | "guide" | "fleet" | "city" | "rto" | "other";
 
 export interface PageGeo {
   pageType: string; // vltd | rto_partner | truck_passing | trucks | home | contact | ...
@@ -29,6 +54,8 @@ export interface PageGeo {
   city: string; // slug
   rtoCode: string; // e.g. "RJ-14"
   priorityTier: PriorityTier;
+  pageKind: PageKind;
+  vehicleType: string; // vehicle slug on vehicle / state × vehicle pages, else ""
 }
 
 export interface FirstTouch {
@@ -46,13 +73,29 @@ export interface LeadAttribution extends PageGeo {
 
 const RTO_SLUG = /^([a-z]{2})-(\d{1,3})$/;
 
+function pageKindOf(seg: string[]): { kind: PageKind; vehicle: string } {
+  const s = seg[0] === "hi" ? seg.slice(1) : seg;
+  if (s[0] === "guides" && s[1]) return { kind: "guide", vehicle: "" };
+  if (s[0] !== "vltd" || !s[1]) return { kind: "other", vehicle: "" };
+  if (s[1] === "fleet") return { kind: "fleet", vehicle: "" };
+  if (s[1] === "vehicle") return { kind: "vehicle", vehicle: s[2] || "" };
+  if (s.length === 2) return { kind: "state_hub", vehicle: "" };
+  if (s.length === 3) return VEHICLE_REF_CODES[s[2]] ? { kind: "state_vehicle", vehicle: s[2] } : { kind: "city", vehicle: "" };
+  return { kind: "rto", vehicle: "" };
+}
+
 export function getPageGeo(pathname: string): PageGeo {
   const seg = pathname.split("/").filter(Boolean).map((s) => decodeURIComponent(s).toLowerCase());
   const root = seg[0] || "home";
+  const { kind: pageKind, vehicle: vehicleType } = pageKindOf(seg);
 
   let state = "";
   let city = "";
-  if (["vltd", "rto-partner", "truck-passing"].includes(root)) {
+  if (pageKind === "vehicle" || pageKind === "fleet") {
+    // /vltd/vehicle/<slug>, /vltd/fleet: no place in the URL
+  } else if (pageKind === "state_vehicle") {
+    state = seg[1] || "";
+  } else if (["vltd", "rto-partner", "truck-passing"].includes(root)) {
     state = seg[1] || "";
     city = seg[2] || "";
   } else if (root === "gps-tracking" || root === "rto-services") {
@@ -82,6 +125,8 @@ export function getPageGeo(pathname: string): PageGeo {
     city: RTO_SLUG.test(city) ? "" : city,
     rtoCode,
     priorityTier,
+    pageKind,
+    vehicleType,
   };
 }
 
@@ -134,11 +179,15 @@ export function getLeadAttribution(): LeadAttribution {
 
 /** Short code appended to WhatsApp messages so each chat maps back to a page, e.g. "VLTD-RJ-14". */
 export function getRefCode(geo: PageGeo = getPageGeo(window.location.pathname)): string {
+  const vehicle = VEHICLE_REF_CODES[geo.vehicleType] || "";
+  if (geo.pageKind === "vehicle" && vehicle) return `VLTD-V-${vehicle}`;
+  if (geo.pageKind === "state_vehicle" && vehicle) return `VLTD-${geo.stateCode || "IN"}-${vehicle}`;
+  if (geo.pageKind === "fleet") return "VLTD-FLEET";
   const where = geo.rtoCode || geo.stateCode || "IN";
   return `${geo.pageType.toUpperCase()}-${where}`;
 }
 
-export type LeadEvent = "call_click" | "whatsapp_click" | "quote_submit" | "partner_lead_submit";
+export type LeadEvent = "call_click" | "whatsapp_click" | "quote_submit" | "partner_lead_submit" | "documents_upload";
 
 // Same as the gtag() defined in layout.tsx: it only pushes the `arguments` object onto
 // dataLayer, so this works even before the GA script (afterInteractive) has loaded.
@@ -160,7 +209,10 @@ export function trackLead(event: LeadEvent, label = ""): void {
     const touch = getFirstTouch();
     gtagSafe("event", event, {
       page_path: window.location.pathname,
-      page_type: geo.pageType,
+      // VLTD pages and guides report their kind (state_hub, vehicle, state_vehicle, guide,
+      // fleet, city, rto); other pages keep the URL section as before.
+      page_type: geo.pageKind !== "other" ? geo.pageKind : geo.pageType,
+      vehicle_type: geo.vehicleType || "NA",
       lead_state: geo.stateCode || "NA",
       lead_rto: geo.rtoCode || "NA",
       priority_tier: geo.priorityTier,

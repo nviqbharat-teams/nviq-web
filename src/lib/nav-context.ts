@@ -9,7 +9,7 @@ export function isHindiPath(pathname: string): boolean {
 
 /**
  * The same page in the other language, when it exists; else that language's home.
- * Hindi pages exist for: /hi, /hi/vltd/[state]/[city]/[rto] (main + focus states),
+ * Hindi pages exist for: /hi, /hi/vltd/[state] and /hi/vltd/[state]/[city]/[rto] (main + focus + north belt),
  * /hi/gps-tracking/[segment](/[state]) and /hi/rto-services/[service](/[state]).
  */
 export function languageTwinHref(pathname: string): string {
@@ -19,10 +19,21 @@ export function languageTwinHref(pathname: string): string {
   const geo = getPageGeo(pathname);
   const hindiState = geo.priorityTier !== "other";
 
+  if (seg[0] === "vltd" && seg.length === 2 && hindiState) return `/hi${pathname}`;
   if (seg[0] === "vltd" && seg.length === 4 && geo.rtoCode && hindiState) return `/hi${pathname}`;
   if ((seg[0] === "gps-tracking" || seg[0] === "rto-services") && seg.length === 2) return `/hi${pathname}`;
   if ((seg[0] === "gps-tracking" || seg[0] === "rto-services") && seg.length === 3 && hindiState) return `/hi${pathname}`;
   return "/hi";
+}
+
+/**
+ * Pages that take inquiries through their own form only: no call or WhatsApp
+ * links in the navbar or the mobile sticky bar. RTO services (English + Hindi),
+ * RTO agent and the RTO partner programme.
+ */
+export function isInquiryOnlyPath(pathname: string): boolean {
+  const path = pathname.replace(/^\/hi(?=\/|$)/, "") || "/";
+  return /^\/(rto-services|rto-agent|rto-partner)(\/|$)/.test(path);
 }
 
 export type NavCta =
@@ -37,6 +48,9 @@ export function pageCta(pathname: string, hindi: boolean): NavCta {
 
   if (root === "rto-partner") {
     return { kind: "link", href: "#apply", label: hindi ? "पार्टनर बनें" : "Become a Partner" };
+  }
+  if (root === "rto-services" || root === "rto-agent") {
+    return { kind: "link", href: "#quick-lead", label: hindi ? "पूछताछ भेजें" : "Send Inquiry" };
   }
   if (root === "vltd" && rtoCode) {
     return { kind: "lead", label: hindi ? `${rtoCode} का रेट पाएं` : `Get ${rtoCode} Price` };

@@ -1,10 +1,10 @@
 // hreflang helpers: English pages that have a Hindi twin under /hi, and vice versa.
-import { getStateCode, MAIN_STATE_CODES, FOCUS_STATE_CODES } from "@/data/vltd-india";
+import { getStateCode, PUSH_STATE_CODES } from "@/data/vltd-india";
 
 const BASE = "https://www.naviqbharat.com";
-const HI_STATE_CODES = [...MAIN_STATE_CODES, ...FOCUS_STATE_CODES];
+const HI_STATE_CODES = PUSH_STATE_CODES;
 
-/** Hindi pages exist for the main + focus states only. */
+/** Hindi pages exist for the main + focus + north-belt states only. */
 export function hasHindiState(stateSlug: string): boolean {
   return HI_STATE_CODES.includes(getStateCode(stateSlug));
 }

@@ -41,6 +41,8 @@ export type Guide = {
   related: string[];
   /** Last fact check (ISO date) */
   reviewed: string;
+  /** Extra sources for this guide, listed before the shared GUIDE_SOURCES. */
+  sources?: { name: string; url: string }[];
 };
 
 export const GUIDE_SOURCES = [
@@ -119,7 +121,7 @@ const EN: Guide[] = [
       { q: "Do I need a new device if my dealer has closed?", a: "Not always. Another authorised dealer of the same manufacturer may be able to service it. If the manufacturer is not active in your state, fitting a new approved device is often faster." },
     ],
     leadTopic: "VLTD not showing in Vahan (fitness stuck)",
-    related: ["vltd-certificate", "vltd-renewal", "vltd-inspection-checklist"],
+    related: ["vltd-certificate", "vltd-renewal", "vltd-replacement"],
     reviewed: REVIEWED,
   },
   {
@@ -270,7 +272,7 @@ const EN: Guide[] = [
       { q: "Do new vehicles come with VLTD fitted?", a: "Many new public service vehicles come with a VLTD fitted by the vehicle maker. It still needs an active subscription and must show as activated on Vahan." },
     ],
     leadTopic: "Is VLTD mandatory for my vehicle",
-    related: ["what-is-vltd", "vltd-certificate", "vltd-inspection-checklist"],
+    related: ["what-is-vltd", "vltd-vs-gps-tracker", "rajasthan-vltd-rules"],
     reviewed: REVIEWED,
   },
   {
@@ -310,7 +312,7 @@ const EN: Guide[] = [
       { q: "Is a new device needed every year?", a: "No. The device stays; only the subscription is renewed, as long as the device works and its manufacturer is still active in your state." },
     ],
     leadTopic: "VLTD renewal / subscription",
-    related: ["vltd-not-showing-in-vahan", "vltd-certificate", "vltd-price"],
+    related: ["vltd-not-showing-in-vahan", "vltd-certificate", "vltd-replacement"],
     reviewed: REVIEWED,
   },
   {
@@ -453,8 +455,550 @@ const EN: Guide[] = [
       { q: "Does the price include the Vahan certificate?", a: "It should. Confirm that tagging, activation and the fitment certificate are part of the quote." },
     ],
     leadTopic: "VLTD price",
-    related: ["check-approved-vltd", "vltd-renewal", "what-is-vltd"],
+    related: ["check-approved-vltd", "vltd-replacement", "what-is-vltd"],
     reviewed: REVIEWED,
+  },
+  {
+    // Why this page: renewal and Vahan problems are fixed by the original maker, but an
+    // owner whose device is dead, or whose maker has shut or left the state, has to buy a
+    // new approved device. Every reader of this page is a VLTD sale.
+    slug: "vltd-replacement",
+    lang: "en",
+    title: "Old VLTD not working or company closed? How to replace it before fitness",
+    searchTitle: "VLTD Not Working or Company Closed? Replace It",
+    metaDescription:
+      "Your VLTD is dead, the dealer has vanished or the maker is no longer active in your state? When to repair, when to replace, and how a new approved AIS 140 device gets tagged on Vahan so fitness can go ahead.",
+    keywords: [
+      "VLTD not working",
+      "VLTD company closed",
+      "change VLTD company",
+      "VLTD replacement",
+      "replace AIS 140 device",
+      "VLTD dealer not responding",
+      "new VLTD for fitness",
+    ],
+    eyebrow: "Device dead? Maker gone?",
+    answer:
+      "If your VLTD has stopped working and its manufacturer or dealer cannot service it in your state, the fastest route is usually a new ARAI / ICAT approved AIS 140 device. An authorised dealer of the new manufacturer fits it, tags it to your registration or chassis number on Vahan and gets it activated by the state backend; then the RTO sees the new device at fitness. Repair or renew the old device only if its manufacturer is still active in your state and answers you.",
+    points: ["Repair if the old maker still serves your state", "Replace if the maker or dealer is gone", "Keep your RC and old device IMEI ready"],
+    sections: [
+      {
+        h2: "Repair, renew or replace: how to decide",
+        steps: [
+          {
+            title: "Device is fine, subscription expired",
+            text: "Renew through the same manufacturer or its dealer. You keep the device. See the VLTD renewal guide.",
+          },
+          {
+            title: "Device is faulty, maker still active in your state",
+            text: "Ask the manufacturer or any of its authorised dealers to repair or swap it under warranty. They can re-tag it on Vahan.",
+          },
+          {
+            title: "Maker closed, not answering, or not enabled in your state",
+            text: "Nobody else can renew or re-tag that device. Fit a new approved device from a manufacturer that is active on your state's backend.",
+          },
+          {
+            title: "Fitness date is close and nobody is responding",
+            text: "Do not wait on the old dealer. A new device can be fitted, tagged and activated in a day, so the fitness slot is not lost.",
+          },
+        ],
+      },
+      {
+        h2: "Signs the old device has to go",
+        list: [
+          "The manufacturer's phone, website or dealer network no longer works",
+          "The dealer says the manufacturer is not enabled on your state's backend",
+          "The device is not on the current ARAI / ICAT approved list (linked from MoRTH)",
+          "The device is physically damaged, burnt or missing, or its panic buttons are broken",
+          "Renewal has been 'pending' for weeks with no one taking responsibility",
+        ],
+      },
+      {
+        h2: "How a replacement works",
+        steps: [
+          {
+            title: "Share your vehicle number and RC",
+            text: "The new dealer checks your registration and chassis number, and what Vahan currently shows for the old device.",
+          },
+          {
+            title: "New device and panic buttons fitted",
+            text: "An approved AIS 140 device and the emergency buttons your vehicle needs are fitted, with covered wiring.",
+          },
+          {
+            title: "Tagged on Vahan",
+            text: "The dealer links the new device IMEI to your registration or chassis number. Your mobile number is verified by OTP.",
+          },
+          {
+            title: "Activated by the state backend",
+            text: "The state checks that the device is sending data and that the panic button works, then sends the activation to Vahan.",
+          },
+          {
+            title: "Certificate and fitness",
+            text: "The new VLTD fitment certificate is issued and the RTO can go ahead with fitness or permit work.",
+          },
+        ],
+      },
+      {
+        h2: "If Vahan still shows the old device",
+        paras: [
+          "Tell the new dealer before fitting that an old device is tagged to your vehicle. Replacement is handled on Vahan and the state backend, but the steps differ by state, and in some states the old tagging has to be cleared first. A dealer who works in your state knows the route and should confirm it before taking payment.",
+        ],
+      },
+      {
+        h2: "Replace it at your place, the same day",
+        paras: [
+          "NViQ fits ARAI / ICAT certified AIS 140 devices at your home, yard or transport nagar, and updates the fitment on Vahan in about 1 hour. Send your vehicle number on WhatsApp, tell us which device is fitted now, and we check what Vahan shows before we come.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "My VLTD company has closed. Can someone else renew my old device?",
+        a: "Usually no. Renewal and tagging are done only through that device's manufacturer and its authorised dealers. If the manufacturer is not active in your state, a new approved device is the practical fix.",
+      },
+      {
+        q: "Can I change my VLTD company?",
+        a: "Yes. You can have a new approved AIS 140 device from another manufacturer fitted and tagged to your vehicle on Vahan. Tell the new dealer an old device is tagged so they handle the replacement correctly for your state.",
+      },
+      {
+        q: "Do I need the old dealer's permission to replace my VLTD?",
+        a: "You do not need their permission to buy a new device. In some states the old tagging must be cleared before the new device can be tagged; the new dealer will tell you if that applies.",
+      },
+      {
+        q: "How long does a VLTD replacement take?",
+        a: "Fitting takes about 30 to 45 minutes. When the device is approved in your state and reporting correctly, tagging and activation usually reach Vahan the same day.",
+      },
+      {
+        q: "Should I remove the old device?",
+        a: "Ask the technician to remove or disconnect the old device and its buttons, so the panic buttons the inspector presses are the ones linked to the new device.",
+      },
+    ],
+    leadTopic: "Replace old / dead VLTD (company closed)",
+    related: ["vltd-not-showing-in-vahan", "vltd-renewal", "check-approved-vltd"],
+    reviewed: REVIEWED,
+  },
+  {
+    // North-belt push (2026-12-02): Rajasthan searches were answered by competitor blogs.
+    slug: "rajasthan-vltd-rules",
+    lang: "en",
+    title: "VLTD in Rajasthan (2026): rules, the VLTS portal, mining and fitness",
+    searchTitle: "Rajasthan VLTD Rules 2026: VLTS Portal, Mining, Fitness",
+    metaDescription:
+      "Who needs a VLTD in Rajasthan, how the state VLTS portal and enlisted device makers work, the mining rule that stops rawanna without a tracker, what happened with the July 2026 strike, and how to get fitness done.",
+    keywords: [
+      "VLTD Rajasthan",
+      "Rajasthan VLTD rules",
+      "Rajasthan VLTS portal",
+      "vlts.rajasthan.gov.in",
+      "Rajasthan VLTD approved companies",
+      "Rajasthan VLTD mandatory",
+      "Rajasthan truck strike VLTD",
+    ],
+    eyebrow: "Rajasthan",
+    answer:
+      "In Rajasthan, buses, school vehicles, taxis, cabs and national-permit goods vehicles need an AIS 140 VLTD with emergency buttons, active on Vahan, before fitness, permit or registration. Rajasthan runs its own backend at vlts.rajasthan.gov.in, and only devices from makers enlisted there can be activated for Rajasthan vehicles. Mineral transport also needs one: under the rules amended on 3 January 2025, no rawanna is issued for a vehicle without a tracking device.",
+    points: ["Use a maker enlisted on vlts.rajasthan.gov.in", "Mining: no tracker, no rawanna", "Book early if fitness is due"],
+    sections: [
+      {
+        h2: "Who needs a VLTD in Rajasthan",
+        list: [
+          "Public service vehicles: buses, school buses and vans, taxis and cabs (CMVR Rule 125H)",
+          "National-permit goods vehicles",
+          "Vehicles carrying minerals, under the Rajasthan mineral rules",
+          "Private (white plate) cars and two-wheelers do not need one",
+        ],
+      },
+      {
+        h2: "The Rajasthan VLTS portal and enlisted makers",
+        paras: [
+          "Rajasthan's Transport Department runs the VLT & EAS portal at vlts.rajasthan.gov.in. A device maker first gets a company UID, uploads a valid type approval certificate (TAC) and passes a one-time test that checks its device works with the state backend. Only then can its devices be activated for Rajasthan vehicles.",
+          "For you this means one question before paying anyone: which enlisted maker's device are you fitting? A device that is AIS 140 approved but not enlisted in Rajasthan will not activate, and fitness stays blocked.",
+        ],
+      },
+      {
+        h2: "Mining vehicles: rawanna needs a tracker",
+        paras: [
+          "The Rajasthan mineral rules amendment notified on 3 January 2025 says vehicles not fitted with a vehicle location tracking device may not transport minerals, and no rawanna (transit pass) is issued for them. Dumpers, tippers, bajri and marble trucks need the tracker working and registered before loading.",
+        ],
+      },
+      {
+        h2: "The July 2026 strike and device supply",
+        paras: [
+          "On 13 July 2026 transporters across Rajasthan began an indefinite strike over the VLTD requirement, permit issues and e-challans. Their main complaint was that approved devices were hard to get in the market, so fitness and permits were held up (ETV Bharat). If your fitness or permit is due, book fitment early rather than in the last week.",
+        ],
+      },
+      {
+        h2: "Getting fitness done in Rajasthan",
+        steps: [
+          { title: "Check your vehicle needs it", text: "Use the vehicle type list above or the free AIS 140 checker." },
+          { title: "Fit an enlisted, approved device", text: "Device and panic buttons fitted, wiring covered, IMEI visible." },
+          { title: "Tagging and activation", text: "The dealer tags the device to your vehicle on Vahan and the Rajasthan backend activates it." },
+          { title: "Fitness at your RTO", text: "Once activation shows on Vahan, book and take the fitness test at your RTO." },
+        ],
+      },
+      {
+        h2: "Fitment anywhere in Rajasthan",
+        paras: [
+          "NViQ is an approved vendor on the Rajasthan VLTS portal, so the devices we fit activate on the Rajasthan backend. We fit ARAI / ICAT certified AIS 140 devices at your yard, depot or mine across all Rajasthan RTOs, and update the certificate on Vahan in about 1 hour. Send your vehicle number on WhatsApp for today's price.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "What is the Rajasthan VLTD portal?", a: "vlts.rajasthan.gov.in, the Rajasthan Transport Department's VLT & EAS portal. Device makers enlist there; vehicle owners deal with an authorised dealer of an enlisted maker." },
+      { q: "Is NViQ approved in Rajasthan?", a: "Yes. NViQ is an approved vendor on the Rajasthan VLTS portal, so devices we fit activate on the Rajasthan backend and show on Vahan." },
+      { q: "Is VLTD mandatory for trucks in Rajasthan?", a: "For national-permit goods vehicles and for vehicles carrying minerals, yes. Other goods vehicles depend on their permit; check with the free AIS 140 checker or ask us." },
+      { q: "Can I use a VLTD bought in another state?", a: "Only if its maker is enlisted on the Rajasthan backend. Otherwise it cannot be activated for a Rajasthan vehicle." },
+      { q: "Why is a rawanna not being issued for my truck?", a: "Under the January 2025 amendment, no rawanna is issued for a vehicle without a vehicle location tracking device. Get an approved device fitted and registered first." },
+    ],
+    leadTopic: "Rajasthan VLTD (rules / VLTS / mining)",
+    related: ["mining-vltd-rawanna", "which-vehicles-need-vltd", "vltd-not-showing-in-vahan"],
+    reviewed: "2026-12-02",
+    sources: [
+      { name: "Rajasthan VLT & EAS portal (Transport Department)", url: "https://vlts.rajasthan.gov.in/" },
+      { name: "Rajasthan Gazette: mineral rules amendment, 3 January 2025", url: "https://mines.rajasthan.gov.in/dmgcms/link_to_external_file/%20RMMCR%202025%20dated%2003-01-2025.pdf" },
+      { name: "ETV Bharat: Rajasthan transporters begin indefinite strike against VLTD (13 July 2026)", url: "https://www.etvbharat.com/en/state/rajasthan-transporters-begin-indefinite-strike-against-vehicle-tracking-devices-permit-issues-enn26071304137" },
+    ],
+  },
+  {
+    slug: "mining-vltd-rawanna",
+    lang: "en",
+    title: "Mining vehicle VLTD: e-Rawanna, DMG and the tracker your dumper needs",
+    searchTitle: "Mining Vehicle VLTD: e-Rawanna & DMG GPS Rules",
+    metaDescription:
+      "Rawanna not issued or truck flagged on the mining portal? Why mineral-transport vehicles need an AIS 140 tracker in Rajasthan, how it links to e-Rawanna, and how other north-India states handle mining passes.",
+    keywords: ["e rawanna gps", "mining truck VLTD", "DMG Rajasthan GPS", "dumper GPS Rajasthan", "tipper VLTD", "rawanna not issued GPS", "e ravana haryana gps"],
+    eyebrow: "Mining & mineral transport",
+    answer:
+      "In Rajasthan, a vehicle that carries minerals needs a working vehicle location tracking device: the mineral rules amended on 3 January 2025 say no rawanna (transit pass) is issued for a vehicle without one. The tracker has to be an approved AIS 140 device, fitted with its panic button, and registered so the mines department sees it. Haryana runs mineral transport on e-Ravana passes too, so mining trucks there should keep the tracker live alongside the pass.",
+    points: ["No tracker, no rawanna (Rajasthan)", "Register the vehicle before loading", "Keep the device reporting on every trip"],
+    sections: [
+      {
+        h2: "Which vehicles this covers",
+        list: ["Dumpers and tippers at mines and crushers", "Bajri (sand) trucks", "Marble and granite trollas", "Stone, limestone and cement bulkers carrying minerals"],
+      },
+      {
+        h2: "Why the rawanna is blocked",
+        steps: [
+          { title: "No tracker fitted", text: "The rules bar vehicles without a tracking device from transporting minerals, so no pass is issued." },
+          { title: "Tracker fitted but not registered", text: "The vehicle is not registered with the department with its device. Ask the dealer to complete the registration." },
+          { title: "Tracker offline", text: "No power, loose wiring or an expired SIM. A technician checks it on site." },
+          { title: "Device from a maker not enlisted in the state", text: "It will not activate. Replace it with an approved, enlisted model." },
+        ],
+      },
+      {
+        h2: "Other north-India states",
+        paras: [
+          "Haryana issues e-Ravana passes for mineral transport, and police register cases for invalid passes. Madhya Pradesh and Gujarat run their own mining portals. In every state the safe rule is the same: an approved device, registered to the vehicle, reporting every trip.",
+        ],
+      },
+      {
+        h2: "Fitted at the mine or crusher",
+        paras: [
+          "NViQ is an approved vendor on the Rajasthan VLTS portal. We fit AIS 140 devices at your mine pit, crusher or yard, with the panic button and covered wiring, and update Vahan in about 1 hour. Send the vehicle numbers on WhatsApp and we quote for the whole fleet.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Is GPS compulsory for mining trucks in Rajasthan?", a: "Yes. Since the amendment notified on 3 January 2025, a vehicle without a vehicle location tracking device may not transport minerals and no rawanna is issued for it." },
+      { q: "Does an ordinary GPS tracker work for rawanna?", a: "No. Use an approved AIS 140 device from a maker enlisted in your state, so it can be registered and activated." },
+      { q: "Can you fit trackers on 20 dumpers in one visit?", a: "Yes. Fleets are fitted in one visit at the site and tagged in a batch." },
+    ],
+    leadTopic: "Mining vehicle VLTD (e-Rawanna / DMG)",
+    related: ["rajasthan-vltd-rules", "vltd-for-fleets", "vltd-not-showing-in-vahan"],
+    reviewed: "2026-12-02",
+    sources: [
+      { name: "Rajasthan Gazette: mineral rules amendment, 3 January 2025", url: "https://mines.rajasthan.gov.in/dmgcms/link_to_external_file/%20RMMCR%202025%20dated%2003-01-2025.pdf" },
+      { name: "The Tribune: invalid e-Ravana passes in Haryana, cases registered", url: "https://www.tribuneindia.com/news/haryana/invalid-e-ravana-passes-five-cases-registered-in-10-days-for-illegally-ferrying-mining-material-572662" },
+    ],
+  },
+  {
+    slug: "vltd-vs-gps-tracker",
+    lang: "en",
+    title: "VLTD vs normal GPS tracker: why only one passes fitness",
+    searchTitle: "VLTD vs Normal GPS Tracker: Which Passes Fitness?",
+    metaDescription:
+      "A normal GPS tracker shows location in an app. A VLTD is an ARAI / ICAT approved AIS 140 device with panic buttons, tagged on Vahan and reporting to the state. Why the RTO accepts only the VLTD, and when a normal tracker is enough.",
+    keywords: ["VLTD vs GPS", "AIS 140 vs normal GPS", "is normal GPS valid for fitness", "difference between VLTD and GPS tracker", "AIS 140 GPS meaning"],
+    eyebrow: "Before you buy",
+    answer:
+      "Both track location, but only a VLTD counts at the RTO. A VLTD is an AIS 140 device whose model is approved by ARAI or ICAT, has emergency panic buttons, is tagged to your vehicle on Vahan and sends data to the state backend. A normal GPS tracker sends location only to its own app, so Vahan never sees it and fitness or permit work for vehicles that need a VLTD cannot go ahead.",
+    points: ["Fitness needs an approved AIS 140 VLTD", "Normal GPS is fine for private use", "A VLTD also works as your fleet tracker"],
+    sections: [
+      {
+        h2: "Side by side",
+        list: [
+          "Approval: VLTD model approved by ARAI / ICAT under AIS 140; normal GPS has no such approval",
+          "Panic buttons: VLTD has emergency buttons for passengers or driver; normal GPS usually has none",
+          "Who sees the data: VLTD reports to the state backend and Vahan; normal GPS only to the seller's app",
+          "Tagging: VLTD is linked to your registration number on Vahan; normal GPS is not",
+          "Valid for fitness and permit: VLTD yes; normal GPS no",
+        ],
+      },
+      {
+        h2: "When a normal tracker is enough",
+        paras: ["Private cars, two-wheelers and goods vehicles that are not covered by the VLTD rule can use any tracker for theft protection and trip records. If the vehicle needs a VLTD, fit the VLTD: it does the same tracking in an app as well."],
+      },
+      {
+        h2: "One device for the RTO and for your business",
+        paras: ["NViQ's AIS 140 device passes fitness and also shows live location, route history, alerts and trip reports in the NViQ app, so you don't need two devices."],
+      },
+    ],
+    faqs: [
+      { q: "Can I show my existing GPS tracker at fitness?", a: "Not if your vehicle needs a VLTD. The RTO checks for an approved AIS 140 device activated on Vahan." },
+      { q: "Is every AIS 140 device accepted in every state?", a: "No. Some states, such as Rajasthan and Uttarakhand, enlist makers on their own backend. Ask which maker's device is being fitted." },
+    ],
+    leadTopic: "VLTD vs normal GPS",
+    related: ["what-is-vltd", "check-approved-vltd", "which-vehicles-need-vltd"],
+    reviewed: "2026-12-02",
+  },
+  {
+    slug: "vltd-for-fleets",
+    lang: "en",
+    title: "VLTD for fleets: fitting 10 to 500 vehicles without losing a day",
+    searchTitle: "VLTD for Fleets: Bulk AIS 140 Fitment & Vahan Tagging",
+    metaDescription:
+      "Transporters, school and bus operators: how to get AIS 140 VLTDs fitted and tagged on Vahan for a whole fleet in one visit, what to keep ready, and what to ask before you sign a fleet quote.",
+    keywords: ["VLTD for fleet", "bulk VLTD installation", "AIS 140 fleet price", "fleet GPS for transport company", "school bus fleet GPS", "VLTD for 50 trucks"],
+    eyebrow: "Transporters & operators",
+    answer:
+      "For a fleet, the fastest route is one site visit: send the list of registration numbers, the technicians fit every vehicle at your yard or depot, and the dealer tags them on Vahan in a batch. Ask for the per-vehicle price for your fleet size, what the subscription covers, and who services devices that fail, before you sign.",
+    points: ["One visit, one invoice", "Batch tagging on Vahan", "Fleet price per vehicle"],
+    sections: [
+      {
+        h2: "What to send for a fleet quote",
+        list: ["List of registration numbers (Excel or a photo of the list)", "Vehicle types: buses, school vans, trucks, tippers", "Where the vehicles park at night or on weekends", "Fitness or permit dates coming up in the next 60 days"],
+      },
+      {
+        h2: "How a fleet fitting runs",
+        steps: [
+          { title: "Plan by due date", text: "Vehicles with fitness or permit due soonest are fitted first." },
+          { title: "Fitting at your yard", text: "A team fits several vehicles a day while they are parked, so trips are not lost." },
+          { title: "Batch tagging and activation", text: "Devices are tagged to each registration number on Vahan and activated by the state backend." },
+          { title: "One app for the whole fleet", text: "Live location, route history, overspeed and geofence alerts for every vehicle." },
+        ],
+      },
+      {
+        h2: "Questions to ask before signing",
+        list: ["Per-vehicle price at your fleet size, with everything included", "Subscription period and renewal cost per vehicle", "Replacement time if a device fails", "Whether the maker is enlisted in your state (Rajasthan, Uttarakhand and others enlist makers)"],
+      },
+      {
+        h2: "Get a fleet quote",
+        paras: ["Send your vehicle list on WhatsApp. NViQ replies with the fleet price per vehicle and a fitting plan around your fitness dates."],
+      },
+    ],
+    faqs: [
+      { q: "Is there a lower price for fleets?", a: "Yes. The price per vehicle drops as the number of vehicles grows. Share your count for the exact slab." },
+      { q: "Can you fit vehicles at night or on Sundays?", a: "Tell us when the vehicles are parked and we plan the fitting around it." },
+    ],
+    leadTopic: "Fleet VLTD (bulk)",
+    related: ["vltd-price", "mining-vltd-rawanna", "vltd-renewal"],
+    reviewed: "2026-12-02",
+  },
+  {
+    slug: "vltd-panic-buttons",
+    lang: "en",
+    title: "VLTD panic buttons: how many you need and how they are tested at fitness",
+    searchTitle: "VLTD Panic Buttons: How Many & How They're Tested",
+    metaDescription:
+      "Every AIS-140 VLTD comes with emergency (panic) buttons. Why the number differs by vehicle and state, how the state backend and inspector test them before activation and fitness, and what fails the check.",
+    keywords: ["VLTD panic button", "panic button in bus", "how many panic buttons", "panic button test fitness", "AIS 140 emergency button", "panic button not working"],
+    eyebrow: "Panic buttons",
+    answer:
+      "An AIS-140 VLTD works with emergency (panic) buttons that send an alert to the state backend. How many your vehicle needs depends on its type and your state's procedure: a truck driver usually needs one within reach, while buses need buttons where passengers can reach them. The state backend tests the button before it activates the device, and since the Supreme Court order of 13 May 2026 no public service vehicle gets fitness or a permit unless the VLTD and emergency buttons are verified on Vahan.",
+    points: ["Buttons must reach the state backend", "Tested before activation", "Checked again at fitness"],
+    sections: [
+      {
+        h2: "How many buttons",
+        paras: [
+          "The number is set by your state's VLTD procedure and the vehicle type. NViQ's standard package includes 2 panic buttons; buses and passenger vehicles may need more, placed where passengers can reach them. Confirm the number for your vehicle with your RTO or the fitting dealer before the visit.",
+          "Delhi's September 2026 order, for example, requires panic buttons in buses to work at all times and be readily accessible to passengers.",
+        ],
+      },
+      {
+        h2: "How the buttons are tested",
+        steps: [
+          { title: "At fitting", text: "The technician wires the buttons and presses each one while the dealer watches for the alert." },
+          { title: "Before activation", text: "The state monitoring centre checks panic-button alerts before it activates the device (Odisha's rules state this; other states follow the same AIS-140 practice)." },
+          { title: "At inspection", text: "In states with a physical check, the motor vehicle inspector presses the button and looks for the alert on the backend or the inspection app." },
+          { title: "At fitness and permit", text: "The RTO checks that the VLTD and emergency buttons are verified on Vahan." },
+        ],
+      },
+      {
+        h2: "What fails the check",
+        list: [
+          "A button that is disconnected, broken or hidden where it cannot be reached",
+          "Exposed or loose wiring",
+          "A device that is offline, so the alert never reaches the backend",
+          "Buttons wired to an old device after a replacement",
+        ],
+      },
+      {
+        h2: "Button not working?",
+        paras: ["Send your vehicle number on WhatsApp. NViQ checks the device and buttons at your place and fixes the wiring, or replaces the device if its maker no longer serves your state."],
+      },
+    ],
+    faqs: [
+      { q: "Does every VLTD have a panic button?", a: "Yes. AIS-140 VLTDs work with emergency buttons, and the Supreme Court order of 13 May 2026 requires both to be verified on Vahan for fitness and permits of public service vehicles." },
+      { q: "Can a faulty panic button stop fitness?", a: "Yes. If the button's alert does not reach the state backend, activation or the fitness check can fail." },
+      { q: "Do trucks need panic buttons too?", a: "A national-permit truck's VLTD comes with an emergency button for the driver. Ask your RTO how many your state's procedure requires." },
+    ],
+    leadTopic: "VLTD panic button",
+    related: ["vltd-inspection-checklist", "vltd-not-showing-in-vahan", "vltd-replacement"],
+    reviewed: "2026-12-02",
+    sources: [
+      { name: "Supreme Court order, S. Rajaseekaran v. Union of India, 13 May 2026", url: "https://indiankanoon.org/doc/74316463/" },
+      { name: "Odisha: VLTD rules (state monitoring centre checks panic button before activation)", url: "https://odishatransport.gov.in/Application/uploadDocuments/Notification/Rules_1703258242.pdf" },
+      { name: "The Statesman: Delhi mandates working GPS and panic buttons in buses (September 2026)", url: "https://www.thestatesman.com/cities/delhi/after-delhi-bus-rape-horror-govt-mandates-working-gps-panic-buttons-reiterates-curtain-ban-1503633680.html" },
+    ],
+  },
+  {
+    slug: "vltd-second-hand-vehicle",
+    lang: "en",
+    title: "Bought a second-hand bus, taxi or truck? What happens to the VLTD",
+    searchTitle: "Second-Hand Vehicle VLTD: Ownership Transfer Guide",
+    metaDescription:
+      "The VLTD is tagged to the vehicle, not the owner. What to check before you buy a used commercial vehicle, how the owner's mobile number gets updated, and what to do if the old device or its maker is gone.",
+    keywords: ["VLTD ownership transfer", "second hand truck VLTD", "VLTD transfer to new owner", "VLTD mobile number change", "used bus VLTD"],
+    eyebrow: "Buying used",
+    answer:
+      "A VLTD is tagged on Vahan to the vehicle's registration or chassis number, so it stays with the vehicle when ownership changes. What does change is the owner's mobile number used for OTPs, which the device maker's dealer updates. Before you buy, check that the device is working, active on Vahan and on a paid-up subscription; some states check the VLTD at transfer itself (Uttar Pradesh announced this from 1 January 2026).",
+    points: ["The device stays with the vehicle", "Get the mobile number updated", "Check it before you pay"],
+    sections: [
+      {
+        h2: "Check before you buy",
+        list: [
+          "The device make, model and IMEI, and whether the maker still serves your state",
+          "That the device shows as active on Vahan (ask the seller for the latest fitment or renewal certificate)",
+          "The subscription end date, so renewal is not due the week after you buy",
+          "That the panic buttons work",
+          "The dealer who fitted it, and their number",
+        ],
+      },
+      {
+        h2: "After the transfer",
+        steps: [
+          { title: "Ownership transfer at the RTO", text: "Some states check the VLTD at this step. Uttar Pradesh announced checks at ownership transfer of public service vehicles from 1 January 2026." },
+          { title: "Update the owner's mobile number", text: "Ask the device maker's dealer to change the OTP mobile number to yours. Some state portals list this as a separate service (Bihar's mining portal does)." },
+          { title: "Renew if due", text: "Renew the subscription through the same maker before your next fitness date." },
+        ],
+      },
+      {
+        h2: "If the old device or its maker is gone",
+        paras: ["If the device is dead or its maker no longer serves your state, a new approved device is usually faster than chasing the old dealer. Tell the new dealer an old device is tagged, so the replacement is handled correctly for your state. The process differs by state; confirm the steps with your dealer or RTO."],
+      },
+    ],
+    faqs: [
+      { q: "Does the VLTD transfer automatically with the vehicle?", a: "The device stays tagged to the vehicle. The owner's mobile number does not change by itself; the maker's dealer updates it." },
+      { q: "Can I buy a used taxi without a VLTD?", a: "You can buy it, but it will need a working VLTD on Vahan before fitness or a permit, under the Supreme Court order of 13 May 2026." },
+    ],
+    leadTopic: "Second-hand vehicle VLTD",
+    related: ["vltd-replacement", "vltd-renewal", "vltd-not-showing-in-vahan"],
+    reviewed: "2026-12-02",
+    sources: [
+      { name: "Swarajya (Hindustan Times): UP to enforce AIS-140 tracking from 1 January 2026", url: "https://swarajyamag.com/news-brief/uttar-pradesh-to-begin-statewide-enforcement-of-ais-140-gps-tracking-and-panic-buttons-in-public-transport-from-1-january-2026" },
+      { name: "Bihar Mines & Geology (Khanan Soft) portal", url: "https://khanansoft.bihar.gov.in" },
+      { name: "Supreme Court order, S. Rajaseekaran v. Union of India, 13 May 2026", url: "https://indiankanoon.org/doc/74316463/" },
+    ],
+  },
+  {
+    slug: "school-bus-gps-rules-rajasthan",
+    lang: "en",
+    title: "School bus GPS rules in Rajasthan (2026)",
+    searchTitle: "School Bus GPS Rules in Rajasthan (2026)",
+    metaDescription:
+      "School buses and vans in Rajasthan need an AIS-140 VLTD with panic buttons, active on Vahan, for fitness and permits. What the national rules and the Supreme Court order require, Rajasthan's VLTS portal, and what other states have added.",
+    keywords: ["school bus GPS rules Rajasthan", "school van VLTD Rajasthan", "school bus panic button", "school bus AIS 140", "school bus fitness Rajasthan"],
+    eyebrow: "Schools & school transport",
+    answer:
+      "In Rajasthan, school buses and school vans are public service vehicles, so they need an AIS-140 VLTD with emergency buttons under CMVR Rule 125H. Since the Supreme Court order of 13 May 2026, no fitness certificate or permit is granted unless the VLTD and buttons are verified on Vahan, and school vehicles registered up to 31 December 2018 must be retrofitted. We found no separate Rajasthan school-bus VLTD order in 2026; the national rules apply, through Rajasthan's own VLTS backend.",
+    points: ["Needed for fitness and permit", "Older buses must be retrofitted", "Use a maker enlisted in Rajasthan"],
+    sections: [
+      {
+        h2: "What applies to Rajasthan school vehicles",
+        list: [
+          "An AIS-140 VLTD with emergency buttons (CMVR Rule 125H)",
+          "Verified on Vahan before fitness or permit (Supreme Court, 13 May 2026)",
+          "Retrofit for school vehicles registered up to 31 December 2018 (same order)",
+          "A device from a maker enlisted on vlts.rajasthan.gov.in, so it activates on the Rajasthan backend",
+        ],
+      },
+      {
+        h2: "What other states have added",
+        paras: [
+          "Some states have gone further for school transport. The Madhya Pradesh High Court ordered GPS and CCTV in every school bus (December 2024), and Maharashtra's school bus rules of 16 July 2026 require an AIS-140 VLTD with panic button in every school bus and van. These do not apply in Rajasthan, but show where rules are heading.",
+        ],
+      },
+      {
+        h2: "For schools and operators",
+        steps: [
+          { title: "List every vehicle on school duty", text: "Including vans and hired vehicles, with their fitness dates." },
+          { title: "Fit before the fitness date", text: "Fitting takes about 30–45 minutes per vehicle at the school or depot." },
+          { title: "Share live tracking with parents", text: "The same device shows the bus live in the NViQ app, and a live link can be shared." },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Is GPS compulsory for school vans in Rajasthan?", a: "A school van on school duty is a public service vehicle, so it needs an AIS-140 VLTD with emergency buttons for fitness and permits." },
+      { q: "Our school bus is from 2017. Do we need a VLTD?", a: "Yes. The Supreme Court ordered retrofitting in public service vehicles registered up to 31 December 2018." },
+    ],
+    leadTopic: "School bus GPS (Rajasthan)",
+    related: ["rajasthan-vltd-rules", "vltd-pre-2019-retrofit", "vltd-panic-buttons"],
+    reviewed: "2026-12-02",
+    sources: [
+      { name: "Supreme Court order, S. Rajaseekaran v. Union of India, 13 May 2026", url: "https://indiankanoon.org/doc/74316463/" },
+      { name: "Rajasthan VLT & EAS portal", url: "https://vlts.rajasthan.gov.in/" },
+      { name: "India TV: MP High Court mandates CCTV, GPS on school buses (5 December 2024)", url: "https://www.indiatvnews.com/madhya-pradesh/madhya-pradesh-hc-mandates-cctv-gps-tracking-on-school-buses-check-new-guidelines-latest-updates-2024-12-05-964903" },
+      { name: "Maharashtra Government Gazette: school bus rules, 16 July 2026", url: "https://transport.maharashtra.gov.in/Site/Upload/GR/SchoolBusFinalRulesGazette16072026.pdf" },
+    ],
+  },
+  {
+    slug: "vltd-pre-2019-retrofit",
+    lang: "en",
+    title: "Pre-2019 bus or taxi? You now need a VLTD retrofit",
+    searchTitle: "Pre-2019 Bus or Taxi? VLTD Retrofit Now Required",
+    metaDescription:
+      "The Supreme Court (13 May 2026) ordered states to retrofit VLTDs and panic buttons in public service vehicles registered up to 31 December 2018, and tied fitness and permits to a VLTD verified on Vahan. What it means for older buses, taxis and maxi cabs.",
+    keywords: ["VLTD retrofit", "old bus VLTD", "pre 2019 vehicle VLTD", "VLTD for old vehicle", "supreme court VLTD order"],
+    eyebrow: "Older vehicles",
+    answer:
+      "Yes. On 13 May 2026 the Supreme Court directed every state to retrofit VLTDs and panic buttons in public service vehicles registered up to 31 December 2018, and said no public service vehicle may get a fitness certificate or permit without a VLTD and emergency buttons verified on Vahan. So an older bus, taxi or maxi cab that never had a VLTD will need one at its next fitness or permit renewal.",
+    points: ["Covers vehicles registered up to 31 Dec 2018", "Needed at the next fitness or permit", "Same approved AIS-140 device as new vehicles"],
+    sections: [
+      {
+        h2: "Who this covers",
+        list: [
+          "Buses (route, tourist, staff, school) registered up to 31 December 2018",
+          "Taxis, cabs and maxi cabs registered up to 31 December 2018",
+          "Not covered: two-wheelers, three-wheelers, e-rickshaws and vehicles that need no permit (Rule 125H)",
+        ],
+      },
+      {
+        h2: "What the order does and does not say",
+        paras: [
+          "The order asks states to enforce the rule in a time-bound way but sets no single national deadline for the retrofit. The practical deadline is your vehicle's next fitness or permit date, because both now need the VLTD verified on Vahan.",
+          "Goods vehicles are a separate case: for national-permit trucks some states have their own relaxations (Maharashtra exempted pre-2019 trucks for permit renewal). Confirm with your RTO.",
+        ],
+      },
+      {
+        h2: "Retrofit in a day",
+        steps: [
+          { title: "Send your vehicle number", text: "We check what Vahan shows and confirm the device for your state." },
+          { title: "Fitting at your place", text: "Device and panic buttons fitted in about 30–45 minutes." },
+          { title: "Tagged and activated", text: "Certificate updated on Vahan in about an hour, ready for fitness." },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "My taxi is from 2016. Do I need a VLTD?", a: "Yes. The Supreme Court ordered retrofitting in public service vehicles registered up to 31 December 2018, and fitness now needs the VLTD verified on Vahan." },
+      { q: "Is there a deadline?", a: "The order sets no single date; states must enforce it in a time-bound way. Your next fitness or permit date is the practical deadline." },
+    ],
+    leadTopic: "Pre-2019 VLTD retrofit",
+    related: ["which-vehicles-need-vltd", "vltd-price", "vltd-certificate"],
+    reviewed: "2026-12-02",
+    sources: [
+      { name: "Supreme Court order, S. Rajaseekaran v. Union of India, 13 May 2026", url: "https://indiankanoon.org/doc/74316463/" },
+      { name: "Free Press Journal: NP permit services resume in Maharashtra", url: "https://www.freepressjournal.in/mumbai/np-permit-services-resume-smoothly-in-maharashtra-after-transport-department-intervention" },
+    ],
   },
 ];
 
@@ -513,7 +1057,7 @@ const HI: Guide[] = [
       { q: "पिछले साल VLTD चल रहा था, अब फिटनेस क्यों रुकी?", a: "ज़्यादातर सालाना सब्सक्रिप्शन या SIM प्लान खत्म हो गया है, या डिवाइस डेटा नहीं भेज रहा। फिटनेस से पहले रिन्यू कराएं।" },
     ],
     leadTopic: "VLTD Vahan में नहीं दिख रहा (फिटनेस रुकी)",
-    related: ["vltd-certificate", "what-is-vltd"],
+    related: ["vltd-certificate", "vltd-replacement"],
     reviewed: REVIEWED,
   },
   {
@@ -591,6 +1135,289 @@ const HI: Guide[] = [
     leadTopic: "AIS 140 VLTD (सामान्य जानकारी)",
     related: ["vltd-certificate", "vltd-not-showing-in-vahan"],
     reviewed: REVIEWED,
+  },
+  {
+    slug: "vltd-replacement",
+    lang: "hi",
+    title: "पुराना VLTD बंद है या कंपनी बंद हो गई? फिटनेस से पहले ऐसे बदलें",
+    searchTitle: "VLTD खराब या कंपनी बंद? नया VLTD ऐसे लगवाएं",
+    metaDescription:
+      "VLTD चल नहीं रहा, डीलर फोन नहीं उठाता या कंपनी आपके राज्य में बंद है? कब रिपेयर कराएं, कब बदलें, और नया अप्रूव्ड AIS 140 डिवाइस Vahan पर कैसे टैग होता है ताकि फिटनेस हो सके।",
+    keywords: ["VLTD खराब", "VLTD कंपनी बंद", "VLTD कंपनी बदलें", "VLTD बदलना", "VLTD not working", "VLTD company closed"],
+    eyebrow: "डिवाइस बंद? कंपनी गायब?",
+    answer:
+      "अगर आपका VLTD काम नहीं कर रहा और उसकी कंपनी या डीलर आपके राज्य में सर्विस नहीं दे रहा, तो सबसे जल्दी रास्ता आमतौर पर नया ARAI / ICAT अप्रूव्ड AIS 140 डिवाइस है। नई कंपनी का अधिकृत डीलर उसे लगाकर आपकी गाड़ी के रजिस्ट्रेशन या चेसिस नंबर से Vahan पर टैग करता है और राज्य बैकएंड से एक्टिवेट कराता है; फिर फिटनेस पर RTO को नया डिवाइस दिखता है। पुराना डिवाइस तभी रिपेयर या रिन्यू कराएं जब उसकी कंपनी आपके राज्य में चालू हो और जवाब दे।",
+    points: ["पुरानी कंपनी चालू हो तो रिपेयर कराएं", "कंपनी या डीलर गायब हो तो बदलें", "RC और पुराने डिवाइस का IMEI तैयार रखें"],
+    sections: [
+      {
+        h2: "रिपेयर, रिन्यू या नया: कैसे तय करें",
+        steps: [
+          { title: "डिवाइस ठीक है, सब्सक्रिप्शन खत्म", text: "उसी कंपनी या डीलर से रिन्यू कराएं। डिवाइस वही रहेगा।" },
+          { title: "डिवाइस खराब है, कंपनी राज्य में चालू है", text: "कंपनी या उसके किसी अधिकृत डीलर से वारंटी में रिपेयर या बदलवाएं। वे Vahan पर दोबारा टैग कर सकते हैं।" },
+          { title: "कंपनी बंद, जवाब नहीं, या राज्य में मान्य नहीं", text: "उस डिवाइस को कोई और रिन्यू या टैग नहीं कर सकता। राज्य बैकएंड पर चालू कंपनी का नया अप्रूव्ड डिवाइस लगवाएं।" },
+          { title: "फिटनेस की तारीख पास है और कोई जवाब नहीं", text: "पुराने डीलर का इंतज़ार न करें। नया डिवाइस एक दिन में लगकर टैग और एक्टिवेट हो सकता है, फिटनेस का स्लॉट नहीं छूटेगा।" },
+        ],
+      },
+      {
+        h2: "ये संकेत हों तो पुराना डिवाइस बदलना होगा",
+        list: [
+          "कंपनी का फोन, वेबसाइट या डीलर नेटवर्क अब काम नहीं करता",
+          "डीलर कहता है कि कंपनी आपके राज्य के बैकएंड पर चालू नहीं है",
+          "डिवाइस मौजूदा ARAI / ICAT अप्रूव्ड सूची में नहीं है",
+          "डिवाइस टूटा, जला या गायब है, या पैनिक बटन खराब हैं",
+          "रिन्यूअल हफ्तों से 'पेंडिंग' है और कोई ज़िम्मेदारी नहीं ले रहा",
+        ],
+      },
+      {
+        h2: "नया डिवाइस कैसे लगता है",
+        steps: [
+          { title: "गाड़ी नंबर और RC भेजें", text: "नया डीलर रजिस्ट्रेशन, चेसिस नंबर और Vahan पर पुराने डिवाइस की स्थिति जांचता है।" },
+          { title: "नया डिवाइस और पैनिक बटन लगते हैं", text: "अप्रूव्ड AIS 140 डिवाइस और आपकी गाड़ी के लिए ज़रूरी पैनिक बटन, ढकी हुई वायरिंग के साथ।" },
+          { title: "Vahan पर टैगिंग", text: "डीलर नए डिवाइस का IMEI आपके रजिस्ट्रेशन या चेसिस नंबर से जोड़ता है। आपके मोबाइल पर OTP आता है।" },
+          { title: "राज्य बैकएंड से एक्टिवेशन", text: "राज्य देखता है कि डिवाइस डेटा भेज रहा है और पैनिक बटन चल रहा है, फिर एक्टिवेशन Vahan को भेजता है।" },
+          { title: "सर्टिफिकेट और फिटनेस", text: "नया VLTD फिटमेंट सर्टिफिकेट बनता है और RTO फिटनेस या परमिट का काम आगे बढ़ाता है।" },
+        ],
+      },
+      {
+        h2: "अगर Vahan पर अभी भी पुराना डिवाइस दिखे",
+        paras: [
+          "फिटिंग से पहले नए डीलर को बताएं कि गाड़ी पर पुराना डिवाइस टैग है। बदलाव Vahan और राज्य बैकएंड पर होता है, पर तरीका हर राज्य में अलग है, और कुछ राज्यों में पहले पुरानी टैगिंग हटानी पड़ती है। आपके राज्य में काम करने वाला डीलर पैसे लेने से पहले यह साफ बता दे।",
+        ],
+      },
+      {
+        h2: "आपकी जगह पर, उसी दिन",
+        paras: [
+          "NViQ आपके घर, यार्ड या ट्रांसपोर्ट नगर में ARAI / ICAT सर्टिफाइड AIS 140 डिवाइस लगाता है और लगभग 1 घंटे में Vahan पर फिटमेंट अपडेट करता है। WhatsApp पर गाड़ी नंबर और अभी लगे डिवाइस की कंपनी भेजें, आने से पहले हम Vahan पर स्थिति देख लेते हैं।",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "मेरी VLTD कंपनी बंद हो गई। क्या कोई और पुराना डिवाइस रिन्यू कर सकता है?", a: "आमतौर पर नहीं। रिन्यूअल और टैगिंग सिर्फ उसी कंपनी और उसके अधिकृत डीलर करते हैं। कंपनी आपके राज्य में चालू न हो तो नया अप्रूव्ड डिवाइस ही व्यावहारिक हल है।" },
+      { q: "क्या मैं VLTD की कंपनी बदल सकता हूं?", a: "हां। दूसरी कंपनी का नया अप्रूव्ड AIS 140 डिवाइस लगवाकर Vahan पर टैग कराया जा सकता है। नए डीलर को पहले बता दें कि पुराना डिवाइस टैग है।" },
+      { q: "VLTD बदलने में कितना समय लगता है?", a: "फिटिंग में लगभग 30 से 45 मिनट। डिवाइस आपके राज्य में मान्य हो और डेटा भेज रहा हो तो टैगिंग और एक्टिवेशन आमतौर पर उसी दिन Vahan पहुंच जाते हैं।" },
+      { q: "क्या पुराना डिवाइस निकालना चाहिए?", a: "टेक्नीशियन से पुराना डिवाइस और उसके बटन निकालने या डिस्कनेक्ट करने को कहें, ताकि जांच में दबाए जाने वाले पैनिक बटन नए डिवाइस से जुड़े हों।" },
+    ],
+    leadTopic: "पुराना / खराब VLTD बदलना (कंपनी बंद)",
+    related: ["vltd-not-showing-in-vahan", "vltd-certificate"],
+    reviewed: REVIEWED,
+  },
+  {
+    slug: "which-vehicles-need-vltd",
+    lang: "hi",
+    title: "किन गाड़ियों में VLTD ज़रूरी है? नियम 125H आसान भाषा में",
+    searchTitle: "किन गाड़ियों में VLTD ज़रूरी है? नियम 125H समझें",
+    metaDescription:
+      "CMVR नियम 125H: बस, स्कूल बस, टैक्सी, कैब और नेशनल परमिट गुड्स व्हीकल में पैनिक बटन वाला AIS 140 VLTD ज़रूरी है। दोपहिया, तिपहिया, ई-रिक्शा और बिना परमिट की गाड़ियों को छूट है।",
+    keywords: ["truck fitness gps zaroori hai kya", "VLTD kisme zaroori hai", "VLTD ज़रूरी है", "नियम 125H", "fitness ke liye gps"],
+    eyebrow: "क्या मेरी गाड़ी में ज़रूरी है?",
+    answer:
+      "CMVR नियम 125H के तहत पब्लिक सर्विस व्हीकल (बस, स्कूल बस, टैक्सी, कैब) और नेशनल परमिट गुड्स व्हीकल में इमरजेंसी बटन वाला AIS 140 VLTD ज़रूरी है। दोपहिया, तिपहिया, ई-रिक्शा और जिन गाड़ियों को परमिट नहीं चाहिए, उन्हें छूट है। राजस्थान, MP, गुजरात और हरियाणा जैसे खनन वाले राज्यों में खनिज ढोने वाली गाड़ियों में भी यह ज़रूरी है।",
+    points: ["बस, टैक्सी, स्कूल बस: हां", "नेशनल परमिट ट्रक: हां", "दोपहिया, तिपहिया, ई-रिक्शा: नहीं"],
+    sections: [
+      {
+        h2: "एक नज़र में",
+        list: [
+          "स्कूल बस / वैन: ज़रूरी",
+          "बस (स्टेज, कॉन्ट्रैक्ट, टूरिस्ट): ज़रूरी",
+          "टैक्सी / कैब / टूरिस्ट टैक्सी: ज़रूरी",
+          "नेशनल परमिट वाला ट्रक, टैंकर, ट्रेलर: ज़रूरी",
+          "स्टेट परमिट वाला गुड्स व्हीकल: आपके राज्य की अधिसूचना पर निर्भर",
+          "खनन डंपर / टिपर: खनन पोर्टल नियम वाले राज्यों में ज़रूरी",
+          "एम्बुलेंस: अपने राज्य की अधिसूचना देखें",
+          "प्राइवेट कार, दोपहिया, तिपहिया, ई-रिक्शा: ज़रूरी नहीं",
+        ],
+      },
+      {
+        h2: "RTO इसे कब जांचता है",
+        paras: ["फिटनेस सर्टिफिकेट के रिन्यूअल, परमिट जारी या रिन्यू होने और नए पब्लिक सर्विस वाहन के रजिस्ट्रेशन के समय RTO Vahan पर एक्टिव VLTD देखता है। इसके बिना ये काम आगे नहीं बढ़ते।"],
+      },
+      {
+        h2: "अपनी गाड़ी जांचें",
+        paras: ["कुछ गुड्स और खास वाहनों के नियम राज्य के हिसाब से अलग हैं। गाड़ी नंबर WhatsApp करें, हम आपकी गाड़ी, राज्य और परमिट के हिसाब से साफ बताएंगे।"],
+      },
+    ],
+    faqs: [
+      { q: "स्टेट परमिट वाले गुड्स व्हीकल में VLTD ज़रूरी है?", a: "नियम 125H नेशनल परमिट गुड्स व्हीकल पर लागू है। स्टेट परमिट वाली गाड़ी के लिए यह आपके राज्य की अधिसूचना पर निर्भर है, इसलिए RTO से या हमसे पूछें।" },
+      { q: "ई-रिक्शा या ऑटो में VLTD चाहिए?", a: "नहीं। नियम 125H में तिपहिया और ई-रिक्शा को छूट है।" },
+      { q: "क्या नई गाड़ी में VLTD पहले से लगा आता है?", a: "कई नए पब्लिक सर्विस वाहनों में कंपनी VLTD लगाकर देती है। फिर भी उसका सब्सक्रिप्शन चालू होना और Vahan पर एक्टिवेटेड दिखना ज़रूरी है।" },
+    ],
+    leadTopic: "क्या मेरी गाड़ी में VLTD ज़रूरी है",
+    related: ["what-is-vltd", "vltd-price"],
+    reviewed: "2026-12-02",
+  },
+  {
+    slug: "vltd-price",
+    lang: "hi",
+    title: "VLTD कितने का आता है? AIS 140 ट्रैकर का रेट किन चीज़ों से तय होता है",
+    searchTitle: "VLTD कितने का आता है? AIS 140 GPS का रेट समझें",
+    metaDescription:
+      "VLTD का रेट किन चीज़ों से बनता है: अप्रूव्ड डिवाइस, पैनिक बटन, SIM और बैकएंड सब्सक्रिप्शन, फिटिंग और Vahan एक्टिवेशन। कोटेशन की सही तुलना कैसे करें।",
+    keywords: ["vltd kitne ka aata hai", "vltd ki keemat", "vltd ka rate", "वीएलटीडी कीमत", "gps kitne ka lagta hai truck me"],
+    eyebrow: "VLTD का रेट",
+    answer:
+      "VLTD के कोटेशन में पांच चीज़ें होनी चाहिए: अप्रूव्ड AIS 140 डिवाइस, आपकी गाड़ी के लिए ज़रूरी पैनिक बटन, तय समय का SIM और बैकएंड सब्सक्रिप्शन, फिटिंग, और Vahan पर टैगिंग व एक्टिवेशन (खनन वाहन हो तो खनन पोर्टल भी)। जो रेट सस्ता दिखता है उसमें अक्सर सब्सक्रिप्शन या एक्टिवेशन नहीं होता, जो फिर फिटनेस के समय देना पड़ता है। हर गाड़ी का पूरा (ऑल-इन्क्लूसिव) रेट मिलाएं।",
+    points: ["पूरा रेट मिलाएं", "सब्सक्रिप्शन कितने समय का है, पूछें", "एक्टिवेशन शामिल है या नहीं, पूछें"],
+    sections: [
+      {
+        h2: "रेट में क्या-क्या आता है",
+        list: [
+          "डिवाइस: ARAI / ICAT अप्रूव्ड AIS 140 मॉडल जो आपके राज्य में मान्य हो",
+          "पैनिक बटन: ट्रक ड्राइवर के लिए एक; बस और टैक्सी में ज़्यादा",
+          "SIM और बैकएंड सब्सक्रिप्शन: कितने समय का है, यह मायने रखता है",
+          "फिटिंग: आपकी जगह पर या सेंटर पर",
+          "Vahan पर टैगिंग और एक्टिवेशन, खनन वाहन के लिए खनन पोर्टल भी",
+          "सर्विस और रिप्लेसमेंट वारंटी",
+        ],
+      },
+      {
+        h2: "हर विक्रेता से ये पूछें",
+        list: ["मॉडल ARAI / ICAT अप्रूव्ड सूची में है?", "Vahan टैगिंग और एक्टिवेशन शामिल है?", "सब्सक्रिप्शन कितने समय का है और रिन्यूअल कितने का?", "बंद होने पर सर्विस कौन करेगा?", "फ्लीट पर छूट मिलती है?"],
+      },
+      {
+        h2: "आज का रेट पाएं",
+        paras: ["रेट गाड़ियों की संख्या और प्रकार पर निर्भर है। गाड़ी नंबर और संख्या WhatsApp करें, NViQ कुछ मिनट में पूरा रेट भेजता है।"],
+      },
+    ],
+    faqs: [
+      { q: "VLTD के रेट इतने अलग क्यों होते हैं?", a: "कुछ कोटेशन में सब्सक्रिप्शन, Vahan एक्टिवेशन और फिटिंग शामिल होती है, कुछ में नहीं। एक ही सब्सक्रिप्शन अवधि का पूरा रेट मिलाएं।" },
+      { q: "क्या फ्लीट पर VLTD सस्ता मिलता है?", a: "आमतौर पर हां। गाड़ियां बढ़ने पर हर गाड़ी का रेट कम होता है। फ्लीट कोटेशन मांगें।" },
+      { q: "रेट में Vahan सर्टिफिकेट शामिल है?", a: "होना चाहिए। पक्का करें कि टैगिंग, एक्टिवेशन और फिटमेंट सर्टिफिकेट कोटेशन में हैं।" },
+    ],
+    leadTopic: "VLTD का रेट (हिंदी)",
+    related: ["which-vehicles-need-vltd", "vltd-renewal"],
+    reviewed: "2026-12-02",
+  },
+  {
+    slug: "vltd-renewal",
+    lang: "hi",
+    title: "VLTD रिन्यूअल कैसे करें: फिटनेस से पहले सालाना सब्सक्रिप्शन",
+    searchTitle: "VLTD रिन्यूअल कैसे करें? फिटनेस से पहले सब्सक्रिप्शन",
+    metaDescription:
+      "VLTD को चालू डेटा सब्सक्रिप्शन चाहिए। कई राज्य, जैसे पश्चिम बंगाल, हर साल फिटनेस से पहले रिन्यू करने और रिन्यूअल सर्टिफिकेट रखने को कहते हैं। रिन्यूअल कैसे होता है और चूकने पर क्या होता है।",
+    keywords: ["vltd renewal kaise kare", "VLTD रिन्यूअल", "VLTD सब्सक्रिप्शन", "VLTD SIM रिचार्ज", "vltd recharge"],
+    eyebrow: "VLTD रिन्यूअल",
+    answer:
+      "VLTD को राज्य बैकएंड तक लोकेशन भेजने के लिए चालू SIM और डेटा सब्सक्रिप्शन चाहिए। यह खत्म हो जाए तो डिवाइस रिपोर्ट करना बंद कर देता है, Vahan पर इनएक्टिव दिख सकता है और फिटनेस रुक जाती है। फिटनेस की तारीख से पहले डिवाइस की कंपनी या उसके अधिकृत डीलर से रिन्यू कराएं। उदाहरण के लिए पश्चिम बंगाल की SOP हर साल फिटनेस से पहले रिन्यू करने और रिन्यूअल सर्टिफिकेट रखने को कहती है।",
+    points: ["फिटनेस से पहले रिन्यू कराएं", "सिर्फ कंपनी या डीलर से", "रिन्यूअल सर्टिफिकेट रखें"],
+    sections: [
+      {
+        h2: "रिन्यूअल कैसे होता है",
+        steps: [
+          { title: "डिवाइस की कंपनी पता करें", text: "डिवाइस के लेबल और फिटमेंट सर्टिफिकेट पर लिखा होता है। रिन्यूअल सिर्फ उसी कंपनी के नेटवर्क से होता है।" },
+          { title: "रिन्यूअल का भुगतान करें", text: "कंपनी या डीलर अगली अवधि के लिए SIM / डेटा प्लान और बैकएंड सर्विस रिन्यू करता है।" },
+          { title: "रिन्यूअल सर्टिफिकेट लें", text: "नई वैधता वाला सर्टिफिकेट मांगें और फिटनेस जांच पर साथ ले जाएं।" },
+          { title: "डिवाइस रिपोर्ट कर रहा है, पक्का करें", text: "ऐप में लाइव लोकेशन देखें, या डीलर से बैकएंड पर ऑनलाइन होने की पुष्टि कराएं।" },
+        ],
+      },
+      {
+        h2: "रिन्यूअल चूक गए तो",
+        list: ["डिवाइस डेटा भेजना बंद कर देता है", "Vahan या राज्य बैकएंड पर इनएक्टिव दिख सकता है", "रिन्यू होकर दोबारा रिपोर्ट करने तक फिटनेस और परमिट का काम रुक सकता है"],
+      },
+      {
+        h2: "कंपनी बंद है या जवाब नहीं दे रही?",
+        paras: ["अगर डिवाइस की कंपनी आपके राज्य में चालू नहीं है, तो रिन्यूअल के पीछे भागने से जल्दी नया अप्रूव्ड डिवाइस लगवाना है। NViQ अप्रूव्ड डिवाइस लगाकर लगभग 1 घंटे में Vahan पर सर्टिफिकेट अपडेट करता है।"],
+      },
+    ],
+    faqs: [
+      { q: "VLTD का रिन्यूअल कितनी बार होता है?", a: "आमतौर पर साल में एक बार, फिटनेस जांच से पहले। सही अवधि आपके राज्य और डिवाइस के प्लान पर निर्भर है।" },
+      { q: "क्या VLTD में अपना SIM डाल सकते हैं?", a: "नहीं। SIM डिवाइस के साथ Vahan और राज्य बैकएंड पर रजिस्टर होता है। रिन्यूअल कंपनी या उसके डीलर से ही होगा।" },
+      { q: "क्या हर साल नया डिवाइस चाहिए?", a: "नहीं। डिवाइस वही रहता है, सिर्फ सब्सक्रिप्शन रिन्यू होता है, जब तक डिवाइस चल रहा है और कंपनी आपके राज्य में चालू है।" },
+    ],
+    leadTopic: "VLTD रिन्यूअल (हिंदी)",
+    related: ["vltd-replacement", "vltd-not-showing-in-vahan"],
+    reviewed: "2026-12-02",
+  },
+  {
+    slug: "rajasthan-vltd-rules",
+    lang: "hi",
+    title: "राजस्थान में VLTD (2026): नियम, VLTS पोर्टल, खनन और फिटनेस",
+    searchTitle: "राजस्थान VLTD नियम 2026: VLTS पोर्टल, खनन, फिटनेस",
+    metaDescription:
+      "राजस्थान में किसे VLTD चाहिए, राज्य का VLTS पोर्टल और एनलिस्टेड कंपनियां, बिना ट्रैकर रवन्ना न मिलने का खनन नियम, जुलाई 2026 की हड़ताल, और फिटनेस कैसे कराएं।",
+    keywords: ["वीएलटीडी राजस्थान", "राजस्थान VLTD नियम", "राजस्थान VLTS पोर्टल", "ई रवन्ना जीपीएस", "खनन वाहन जीपीएस राजस्थान"],
+    eyebrow: "राजस्थान",
+    answer:
+      "राजस्थान में बस, स्कूल वाहन, टैक्सी, कैब और नेशनल परमिट गुड्स व्हीकल में फिटनेस, परमिट या रजिस्ट्रेशन से पहले इमरजेंसी बटन वाला AIS 140 VLTD Vahan पर चालू होना चाहिए। राजस्थान का अपना बैकएंड vlts.rajasthan.gov.in है, और सिर्फ वहां एनलिस्टेड कंपनियों के डिवाइस राजस्थान की गाड़ियों पर एक्टिवेट होते हैं। खनिज ढुलाई में भी यह ज़रूरी है: 3 जनवरी 2025 के संशोधन के अनुसार बिना ट्रैकिंग डिवाइस वाली गाड़ी को रवन्ना नहीं मिलता।",
+    points: ["vlts.rajasthan.gov.in पर एनलिस्टेड कंपनी का डिवाइस लें", "खनन: ट्रैकर नहीं तो रवन्ना नहीं", "फिटनेस पास हो तो जल्दी बुक करें"],
+    sections: [
+      {
+        h2: "राजस्थान में किसे VLTD चाहिए",
+        list: ["पब्लिक सर्विस वाहन: बस, स्कूल बस और वैन, टैक्सी और कैब (CMVR नियम 125H)", "नेशनल परमिट गुड्स व्हीकल", "राजस्थान के खनिज नियमों के तहत खनिज ढोने वाली गाड़ियां", "प्राइवेट (सफेद प्लेट) कार और दोपहिया को ज़रूरत नहीं"],
+      },
+      {
+        h2: "VLTS पोर्टल और एनलिस्टेड कंपनियां",
+        paras: [
+          "राजस्थान परिवहन विभाग का VLT & EAS पोर्टल vlts.rajasthan.gov.in है। डिवाइस कंपनी पहले UID लेती है, वैध टाइप अप्रूवल सर्टिफिकेट (TAC) अपलोड करती है और एक बार टेस्ट पास करती है कि उसका डिवाइस राज्य बैकएंड पर चलता है। इसके बाद ही उसके डिवाइस राजस्थान की गाड़ियों पर एक्टिवेट होते हैं।",
+          "आपके लिए एक सवाल काफी है: कौन सी एनलिस्टेड कंपनी का डिवाइस लग रहा है? AIS 140 अप्रूव्ड पर राजस्थान में एनलिस्टेड न हो तो एक्टिवेट नहीं होगा और फिटनेस रुकी रहेगी।",
+        ],
+      },
+      {
+        h2: "खनन वाहन: रवन्ना के लिए ट्रैकर",
+        paras: ["3 जनवरी 2025 को अधिसूचित राजस्थान खनिज नियमों के संशोधन के अनुसार जिन गाड़ियों में व्हीकल लोकेशन ट्रैकिंग डिवाइस नहीं है वे खनिज नहीं ढो सकतीं और उन्हें रवन्ना (ट्रांजिट पास) नहीं मिलता। डंपर, टिपर, बजरी और मार्बल ट्रक में लोडिंग से पहले ट्रैकर चालू और रजिस्टर्ड होना चाहिए।"],
+      },
+      {
+        h2: "जुलाई 2026 की हड़ताल",
+        paras: ["13 जुलाई 2026 को राजस्थान के ट्रांसपोर्टरों ने VLTD नियम, परमिट और ई-चालान के खिलाफ अनिश्चितकालीन हड़ताल शुरू की। मुख्य शिकायत थी कि बाज़ार में अप्रूव्ड डिवाइस नहीं मिल रहे, इसलिए फिटनेस और परमिट अटके (ETV भारत)। फिटनेस या परमिट पास हो तो आखिरी हफ्ते का इंतज़ार न करें।"],
+      },
+      {
+        h2: "पूरे राजस्थान में फिटमेंट",
+        paras: ["NViQ राजस्थान VLTS पोर्टल पर अप्रूव्ड वेंडर है, इसलिए हमारे लगाए डिवाइस राजस्थान बैकएंड पर एक्टिवेट होते हैं। हम राजस्थान के सभी RTO क्षेत्रों में आपके यार्ड, डिपो या खदान पर ARAI / ICAT सर्टिफाइड AIS 140 डिवाइस लगाते हैं और लगभग 1 घंटे में Vahan पर सर्टिफिकेट अपडेट करते हैं। आज के रेट के लिए गाड़ी नंबर WhatsApp करें।"],
+      },
+    ],
+    faqs: [
+      { q: "क्या NViQ राजस्थान में अप्रूव्ड है?", a: "हां। NViQ राजस्थान VLTS पोर्टल पर अप्रूव्ड वेंडर है, इसलिए हमारे लगाए डिवाइस राजस्थान बैकएंड पर एक्टिवेट होकर Vahan पर दिखते हैं।" },
+      { q: "राजस्थान का VLTD पोर्टल कौन सा है?", a: "vlts.rajasthan.gov.in, राजस्थान परिवहन विभाग का VLT & EAS पोर्टल। कंपनियां वहां एनलिस्ट होती हैं; वाहन मालिक एनलिस्टेड कंपनी के अधिकृत डीलर से काम कराते हैं।" },
+      { q: "क्या राजस्थान में ट्रक के लिए VLTD ज़रूरी है?", a: "नेशनल परमिट गुड्स व्हीकल और खनिज ढोने वाली गाड़ियों के लिए हां। बाकी गुड्स व्हीकल उनके परमिट पर निर्भर हैं; हमसे पूछें।" },
+      { q: "मेरे ट्रक का रवन्ना क्यों नहीं बन रहा?", a: "जनवरी 2025 के संशोधन के बाद बिना व्हीकल लोकेशन ट्रैकिंग डिवाइस वाली गाड़ी को रवन्ना नहीं मिलता। पहले अप्रूव्ड डिवाइस लगवाकर रजिस्टर कराएं।" },
+    ],
+    leadTopic: "राजस्थान VLTD (नियम / VLTS / खनन)",
+    related: ["which-vehicles-need-vltd", "vltd-not-showing-in-vahan"],
+    reviewed: "2026-12-02",
+    sources: [
+      { name: "Rajasthan VLT & EAS portal (Transport Department)", url: "https://vlts.rajasthan.gov.in/" },
+      { name: "Rajasthan Gazette: mineral rules amendment, 3 January 2025", url: "https://mines.rajasthan.gov.in/dmgcms/link_to_external_file/%20RMMCR%202025%20dated%2003-01-2025.pdf" },
+      { name: "ETV Bharat: Rajasthan transporters begin indefinite strike against VLTD (13 July 2026)", url: "https://www.etvbharat.com/en/state/rajasthan-transporters-begin-indefinite-strike-against-vehicle-tracking-devices-permit-issues-enn26071304137" },
+    ],
+  },
+  {
+    slug: "vltd-kaise-lagwaye",
+    lang: "hi",
+    title: "VLTD कैसे लगवाएं: फिटनेस से पहले पूरा तरीका",
+    searchTitle: "VLTD कैसे लगवाएं? फिटनेस से पहले पूरा तरीका",
+    metaDescription:
+      "VLTD लगवाने का पूरा तरीका: पहले देखें कि आपकी गाड़ी को ज़रूरत है या नहीं, अप्रूव्ड डिवाइस चुनें, आपकी जगह पर फिटिंग, Vahan पर टैगिंग और एक्टिवेशन, फिर फिटनेस।",
+    keywords: ["vltd kaise lagwaye", "VLTD कैसे लगवाएं", "VLTD लगवाना", "gps lagwana fitness ke liye", "वीएलटीडी फिटमेंट"],
+    eyebrow: "VLTD लगवाना",
+    answer:
+      "VLTD लगवाने के पांच कदम हैं: पहले पक्का करें कि आपकी गाड़ी को VLTD चाहिए, फिर ARAI / ICAT अप्रूव्ड डिवाइस चुनें जिसकी कंपनी आपके राज्य में एनलिस्टेड हो, टेक्नीशियन आपकी जगह पर डिवाइस और पैनिक बटन लगाता है, डीलर Vahan पर टैग करता है और राज्य बैकएंड एक्टिवेट करता है, और फिर फिटनेस या परमिट का काम होता है। आमतौर पर यह सब एक दिन में हो जाता है।",
+    points: ["पहले ज़रूरत जांचें", "राज्य में एनलिस्टेड कंपनी का डिवाइस", "Vahan पर एक्टिव होने के बाद फिटनेस"],
+    sections: [
+      {
+        h2: "पांच कदम",
+        steps: [
+          { title: "ज़रूरत जांचें", text: "बस, स्कूल वाहन, टैक्सी, कैब और नेशनल परमिट ट्रक में ज़रूरी है; खनन वाहनों में राज्य के खान विभाग का नियम लागू होता है।" },
+          { title: "सही डिवाइस चुनें", text: "ARAI / ICAT अप्रूव्ड मॉडल, जिसकी कंपनी आपके राज्य के बैकएंड पर एनलिस्टेड हो (राजस्थान और उत्तराखंड जैसे राज्य कंपनियों को एनलिस्ट करते हैं)।" },
+          { title: "आपकी जगह पर फिटिंग", text: "डिवाइस और पैनिक बटन लगभग 30–45 मिनट में लगते हैं, वायरिंग ढकी रहती है।" },
+          { title: "टैगिंग और एक्टिवेशन", text: "डीलर IMEI को आपकी गाड़ी के नंबर से Vahan पर जोड़ता है, आपके मोबाइल पर OTP आता है, और राज्य बैकएंड एक्टिवेट करता है।" },
+          { title: "फिटनेस या परमिट", text: "Vahan पर एक्टिवेशन दिखने के बाद RTO में फिटनेस या परमिट का काम आगे बढ़ता है।" },
+        ],
+      },
+      {
+        h2: "क्या तैयार रखें",
+        list: ["RC", "बीमा और PUC", "परमिट और पिछला फिटनेस सर्टिफिकेट", "मालिक का मोबाइल नंबर, OTP के लिए"],
+      },
+      {
+        h2: "NViQ से लगवाएं",
+        paras: ["NViQ आपके घर, यार्ड या ट्रांसपोर्ट नगर में ARAI / ICAT सर्टिफाइड AIS 140 डिवाइस लगाता है और लगभग 1 घंटे में Vahan पर सर्टिफिकेट अपडेट करता है। गाड़ी नंबर WhatsApp करें, आज का रेट भेजेंगे।"],
+      },
+    ],
+    faqs: [
+      { q: "VLTD लगवाने में कितना समय लगता है?", a: "फिटिंग में लगभग 30–45 मिनट, और सर्टिफिकेट आमतौर पर लगभग 1 घंटे में Vahan पर अपडेट हो जाता है।" },
+      { q: "क्या RTO जाना पड़ता है?", a: "डिवाइस लगवाने के लिए नहीं। टेक्नीशियन आपकी जगह आता है; RTO सिर्फ फिटनेस या परमिट के लिए जाना होता है।" },
+    ],
+    leadTopic: "VLTD कैसे लगवाएं (हिंदी)",
+    related: ["vltd-price", "which-vehicles-need-vltd"],
+    reviewed: "2026-12-02",
   },
 ];
 

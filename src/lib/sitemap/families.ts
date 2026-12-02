@@ -6,13 +6,15 @@ import { RTO_SERVICES } from "@/data/rto-services";
 import { CASE_STUDIES } from "@/data/case-studies";
 import { GUIDES, GUIDES_HI } from "@/data/guides";
 import { ALL_INDIA_STATES, ALL_INDIA_RTOS } from "@/data/india-rto-master";
-import { TRUCK_CATEGORIES, RAJASTHAN_TRUCK_CITIES } from "@/data/rajasthan-trucks-master";
+import { TRUCK_CATEGORIES } from "@/data/rajasthan-trucks-master";
 import { getRtoOfficeDetails } from "@/data/rto-office-details";
 import { getRtoLocal } from "@/data/rto-local";
-import { isServedState, isServedStateCode } from "@/lib/seo-scope";
+import { isIndexedRtoPage, isServedState, isServedStateCode } from "@/lib/seo-scope";
 import { rtoAgentHref } from "@/lib/rto-agent";
 import { rtoCodeSlug } from "@/lib/rto-code";
 import { UPDATED, latest } from "./dates";
+import { hasHindiState } from "@/lib/hreflang";
+import { RULES_AS_OF, VEHICLE_PAGE_SLUGS, getMatrixState, stateVehiclePairs } from "@/data/vltd-matrix";
 
 export const BASE_URL = "https://www.naviqbharat.com";
 
@@ -67,13 +69,17 @@ function guides(): SitemapEntry[] {
 
 /** All India -> state -> district -> RTO. District and RTO pages only in served states. */
 function vltd(): SitemapEntry[] {
-  const out = [entry("/vltd", UPDATED.vltdHub)];
+  const out = [entry("/vltd", UPDATED.vltdHub), entry("/vltd/fleet", RULES_AS_OF)];
+  // Pages built from src/data/vltd-matrix.ts change when its rules do.
+  for (const slug of VEHICLE_PAGE_SLUGS) out.push(entry(`/vltd/vehicle/${slug}`, RULES_AS_OF));
+  for (const { state, vehicle } of stateVehiclePairs()) out.push(entry(`/vltd/${state.slug}/${vehicle.slug}`, RULES_AS_OF));
   for (const state of getAllStates()) {
-    out.push(entry(`/vltd/${state.slug}`, UPDATED.vltdState));
+    out.push(entry(`/vltd/${state.slug}`, getMatrixState(state.slug) ? latest(UPDATED.vltdState, RULES_AS_OF) : UPDATED.vltdState));
     if (!isServedState(state.slug)) continue;
     for (const city of state.cities) {
       // Single-RTO districts redirect to their RTO page, so only multi-RTO hubs are listed.
       if (city.rtos.length > 1) out.push(entry(`/vltd/${state.slug}/${city.slug}`, UPDATED.vltdLocal));
+      if (!isIndexedRtoPage(state.slug, city.rtos.length)) continue;
       for (const rto of city.rtos) {
         out.push(
           entry(
@@ -119,10 +125,13 @@ function hindi(): SitemapEntry[] {
     states.forEach((st) => out.push(entry(`/hi/rto-services/${svc.slug}/${st}`, UPDATED.hi)));
   }
   for (const state of getAllStates()) {
-    if (!states.includes(state.slug) || !isServedState(state.slug)) continue;
-    for (const city of state.cities)
+    if (!hasHindiState(state.slug) || !isServedState(state.slug)) continue;
+    out.push(entry(`/hi/vltd/${state.slug}`, getMatrixState(state.slug) ? latest(UPDATED.hi, RULES_AS_OF) : UPDATED.hi));
+    for (const city of state.cities) {
+      if (!isIndexedRtoPage(state.slug, city.rtos.length)) continue;
       for (const rto of city.rtos)
         out.push(entry(`/hi/vltd/${state.slug}/${city.slug}/${rto.slug}`, latest(UPDATED.hi, getRtoLocal(rto.code)?.updated)));
+    }
   }
   return out;
 }
@@ -133,16 +142,8 @@ function trucks(): SitemapEntry[] {
   for (const cat of TRUCK_CATEGORIES) {
     out.push(entry(`/trucks/${cat.slug}`, UPDATED.trucks), entry(`/trucks/${cat.slug}/rajasthan`, UPDATED.trucks));
   }
-  for (const c of RAJASTHAN_TRUCK_CITIES) {
-    out.push(entry(`/truck-passing/${c.stateSlug}/${c.slug}`, UPDATED.trucks));
-    for (const catSlug of c.dominantCategories) out.push(entry(`/trucks/${catSlug}/${c.stateSlug}/${c.slug}`, UPDATED.trucks));
-    for (const a of c.areas) {
-      out.push(
-        entry(`/truck-passing/${c.stateSlug}/${c.slug}/${a.slug}`, UPDATED.trucks),
-        entry(`/truck-passing/${c.stateSlug}/${c.slug}/${a.slug}/${a.rtoSlug}`, UPDATED.trucks),
-      );
-    }
-  }
+  // District, area and area-RTO truck pages canonicalise to the VLTD page of the same
+  // place (src/lib/vltd-canonical.ts), so they are not listed here.
   return out;
 }
 

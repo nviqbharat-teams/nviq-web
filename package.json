@@ -6,7 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prebuild": "node scripts/check-placeholders.mjs",
+    "check:vltd-data": "npx tsx scripts/check-vltd-data.ts",
+    "check:dup": "npx tsx scripts/check-duplication.ts",
+    "check:seo": "npx tsx scripts/check-seo.ts",
+    "check:placeholders": "node scripts/check-placeholders.mjs",
+    "build:rto-picker": "npx tsx scripts/build-rto-picker.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

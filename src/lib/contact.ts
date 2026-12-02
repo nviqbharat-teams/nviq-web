@@ -13,8 +13,17 @@ export const SUPPORT_PHONE_E164 = "+919257038712";
 export const SUPPORT_PHONE_DISPLAY = "+91 92570 38712";
 export const SUPPORT_TEL_HREF = `tel:${SUPPORT_PHONE_E164}`;
 
-// Official NViQ profiles on other sites (Google Business Profile, Justdial, IndiaMART,
-// LinkedIn, YouTube, Facebook...). Listed as `sameAs` in the Organization schema so
-// Google and AI assistants connect them to this site as one company. Add the real
-// profile URLs only; leave the list empty rather than guessing.
-export const SAME_AS: string[] = [];
+// Official NViQ profiles on other sites. Listed as `sameAs` in the Organization schema
+// (home and Contact pages) so Google and AI assistants connect them to this site as one
+// company. Leave a profile null until the real URL exists: null entries are never rendered.
+export const PROFILES: { googleBusiness: string | null; indiamart: string | null; justdial: string | null } = {
+  // Google Business Profile, from the owner's share link https://share.google/R9SqFGqxWpwHQN9bc
+  // (2026-12-02). Stored as the Knowledge Graph id URL, which does not expire like share links.
+  googleBusiness: "https://www.google.com/search?kgmid=/g/11z5nc1lkw",
+  // TODO(owner): IndiaMART company profile URL (none found by search on 2026-12-02).
+  indiamart: null,
+  // TODO(owner): Justdial listing URL (none found by search on 2026-12-02).
+  justdial: null,
+};
+
+export const SAME_AS: string[] = Object.values(PROFILES).filter((u): u is string => Boolean(u));

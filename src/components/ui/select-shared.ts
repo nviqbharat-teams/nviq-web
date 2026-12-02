@@ -39,3 +39,12 @@ export const triggerBase =
 
 export const triggerBox =
   "h-11 rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 hover:border-slate-400 focus-visible:border-[#1D5BD8] focus-visible:ring-2 focus-visible:ring-[#1D5BD8]/25 data-popup-open:border-[#1D5BD8] data-popup-open:ring-2 data-popup-open:ring-[#1D5BD8]/25";
+
+/** Square-cornered forms pass `rounded-none` on the control; the menu follows suit. */
+export const isSquare = (className?: string) => /(^|\s)rounded-none(\s|$)/.test(className ?? "");
+
+export const menuPopupCls = (square: boolean) =>
+  `${square ? "rounded-none" : "rounded-xl"} border border-slate-200 bg-white text-slate-900 shadow-[0_18px_48px_-12px_rgba(15,23,42,0.28)] outline-none animate-in fade-in-0 zoom-in-95 duration-150`;
+
+export const menuItemCls = (square: boolean) =>
+  `relative flex w-full cursor-pointer scroll-my-1 items-center gap-3 ${square ? "rounded-none" : "rounded-lg"} px-3 py-2.5 text-sm leading-snug text-slate-800 outline-none select-none data-highlighted:bg-[#1D5BD8]/[0.08] data-highlighted:text-[#1D5BD8] data-selected:font-semibold data-selected:text-[#1D5BD8] data-disabled:cursor-not-allowed data-disabled:opacity-50`;

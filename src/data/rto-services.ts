@@ -43,7 +43,7 @@ export const RTO_SERVICES: RtoService[] = [
       "Speed limiting device and reflective tape certificates (where applicable)",
     ],
     steps: [
-      "Share your vehicle number on WhatsApp",
+      "Send an inquiry with your vehicle number",
       "We check RC, insurance, PUC, tax and VLTD status on Vahan",
       "VLTD fitted and updated on Vahan if missing",
       "Fitness application and slot booked, inspection at the RTO or ATS",

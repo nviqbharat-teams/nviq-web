@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const state = getStateBySlug(p.state);
   if (!svc || !state) return {};
   const title = `${svc.name} in ${state.name}${svc.vltdNeeded ? " | With VLTD" : ""}`;
-  const description = `${svc.short} in ${state.name} for trucks, buses and taxis: documents, steps and ${svc.vltdNeeded ? "AIS 140 VLTD fitment, " : ""}help at all ${state.name} RTOs. WhatsApp your vehicle number for the exact cost.`;
+  const description = `${svc.short} in ${state.name} for trucks, buses and taxis: documents, steps and ${svc.vltdNeeded ? "AIS 140 VLTD fitment, " : ""}help at all ${state.name} RTOs. Send an inquiry for the exact cost.`;
   const url = `${BASE_URL}${serviceUrl(svc.slug, state.slug)}`;
   return {
     title,

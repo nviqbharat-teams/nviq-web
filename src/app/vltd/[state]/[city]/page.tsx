@@ -1,9 +1,15 @@
 import { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { isServedState, localRobots } from "@/lib/seo-scope";
+import { vltdCityTitle } from "@/lib/vltd-titles";
+import { stateApproval } from "@/lib/approvals";
+import { StateVehicleView, stateVehicleMeta } from "@/components/vltd/vehicle-views";
+import { StateVehicleLinks } from "@/components/vltd/matrix-sections";
+import { getMatrixState, getVehicle, isStateVehiclePage, VEHICLE_PAGE_SLUGS } from "@/data/vltd-matrix";
 import Link from "next/link";
 import {
   getCityBySlug,
+  getStateBySlug,
   hasMiningIntegration,
 } from "@/data/vltd-india";
 import { rtoLabel } from "@/lib/rto-label";
@@ -39,13 +45,28 @@ export function generateStaticParams() {
   return [];
 }
 
+/**
+ * /vltd/<state>/<vehicle-slug> shares this route with district pages (no district slug
+ * equals a vehicle slug). Generated pairs render the state × vehicle page; other
+ * vehicle slugs go to the vehicle page, or the state hub.
+ */
+function stateVehicle(stateSlug: string, slug: string) {
+  const v = getVehicle(slug);
+  if (!v || !getStateBySlug(stateSlug)) return undefined;
+  const s = getMatrixState(stateSlug);
+  if (s && isStateVehiclePage(s.code, v.slug)) return { s, v, redirect: undefined };
+  return { s, v, redirect: VEHICLE_PAGE_SLUGS.includes(v.slug) ? `/vltd/vehicle/${v.slug}` : `/vltd/${stateSlug}` };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolved = await params;
+  const sv = stateVehicle(resolved.state, resolved.city);
+  if (sv?.s && !sv.redirect) return stateVehicleMeta(sv.s, sv.v);
   const match = getCityBySlug(resolved.state, resolved.city);
 
   if (!match) {
     return {
-      title: "AIS 140 VLTD Fitment Center | NViQ",
+      title: "AIS 140 VLTD Fitment Center",
       description: "Government-approved AIS 140 GPS fitment with instant certificate.",
     };
   }
@@ -53,15 +74,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { state, city } = match;
   const mining = hasMiningIntegration(state);
   const rtoCodesStr = city.rtos.map((r) => r.code).join(", ");
-  // Keep titles short: "HR-26, HR-55, HR-72 +4" instead of all 7 codes. Layout template appends "| NViQ".
-  const titleCodes =
-    city.rtos.length > 3
-      ? `${city.rtos.slice(0, 3).map((r) => r.code).join(", ")} +${city.rtos.length - 3}`
-      : rtoCodesStr;
-  const title = `AIS 140 ${mining ? "& Mines " : ""}VLTD Fitment Center in ${city.name} (${titleCodes})`;
-  const description = mining
+  const title = vltdCityTitle(city);
+  const description = (stateApproval(state.slug) ? `Approved vendor on ${stateApproval(state.slug)!.portal}. ` : "") + (mining
     ? `Govt-approved AIS 140 GPS installation in ${city.name}. Same-day fitment across ${city.majorIndustries.join(", ")}, 1-hour Vahan & ${state.miningPortal.name} certificate. RTO Consultant wholesale rates.`
-    : `AIS 140 VLTD fitment for all ${city.rtos.length} RTOs in ${city.name} (${rtoCodesStr}). Vahan 4.0 certificate in about 1 hour for fitness & permit. Fleet & RTO agent rates. Call +91 92570 38713 for today's price.`;
+    : `AIS 140 VLTD fitment for all ${city.rtos.length} RTOs in ${city.name} (${rtoCodesStr}). Vahan 4.0 certificate in about 1 hour for fitness & permit. Fleet & RTO agent rates. Call +91 92570 38713 for today's price.`);
 
   const isSingleRto = city.rtos.length === 1;
   const canonicalUrl = isSingleRto
@@ -96,6 +112,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CityDetailPage({ params }: Props) {
   const resolved = await params;
+  const sv = stateVehicle(resolved.state, resolved.city);
+  if (sv) {
+    if (sv.redirect || !sv.s) permanentRedirect(sv.redirect ?? `/vltd/${resolved.state}`);
+    return <StateVehicleView s={sv.s} v={sv.v} />;
+  }
   const match = getCityBySlug(resolved.state, resolved.city);
 
   if (!match) {
@@ -178,8 +199,8 @@ export default async function CityDetailPage({ params }: Props) {
           { name: state.name, href: `/vltd/${state.slug}` },
           { name: city.name },
         ]}
-        eyebrow={`Serving ${rtoCodesStr}`}
-        title={`AIS 140 ${mining ? "& mines " : ""}VLTD fitment in ${city.name}`}
+        eyebrow={stateApproval(state.slug) ? `Approved vendor on ${stateApproval(state.slug)!.portal} · ${rtoCodesStr}` : `Serving ${rtoCodesStr}`}
+        title={`VLTD dealer and fitment in ${city.name}`}
         intro={
           mining
             ? `Doorstep fitment across ${city.name} ${city.installationTurnaround.toLowerCase()}. Certificate synced to Vahan 4.0 and ${state.miningPortal.name} in about an hour.`
@@ -231,6 +252,8 @@ export default async function CityDetailPage({ params }: Props) {
       <VltdCompareSection locationName={city.name} miningPortalName={state.miningPortal.name} hasMining={mining} />
 
       <VltdPartnerSection locationName={city.name} />
+
+      <StateVehicleLinks stateSlug={state.slug} place={city.name} />
 
       <FaqSection faqs={faqs} title={`${city.name} VLTD questions`} track="vltd_city_faq_call" />
 

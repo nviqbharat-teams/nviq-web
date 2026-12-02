@@ -19,16 +19,22 @@ import { ALL_INDIA_STATES, type MasterState, type MasterCity } from "./india-rto
 export type { StateData, CityData, RtoOffice };
 
 // ── Market priority ──────────────────────────────────────────────────────────
-// Rajasthan = main market; UP, Gujarat, Delhi, Haryana, Punjab, Bihar = focus states.
+// Rajasthan = main market; UP, Gujarat, Delhi, Haryana, Punjab, Bihar = focus states;
+// the rest of the north belt (Chandigarh, Uttarakhand, Himachal, J&K, Ladakh) counts as focus too.
 export const MAIN_STATE_CODES = ["RJ"];
 export const FOCUS_STATE_CODES = ["UP", "GJ", "DL", "HR", "PB", "BR"];
-const PRIORITY_ORDER = [...MAIN_STATE_CODES, ...FOCUS_STATE_CODES];
+// North belt (decided 2026-12-02): the states NViQ pushes hardest for VLTD searches.
+export const NORTH_BELT_STATE_CODES = ["RJ", "DL", "HR", "PB", "CH", "UP", "UK", "HP", "JK", "LA"];
+/** Main + focus + north belt: RTO-level VLTD pages are indexed and have Hindi twins here. */
+// MP added 2026-12-02 (VLTD state/vehicle brief focus list); Hindi-speaking, so it gets Hindi pages too.
+export const PUSH_STATE_CODES = [...new Set([...MAIN_STATE_CODES, ...FOCUS_STATE_CODES, ...NORTH_BELT_STATE_CODES, "MP"])];
+const PRIORITY_ORDER = PUSH_STATE_CODES;
 
 export type PriorityTier = "main" | "focus" | "other";
 
 export function getPriorityTier(stateCode: string): PriorityTier {
   if (MAIN_STATE_CODES.includes(stateCode)) return "main";
-  if (FOCUS_STATE_CODES.includes(stateCode)) return "focus";
+  if (PUSH_STATE_CODES.includes(stateCode)) return "focus";
   return "other";
 }
 
@@ -265,4 +271,21 @@ export function vltdHrefForCode(stateSlug: string, code: string, preferDistrict 
     return `/vltd/${state!.slug}/${city.slug}/${rto.slug}`;
   }
   return undefined;
+}
+
+/** True for the states whose RTO-level VLTD pages we index and translate (main + focus + north belt). */
+export function isPushState(stateSlug: string): boolean {
+  return PUSH_STATE_CODES.includes(getStateCode(stateSlug));
+}
+
+/**
+ * The one VLTD URL that should rank for a district: the RTO page for single-RTO
+ * districts (the district URL redirects there), else the district hub.
+ */
+export function vltdHrefForCity(stateSlug: string, citySlug: string): string | undefined {
+  const m = getCityBySlug(stateSlug, citySlug);
+  if (!m) return undefined;
+  return m.city.rtos.length === 1
+    ? `/vltd/${m.state.slug}/${m.city.slug}/${m.city.rtos[0].slug}`
+    : `/vltd/${m.state.slug}/${m.city.slug}`;
 }

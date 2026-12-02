@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTruckAreaRtoDetail } from "@/data/rajasthan-trucks-master";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
+import { truckRtoCanonical } from "@/lib/vltd-canonical";
 import { KitPage, Section, SectionHead, LinkRows, FaqSection, FinalCta, DirectoryBand, Steps } from "@/components/landing/kit";
 import { VltdPartnerSection } from "@/components/vltd/vltd-kit-sections";
 import { TruckPageHero, TruckComplianceSection, TruckCategoryRows, rajasthanCityItems } from "@/components/trucks/truck-kit";
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!match) {
     return {
-      title: "RTO Fitness Passing & AIS 140 VLTD | NViQ",
+      title: "RTO Fitness Passing & AIS 140 VLTD",
       description: "Doorstep AIS 140 GPS fitment for commercial trucks.",
     };
   }
@@ -65,7 +66,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "website",
     },
     alternates: {
-      canonical: `https://www.naviqbharat.com/truck-passing/${resolved.state}/${resolved.city}/${resolved.area}/${resolved["rto-code"]}`,
+      canonical: truckRtoCanonical(resolved.state, resolved.city, area.rtoCode, `/truck-passing/${resolved.state}/${resolved.city}/${resolved.area}/${resolved["rto-code"]}`),
     },
   };
 }

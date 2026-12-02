@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     "MP Khanij approved VLTD",
   ],
   openGraph: {
-    title: "AIS 140 & Mines VLTD GPS Tracker India | NViQ",
+    title: "AIS 140 & Mines VLTD GPS Tracker India",
     description: "Govt-certified AIS 140 GPS with 1-hour certificate issuance and doorstep fitment.",
     url: "https://www.naviqbharat.com/vltd",
     siteName: "NViQ",
