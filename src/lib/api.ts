@@ -156,6 +156,12 @@ export async function submitInquiry(payload: {
   fleetSize?: number;
   productOfInterest?: string;
   sourceElement?: string;
+  rtoWork?: {
+    slug: string;
+    label: string;
+    group?: "vehicle" | "licence" | "commercial" | "other";
+  };
+  rtoCode?: string;
 }): Promise<{ success: boolean; message: string; inquiryId?: string }> {
   const sessionId = getSessionId();
   const sourcePage = typeof window !== "undefined" ? window.location.pathname : "";
