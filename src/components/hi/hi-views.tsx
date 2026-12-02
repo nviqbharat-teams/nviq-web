@@ -6,6 +6,7 @@ import { rtoLabel } from "@/lib/rto-label";
 import { AlertTriangle, CheckCircle2, FileText, ListChecks, Info } from "lucide-react";
 import QuickLeadForm from "@/components/quick-lead-form";
 import RtoServiceInquiryForm from "@/components/rto/rto-service-inquiry-form";
+import { rtoWorkOptions } from "@/data/rto-works";
 import { BASE_URL, Breadcrumbs, FaqJsonLd, FaqList, LandingHero, getPriorityStates } from "@/components/landing/landing-shared";
 import { SEGMENTS, type Segment } from "@/data/segments";
 import { RTO_SERVICES, type RtoService } from "@/data/rto-services";
@@ -208,7 +209,7 @@ export function HiServiceView({ svc, state }: { svc: RtoService; state?: StateDa
         <div id="quick-lead" className="scroll-mt-24">
           <RtoServiceInquiryForm
             lang="hi"
-            services={RTO_SERVICES.map((s) => ({ slug: s.slug, label: RTO_SERVICES_HI[s.slug]?.short || s.short, vltd: s.vltdNeeded }))}
+            services={rtoWorkOptions("hi")}
             defaultService={svc.slug}
             defaultStateSlug={state?.slug}
             source={`hi_rto_service_${svc.slug}${state ? `_${state.slug}` : ""}`}

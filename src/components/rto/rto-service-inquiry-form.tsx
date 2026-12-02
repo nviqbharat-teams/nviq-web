@@ -15,7 +15,13 @@ import { submitInquiry, uploadInquiryDocuments } from "@/lib/api";
 import { Select } from "@/components/ui/select";
 import RtoLocationFields, { describeLocation, useRtoPicker, type RtoLocation } from "@/components/rto/rto-location-fields";
 
-export type ServiceOption = { slug: string; label: string; vltd?: boolean };
+export type ServiceOption = {
+  slug: string;
+  label: string;
+  hint?: string;
+  group?: "vehicle" | "licence" | "commercial" | "other";
+  vltd?: boolean;
+};
 
 const MAX_FILES = 5;
 const MAX_MB = 5;
@@ -152,7 +158,7 @@ export default function RtoServiceInquiryForm({
   lang?: "en" | "hi";
 }) {
   const L = T[lang];
-  const options: ServiceOption[] = [...services, { slug: "other", label: L.other }];
+  const options: ServiceOption[] = [...services, { slug: "other", label: L.other, group: "other" }];
   const [step, setStep] = useState<"ask" | "docs" | "done">("ask");
   const picker = useRtoPicker();
   const [loc, setLoc] = useState<RtoLocation>({ stateSlug: defaultStateSlug, citySlug: defaultCitySlug, rtoCode: "" });
@@ -206,6 +212,12 @@ export default function RtoServiceInquiryForm({
         .join(" | "),
       productOfInterest: chosen.vltd ? "ais_140_vltd" : "general",
       sourceElement: `${source}_${chosen.slug}`,
+      rtoWork: {
+        slug: chosen.slug,
+        label: chosen.slug === "other" ? otherText.trim() || chosen.label : chosen.label,
+        group: chosen.group ?? "other",
+      },
+      ...(loc.rtoCode ? { rtoCode: loc.rtoCode } : {}),
     });
     setLoading(false);
     if (!res.success) return setError(res.message || L.errSend);
@@ -262,11 +274,11 @@ export default function RtoServiceInquiryForm({
               <div className="mt-1.5">
                 <Select
                   aria-label={L.which}
-                  options={options.map((o) => ({ value: o.slug, label: o.label }))}
+                  options={options.map((o) => ({ value: o.slug, label: o.label, hint: o.hint }))}
                   value={service}
                   onValueChange={setService}
                   placeholder={L.whichPh}
-                  searchable={false}
+                  searchPlaceholder={lang === "hi" ? "काम खोजें, जैसे RC, लाइसेंस" : "Search, e.g. RC, licence"}
                   className={pick}
                 />
               </div>
