@@ -9,7 +9,7 @@ const BASE = "https://www.naviqbharat.com";
 
 export const metadata: Metadata = {
   title: "RTO Agent Near Me: Every City, Cost Told Upfront",
-  description: "Find an RTO agent in your city for fitness, permit, RC transfer, NOC and loan removal. Send a 20-second inquiry. Total cost told before any work starts.",
+  description: "Find an RTO agent in your city for fitness, RC transfer, NOC and loan removal. Send a 20-second inquiry. Total cost told before any work starts.",
   alternates: { canonical: `${BASE}/rto-agent` },
 };
 
@@ -22,7 +22,7 @@ export default function RtoAgentIndexPage() {
         eyebrow="RTO agent near you"
         title="Find an RTO agent in your city"
         highlight="RTO agent"
-        intro="Fitness, permit, RC transfer, NOC or loan removal. Pick your city, or send an inquiry here: we tell you the total cost and documents before anything starts."
+        intro="Fitness, RC transfer, NOC or loan removal. Pick your city, or send an inquiry here: we tell you the total cost and documents before anything starts."
       >
         <RtoServiceInquiryForm services={SERVICE_OPTIONS} source="rto_agent_index" heading="What do you need done?" />
       </PageHero>

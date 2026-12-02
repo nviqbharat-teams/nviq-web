@@ -20,7 +20,9 @@ export interface RtoService {
   relatedSegments: string[]; // segment slugs
 }
 
-export const RTO_SERVICES: RtoService[] = [
+// Every service, including the permit services that moved to VLTD pages (their copy is
+// kept for reuse on the VLTD pages; use RTO_SERVICES below for anything shown).
+const ALL_RTO_SERVICES: RtoService[] = [
   {
     slug: "fitness-certificate",
     name: "Commercial Vehicle Fitness Certificate",
@@ -279,6 +281,21 @@ export const RTO_SERVICES: RtoService[] = [
     relatedSegments: ["truck-transporter", "taxi-cab"],
   },
 ];
+
+// Permit, bus and taxi searches are VLTD deals, not RTO deals (decided 2026-12-02): the
+// owner counts how many VLTD leads come in, and these permits are issued only with an
+// AIS 140 VLTD on Vahan. Their RTO pages 308 to the matching VLTD vehicle page
+// (src/lib/vltd-canonical.ts) and leave the sitemaps, menus and RTO copy.
+// Service slug -> VLTD vehicle slug in src/data/vltd-matrix.ts.
+export const VLTD_PERMIT_SERVICES: Record<string, string> = {
+  "national-permit": "national-permit-truck",
+  "tourist-permit": "taxi",
+  "taxi-permit": "taxi",
+  "bus-permit": "private-bus",
+};
+
+/** The RTO services that keep their own pages, menus and sitemap entries. */
+export const RTO_SERVICES: RtoService[] = ALL_RTO_SERVICES.filter((s) => !VLTD_PERMIT_SERVICES[s.slug]);
 
 export function getRtoService(slug: string): RtoService | undefined {
   return RTO_SERVICES.find((s) => s.slug === slug);

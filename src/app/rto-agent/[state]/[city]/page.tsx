@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { state, city } = match;
   const codes = city.rtos.map((r) => spokenCode(r.code)).join(", ");
   const title = `RTO Agent in ${city.name} (${codes}): Cost & Documents`;
-  const description = `Need an RTO agent in ${city.name}, ${state.name}? Send a 20-second inquiry for fitness, permit, RC transfer, NOC and loan removal at ${codes}. Total cost told before any work starts.`;
+  const description = `Need an RTO agent in ${city.name}, ${state.name}? Send a 20-second inquiry for fitness, RC transfer, NOC and loan removal at ${codes}. Total cost told before any work starts.`;
   const url = `${BASE}${rtoAgentHref(state.slug, city.slug)}`;
   return {
     title,
@@ -85,14 +85,14 @@ export default async function RtoAgentCityPage({ params }: Props) {
     },
     {
       q: `Which RTO work do you handle in ${city.name}?`,
-      a: `Commercial vehicle work at ${offices}: fitness and passing, national, tourist and taxi permits, AIS 140 GPS (VLTD) for passing, RC transfer, NOC for another state, loan (hypothecation) removal and new commercial registration. For anything else, ask and we tell you straight if we can help.`,
+      a: `Commercial vehicle work at ${offices}: fitness and passing, goods permits, RC transfer, NOC for another state, loan (hypothecation) removal and new commercial registration. National, tourist, taxi and bus permits need an AIS 140 VLTD first, so they go through our VLTD fitment team. For anything else, ask and we tell you straight if we can help.`,
     },
     {
       q: `Do I have to go to the ${city.name} RTO myself?`,
       a: `For most paperwork, no: you upload the documents with your inquiry or share them later. Some work, like the fitness inspection, needs the vehicle at the RTO or testing station. We tell you exactly when and where.`,
     },
     {
-      q: `Why is my fitness or permit stuck at ${codes}?`,
+      q: `Why is my fitness stuck at ${codes}?`,
       a: `The most common reasons are a missing or inactive AIS 140 VLTD on Vahan, expired insurance or PUC, or pending tax. Send an inquiry with your vehicle number and we tell you exactly what is blocking it.`,
     },
   ];
@@ -134,7 +134,7 @@ export default async function RtoAgentCityPage({ params }: Props) {
         eyebrow={`RTO agent · ${codes}`}
         title={`RTO agent in ${city.name}: tell us the work`}
         highlight={`RTO agent in ${city.name}`}
-        intro={`Fitness, permit, RC transfer or NOC stuck at ${offices}? Tell us the work. We check your vehicle on Vahan and tell you the total cost and documents before anything starts.`}
+        intro={`Fitness, RC transfer or NOC stuck at ${offices}? Tell us the work. We check your vehicle on Vahan and tell you the total cost and documents before anything starts.`}
         points={["Total cost told upfront", "Vahan checked before you pay", "Documents uploaded online", `Work at ${codes}`]}
       >
         <RtoServiceInquiryForm services={SERVICE_OPTIONS} defaultStateSlug={state.slug} defaultCitySlug={city.slug} source={source} heading="What do you need done?" />

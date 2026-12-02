@@ -19,7 +19,7 @@ type NavLink = { href: string; label: string; hint?: string; badge?: string; mat
 const PRIMARY_EN: NavLink[] = [
   { href: "/vltd", label: "VLTD Fitment", hint: "AIS 140 + Vahan certificate in 1 hour" },
   { href: "/gps-tracking", label: "GPS Tracking", hint: "Trucks, buses, school vans, cabs" },
-  { href: "/rto-services", label: "RTO Services", hint: "Fitness, permit, passing help" },
+  { href: "/rto-services", label: "RTO Services", hint: "Fitness, transfer, NOC help" },
   { href: "/rto-partner", label: "RTO Partner", hint: "Wholesale rates for RTO agents", badge: "Earn" },
   { href: "/tools", label: "Free Tools", hint: "VLTD checker, price calculator" },
 ];

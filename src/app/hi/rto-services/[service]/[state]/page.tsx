@@ -1,5 +1,6 @@
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { permitServiceTarget } from "@/lib/vltd-canonical";
 import { HiServiceView } from "@/components/hi/hi-views";
 import { getRtoService } from "@/data/rto-services";
 import { RTO_SERVICES_HI } from "@/data/hi/rto-services-hi";
@@ -25,12 +26,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = RTO_SERVICES_HI[svc.slug];
   const st = stateHi(state.slug, state.name);
   const title = `${st} में ${t.name}${svc.vltdNeeded ? " | VLTD के साथ" : ""}`;
-  const description = `${st} में ट्रक, बस और टैक्सी के लिए ${t.short}: ज़रूरी कागज़, प्रक्रिया${svc.vltdNeeded ? ", AIS 140 VLTD फिटिंग" : ""} और ${st} के सभी RTO में मदद। सही खर्च के लिए पूछताछ भेजें।`;
+  const description = `${st} में कमर्शियल गाड़ियों के लिए ${t.short}: ज़रूरी कागज़, प्रक्रिया${svc.vltdNeeded ? ", AIS 140 VLTD फिटिंग" : ""} और ${st} के सभी RTO में मदद। सही खर्च के लिए पूछताछ भेजें।`;
   return { title, description, alternates: hiAlternates(`/rto-services/${svc.slug}/${state.slug}`), openGraph: { title, description, locale: "hi_IN", type: "website" } };
 }
 
 export default async function Page({ params }: Props) {
   const p = await params;
+  const moved = permitServiceTarget(p.service, p.state, "hi");
+  if (moved) permanentRedirect(moved);
   const svc = getRtoService(p.service);
   const state = getStateBySlug(p.state);
   if (!svc || !state || !hasHindiState(state.slug)) notFound();

@@ -7052,7 +7052,7 @@ export const ALL_INDIA_STATES: MasterState[] = [
           {
             "code": "RJ-40",
             "slug": "rj-40",
-            "name": "Bhiwadi Industrial Hub DTO"
+            "name": "Bhiwadi DTO"
           }
         ],
         "slug": "alwar"
@@ -7079,7 +7079,7 @@ export const ALL_INDIA_STATES: MasterState[] = [
           {
             "code": "RJ-39",
             "slug": "rj-39",
-            "name": "Balotra Refinery Hub DTO"
+            "name": "Balotra DTO"
           }
         ],
         "slug": "barmer"
@@ -19929,7 +19929,7 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "RJ-40",
     "slug": "rj-40",
-    "rtoName": "Bhiwadi Industrial Hub DTO",
+    "rtoName": "Bhiwadi DTO",
     "cityName": "Alwar",
     "citySlug": "alwar",
     "stateName": "Rajasthan",
@@ -19962,7 +19962,7 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "RJ-39",
     "slug": "rj-39",
-    "rtoName": "Balotra Refinery Hub DTO",
+    "rtoName": "Balotra DTO",
     "cityName": "Barmer",
     "citySlug": "barmer",
     "stateName": "Rajasthan",
@@ -24604,7 +24604,7 @@ export function searchAllIndiaRtos(query: string, limit = 20): FlattenedRto[] {
 
 /**
  * Extract clean region or office name from full RTO name
- * e.g. "Kotputli RTO" -> "Kotputli", "Alwar DTO" -> "Alwar", "Bhiwadi Industrial Hub DTO" -> "Bhiwadi Industrial Hub"
+ * e.g. "Kotputli RTO" -> "Kotputli", "Alwar DTO" -> "Alwar", "Bhiwadi DTO" -> "Bhiwadi"
  */
 export function getRtoRegionName(rtoName: string, cityName?: string): string {
   const cleaned = rtoName
@@ -24616,7 +24616,7 @@ export function getRtoRegionName(rtoName: string, cityName?: string): string {
 
 /**
  * Generate full SEO slug placing city/region before the code
- * e.g. "kotputli-rj-32", "alwar-rj-02", "bhiwadi-industrial-hub-rj-40"
+ * e.g. "kotputli-rj-32", "alwar-rj-02", "bhiwadi-rj-40"
  */
 export function getRtoFullSlug(
   rto: MasterRtoOffice | { code: string; name: string; slug?: string },
