@@ -14,6 +14,8 @@ import { stateHi } from "@/data/hi/places-hi";
 import { getSiblingRtos, hasMiningIntegration, type StateData, type CityData, type RtoOffice } from "@/data/vltd-india";
 import { vltdRtoTitleHi } from "@/lib/vltd-titles";
 import VltdStateRules from "@/components/vltd/vltd-state-rules";
+import { FactsSection, PlacesSection, SourcesSection, WhoNeedsTable } from "@/components/vltd/matrix-sections";
+import { getMatrixState, nationalFacts, stateFacts, statusOf } from "@/data/vltd-matrix";
 import { stateApproval } from "@/lib/approvals";
 
 const HERO_LABELS = { callLabel: "कॉल करें", whatsappLabel: "WhatsApp पर रेट पाएं" };
@@ -378,6 +380,8 @@ export function hiStateCopy(state: StateData) {
 
 export function HiStateView({ state }: { state: StateData }) {
   const c = hiStateCopy(state);
+  const matrix = getMatrixState(state.slug);
+  const hiNational = nationalFacts().filter((f) => f.id !== "morth-ev-exemption");
   const path = `/hi/vltd/${state.slug}`;
   const crumbs: { name: string; href?: string }[] = [{ name: "होम", href: "/hi" }, { name: `${c.stName} VLTD` }];
   return (
@@ -393,7 +397,16 @@ export function HiStateView({ state }: { state: StateData }) {
       >
         <QuickLeadForm lang="hi" topic={`AIS 140 VLTD in ${state.name} (Hindi state page)`} source={`hi_vltd_state_${state.slug}`} />
       </LandingHero>
-      <VltdStateRules stateSlug={state.slug} stateName={c.stName} lang="hi" tone="grey" />
+      {matrix ? (
+        <>
+          <WhoNeedsTable state={matrix} lang="hi" tone="grey" />
+          <FactsSection lang="hi" title={`${c.stName} में क्या चल रहा है (2026)`} facts={stateFacts(matrix)} />
+          <FactsSection lang="hi" title="राष्ट्रीय नियम" facts={hiNational} tone="grey" id="national-title" />
+          <PlacesSection lang="hi" state={matrix} showMining={statusOf("mining-truck", matrix.code) !== "no"} />
+        </>
+      ) : (
+        <VltdStateRules stateSlug={state.slug} stateName={c.stName} lang="hi" tone="grey" />
+      )}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
         <section>
           <h2 className="text-xl font-black text-gray-900 mb-1">{c.stName} में अपना RTO चुनें</h2>
@@ -432,6 +445,7 @@ export function HiStateView({ state }: { state: StateData }) {
         </section>
         <EnglishLink href={`/vltd/${state.slug}`} />
       </div>
+      {matrix && <SourcesSection lang="hi" facts={[...stateFacts(matrix).filter((f) => f.textHi), ...hiNational]} />}
     </main>
   );
 }

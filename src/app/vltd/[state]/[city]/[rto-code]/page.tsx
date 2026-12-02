@@ -3,6 +3,7 @@ import { enAlternates, hasHindiState } from "@/lib/hreflang";
 import { isIndexedRtoPage, localRobots } from "@/lib/seo-scope";
 import { vltdRtoTitle } from "@/lib/vltd-titles";
 import { stateApproval } from "@/lib/approvals";
+import { StateVehicleLinks } from "@/components/vltd/matrix-sections";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
@@ -328,6 +329,8 @@ export default async function RtoDetailPage({ params }: Props) {
       )}
 
       <GuideLinksBand place={rto.code} stateSlug={state.slug} />
+
+      <StateVehicleLinks stateSlug={state.slug} place={rto.code} />
 
       <FaqSection faqs={faqs} title={`${rto.code} VLTD questions`} track="vltd_rto_faq_call" />
 

@@ -57,6 +57,8 @@ export type Vehicle = {
   slug: string;
   name: string;
   nameHi: string;
+  /** Short name for titles, e.g. "School Bus" */
+  short: string;
   priority: Priority;
   /** Short code for WhatsApp ref codes, e.g. VLTD-RJ-NPTRUCK */
   code: string;
@@ -65,21 +67,21 @@ export type Vehicle = {
 };
 
 export const VEHICLES: Vehicle[] = [
-  { slug: "school-bus", name: "School buses & school vans", nameHi: "स्कूल बस और स्कूल वैन", priority: "P1", code: "SCHOOLBUS", examples: "School buses, school vans, Eeco or Winger on school duty", why: "Public service vehicle under CMVR Rule 125H." },
-  { slug: "private-bus", name: "Private route buses", nameHi: "प्राइवेट रूट बस", priority: "P1", code: "ROUTEBUS", examples: "Stage-carriage buses on fixed routes, mini buses", why: "Stage carriage under Rule 125H." },
-  { slug: "tourist-bus", name: "Tourist, sleeper, staff & contract buses", nameHi: "टूरिस्ट, स्लीपर, स्टाफ बस", priority: "P1", code: "TOURBUS", examples: "Sleeper coaches, tourist buses, company staff buses, charter buses", why: "Contract carriage under Rule 125H." },
-  { slug: "govt-bus", name: "Govt roadways & city buses", nameHi: "रोडवेज और सिटी बस", priority: "P3", code: "GOVTBUS", examples: "RSRTC, UPSRTC, PRTC, BSRTC, DTC", why: "Required; bought through state tenders, so not something owners buy retail." },
-  { slug: "taxi", name: "Taxis & cabs (yellow plate)", nameHi: "टैक्सी (पीली नंबर प्लेट)", priority: "P1", code: "TAXI", examples: "Dzire, Ertiga, Innova, Bolero or Scorpio on a taxi or tourist permit", why: "Motor cab under Rule 125H." },
-  { slug: "maxi-cab", name: "Maxi cabs", nameHi: "मैक्सी कैब", priority: "P1", code: "MAXICAB", examples: "Tempo Traveller, Force Cruiser / Trax, Winger, Bolero / Tavera 8–12 seaters", why: "Maxi cab under Rule 125H." },
-  { slug: "app-cab", name: "App cabs (Ola, Uber, Rapido cars)", nameHi: "ऐप कैब", priority: "P2", code: "APPCAB", examples: "Aggregator cars, corporate cab fleets", why: "Taxis under Rule 125H; Haryana's May 2026 aggregator rules also require an AIS-140 VLTD." },
-  { slug: "national-permit-truck", name: "National-permit trucks", nameHi: "नेशनल परमिट ट्रक", priority: "P1", code: "NPTRUCK", examples: "All-India permit trucks, trailers, containers", why: "Some states check the VLTD when issuing or renewing the national permit." },
-  { slug: "mining-truck", name: "Mining & mineral trucks", nameHi: "खनन / मिनरल ट्रक", priority: "P1", code: "MINING", examples: "Tippers, dumpers, sand / bajri, stone, marble and coal trucks", why: "Set by each state's mines department, not the RTO." },
-  { slug: "pre-2019-psv", name: "Older public vehicles (registered up to 2018)", nameHi: "2019 से पहले के वाहन", priority: "P1", code: "PRE2019", examples: "Any bus, taxi or maxi cab registered up to 31 Dec 2018", why: "The Supreme Court (13 May 2026) ordered states to retrofit them." },
-  { slug: "ev-permit-exempt", name: "Electric, ethanol & hydrogen commercial vehicles", nameHi: "इलेक्ट्रिक कमर्शियल वाहन", priority: "P2", code: "EV", examples: "E-buses, e-trucks, e-cabs using the permit exemption", why: "MoRTH (July 2026): the 7-year permit exemption applies only with an AIS-140 VLTD." },
-  { slug: "ambulance", name: "Ambulances", nameHi: "एम्बुलेंस", priority: "P3", code: "AMBULANCE", examples: "Private ambulances, 108 / 102 fleets", why: "Not clearly a public service vehicle under Rule 125H." },
-  { slug: "auto", name: "Autos & e-rickshaws", nameHi: "ऑटो और ई-रिक्शा", priority: "P3", code: "AUTO", examples: "3-wheelers, e-rickshaws, bike taxis", why: "Exempt under Rule 125H, with state exceptions." },
-  { slug: "local-goods", name: "Local goods trucks & pickups", nameHi: "लोकल ट्रक और पिकअप", priority: "P3", code: "LOCALGOODS", examples: "State-permit trucks, Bolero Pik-up, Tata Ace, tractor-trolleys", why: "Not under Rule 125H unless carrying minerals or on a national permit." },
-  { slug: "private-as-taxi", name: "Private cars run as taxis", nameHi: "प्राइवेट कार टैक्सी में", priority: "P2", code: "PVTTAXI", examples: "White-plate cars used for hire", why: "No VLTD while private; needed after conversion to a yellow plate." },
+  { slug: "school-bus", name: "School buses & school vans", nameHi: "स्कूल बस और स्कूल वैन", short: "School Bus", priority: "P1", code: "SCHOOLBUS", examples: "School buses, school vans, Eeco or Winger on school duty", why: "Public service vehicle under CMVR Rule 125H." },
+  { slug: "private-bus", name: "Private route buses", nameHi: "प्राइवेट रूट बस", short: "Route Bus", priority: "P1", code: "ROUTEBUS", examples: "Stage-carriage buses on fixed routes, mini buses", why: "Stage carriage under Rule 125H." },
+  { slug: "tourist-bus", name: "Tourist, sleeper, staff & contract buses", nameHi: "टूरिस्ट, स्लीपर, स्टाफ बस", short: "Tourist & Sleeper Bus", priority: "P1", code: "TOURBUS", examples: "Sleeper coaches, tourist buses, company staff buses, charter buses", why: "Contract carriage under Rule 125H." },
+  { slug: "govt-bus", name: "Govt roadways & city buses", nameHi: "रोडवेज और सिटी बस", short: "Roadways Bus", priority: "P3", code: "GOVTBUS", examples: "RSRTC, UPSRTC, PRTC, BSRTC, DTC", why: "Required; bought through state tenders, so not something owners buy retail." },
+  { slug: "taxi", name: "Taxis & cabs (yellow plate)", nameHi: "टैक्सी (पीली नंबर प्लेट)", short: "Taxi", priority: "P1", code: "TAXI", examples: "Dzire, Ertiga, Innova, Bolero or Scorpio on a taxi or tourist permit", why: "Motor cab under Rule 125H." },
+  { slug: "maxi-cab", name: "Maxi cabs", nameHi: "मैक्सी कैब", short: "Maxi Cab", priority: "P1", code: "MAXICAB", examples: "Tempo Traveller, Force Cruiser / Trax, Winger, Bolero / Tavera 8–12 seaters", why: "Maxi cab under Rule 125H." },
+  { slug: "app-cab", name: "App cabs (Ola, Uber, Rapido cars)", nameHi: "ऐप कैब", short: "App Cab", priority: "P2", code: "APPCAB", examples: "Aggregator cars, corporate cab fleets", why: "Taxis under Rule 125H; Haryana's May 2026 aggregator rules also require an AIS-140 VLTD." },
+  { slug: "national-permit-truck", name: "National-permit trucks", nameHi: "नेशनल परमिट ट्रक", short: "National Permit Truck", priority: "P1", code: "NPTRUCK", examples: "All-India permit trucks, trailers, containers", why: "Some states check the VLTD when issuing or renewing the national permit." },
+  { slug: "mining-truck", name: "Mining & mineral trucks", nameHi: "खनन / मिनरल ट्रक", short: "Mining Truck", priority: "P1", code: "MINING", examples: "Tippers, dumpers, sand / bajri, stone, marble and coal trucks", why: "Set by each state's mines department, not the RTO." },
+  { slug: "pre-2019-psv", name: "Older public vehicles (registered up to 2018)", nameHi: "2019 से पहले के वाहन", short: "Pre-2019 Bus & Taxi", priority: "P1", code: "PRE2019", examples: "Any bus, taxi or maxi cab registered up to 31 Dec 2018", why: "The Supreme Court (13 May 2026) ordered states to retrofit them." },
+  { slug: "ev-permit-exempt", name: "Electric, ethanol & hydrogen commercial vehicles", nameHi: "इलेक्ट्रिक कमर्शियल वाहन", short: "Electric Commercial Vehicle", priority: "P2", code: "EV", examples: "E-buses, e-trucks, e-cabs using the permit exemption", why: "MoRTH (July 2026): the 7-year permit exemption applies only with an AIS-140 VLTD." },
+  { slug: "ambulance", name: "Ambulances", nameHi: "एम्बुलेंस", short: "Ambulance", priority: "P3", code: "AMBULANCE", examples: "Private ambulances, 108 / 102 fleets", why: "Not clearly a public service vehicle under Rule 125H." },
+  { slug: "auto", name: "Autos & e-rickshaws", nameHi: "ऑटो और ई-रिक्शा", short: "Auto & E-rickshaw", priority: "P3", code: "AUTO", examples: "3-wheelers, e-rickshaws, bike taxis", why: "Exempt under Rule 125H, with state exceptions." },
+  { slug: "local-goods", name: "Local goods trucks & pickups", nameHi: "लोकल ट्रक और पिकअप", short: "Local Goods Truck", priority: "P3", code: "LOCALGOODS", examples: "State-permit trucks, Bolero Pik-up, Tata Ace, tractor-trolleys", why: "Not under Rule 125H unless carrying minerals or on a national permit." },
+  { slug: "private-as-taxi", name: "Private cars run as taxis", nameHi: "प्राइवेट कार टैक्सी में", short: "Private Car as Taxi", priority: "P2", code: "PVTTAXI", examples: "White-plate cars used for hire", why: "No VLTD while private; needed after conversion to a yellow plate." },
 ];
 
 const E = "enforced", Y = "yes", R = "relaxed", C = "check", N = "no";

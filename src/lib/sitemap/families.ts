@@ -14,6 +14,7 @@ import { rtoAgentHref } from "@/lib/rto-agent";
 import { rtoCodeSlug } from "@/lib/rto-code";
 import { UPDATED, latest } from "./dates";
 import { hasHindiState } from "@/lib/hreflang";
+import { RULES_AS_OF, VEHICLE_PAGE_SLUGS, getMatrixState, stateVehiclePairs } from "@/data/vltd-matrix";
 
 export const BASE_URL = "https://www.naviqbharat.com";
 
@@ -68,9 +69,12 @@ function guides(): SitemapEntry[] {
 
 /** All India -> state -> district -> RTO. District and RTO pages only in served states. */
 function vltd(): SitemapEntry[] {
-  const out = [entry("/vltd", UPDATED.vltdHub)];
+  const out = [entry("/vltd", UPDATED.vltdHub), entry("/vltd/fleet", RULES_AS_OF)];
+  // Pages built from src/data/vltd-matrix.ts change when its rules do.
+  for (const slug of VEHICLE_PAGE_SLUGS) out.push(entry(`/vltd/vehicle/${slug}`, RULES_AS_OF));
+  for (const { state, vehicle } of stateVehiclePairs()) out.push(entry(`/vltd/${state.slug}/${vehicle.slug}`, RULES_AS_OF));
   for (const state of getAllStates()) {
-    out.push(entry(`/vltd/${state.slug}`, UPDATED.vltdState));
+    out.push(entry(`/vltd/${state.slug}`, getMatrixState(state.slug) ? latest(UPDATED.vltdState, RULES_AS_OF) : UPDATED.vltdState));
     if (!isServedState(state.slug)) continue;
     for (const city of state.cities) {
       // Single-RTO districts redirect to their RTO page, so only multi-RTO hubs are listed.
@@ -122,7 +126,7 @@ function hindi(): SitemapEntry[] {
   }
   for (const state of getAllStates()) {
     if (!hasHindiState(state.slug) || !isServedState(state.slug)) continue;
-    out.push(entry(`/hi/vltd/${state.slug}`, UPDATED.hi));
+    out.push(entry(`/hi/vltd/${state.slug}`, getMatrixState(state.slug) ? latest(UPDATED.hi, RULES_AS_OF) : UPDATED.hi));
     for (const city of state.cities) {
       if (!isIndexedRtoPage(state.slug, city.rtos.length)) continue;
       for (const rto of city.rtos)

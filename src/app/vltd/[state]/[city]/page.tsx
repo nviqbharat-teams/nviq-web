@@ -3,9 +3,13 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { isServedState, localRobots } from "@/lib/seo-scope";
 import { vltdCityTitle } from "@/lib/vltd-titles";
 import { stateApproval } from "@/lib/approvals";
+import { StateVehicleView, stateVehicleMeta } from "@/components/vltd/vehicle-views";
+import { StateVehicleLinks } from "@/components/vltd/matrix-sections";
+import { getMatrixState, getVehicle, isStateVehiclePage, VEHICLE_PAGE_SLUGS } from "@/data/vltd-matrix";
 import Link from "next/link";
 import {
   getCityBySlug,
+  getStateBySlug,
   hasMiningIntegration,
 } from "@/data/vltd-india";
 import { rtoLabel } from "@/lib/rto-label";
@@ -41,8 +45,23 @@ export function generateStaticParams() {
   return [];
 }
 
+/**
+ * /vltd/<state>/<vehicle-slug> shares this route with district pages (no district slug
+ * equals a vehicle slug). Generated pairs render the state × vehicle page; other
+ * vehicle slugs go to the vehicle page, or the state hub.
+ */
+function stateVehicle(stateSlug: string, slug: string) {
+  const v = getVehicle(slug);
+  if (!v || !getStateBySlug(stateSlug)) return undefined;
+  const s = getMatrixState(stateSlug);
+  if (s && isStateVehiclePage(s.code, v.slug)) return { s, v, redirect: undefined };
+  return { s, v, redirect: VEHICLE_PAGE_SLUGS.includes(v.slug) ? `/vltd/vehicle/${v.slug}` : `/vltd/${stateSlug}` };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolved = await params;
+  const sv = stateVehicle(resolved.state, resolved.city);
+  if (sv?.s && !sv.redirect) return stateVehicleMeta(sv.s, sv.v);
   const match = getCityBySlug(resolved.state, resolved.city);
 
   if (!match) {
@@ -93,6 +112,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CityDetailPage({ params }: Props) {
   const resolved = await params;
+  const sv = stateVehicle(resolved.state, resolved.city);
+  if (sv) {
+    if (sv.redirect || !sv.s) permanentRedirect(sv.redirect ?? `/vltd/${resolved.state}`);
+    return <StateVehicleView s={sv.s} v={sv.v} />;
+  }
   const match = getCityBySlug(resolved.state, resolved.city);
 
   if (!match) {
@@ -228,6 +252,8 @@ export default async function CityDetailPage({ params }: Props) {
       <VltdCompareSection locationName={city.name} miningPortalName={state.miningPortal.name} hasMining={mining} />
 
       <VltdPartnerSection locationName={city.name} />
+
+      <StateVehicleLinks stateSlug={state.slug} place={city.name} />
 
       <FaqSection faqs={faqs} title={`${city.name} VLTD questions`} track="vltd_city_faq_call" />
 

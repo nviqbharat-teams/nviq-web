@@ -12,6 +12,7 @@ import {
   stateVehiclePairs,
   VEHICLE_PAGE_SLUGS,
 } from "../src/data/vltd-matrix";
+import { VEHICLE_REF_CODES, getPageGeo, getRefCode } from "../src/lib/lead-attribution";
 
 const errors: string[] = [];
 const DATE = /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/;
@@ -47,6 +48,24 @@ for (const f of [...NATIONAL_FACTS, ...MATRIX_STATES.flatMap((s) => s.facts)]) {
 }
 
 if (VEHICLE_PAGE_SLUGS.includes("ambulance")) errors.push("ambulance must not get a vehicle page");
+
+// Ref codes: the client copy must match the data, and the patterns must hold.
+for (const v of VEHICLES) if (VEHICLE_REF_CODES[v.slug] !== v.code) errors.push(`VEHICLE_REF_CODES["${v.slug}"] should be "${v.code}"`);
+for (const slug of Object.keys(VEHICLE_REF_CODES)) if (!vehicleSlugs.has(slug)) errors.push(`VEHICLE_REF_CODES has unknown vehicle "${slug}"`);
+const refCases: [string, string, string][] = [
+  ["/vltd/rajasthan/national-permit-truck", "VLTD-RJ-NPTRUCK", "state_vehicle"],
+  ["/vltd/rajasthan", "VLTD-RJ", "state_hub"],
+  ["/vltd/vehicle/taxi", "VLTD-V-TAXI", "vehicle"],
+  ["/vltd/fleet", "VLTD-FLEET", "fleet"],
+  ["/vltd/rajasthan/jaipur", "VLTD-RJ", "city"],
+  ["/vltd/rajasthan/jaipur/rj-14", "VLTD-RJ-14", "rto"],
+  ["/guides/vltd-price", "GUIDES-IN", "guide"],
+];
+for (const [path, ref, kind] of refCases) {
+  const geo = getPageGeo(path);
+  if (getRefCode(geo) !== ref) errors.push(`ref code for ${path} is ${getRefCode(geo)}, expected ${ref}`);
+  if (geo.pageKind !== kind) errors.push(`page kind for ${path} is ${geo.pageKind}, expected ${kind}`);
+}
 
 if (errors.length) {
   console.error(`vltd-matrix: ${errors.length} problem(s)\n- ${errors.join("\n- ")}`);

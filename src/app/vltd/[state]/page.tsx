@@ -14,6 +14,9 @@ import { stateApproval } from "@/lib/approvals";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
 import GuideLinksBand from "@/components/guides/guide-links-band";
 import VltdStateRules from "@/components/vltd/vltd-state-rules";
+import RajasthanHubExtras from "@/components/vltd/rajasthan-hub-extras";
+import { FactsSection, PlacesSection, SourcesSection, WhoNeedsTable } from "@/components/vltd/matrix-sections";
+import { getMatrixState, nationalFacts, stateFacts, statusOf } from "@/data/vltd-matrix";
 import { hasHindiState, enAlternates } from "@/lib/hreflang";
 import { VltdCompareSection, VltdPartnerSection, VltdStateChips } from "@/components/vltd/vltd-kit-sections";
 import {
@@ -91,6 +94,8 @@ export default async function StateDetailPage({ params }: Props) {
   }
 
   const mining = hasMiningIntegration(state);
+  // The nine states with a vehicle × state rules matrix (src/data/vltd-matrix.ts).
+  const matrix = getMatrixState(state.slug);
 
   const breadcrumbs = [
     { name: "Home", item: "https://www.naviqbharat.com" },
@@ -201,7 +206,17 @@ export default async function StateDetailPage({ params }: Props) {
         </div>
       </Section>
 
-      <VltdStateRules stateSlug={state.slug} stateName={state.name} tone="grey" />
+      {matrix ? (
+        <>
+          <WhoNeedsTable state={matrix} tone="grey" />
+          <FactsSection title={`What's happening in ${state.name} (2026)`} facts={stateFacts(matrix)} />
+          <FactsSection title="The national rule" facts={nationalFacts().filter((f) => f.id !== "morth-ev-exemption")} tone="grey" id="national-title" />
+          {matrix.code === "RJ" && <RajasthanHubExtras />}
+          <PlacesSection state={matrix} showMining={statusOf("mining-truck", matrix.code) !== "no"} />
+        </>
+      ) : (
+        <VltdStateRules stateSlug={state.slug} stateName={state.name} tone="grey" />
+      )}
 
       {/* CITIES */}
       <Section labelledBy="cities-title">
@@ -254,6 +269,8 @@ export default async function StateDetailPage({ params }: Props) {
       <GuideLinksBand place={state.name} stateSlug={state.slug} />
 
       <FaqSection faqs={state.stateFaqs} title={`${state.name} VLTD questions`} track="vltd_state_faq_call" />
+
+      {matrix && <SourcesSection facts={[...stateFacts(matrix), ...nationalFacts().filter((f) => f.id !== "morth-ev-exemption")]} />}
 
       <FinalCta
         title={`Fitness or permit due in ${state.name}? Get the certificate in an hour.`}
