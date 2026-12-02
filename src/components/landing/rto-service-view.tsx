@@ -2,12 +2,13 @@ import { Check } from "lucide-react";
 import RtoServiceInquiryForm from "@/components/rto/rto-service-inquiry-form";
 import { RTO_SERVICES, type RtoService } from "@/data/rto-services";
 import { SEGMENTS } from "@/data/segments";
+import { rtoWorkOptions } from "@/data/rto-works";
 import type { StateData } from "@/data/vltd-india";
 import { BASE_URL, FaqJsonLd, StateRtoLinks, getPriorityStates } from "./landing-shared";
 import { KitPage, PageHero, Section, SectionHead, Callout, Steps, ChipLinks, FaqSection, FinalCta, AnchorButton, wrap } from "./kit";
 
 /** Service choices for the inquiry form, shortest labels first-class. */
-export const SERVICE_OPTIONS = RTO_SERVICES.map((s) => ({ slug: s.slug, label: s.short, vltd: s.vltdNeeded }));
+export const SERVICE_OPTIONS = rtoWorkOptions("en");
 
 export function serviceUrl(service: string, state?: string) {
   return `/rto-services/${service}${state ? `/${state}` : ""}`;
