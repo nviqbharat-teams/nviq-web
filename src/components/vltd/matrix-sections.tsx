@@ -97,7 +97,6 @@ export function WhoNeedsTable({ state, lang = "en", tone = "white" }: { state: S
           ) : (
             v.name
           )}
-          <span className="mt-0.5 block text-[13px] font-normal text-slate-500">{v.examples}</span>
         </td>
         <td className="py-3 pr-4">
           <StatusPill status={st} lang={lang} />
@@ -296,9 +295,10 @@ export function StateStatusTable({ vehicle, tone = "white" }: { vehicle: Vehicle
 }
 
 /** Sources at the bottom of a page, built from the facts it used. */
-export function SourcesSection({ facts, lang = "en" }: { facts: Fact[]; lang?: Lang }) {
+export function SourcesSection({ facts, lang = "en", extra = [] }: { facts: Fact[]; lang?: Lang; extra?: { name: string; url: string }[] }) {
   const seen = new Map<string, string>();
   for (const f of facts) if (!seen.has(f.sourceUrl)) seen.set(f.sourceUrl, f.sourceName);
+  for (const x of extra) if (!seen.has(x.url)) seen.set(x.url, x.name);
   if (seen.size === 0) return null;
   return (
     <Section labelledBy="sources-title">

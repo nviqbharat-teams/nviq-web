@@ -387,6 +387,23 @@ export function HiStateView({ state }: { state: StateData }) {
   return (
     <main lang="hi" className="min-h-screen bg-white text-gray-900">
       <FaqJsonLd faqs={c.faqs} breadcrumbs={crumbs.map((x) => ({ name: x.name, item: `${BASE_URL}${x.href ?? path}` }))} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "@id": `${BASE_URL}${path}#service`,
+            name: c.title,
+            serviceType: "AIS 140 VLTD GPS fitment and Vahan certificate",
+            description: c.description,
+            url: `${BASE_URL}${path}`,
+            inLanguage: "hi",
+            areaServed: { "@type": "AdministrativeArea", name: state.name },
+            provider: { "@type": "Organization", "@id": `${BASE_URL}/#organization`, name: "NVIQ BHARAT TECHNOLOGY PRIVATE LIMITED" },
+          }),
+        }}
+      />
       <Breadcrumbs items={crumbs} />
       <LandingHero
         badge={`${c.stName} के सभी ${rtoCount(state)} RTO`}

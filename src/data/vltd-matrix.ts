@@ -64,16 +64,24 @@ export type Vehicle = {
   code: string;
   examples: string;
   why: string;
+  /** What the vehicle is in law (Motor Vehicles Act, 1988, s.2), paraphrased; see MV_ACT. */
+  definition?: string;
+};
+
+/** Source for the `definition` field of each vehicle. */
+export const MV_ACT = {
+  name: "Motor Vehicles Act, 1988 (India Code)",
+  url: "https://indiacode.nic.in/bitstream/123456789/1798/1/A1988-59.pdf",
 };
 
 export const VEHICLES: Vehicle[] = [
-  { slug: "school-bus", name: "School buses & school vans", nameHi: "स्कूल बस और स्कूल वैन", short: "School Bus", priority: "P1", code: "SCHOOLBUS", examples: "School buses, school vans, Eeco or Winger on school duty", why: "Public service vehicle under CMVR Rule 125H." },
-  { slug: "private-bus", name: "Private route buses", nameHi: "प्राइवेट रूट बस", short: "Route Bus", priority: "P1", code: "ROUTEBUS", examples: "Stage-carriage buses on fixed routes, mini buses", why: "Stage carriage under Rule 125H." },
-  { slug: "tourist-bus", name: "Tourist, sleeper, staff & contract buses", nameHi: "टूरिस्ट, स्लीपर, स्टाफ बस", short: "Tourist & Sleeper Bus", priority: "P1", code: "TOURBUS", examples: "Sleeper coaches, tourist buses, company staff buses, charter buses", why: "Contract carriage under Rule 125H." },
+  { slug: "school-bus", name: "School buses & school vans", nameHi: "स्कूल बस और स्कूल वैन", short: "School Bus", priority: "P1", code: "SCHOOLBUS", examples: "School buses, school vans, Eeco or Winger on school duty", why: "Public service vehicle under CMVR Rule 125H.", definition: "In the Motor Vehicles Act an “educational institution bus” (s.2(11)) is an omnibus owned by a college, school or other institution and used only to carry its students or staff. This page also covers school vans and hired vehicles on school duty." },
+  { slug: "private-bus", name: "Private route buses", nameHi: "प्राइवेट रूट बस", short: "Route Bus", priority: "P1", code: "ROUTEBUS", examples: "Stage-carriage buses on fixed routes, mini buses", why: "Stage carriage under Rule 125H.", definition: "A “stage carriage” (s.2(40)) carries more than six passengers, not counting the driver, for hire, charging separate fares to each passenger for the whole or part of a journey: the bus you board at a stop and buy a ticket on." },
+  { slug: "tourist-bus", name: "Tourist, sleeper, staff & contract buses", nameHi: "टूरिस्ट, स्लीपर, स्टाफ बस", short: "Tourist & Sleeper Bus", priority: "P1", code: "TOURBUS", examples: "Sleeper coaches, tourist buses, company staff buses, charter buses", why: "Contract carriage under Rule 125H.", definition: "A “contract carriage” (s.2(7)) is hired as a whole under a contract, for a fixed or agreed rate, rather than selling seats one by one: sleeper and tourist coaches, staff buses and charter buses run this way." },
   { slug: "govt-bus", name: "Govt roadways & city buses", nameHi: "रोडवेज और सिटी बस", short: "Roadways Bus", priority: "P3", code: "GOVTBUS", examples: "RSRTC, UPSRTC, PRTC, BSRTC, DTC", why: "Required; bought through state tenders, so not something owners buy retail." },
-  { slug: "taxi", name: "Taxis & cabs (yellow plate)", nameHi: "टैक्सी (पीली नंबर प्लेट)", short: "Taxi", priority: "P1", code: "TAXI", examples: "Dzire, Ertiga, Innova, Bolero or Scorpio on a taxi or tourist permit", why: "Motor cab under Rule 125H." },
-  { slug: "maxi-cab", name: "Maxi cabs", nameHi: "मैक्सी कैब", short: "Maxi Cab", priority: "P1", code: "MAXICAB", examples: "Tempo Traveller, Force Cruiser / Trax, Winger, Bolero / Tavera 8–12 seaters", why: "Maxi cab under Rule 125H." },
-  { slug: "app-cab", name: "App cabs (Ola, Uber, Rapido cars)", nameHi: "ऐप कैब", short: "App Cab", priority: "P2", code: "APPCAB", examples: "Aggregator cars, corporate cab fleets", why: "Taxis under Rule 125H; Haryana's May 2026 aggregator rules also require an AIS-140 VLTD." },
+  { slug: "taxi", name: "Taxis & cabs (yellow plate)", nameHi: "टैक्सी (पीली नंबर प्लेट)", short: "Taxi", priority: "P1", code: "TAXI", examples: "Dzire, Ertiga, Innova, Bolero or Scorpio on a taxi or tourist permit", why: "Motor cab under Rule 125H.", definition: "A “motor cab” (s.2(25)) carries not more than six passengers, not counting the driver, for hire or reward: the yellow-plate car on a taxi or tourist permit." },
+  { slug: "maxi-cab", name: "Maxi cabs", nameHi: "मैक्सी कैब", short: "Maxi Cab", priority: "P1", code: "MAXICAB", examples: "Tempo Traveller, Force Cruiser / Trax, Winger, Bolero / Tavera 8–12 seaters", why: "Maxi cab under Rule 125H.", definition: "A “maxicab” (s.2(22)) carries more than six but not more than twelve passengers, not counting the driver, for hire or reward: Tempo Travellers, Cruisers and 8–12 seat Bolero or Tavera on permit." },
+  { slug: "app-cab", name: "App cabs (Ola, Uber, Rapido cars)", nameHi: "ऐप कैब", short: "App Cab", priority: "P2", code: "APPCAB", examples: "Aggregator cars, corporate cab fleets", why: "Taxis under Rule 125H; Haryana's May 2026 aggregator rules also require an AIS-140 VLTD.", definition: "An “aggregator” (s.2(1A)) is a digital intermediary that connects a passenger with a driver. The car itself is still a motor cab or maxicab on a permit, so the VLTD rule for taxis applies." },
   { slug: "national-permit-truck", name: "National-permit trucks", nameHi: "नेशनल परमिट ट्रक", short: "National Permit Truck", priority: "P1", code: "NPTRUCK", examples: "All-India permit trucks, trailers, containers", why: "Some states check the VLTD when issuing or renewing the national permit." },
   { slug: "mining-truck", name: "Mining & mineral trucks", nameHi: "खनन / मिनरल ट्रक", short: "Mining Truck", priority: "P1", code: "MINING", examples: "Tippers, dumpers, sand / bajri, stone, marble and coal trucks", why: "Set by each state's mines department, not the RTO." },
   { slug: "pre-2019-psv", name: "Older public vehicles (registered up to 2018)", nameHi: "2019 से पहले के वाहन", short: "Pre-2019 Bus & Taxi", priority: "P1", code: "PRE2019", examples: "Any bus, taxi or maxi cab registered up to 31 Dec 2018", why: "The Supreme Court (13 May 2026) ordered states to retrofit them." },
@@ -81,7 +89,7 @@ export const VEHICLES: Vehicle[] = [
   { slug: "ambulance", name: "Ambulances", nameHi: "एम्बुलेंस", short: "Ambulance", priority: "P3", code: "AMBULANCE", examples: "Private ambulances, 108 / 102 fleets", why: "Not clearly a public service vehicle under Rule 125H." },
   { slug: "auto", name: "Autos & e-rickshaws", nameHi: "ऑटो और ई-रिक्शा", short: "Auto & E-rickshaw", priority: "P3", code: "AUTO", examples: "3-wheelers, e-rickshaws, bike taxis", why: "Exempt under Rule 125H, with state exceptions." },
   { slug: "local-goods", name: "Local goods trucks & pickups", nameHi: "लोकल ट्रक और पिकअप", short: "Local Goods Truck", priority: "P3", code: "LOCALGOODS", examples: "State-permit trucks, Bolero Pik-up, Tata Ace, tractor-trolleys", why: "Not under Rule 125H unless carrying minerals or on a national permit." },
-  { slug: "private-as-taxi", name: "Private cars run as taxis", nameHi: "प्राइवेट कार टैक्सी में", short: "Private Car as Taxi", priority: "P2", code: "PVTTAXI", examples: "White-plate cars used for hire", why: "No VLTD while private; needed after conversion to a yellow plate." },
+  { slug: "private-as-taxi", name: "Private cars run as taxis", nameHi: "प्राइवेट कार टैक्सी में", short: "Private Car as Taxi", priority: "P2", code: "PVTTAXI", examples: "White-plate cars used for hire", why: "No VLTD while private; needed after conversion to a yellow plate.", definition: "A “transport vehicle” (s.2(47)) includes public service and goods vehicles; a private (non-transport) car is not one. Converting a car to taxi use means re-registering it as a transport vehicle with a yellow plate." },
 ];
 
 const E = "enforced", Y = "yes", R = "relaxed", C = "check", N = "no";
@@ -606,7 +614,33 @@ export const STATE_VEHICLE_STATES: readonly StateCode[] = ["RJ", "UP", "DL", "HR
  * SKIP_STATE_VEHICLE lists combinations dropped by the duplication check (>50% overlap):
  * those link to the vehicle page instead.
  */
-export const SKIP_STATE_VEHICLE: readonly string[] = [];
+// From `npm run check:dup -- --suggest-skips` on 2026-12-02 (content-only Jaccard, limit 50%):
+// within a state these bus and cab pages shared the same state facts and differed only in
+// the vehicle name. Re-run the check after adding vehicle-specific facts and prune this list.
+export const SKIP_STATE_VEHICLE: readonly string[] = [
+  "BR:maxi-cab",
+  "BR:private-bus",
+  "BR:taxi",
+  "BR:tourist-bus",
+  "DL:maxi-cab",
+  "DL:private-bus",
+  "DL:tourist-bus",
+  "HR:maxi-cab",
+  "HR:private-bus",
+  "HR:taxi",
+  "HR:tourist-bus",
+  "MP:maxi-cab",
+  "MP:private-bus",
+  "MP:tourist-bus",
+  "RJ:maxi-cab",
+  "RJ:private-bus",
+  "RJ:taxi",
+  "RJ:tourist-bus",
+  "UP:maxi-cab",
+  "UP:private-bus",
+  "UP:taxi",
+  "UP:tourist-bus",
+];
 
 export function isStateVehiclePage(code: StateCode, vehicleSlug: string): boolean {
   const v = getVehicle(vehicleSlug);

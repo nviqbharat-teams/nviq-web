@@ -409,7 +409,7 @@ export function FinalCta({
   primary?: React.ReactNode;
 }) {
   return (
-    <section className="bg-[#1D5BD8] py-14 sm:py-20">
+    <section data-boilerplate="cta" className="bg-[#1D5BD8] py-14 sm:py-20">
       <div className={`${wrap} flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between`}>
         <div className="max-w-2xl">
           <h2 className="font-display text-3xl font-bold leading-[1.1] text-white sm:text-[44px]">{title}</h2>

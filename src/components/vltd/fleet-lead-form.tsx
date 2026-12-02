@@ -66,7 +66,7 @@ export default function FleetLeadForm() {
     }`;
 
   return (
-    <div id="quick-lead" className="scroll-mt-24 bg-white p-5 text-[#18202E] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] sm:p-7">
+    <div id="quick-lead" data-boilerplate="lead-form" className="scroll-mt-24 bg-white p-5 text-[#18202E] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] sm:p-7">
       <h2 className="font-display text-2xl font-semibold leading-tight">Get a fleet quote</h2>
       <p className="mt-1 text-sm text-slate-600">Fleet price per vehicle, on request. One visit, one invoice.</p>
       {done ? (

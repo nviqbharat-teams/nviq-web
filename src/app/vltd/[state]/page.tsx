@@ -171,7 +171,8 @@ export default async function StateDetailPage({ params }: Props) {
         />
       </PageHero>
 
-      {/* STATE COMPLIANCE */}
+      {/* STATE COMPLIANCE: generic; matrix hubs show the who-needs table instead */}
+      {!matrix && (
       <Section labelledBy="compliance-title">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
           <div>
@@ -205,6 +206,7 @@ export default async function StateDetailPage({ params }: Props) {
           <TickList items={pillars} />
         </div>
       </Section>
+      )}
 
       {matrix ? (
         <>
@@ -237,9 +239,10 @@ export default async function StateDetailPage({ params }: Props) {
         </div>
       </Section>
 
-      <VltdCompareSection tone="grey" locationName={state.name} miningPortalName={state.miningPortal.name} hasMining={mining} />
+      {!matrix && <VltdCompareSection tone="grey" locationName={state.name} miningPortalName={state.miningPortal.name} hasMining={mining} />}
 
-      {/* TRUCKS */}
+      {/* TRUCKS: generic truck categories; on matrix hubs only Rajasthan, where truck pages exist */}
+      {(!matrix || state.slug === "rajasthan") && (
       <Section labelledBy="trucks-title">
         <SectionHead
           id="trucks-title"
@@ -263,8 +266,9 @@ export default async function StateDetailPage({ params }: Props) {
           </>
         )}
       </Section>
+      )}
 
-      <VltdPartnerSection locationName={state.name} />
+      {!matrix && <VltdPartnerSection locationName={state.name} />}
 
       <GuideLinksBand place={state.name} stateSlug={state.slug} />
 

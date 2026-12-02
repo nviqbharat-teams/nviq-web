@@ -30,6 +30,7 @@ import {
 } from "@/components/vltd/matrix-sections";
 import {
   MATRIX_STATES,
+  MV_ACT,
   RULES_AS_OF,
   STATUS_TEXT,
   VEHICLES,
@@ -60,9 +61,8 @@ function kindOf(v: Vehicle): Kind {
 // When the VLTD gets checked, by kind of vehicle. Each line restates a sourced fact.
 const CHECKS: Record<Kind, { title: string; text: string }[]> = {
   psv: [
-    { title: "Fitness certificate", text: "No fitness certificate (Section 56) without a verified VLTD and emergency buttons shown on Vahan, under the Supreme Court order of 13 May 2026." },
-    { title: "Permit issue and renewal", text: "The same order bars a permit (Section 66) for a public service vehicle without a working VLTD on Vahan." },
-    { title: "Registration, renewal and transfer (UP)", text: "Uttar Pradesh announced Vahan checks at new registration, registration renewal and ownership transfer from 1 January 2026, and at fitness and PUC from 1 April 2026." },
+    { title: "Fitness and permit", text: "Since the Supreme Court order of 13 May 2026: no fitness certificate or permit without the VLTD and emergency buttons verified on Vahan." },
+    { title: "Registration and transfer (UP)", text: "UP also checks at registration, renewal and ownership transfer (from 1 January 2026)." },
   ],
   np: [
     { title: "National permit issue and renewal", text: "Some states check the VLTD before issuing or renewing the national permit. Rajasthan does; Maharashtra has eased it; elsewhere, confirm with your RTO." },
@@ -82,19 +82,32 @@ const CHECKS: Record<Kind, { title: string; text: string }[]> = {
   ],
 };
 
-const DOCS_BASE = ["RC (registration certificate)", "Insurance and PUC", "The owner's mobile number, for the OTP during tagging"];
+const DOCS_BASE = ["RC, insurance and PUC", "The owner's mobile number, for the OTP during tagging"];
+// The permit to keep ready, by vehicle; public vehicles not listed use the generic line.
+const PERMIT_DOC: Record<string, string> = {
+  "school-bus": "School bus permit (or the school's own bus registration) and the last fitness certificate",
+  "private-bus": "Stage carriage (route) permit and the last fitness certificate",
+  "tourist-bus": "Contract carriage or tourist permit and the last fitness certificate",
+  taxi: "Taxi or tourist permit (motor cab) and the last fitness certificate",
+  "maxi-cab": "Maxi cab permit and the last fitness certificate",
+  "app-cab": "Taxi permit, and the aggregator's onboarding details if you drive for one",
+};
 const DOCS: Record<Kind, string[]> = {
-  psv: [...DOCS_BASE, "Permit and the last fitness certificate", "VLTD fitment certificate (we provide it after fitting)"],
+  psv: [...DOCS_BASE, "Permit and the last fitness certificate"],
   np: [...DOCS_BASE, "National permit / authorisation details", "VLTD fitment certificate (we provide it after fitting)"],
   mining: [...DOCS_BASE, "Mines department vehicle registration, if the vehicle already has one", "VLTD fitment certificate (we provide it after fitting)"],
   ev: [...DOCS_BASE, "RC showing the fuel type (battery, ethanol, methanol or hydrogen)", "VLTD fitment certificate (we provide it after fitting)"],
   conversion: [...DOCS_BASE, "Taxi permit application or the converted (yellow plate) RC", "VLTD fitment certificate (we provide it after fitting)"],
 };
 
-/** Facts about one vehicle across every matrix state, each prefixed with the state name. */
+/**
+ * Facts about one vehicle across every matrix state, each prefixed with the state name.
+ * Only facts aimed at a few vehicle types: the broad "all public vehicles" facts read the
+ * same on every vehicle page and live on the state hubs.
+ */
 function vehicleStateFacts(v: Vehicle): Fact[] {
   return MATRIX_STATES.flatMap((s) =>
-    s.facts.filter((f) => f.vehicles.includes(v.slug)).map((f) => ({ ...f, text: `${s.name}: ${f.text}` })),
+    s.facts.filter((f) => f.vehicles.includes(v.slug) && f.vehicles.length <= 4).map((f) => ({ ...f, text: `${s.name}: ${f.text}` })),
   ).sort((a, b) => b.date.localeCompare(a.date));
 }
 
@@ -126,17 +139,15 @@ export function VehicleView({ v }: { v: Vehicle }) {
   const stateLevel = vehicleStateFacts(v);
   const answer =
     required.length === MATRIX_STATES.length
-      ? `Yes, in every state we cover. ${v.why}`
+      ? `Yes: every state we cover requires a VLTD on a ${v.short.toLowerCase()}. ${v.why}`
       : required.length === 0
         ? `It depends on the state. ${v.why} Confirm with your RTO before fitting.`
         : `In ${required.map((s) => s.name).join(", ")}, yes. ${unclear.length ? `In ${unclear.map((s) => s.name).join(", ")} the rule is eased or unclear, so confirm with your RTO. ` : ""}${v.why}`;
   const faqs = [
     { q: `Does a ${v.short.toLowerCase()} need a VLTD?`, a: answer },
     enforced.length
-      ? { q: `Which states are actively checking it in 2026?`, a: `${enforced.map((s) => s.name).join(", ")}. Owners there should fit before the next fitness, permit or pass date.` }
+      ? { q: `Which states are actively checking it in 2026?`, a: `For ${v.short.toLowerCase()} owners: ${enforced.map((s) => s.name).join(", ")}. Fit before your next ${v.short.toLowerCase()} fitness or permit date there.` }
       : { q: `Is any state checking it strictly?`, a: `We have not found a state actively checking it in 2026. Confirm the rule for your case with your RTO.` },
-    { q: `What gets checked, and when?`, a: CHECKS[kind].map((c) => `${c.title}: ${c.text}`).join(" ") },
-    { q: `How long does fitting take?`, a: "About 30–45 minutes at your yard or depot. The certificate is updated on Vahan in about an hour once the device reports." },
   ];
   const url = `${BASE}${vehicleHref(v)}`;
   const crumbs = [
@@ -158,6 +169,20 @@ export function VehicleView({ v }: { v: Vehicle }) {
         <QuickLeadForm variant="kit" topic={`AIS 140 VLTD for ${v.name}`} source={`vltd_vehicle_${v.slug}`} productOfInterest="ais_140_vltd" />
       </PageHero>
 
+      {v.definition && (
+        <Section labelledBy="what-title">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+            <SectionHead id="what-title" title={`What counts as a ${v.short.toLowerCase()}`} />
+            <p className="leading-relaxed text-slate-700">
+              {v.definition}{" "}
+              <a href={MV_ACT.url} target="_blank" rel="noopener noreferrer" className="text-sm text-[#1D5BD8] underline-offset-2 hover:underline">
+                (source)
+              </a>
+            </p>
+          </div>
+        </Section>
+      )}
+
       <StateStatusTable vehicle={v} tone="grey" />
 
       <Section labelledBy="checks-title">
@@ -171,7 +196,7 @@ export function VehicleView({ v }: { v: Vehicle }) {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
           <SectionHead id="docs-title" title="Documents to keep ready" sub="Share them on WhatsApp before the visit so fitting and tagging go in one go." />
           <ul className="border-t border-[#D9DEE6]">
-            {DOCS[kind].map((d) => (
+            {(PERMIT_DOC[v.slug] ? [...DOCS_BASE, PERMIT_DOC[v.slug]] : DOCS[kind]).map((d) => (
               <li key={d} className="border-b border-[#D9DEE6] py-3 leading-relaxed text-slate-700">
                 {d}
               </li>
@@ -180,17 +205,17 @@ export function VehicleView({ v }: { v: Vehicle }) {
         </div>
       </Section>
 
-      <FactsSection title={`Recent rules for ${v.name.toLowerCase()}`} facts={[...national, ...stateLevel]} />
+      <FactsSection
+        title={`Recent rules for ${v.name.toLowerCase()}`}
+        facts={[...(kind === "psv" && v.slug !== "pre-2019-psv" ? [] : national), ...stateLevel]}
+      />
 
       <FaqSection faqs={faqs} title={`${v.short} VLTD questions`} track="vltd_vehicle_faq_call" />
 
-      <Section tone="grey" labelledBy="state-hubs-title">
-        <SectionHead id="state-hubs-title" title="VLTD rules by state" />
-        <div className="mt-6">
-          <ChipLinks items={MATRIX_STATES.map((s) => ({ href: `/vltd/${s.slug}`, name: s.name }))} />
-        </div>
-        <p className="mt-6 text-slate-600">
-          Ten or more vehicles?{" "}
+      {/* Each row of the state table links to that state's page, so no separate state list here. */}
+      <Section tone="grey" labelledBy="fleet-title">
+        <p id="fleet-title" className="text-slate-600">
+          Ten or more {v.short.toLowerCase()}s?{" "}
           <Link href="/vltd/fleet" className={textLink}>
             Fleet fitment in one visit
           </Link>
@@ -198,7 +223,10 @@ export function VehicleView({ v }: { v: Vehicle }) {
         </p>
       </Section>
 
-      <SourcesSection facts={[...national, ...stateLevel]} />
+      <SourcesSection
+        facts={[...national, ...stateLevel]}
+        extra={v.definition ? [MV_ACT] : []}
+      />
 
       <FinalCta
         title={`Need a VLTD for your ${v.short.toLowerCase()}?`}
@@ -273,7 +301,7 @@ export function StateVehicleView({ s, v }: { s: StateMatrixData; v: Vehicle }) {
         crumbs={[{ name: "Home", href: "/" }, { name: "AIS 140 VLTD", href: "/vltd" }, { name: s.name, href: `/vltd/${s.slug}` }, { name: v.short }]}
         eyebrow={`${s.name} · ${STATUS_TEXT[st].label}`}
         title={`VLTD for ${v.short.toLowerCase()} in ${s.name}`}
-        intro={`${v.examples}. ${STATUS_TEXT[st].meaning} ${s.summary}`}
+        intro={`${v.examples}. ${STATUS_TEXT[st].meaning}`}
         points={[STATUS_TEXT[st].label, `Fitted across ${s.name}`, "Vahan update in ~1 hour"]}
       >
         <QuickLeadForm variant="kit" topic={`AIS 140 VLTD for ${v.name} (${s.name})`} source={`vltd_${s.code.toLowerCase()}_${v.slug}`} productOfInterest="ais_140_vltd" />
@@ -294,6 +322,11 @@ export function StateVehicleView({ s, v }: { s: StateMatrixData; v: Vehicle }) {
             <p>
               {STATUS_TEXT[st].meaning} {v.why}
             </p>
+            <p className="mt-4">
+              <Link href={vehicleHref(v)} className={textLink}>
+                What gets checked, documents and other states for {v.short.toLowerCase()}
+              </Link>
+            </p>
             {approval && <p className="mt-4 border-l-4 border-[#0F8A4B] bg-emerald-50 p-4 font-semibold text-emerald-950">{approval.en}</p>}
           </div>
         </div>
@@ -301,14 +334,9 @@ export function StateVehicleView({ s, v }: { s: StateMatrixData; v: Vehicle }) {
 
       <FactsSection title={`What ${s.name} has done`} facts={own} />
 
-      <Section tone="grey" labelledBy="checks-title">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-          <SectionHead id="checks-title" title="What gets checked, and when" />
-          <TickList cols={1} items={CHECKS[kind]} />
-        </div>
-      </Section>
-
-      <FactsSection title="The national rule" facts={national} id="national-title" />
+      {/* The national rule only where it is the specific basis (retrofit, EV exemption);
+          for other public vehicles it is the same on every page, so the status text cites it. */}
+      {(kind !== "psv" || v.slug === "pre-2019-psv") && <FactsSection title="The national rule" facts={national} id="national-title" tone="grey" />}
 
       <PlacesSection state={s} showMining={kind === "mining"} showCities={kind !== "mining" || s.miningBelts.length === 0} tone="grey" />
 
