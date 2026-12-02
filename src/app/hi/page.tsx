@@ -3,6 +3,8 @@ import Link from "next/link";
 import { rtoLabel } from "@/lib/rto-label";
 import QuickLeadForm from "@/components/quick-lead-form";
 import { Breadcrumbs, LandingHero, getPriorityStates } from "@/components/landing/landing-shared";
+import { getAllStates } from "@/data/vltd-india";
+import { hasHindiState } from "@/lib/hreflang";
 import { SEGMENTS } from "@/data/segments";
 import { RTO_SERVICES } from "@/data/rto-services";
 import { SEGMENTS_HI } from "@/data/hi/segments-hi";
@@ -61,9 +63,26 @@ export default function HindiHome() {
           </div>
         </section>
 
+        <section className="mt-12">
+          <h2 className="text-xl font-black mb-3">राज्य के अनुसार VLTD फिटमेंट</h2>
+          <div className="flex flex-wrap gap-2">
+            {getAllStates()
+              .filter((st) => hasHindiState(st.slug))
+              .map((st) => (
+                <Link key={st.slug} href={`/hi/vltd/${st.slug}`} className="rounded-full border border-gray-300 px-4 py-1.5 text-sm font-semibold hover:border-blue-400">
+                  {stateHi(st.slug, st.name)}
+                </Link>
+              ))}
+          </div>
+        </section>
+
         {getPriorityStates().map((st) => (
           <section key={st.slug} id={st.slug} className="mt-12 scroll-mt-24">
-            <h2 className="text-xl font-black mb-1">{stateHi(st.slug, st.name)} में VLTD फिटमेंट</h2>
+            <h2 className="text-xl font-black mb-1">
+              <Link href={`/hi/vltd/${st.slug}`} className="hover:text-blue-700 hover:underline">
+                {stateHi(st.slug, st.name)} में VLTD फिटमेंट
+              </Link>
+            </h2>
             <p className="text-sm text-gray-600 mb-3">सभी {st.cities.reduce((n, c) => n + c.rtos.length, 0)} RTO</p>
             <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-10 gap-2">
               {st.cities.flatMap((c) =>

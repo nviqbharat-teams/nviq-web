@@ -1,0 +1,56 @@
+// Titles for the VLTD location pages, in the words people type: "vltd jaipur",
+// "rj 14 vltd", "ais 140 gps jaipur", "vltd dealer in jaipur" (the wording Justdial and
+// IndiaMART category pages rank for). The place comes first, then the service.
+//
+// "Mines" stays out of these titles (most readers fit buses, taxis and permit trucks);
+// mining pages (/trucks/mining-*, the mining guide) keep it. The root layout appends
+// " | NViQ" (7 characters), so each title here aims at 53 characters or less, giving
+// about 60 in search results. The first candidate that fits wins; the last one is used
+// even if it is longer.
+import type { CityData, RtoOffice, StateData } from "@/data/vltd-india";
+
+export const TITLE_BUDGET = 53;
+
+export function fitTitle(...candidates: string[]): string {
+  return candidates.find((c) => c.length <= TITLE_BUDGET) ?? candidates[candidates.length - 1];
+}
+
+function codesLabel(city: CityData, max: number): string {
+  return city.rtos.length > max
+    ? `${city.rtos.slice(0, max).map((r) => r.code).join(", ")} +${city.rtos.length - max}`
+    : city.rtos.map((r) => r.code).join(", ");
+}
+
+export function vltdStateTitle(state: StateData, rtoCount: number): string {
+  return fitTitle(
+    `VLTD Dealer in ${state.name}: AIS 140 GPS, All ${rtoCount} RTOs`,
+    `VLTD Dealer in ${state.name}: AIS 140 GPS Fitment`,
+    `VLTD in ${state.name}: AIS 140 GPS Fitment`,
+  );
+}
+
+export function vltdCityTitle(city: CityData): string {
+  return fitTitle(
+    `VLTD Dealer in ${city.name} (${codesLabel(city, 3)}): AIS 140 GPS`,
+    `VLTD Dealer in ${city.name} (${codesLabel(city, 2)}): AIS 140 GPS`,
+    `VLTD Dealer in ${city.name} (${codesLabel(city, 1)}): AIS 140 GPS`,
+    `VLTD in ${city.name} (${codesLabel(city, 1)}): AIS 140 GPS`,
+  );
+}
+
+export function vltdRtoTitle(city: CityData, rto: RtoOffice): string {
+  return fitTitle(
+    `VLTD Dealer in ${city.name} (${rto.code}): AIS 140 GPS, Same-Day Vahan`,
+    `VLTD Dealer in ${city.name} (${rto.code}): AIS 140 GPS Fitment`,
+    `VLTD in ${city.name} (${rto.code}): AIS 140 GPS Fitment`,
+    `VLTD in ${city.name} (${rto.code}): AIS 140 GPS`,
+  );
+}
+
+export function vltdRtoTitleHi(city: CityData, rto: RtoOffice): string {
+  return fitTitle(
+    `${city.name} (${rto.code}) में VLTD डीलर: AIS 140 GPS, उसी दिन Vahan`,
+    `${city.name} (${rto.code}) में VLTD डीलर: AIS 140 GPS फिटमेंट`,
+    `${city.name} (${rto.code}) में VLTD: AIS 140 GPS फिटमेंट`,
+  );
+}

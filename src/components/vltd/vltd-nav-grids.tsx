@@ -34,9 +34,8 @@ export function StateGrid({ currentStateSlug }: StateGridProps) {
             <Link
               key={state.slug}
               href={`/vltd/${state.slug}`}
-              className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold ${
-                isCurrent ? "border-blue-600 bg-blue-600 text-white" : "border-gray-300 bg-white text-gray-800 hover:border-blue-400"
-              }`}
+              className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold ${isCurrent ? "border-blue-600 bg-blue-600 text-white" : "border-gray-300 bg-white text-gray-800 hover:border-blue-400"
+                }`}
             >
               {state.name}
             </Link>
@@ -71,9 +70,8 @@ export function CityGrid({ state, currentCitySlug }: CityGridProps) {
             <Link
               key={city.slug}
               href={cityHref(city)}
-              className={`rounded-lg border px-3 py-2 text-sm ${
-                city.slug === currentCitySlug ? "border-blue-500 bg-blue-50 font-bold" : "border-gray-200 hover:border-blue-400"
-              }`}
+              className={`rounded-lg border px-3 py-2 text-sm ${city.slug === currentCitySlug ? "border-blue-500 bg-blue-50 font-bold" : "border-gray-200 hover:border-blue-400"
+                }`}
             >
               <span className="font-semibold text-gray-900">{city.name}</span>
               <span className="block text-[11px] text-blue-800">{city.rtos.map((r) => r.code).join(", ")}</span>
@@ -108,11 +106,10 @@ export function CityGrid({ state, currentCitySlug }: CityGridProps) {
             <Link
               key={city.slug}
               href={href}
-              className={`p-5 rounded-2xl border transition-all ${
-                isCurrent
+              className={`p-5 rounded-2xl border transition-all ${isCurrent
                   ? "border-blue-500 bg-blue-50/60 ring-2 ring-blue-500/30 shadow-sm"
                   : "border-gray-200 bg-white hover:border-blue-300 hover:shadow-md"
-              }`}
+                }`}
             >
               <div className="flex items-start justify-between">
                 <div>
@@ -194,11 +191,10 @@ export function RtoGrid({ state, city, currentRtoSlug }: RtoGridProps) {
             <Link
               key={rto.code}
               href={`/vltd/${state.slug}/${city.slug}/${rto.slug}`}
-              className={`p-6 rounded-2xl border transition-all ${
-                isCurrent
+              className={`p-6 rounded-2xl border transition-all ${isCurrent
                   ? "border-blue-500 bg-blue-50/60 ring-2 ring-blue-500/30 shadow-sm"
                   : "border-gray-200 bg-white hover:border-blue-300 hover:shadow-md"
-              }`}
+                }`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div>

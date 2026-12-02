@@ -9,7 +9,7 @@ import logoImg from "@/app/logo.jpeg";
 import { useLeadModal } from "@/context/lead-modal-context";
 import { useIsApp } from "@/context/is-app-context";
 import { SALES_PHONE_DISPLAY, SALES_TEL_HREF } from "@/lib/contact";
-import { isHindiPath, languageTwinHref, pageCta, pageWhatsappHref } from "@/lib/nav-context";
+import { isHindiPath, isInquiryOnlyPath, languageTwinHref, pageCta, pageWhatsappHref } from "@/lib/nav-context";
 
 // `match`: path prefix that marks the link active, when it differs from href.
 type NavLink = { href: string; label: string; hint?: string; badge?: string; match?: string };
@@ -32,7 +32,7 @@ const MORE_EN: NavLink[] = [
 ];
 
 const PRIMARY_HI: NavLink[] = [
-  { href: "/hi#rajasthan", match: "/hi/vltd", label: "VLTD फिटमेंट", hint: "AIS 140 + 1 घंटे में Vahan सर्टिफिकेट" },
+  { href: "/hi/vltd/rajasthan", match: "/hi/vltd", label: "VLTD फिटमेंट", hint: "AIS 140 + 1 घंटे में Vahan सर्टिफिकेट" },
   { href: "/hi#gps", match: "/hi/gps-tracking", label: "GPS ट्रैकिंग", hint: "ट्रक, बस, स्कूल वैन, कैब" },
   { href: "/hi#rto-services", match: "/hi/rto-services", label: "RTO सेवाएं", hint: "फिटनेस, परमिट, पासिंग" },
   { href: "/rto-partner", label: "RTO पार्टनर", hint: "RTO एजेंट के लिए होलसेल रेट", badge: "कमाएं" },
@@ -81,6 +81,7 @@ export default function Navbar({ fixed = true }: NavbarProps) {
   const langHref = languageTwinHref(pathname);
   const cta = pageCta(pathname, isHindi);
   const waHref = pageWhatsappHref(pathname, isHindi);
+  const inquiryOnly = isInquiryOnlyPath(pathname);
   const t = isHindi
     ? { more: "और", call: "कॉल करें", wa: "WhatsApp", lang: "English", tagline: "AIS 140 सर्टिफाइड · 1 घंटे में Vahan", trust: ["ARAI/ICAT सर्टिफाइड AIS 140 डिवाइस", "लगभग 1 घंटे में Vahan सर्टिफिकेट", "घर/यार्ड पर फिटमेंट"] }
     : { more: "More", call: "Call now", wa: "WhatsApp", lang: "हिंदी", tagline: "AIS 140 certified · Vahan in 1 hr", trust: ["ARAI/ICAT certified AIS 140 devices", "Vahan certificate in about 1 hour", "Doorstep fitment at your yard"] };
@@ -213,6 +214,8 @@ export default function Navbar({ fixed = true }: NavbarProps) {
                   {t.lang}
                 </Link>
 
+                {!inquiryOnly && (
+                <>
                 <a
                   href={SALES_TEL_HREF}
                   className="hidden 2xl:inline-flex flex-col items-end leading-tight px-2 text-right whitespace-nowrap"
@@ -232,6 +235,8 @@ export default function Navbar({ fixed = true }: NavbarProps) {
                 >
                   <WhatsAppIcon />
                 </a>
+                </>
+                )}
 
                 {renderCta("hidden xl:inline-flex whitespace-nowrap px-4 py-2 shadow-sm hover:shadow-md hover:-translate-y-0.5")}
 

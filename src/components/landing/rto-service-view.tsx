@@ -1,10 +1,13 @@
 import { Check } from "lucide-react";
-import QuickLeadForm from "@/components/quick-lead-form";
+import RtoServiceInquiryForm from "@/components/rto/rto-service-inquiry-form";
 import { RTO_SERVICES, type RtoService } from "@/data/rto-services";
 import { SEGMENTS } from "@/data/segments";
 import type { StateData } from "@/data/vltd-india";
 import { BASE_URL, FaqJsonLd, StateRtoLinks, getPriorityStates } from "./landing-shared";
-import { KitPage, PageHero, Section, SectionHead, Callout, Steps, ChipLinks, FaqSection, FinalCta, wrap } from "./kit";
+import { KitPage, PageHero, Section, SectionHead, Callout, Steps, ChipLinks, FaqSection, FinalCta, AnchorButton, wrap } from "./kit";
+
+/** Service choices for the inquiry form, shortest labels first-class. */
+export const SERVICE_OPTIONS = RTO_SERVICES.map((s) => ({ slug: s.slug, label: s.short, vltd: s.vltdNeeded }));
 
 export function serviceUrl(service: string, state?: string) {
   return `/rto-services/${service}${state ? `/${state}` : ""}`;
@@ -15,7 +18,7 @@ export function serviceFaqs(svc: RtoService, state?: StateData) {
     ...svc.faqs,
     {
       q: `How do I start my ${svc.short.toLowerCase()} work with NViQ?`,
-      a: `Send your vehicle number on WhatsApp or call us. We check the vehicle on Vahan, tell you exactly which documents are pending and the total cost, and handle the work${svc.vltdNeeded ? " with VLTD fitment in the same visit" : ""}.`,
+      a: `Fill the short inquiry form on this page with the work, your name and mobile number. You can add your vehicle number and documents now or later. Our RTO desk checks the vehicle on Vahan, tells you exactly which documents are pending and the total cost, and handles the work${svc.vltdNeeded ? " with VLTD fitment in the same visit" : ""}.`,
     },
   ];
   if (!state) return base;
@@ -23,7 +26,7 @@ export function serviceFaqs(svc: RtoService, state?: StateData) {
     ...base,
     {
       q: `Do you handle ${svc.short.toLowerCase()} at every RTO in ${state.name}?`,
-      a: `Yes. We work across all ${state.cities.reduce((n, c) => n + c.rtos.length, 0)} RTOs in ${state.name} through our RTO partner network. Share your vehicle number and RTO and we confirm the timeline.`,
+      a: `Yes. We work across all ${state.cities.reduce((n, c) => n + c.rtos.length, 0)} RTOs in ${state.name} through our RTO partner network. Send an inquiry with your vehicle number and RTO and we confirm the timeline.`,
     },
   ];
 }
@@ -32,7 +35,6 @@ export default function RtoServiceView({ svc, state }: { svc: RtoService; state?
   const where = state ? ` in ${state.name}` : "";
   const faqs = serviceFaqs(svc, state);
   const segments = SEGMENTS.filter((s) => svc.relatedSegments.includes(s.slug));
-  const waMessage = `Hi NViQ, I need help with ${svc.short}${where}. My vehicle number is: `;
 
   const crumbs = [
     { name: "Home", href: "/" },
@@ -56,13 +58,12 @@ export default function RtoServiceView({ svc, state }: { svc: RtoService; state?
         intro={svc.intro}
         points={["Vahan checked before you pay", "Exact cost upfront", ...(svc.vltdNeeded ? ["VLTD fitted in the same visit"] : []), "Handled by our RTO partner network"]}
       >
-        <QuickLeadForm
-          variant="kit"
-          topic={`${svc.short}${where}`}
+        <RtoServiceInquiryForm
+          services={SERVICE_OPTIONS}
+          defaultService={svc.slug}
+          defaultStateSlug={state?.slug}
           source={`rto_service_${svc.slug}${state ? `_${state.slug}` : ""}`}
-          productOfInterest={svc.vltdNeeded ? "ais_140_vltd" : "general"}
           heading={`Get ${svc.short} done${where}`}
-          subheading="Share your number and vehicle. We check Vahan and send the exact cost and pending documents on WhatsApp."
         />
       </PageHero>
 
@@ -122,13 +123,13 @@ export default function RtoServiceView({ svc, state }: { svc: RtoService; state?
         </Section>
       )}
 
-      <FaqSection faqs={faqs} track={`rto_service_${svc.slug}_faq_call`} tone={state ? "grey" : "white"} />
+      <FaqSection faqs={faqs} showCall={false} tone={state ? "grey" : "white"} />
 
       <FinalCta
         title={`Get your ${svc.short.toLowerCase()} done${where}.`}
-        sub="Send the vehicle number. Exact cost and document list on WhatsApp, usually within minutes."
-        whatsappMessage={waMessage}
-        track={`rto_service_${svc.slug}_final`}
+        sub="Send a 20-second inquiry. You get the exact cost and document list before any work starts."
+        showCall={false}
+        primary={<AnchorButton href="#quick-lead">Send RTO inquiry</AnchorButton>}
       />
 
       {/* MORE */}

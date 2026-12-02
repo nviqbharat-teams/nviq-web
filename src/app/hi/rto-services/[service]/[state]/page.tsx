@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = RTO_SERVICES_HI[svc.slug];
   const st = stateHi(state.slug, state.name);
   const title = `${st} में ${t.name}${svc.vltdNeeded ? " | VLTD के साथ" : ""}`;
-  const description = `${st} में ट्रक, बस और टैक्सी के लिए ${t.short}: ज़रूरी कागज़, प्रक्रिया${svc.vltdNeeded ? ", AIS 140 VLTD फिटिंग" : ""} और ${st} के सभी RTO में मदद। सही खर्च के लिए गाड़ी नंबर WhatsApp करें।`;
+  const description = `${st} में ट्रक, बस और टैक्सी के लिए ${t.short}: ज़रूरी कागज़, प्रक्रिया${svc.vltdNeeded ? ", AIS 140 VLTD फिटिंग" : ""} और ${st} के सभी RTO में मदद। सही खर्च के लिए पूछताछ भेजें।`;
   return { title, description, alternates: hiAlternates(`/rto-services/${svc.slug}/${state.slug}`), openGraph: { title, description, locale: "hi_IN", type: "website" } };
 }
 

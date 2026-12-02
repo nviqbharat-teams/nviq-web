@@ -41,34 +41,28 @@ function SearchParamsWatcher({
 export function IsAppProvider({ children }: { children: React.ReactNode }) {
   const [isApp, setIsApp] = useState(false);
 
-  // Sync state with URL or sessionStorage on mount
+  // Sync state with URL or sessionStorage on mount (browser-only, so after hydration)
   useEffect(() => {
+    let next = false;
     try {
       const params = new URLSearchParams(window.location.search);
-      const isAppParam = params.get("isApp") ?? params.get("isapp");
+      const lower = (params.get("isApp") ?? params.get("isapp"))?.trim().toLowerCase();
 
-      if (isAppParam !== null) {
-        const lower = isAppParam.trim().toLowerCase();
-        if (lower === "true" || lower === "1") {
-          sessionStorage.setItem("isApp", "true");
-          document.documentElement.classList.add("is-app");
-          setIsApp(true);
-          return;
-        } else if (lower === "false" || lower === "0") {
-          sessionStorage.removeItem("isApp");
-          document.documentElement.classList.remove("is-app");
-          setIsApp(false);
-          return;
-        }
-      }
-
-      if (sessionStorage.getItem("isApp") === "true") {
-        document.documentElement.classList.add("is-app");
-        setIsApp(true);
+      if (lower === "true" || lower === "1") {
+        sessionStorage.setItem("isApp", "true");
+        next = true;
+      } else if (lower === "false" || lower === "0") {
+        sessionStorage.removeItem("isApp");
+      } else {
+        next = sessionStorage.getItem("isApp") === "true";
       }
     } catch {
       // Handle environments without sessionStorage
     }
+    document.documentElement.classList.toggle("is-app", next);
+    // Reading sessionStorage/URL must wait for the client, so this one-time sync is intended.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setIsApp(next);
   }, []);
 
   const handleParamChange = useCallback((val: boolean) => {

@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!cat) {
     return {
-      title: "Commercial Truck AIS 140 GPS | NViQ",
+      title: "Commercial Truck AIS 140 GPS",
       description: "Government-approved AIS 140 GPS fitment for commercial vehicles.",
     };
   }

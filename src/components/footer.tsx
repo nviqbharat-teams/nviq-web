@@ -9,7 +9,7 @@ import logoImg from "@/app/logo.jpeg";
 import { subscribeNewsletter, trackEvent } from "@/lib/api";
 import { useIsApp } from "@/context/is-app-context";
 import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, SUPPORT_PHONE_DISPLAY, SUPPORT_TEL_HREF } from "@/lib/contact";
-import { pageWhatsappHref } from "@/lib/nav-context";
+import { isInquiryOnlyPath, pageWhatsappHref } from "@/lib/nav-context";
 
 // Links grouped by what a visitor is looking for, not one long list.
 const COLUMNS = [
@@ -96,7 +96,9 @@ export default function Footer() {
 
   return (
     <footer data-app-hide="true" className={`bg-[#18202E] text-white${isContactPage ? " hidden md:block" : ""}`}>
-      {/* Contact band: the one thing someone scrolling this far usually wants */}
+      {/* Contact band: the one thing someone scrolling this far usually wants.
+          Not on RTO services / RTO partner pages, which take inquiries by form only. */}
+      {!isInquiryOnlyPath(pathname) && (
       <div className="border-b border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <div>
@@ -125,6 +127,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      )}
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2.7fr] lg:gap-16">

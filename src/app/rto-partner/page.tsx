@@ -15,7 +15,6 @@ import {
   FaqSection,
   FinalCta,
   AnchorButton,
-  WhatsAppButton,
   textLink,
 } from "@/components/landing/kit";
 
@@ -125,8 +124,6 @@ const RTO_FAQS = [
   },
 ];
 
-const WA_DESK = "Hi NViQ Team, I am an RTO Consultant interested in partnering for VLTD fitments.";
-
 const ADVANTAGES = [
   {
     title: "Mobile fitment certificate portal",
@@ -194,7 +191,7 @@ const PORTALS = [
 ];
 
 const ONBOARDING = [
-  { title: "Submit details", text: "Fill the partner form or send your RTO agency details to our team on WhatsApp." },
+  { title: "Submit details", text: "Choose your state, city and the work you handle, then your name and mobile. Takes 30 seconds." },
   { title: "Get portal access", text: "Receive authorised dealer credentials for the mobile certificate issuance app." },
   { title: "Order devices", text: "Receive AIS 140 VLTD units with express delivery and zero inventory lock-in." },
   { title: "Issue verified certificates", text: "Complete fitment, verify telemetry in the app, and download the Vahan passing certificate." },
@@ -318,7 +315,6 @@ export default function RtoPartnerPage() {
         highlight="for RTO agents & consultants"
         intro="Get commercial vehicle passing certificates fast, direct wholesale dealer rates, and doorstep technician fitting across India."
         points={["15-min Parivahan certificate sync", "Wholesale rates, best agent margins", "Fitting at your client's yard", "Zero rejections on fitness lanes"]}
-        actions={<WhatsAppButton label="WhatsApp RTO desk" message={WA_DESK} track="rto_partner_hero_whatsapp" />}
         formId="apply"
       >
         <RtoPartnerForm variant="kit" />
@@ -449,14 +445,13 @@ export default function RtoPartnerPage() {
         </div>
       </Section>
 
-      <FaqSection faqs={RTO_FAQS} title="Partner questions" track="rto_partner_faq_call" tone="white" />
+      <FaqSection faqs={RTO_FAQS} title="Partner questions" showCall={false} tone="white" />
 
       <FinalCta
         title="Ready to grow your RTO passing business?"
         sub="Join RTO agents across India who use NViQ for zero-rejection AIS 140 VLTD fitments."
-        whatsappMessage={WA_DESK}
-        track="rto_partner_final"
-        primary={<AnchorButton href="#apply">Apply for partner dealership</AnchorButton>}
+        showCall={false}
+        primary={<AnchorButton href="#apply">Send partner application</AnchorButton>}
       />
     </KitPage>
   );

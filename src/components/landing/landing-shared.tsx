@@ -54,7 +54,8 @@ export function LandingHero({
   badge: string;
   title: string;
   intro: string;
-  whatsappMessage: string;
+  /** Omit on inquiry-only pages: then no call or WhatsApp buttons are shown */
+  whatsappMessage?: string;
   children?: React.ReactNode;
   /** Button labels, e.g. Hindi on /hi pages */
   callLabel?: string;
@@ -71,6 +72,7 @@ export function LandingHero({
             className="mt-4 text-[28px] font-extrabold leading-[1.15] tracking-tight text-gray-900 sm:text-4xl sm:font-black"
           />
           <HeroIntro tone="light" className="mt-3 sm:mt-4 sm:text-base!">{intro}</HeroIntro>
+          {whatsappMessage && (
           <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">
             <a
               href={SALES_TEL_HREF}
@@ -87,6 +89,7 @@ export function LandingHero({
               <MessageCircle className="h-4 w-4" /> {whatsappLabel ?? "WhatsApp for Price"}
             </a>
           </div>
+          )}
         </div>
         <div id="quick-lead" className="lg:col-span-2 scroll-mt-24">
           {children}

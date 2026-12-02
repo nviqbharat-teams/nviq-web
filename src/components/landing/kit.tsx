@@ -351,17 +351,21 @@ export function FaqSection({
   title = "Questions people ask us",
   track = "faq_call",
   tone = "grey",
+  showCall = true,
 }: {
   faqs: { q: string; a: string }[];
   title?: string;
   track?: string;
   tone?: "white" | "grey";
+  /** false on inquiry-only pages (RTO services, RTO partner): no phone number shown */
+  showCall?: boolean;
 }) {
   return (
     <Section tone={tone} id="faq" labelledBy="faq-title">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <div>
           <SectionHead id="faq-title" title={title} />
+          {showCall && (
           <p className="mt-4 leading-relaxed text-slate-600">
             Still unsure? Call{" "}
             <a href={SALES_TEL_HREF} data-track={track} className={textLink}>
@@ -369,6 +373,7 @@ export function FaqSection({
             </a>
             , Monday to Saturday, 9 am to 7 pm.
           </p>
+          )}
         </div>
         <div className="border-t border-[#C9D0DB]">
           {faqs.map((f) => (
@@ -400,24 +405,27 @@ export function FinalCta({
   whatsappMessage,
   track = "final",
   primary,
+  showCall = true,
 }: {
   title: string;
   sub: string;
-  whatsappMessage: string;
+  whatsappMessage?: string;
   track?: string;
   /** Optional replacement for the WhatsApp button, e.g. an "Apply" anchor. */
   primary?: React.ReactNode;
+  /** false on inquiry-only pages: no call button, only `primary` */
+  showCall?: boolean;
 }) {
   return (
-    <section className="bg-[#1D5BD8] py-14 sm:py-20">
+    <section data-boilerplate="cta" className="bg-[#1D5BD8] py-14 sm:py-20">
       <div className={`${wrap} flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between`}>
         <div className="max-w-2xl">
           <h2 className="font-display text-3xl font-bold leading-[1.1] text-white sm:text-[44px]">{title}</h2>
           <p className="mt-3 text-lg text-white/85">{sub}</p>
         </div>
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-          {primary ?? <WhatsAppButton message={whatsappMessage} track={`${track}_whatsapp`} />}
-          <CallButton track={`${track}_call`} onDark={false} />
+          {primary ?? (whatsappMessage && <WhatsAppButton message={whatsappMessage} track={`${track}_whatsapp`} />)}
+          {showCall && <CallButton track={`${track}_call`} onDark={false} />}
         </div>
       </div>
     </section>

@@ -2,10 +2,10 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isServedState, localRobots } from "@/lib/seo-scope";
-import RtoAgentLeadForm from "@/components/rto/rto-agent-lead-form";
+import RtoServiceInquiryForm from "@/components/rto/rto-service-inquiry-form";
+import { SERVICE_OPTIONS } from "@/components/landing/rto-service-view";
 import { RTO_SERVICES } from "@/data/rto-services";
 import { getStateBySlug as getServiceState } from "@/data/vltd-india";
-import { SALES_PHONE_DISPLAY } from "@/lib/contact";
 import { getAgentCity, rtoAgentHref } from "@/lib/rto-agent";
 import { rtoCodeSlug, spokenCode } from "@/lib/rto-code";
 import {
@@ -19,8 +19,7 @@ import {
   FaqSection,
   FinalCta,
   DirectoryBand,
-  CallButton,
-  WhatsAppButton,
+  AnchorButton,
   textLink,
 } from "@/components/landing/kit";
 
@@ -43,8 +42,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!match) return {};
   const { state, city } = match;
   const codes = city.rtos.map((r) => spokenCode(r.code)).join(", ");
-  const title = `RTO Agent in ${city.name} (${codes}): Contact Number & WhatsApp`;
-  const description = `Need an RTO agent in ${city.name}, ${state.name}? Call ${SALES_PHONE_DISPLAY} or WhatsApp for fitness, permit, RC transfer, NOC and loan removal at ${codes}. Total cost told before any work starts.`;
+  const title = `RTO Agent in ${city.name} (${codes}): Cost & Documents`;
+  const description = `Need an RTO agent in ${city.name}, ${state.name}? Send a 20-second inquiry for fitness, permit, RC transfer, NOC and loan removal at ${codes}. Total cost told before any work starts.`;
   const url = `${BASE}${rtoAgentHref(state.slug, city.slug)}`;
   return {
     title,
@@ -71,16 +70,14 @@ export default async function RtoAgentCityPage({ params }: Props) {
 
   const codes = city.rtos.map((r) => spokenCode(r.code)).join(", ");
   const offices = city.rtos.map((r) => r.name).join(", ");
-  const place = `${city.name}, ${state.name}`;
   const source = `rto_agent_${state.slug}_${city.slug}`;
   const serviceState = getServiceState(state.slug);
-  const waMessage = `Hi NViQ, I need an RTO agent in ${place} (${codes}). Work needed: `;
   const url = `${BASE}${rtoAgentHref(state.slug, city.slug)}`;
 
   const faqs = [
     {
-      q: `What is the contact number of an RTO agent in ${city.name}?`,
-      a: `Call or WhatsApp NViQ on ${SALES_PHONE_DISPLAY} (Monday to Saturday, 9 am to 7 pm). Tell us the work and your vehicle number, and our RTO partner for ${codes} takes it up.`,
+      q: `How do I reach an RTO agent in ${city.name}?`,
+      a: `Fill the short inquiry form on this page: the work, your name and mobile number. Our RTO partner for ${codes} takes it up and contacts you, Monday to Saturday, 9 am to 7 pm.`,
     },
     {
       q: `How much does an RTO agent charge in ${city.name}?`,
@@ -92,11 +89,11 @@ export default async function RtoAgentCityPage({ params }: Props) {
     },
     {
       q: `Do I have to go to the ${city.name} RTO myself?`,
-      a: `For most paperwork, no: you share documents on WhatsApp. Some work, like the fitness inspection, needs the vehicle at the RTO or testing station. We tell you exactly when and where.`,
+      a: `For most paperwork, no: you upload the documents with your inquiry or share them later. Some work, like the fitness inspection, needs the vehicle at the RTO or testing station. We tell you exactly when and where.`,
     },
     {
       q: `Why is my fitness or permit stuck at ${codes}?`,
-      a: `The most common reasons are a missing or inactive AIS 140 VLTD on Vahan, expired insurance or PUC, or pending tax. Share your vehicle number and we tell you exactly what is blocking it.`,
+      a: `The most common reasons are a missing or inactive AIS 140 VLTD on Vahan, expired insurance or PUC, or pending tax. Send an inquiry with your vehicle number and we tell you exactly what is blocking it.`,
     },
   ];
 
@@ -135,19 +132,12 @@ export default async function RtoAgentCityPage({ params }: Props) {
       <PageHero
         crumbs={[{ name: "Home", href: "/" }, { name: "RTO Agent", href: "/rto-agent" }, { name: state.name, href: `/rto-agent#${state.slug}` }, { name: city.name }]}
         eyebrow={`RTO agent · ${codes}`}
-        title={`RTO agent in ${city.name}: call or WhatsApp`}
+        title={`RTO agent in ${city.name}: tell us the work`}
         highlight={`RTO agent in ${city.name}`}
         intro={`Fitness, permit, RC transfer or NOC stuck at ${offices}? Tell us the work. We check your vehicle on Vahan and tell you the total cost and documents before anything starts.`}
-        points={["Total cost told upfront", "Vahan checked before you pay", "Updates on WhatsApp", `Work at ${codes}`]}
-        actions={
-          <>
-            <CallButton label={`Call ${SALES_PHONE_DISPLAY}`} track={`${source}_hero_call`} />
-            <WhatsAppButton message={waMessage} track={`${source}_hero_whatsapp`} />
-          </>
-        }
-        formId="lead"
+        points={["Total cost told upfront", "Vahan checked before you pay", "Documents uploaded online", `Work at ${codes}`]}
       >
-        <RtoAgentLeadForm place={place} rtoCodes={city.rtos.map((r) => r.code).join(", ")} source={source} />
+        <RtoServiceInquiryForm services={SERVICE_OPTIONS} defaultStateSlug={state.slug} defaultCitySlug={city.slug} source={source} heading="What do you need done?" />
       </PageHero>
 
       <Section labelledBy="avoid-title">
@@ -162,7 +152,7 @@ export default async function RtoAgentCityPage({ params }: Props) {
               { title: "No repeat trips", text: "We check Vahan first, so you know what is pending before you visit." },
               { title: "No hidden charges", text: "Government fee and our charge, told as one total before work starts." },
               { title: "GPS problems fixed on the spot", text: "If passing is blocked on AIS 140 VLTD, we fit and update it in about an hour." },
-              { title: "Know where your work is", text: "Status updates on WhatsApp until the work is done." },
+              { title: "Know where your work is", text: "We keep you updated until the work is done." },
             ]}
           />
         </div>
@@ -186,10 +176,10 @@ export default async function RtoAgentCityPage({ params }: Props) {
         <SectionHead id="steps-title" title="How it works" sub="Usually a reply within minutes during working hours." />
         <Steps
           steps={[
-            { title: "Tell us the work", text: "Use the form, call or WhatsApp. Add your vehicle number if you have it." },
+            { title: "Tell us the work", text: "Use the form: your city and RTO, the work, your name and mobile." },
             { title: "Vahan check and total cost", text: "We tell you what is pending, the documents and the total cost." },
-            { title: "Share documents", text: "Send photos on WhatsApp. If GPS is needed, a technician comes to you." },
-            { title: "Work done", text: `Filed at ${codes}, with updates on WhatsApp until it is complete.` },
+            { title: "Share documents", text: "Upload photos with your inquiry or later. If GPS is needed, a technician comes to you." },
+            { title: "Work done", text: `Filed at ${codes}, with updates until it is complete.` },
           ]}
         />
       </Section>
@@ -204,13 +194,13 @@ export default async function RtoAgentCityPage({ params }: Props) {
         </div>
       </Section>
 
-      <FaqSection faqs={faqs} title={`RTO agent in ${city.name}: questions`} track={`${source}_faq_call`} tone="white" />
+      <FaqSection faqs={faqs} title={`RTO agent in ${city.name}: questions`} showCall={false} tone="white" />
 
       <FinalCta
         title={`Get your ${city.name} RTO work moving today`}
-        sub="Tell us the work on WhatsApp. You get the total cost before anything starts."
-        whatsappMessage={waMessage}
-        track={`${source}_final`}
+        sub="Send a 20-second inquiry. You get the total cost before anything starts."
+        showCall={false}
+        primary={<AnchorButton href="#quick-lead">Send RTO inquiry</AnchorButton>}
       />
 
       <section className="border-t border-[#D9DEE6] bg-[#F2F4F7] py-8">

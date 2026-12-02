@@ -20,12 +20,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolved = await params;
   if (resolved.state !== "rajasthan") {
     return {
-      title: "Commercial Truck Passing & AIS 140 VLTD | NViQ",
+      title: "Commercial Truck Passing & AIS 140 VLTD",
       description: "Doorstep AIS 140 GPS fitment and RTO fitness passing for commercial trucks.",
     };
   }
 
-  const title = "Rajasthan Truck Passing & AIS 140 VLTD Fitment | DMG Khanij e-Ravanna Approved | NViQ";
+  const title = "Rajasthan Truck Passing & AIS 140 VLTD Fitment | DMG Khanij e-Ravanna";
   const description = "Govt-approved AIS 140 GPS fitment for commercial trucks, marble trollas, bajri tippers, and cement bulkers across Rajasthan. Instant 1-hour Vahan 4.0 certificate & DMG Khanij Online whitelist.";
 
   return {

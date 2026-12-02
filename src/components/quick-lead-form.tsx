@@ -117,7 +117,7 @@ export default function QuickLeadForm({
   };
 
   return (
-    <div className={K ? "bg-white p-5 text-[#18202E] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] sm:p-7" : "rounded-2xl border border-emerald-200 bg-gradient-to-b from-emerald-50/70 to-white p-6 shadow-sm"}>
+    <div data-boilerplate="lead-form" className={K ? "bg-white p-5 text-[#18202E] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] sm:p-7" : "rounded-2xl border border-emerald-200 bg-gradient-to-b from-emerald-50/70 to-white p-6 shadow-sm"}>
       {K ? (
         <h2 className="font-display text-2xl font-semibold leading-tight">{heading ?? L.heading}</h2>
       ) : (

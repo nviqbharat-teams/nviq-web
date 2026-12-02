@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTruckCityBySlug, getTruckCategoryBySlug, TRUCK_CATEGORIES } from "@/data/rajasthan-trucks-master";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
+import { truckCityCanonical } from "@/lib/vltd-canonical";
 import { KitPage, Section, SectionHead, LinkRows, FaqSection, FinalCta, DirectoryBand } from "@/components/landing/kit";
 import { VltdPartnerSection } from "@/components/vltd/vltd-kit-sections";
 import { TruckPageHero, TruckComplianceSection, rajasthanCityItems } from "@/components/trucks/truck-kit";
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!city || !cat) {
     return {
-      title: "City Truck GPS Fitment | NViQ",
+      title: "City Truck GPS Fitment",
       description: "Approved AIS 140 VLTD fitment for commercial trucks.",
     };
   }
@@ -59,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "website",
     },
     alternates: {
-      canonical: `https://www.naviqbharat.com/trucks/${resolved.category}/${resolved.state}/${resolved.city}`,
+      canonical: truckCityCanonical(resolved.state, resolved.city, `/trucks/${resolved.category}/${resolved.state}/${resolved.city}`),
     },
   };
 }

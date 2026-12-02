@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTruckCityBySlug, TRUCK_CATEGORIES } from "@/data/rajasthan-trucks-master";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
+import { truckCityCanonical } from "@/lib/vltd-canonical";
 import { KitPage, Section, SectionHead, LinkRows, FaqSection, FinalCta, DirectoryBand } from "@/components/landing/kit";
 import { VltdPartnerSection } from "@/components/vltd/vltd-kit-sections";
 import { TruckPageHero, TruckComplianceSection, AreaRows, rajasthanCityItems } from "@/components/trucks/truck-kit";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!city) {
     return {
-      title: "Commercial Truck Passing Hub | NViQ",
+      title: "Commercial Truck Passing Hub",
       description: "Doorstep AIS 140 GPS fitment for commercial trucks.",
     };
   }
@@ -57,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "website",
     },
     alternates: {
-      canonical: `https://www.naviqbharat.com/truck-passing/${resolved.state}/${resolved.city}`,
+      canonical: truckCityCanonical(resolved.state, resolved.city, `/truck-passing/${resolved.state}/${resolved.city}`),
     },
   };
 }

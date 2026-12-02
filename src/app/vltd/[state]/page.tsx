@@ -5,11 +5,19 @@ import {
   getStateBySlug,
   getAllStateParams,
   hasMiningIntegration,
+  vltdHrefForCity,
 } from "@/data/vltd-india";
 import { TRUCK_CATEGORIES, RAJASTHAN_TRUCK_CITIES } from "@/data/rajasthan-trucks-master";
 import QuickLeadForm from "@/components/quick-lead-form";
+import { vltdStateTitle } from "@/lib/vltd-titles";
+import { stateApproval } from "@/lib/approvals";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
 import GuideLinksBand from "@/components/guides/guide-links-band";
+import VltdStateRules from "@/components/vltd/vltd-state-rules";
+import RajasthanHubExtras from "@/components/vltd/rajasthan-hub-extras";
+import { FactsSection, PlacesSection, SourcesSection, WhoNeedsTable } from "@/components/vltd/matrix-sections";
+import { getMatrixState, nationalFacts, stateFacts, statusOf } from "@/data/vltd-matrix";
+import { hasHindiState, enAlternates } from "@/lib/hreflang";
 import { VltdCompareSection, VltdPartnerSection, VltdStateChips } from "@/components/vltd/vltd-kit-sections";
 import {
   KitPage,
@@ -42,19 +50,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!state) {
     return {
-      title: "State AIS 140 VLTD Portals | NViQ",
+      title: "State AIS 140 VLTD Portals",
       description: "State-approved AIS 140 GPS fitment with instant certificate.",
     };
   }
 
   const mining = hasMiningIntegration(state);
   const rtoCount = state.cities.reduce((n, c) => n + c.rtos.length, 0);
-  const title = mining
-    ? `${state.name} AIS 140 & Mines VLTD GPS | ${state.miningPortal.name} Approved`
-    : `${state.name} AIS 140 VLTD GPS Fitment | All ${rtoCount} RTOs`;
-  const description = mining
+  const title = vltdStateTitle(state, rtoCount);
+  const description = (stateApproval(state.slug) ? `Approved vendor on ${stateApproval(state.slug)!.portal}. ` : "") + (mining
     ? `Govt-certified AIS 140 VLTD fitment across ${state.name}. Whitelisted for ${state.miningPortal.name} & Vahan 4.0. Guaranteed 1-hour certificate, doorstep fitment, and wholesale RTO consultant partnership.`
-    : `AIS 140 VLTD with panic buttons for fitness, permit & registration at all ${rtoCount} RTOs in ${state.name}. Vahan 4.0 certificate in about 1 hour. Fleet & RTO agent rates. Call +91 92570 38713 for today's price.`;
+    : `AIS 140 VLTD with panic buttons for fitness, permit & registration at all ${rtoCount} RTOs in ${state.name}. Vahan 4.0 certificate in about 1 hour. Fleet & RTO agent rates. Call +91 92570 38713 for today's price.`);
 
   return {
     title,
@@ -75,9 +81,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "en_IN",
       type: "website",
     },
-    alternates: {
-      canonical: `https://www.naviqbharat.com/vltd/${state.slug}`,
-    },
+    alternates: enAlternates(`/vltd/${state.slug}`, hasHindiState(state.slug)),
   };
 }
 
@@ -90,6 +94,8 @@ export default async function StateDetailPage({ params }: Props) {
   }
 
   const mining = hasMiningIntegration(state);
+  // The nine states with a vehicle × state rules matrix (src/data/vltd-matrix.ts).
+  const matrix = getMatrixState(state.slug);
 
   const breadcrumbs = [
     { name: "Home", item: "https://www.naviqbharat.com" },
@@ -142,8 +148,14 @@ export default async function StateDetailPage({ params }: Props) {
 
       <PageHero
         crumbs={[{ name: "Home", href: "/" }, { name: "AIS 140 VLTD", href: "/vltd" }, { name: state.name }]}
-        eyebrow={mining ? `Whitelisted on ${state.miningPortal.name} · Vahan 4.0` : `Vahan 4.0 certificate · All ${rtoCount} ${state.name} RTOs`}
-        title={`AIS 140 ${mining ? "& mines " : ""}VLTD fitment in ${state.name}`}
+        eyebrow={
+          stateApproval(state.slug)
+            ? `Approved vendor on ${stateApproval(state.slug)!.portal} · Vahan 4.0`
+            : mining
+              ? `Whitelisted on ${state.miningPortal.name} · Vahan 4.0`
+              : `Vahan 4.0 certificate · All ${rtoCount} ${state.name} RTOs`
+        }
+        title={`VLTD dealer and fitment in ${state.name}`}
         intro={
           mining
             ? `ARAI-certified AIS 140 devices with panic buttons, fitted at your yard or mine pit anywhere in ${state.name}. Certificate synced to Vahan 4.0 and ${state.miningPortal.name} in about an hour.`
@@ -159,7 +171,8 @@ export default async function StateDetailPage({ params }: Props) {
         />
       </PageHero>
 
-      {/* STATE COMPLIANCE */}
+      {/* STATE COMPLIANCE: generic; matrix hubs show the who-needs table instead */}
+      {!matrix && (
       <Section labelledBy="compliance-title">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
           <div>
@@ -193,9 +206,22 @@ export default async function StateDetailPage({ params }: Props) {
           <TickList items={pillars} />
         </div>
       </Section>
+      )}
+
+      {matrix ? (
+        <>
+          <WhoNeedsTable state={matrix} tone="grey" />
+          <FactsSection title={`What's happening in ${state.name} (2026)`} facts={stateFacts(matrix)} />
+          <FactsSection title="The national rule" facts={nationalFacts().filter((f) => f.id !== "morth-ev-exemption")} tone="grey" id="national-title" />
+          {matrix.code === "RJ" && <RajasthanHubExtras />}
+          <PlacesSection state={matrix} showMining={statusOf("mining-truck", matrix.code) !== "no"} />
+        </>
+      ) : (
+        <VltdStateRules stateSlug={state.slug} stateName={state.name} tone="grey" />
+      )}
 
       {/* CITIES */}
-      <Section tone="grey" labelledBy="cities-title">
+      <Section labelledBy="cities-title">
         <SectionHead
           id="cities-title"
           title={`Pick your city in ${state.name}`}
@@ -213,10 +239,11 @@ export default async function StateDetailPage({ params }: Props) {
         </div>
       </Section>
 
-      <VltdCompareSection locationName={state.name} miningPortalName={state.miningPortal.name} hasMining={mining} />
+      {!matrix && <VltdCompareSection tone="grey" locationName={state.name} miningPortalName={state.miningPortal.name} hasMining={mining} />}
 
-      {/* TRUCKS */}
-      <Section tone="grey" labelledBy="trucks-title">
+      {/* TRUCKS: generic truck categories; on matrix hubs only Rajasthan, where truck pages exist */}
+      {(!matrix || state.slug === "rajasthan") && (
+      <Section labelledBy="trucks-title">
         <SectionHead
           id="trucks-title"
           title="Fitment for your kind of truck"
@@ -233,18 +260,21 @@ export default async function StateDetailPage({ params }: Props) {
             <h3 className="mt-14 font-display text-2xl font-semibold">Rajasthan trucking and RTO hubs</h3>
             <div className="mt-5">
               <ChipLinks
-                items={RAJASTHAN_TRUCK_CITIES.map((c) => ({ href: `/truck-passing/${c.stateSlug}/${c.slug}`, name: c.name }))}
+                items={RAJASTHAN_TRUCK_CITIES.map((c) => ({ href: vltdHrefForCity(c.stateSlug, c.slug) ?? `/truck-passing/${c.stateSlug}/${c.slug}`, name: c.name }))}
               />
             </div>
           </>
         )}
       </Section>
+      )}
 
-      <VltdPartnerSection locationName={state.name} />
+      {!matrix && <VltdPartnerSection locationName={state.name} />}
 
-      <GuideLinksBand place={state.name} />
+      <GuideLinksBand place={state.name} stateSlug={state.slug} />
 
       <FaqSection faqs={state.stateFaqs} title={`${state.name} VLTD questions`} track="vltd_state_faq_call" />
+
+      {matrix && <SourcesSection facts={[...stateFacts(matrix), ...nationalFacts().filter((f) => f.id !== "morth-ev-exemption")]} />}
 
       <FinalCta
         title={`Fitness or permit due in ${state.name}? Get the certificate in an hour.`}
