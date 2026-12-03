@@ -34,7 +34,6 @@ export default function HindiHome() {
         title="AIS 140 VLTD, GPS ट्रैकर और RTO का काम, एक ही जगह"
         intro="टैक्सी, स्कूल बस, बस ऑपरेटर, ट्रक ट्रांसपोर्टर और वाहन डीलर: पैनिक बटन वाला AIS 140 VLTD लगवाएं, लगभग 1 घंटे में Vahan सर्टिफिकेट पाएं और फिटनेस, परमिट व ट्रांसफर का काम बिना चक्कर के करवाएं।"
         whatsappMessage="नमस्ते NViQ, मुझे AIS 140 VLTD / GPS चाहिए। आज का रेट बताइए।"
-        callLabel="कॉल करें"
         whatsappLabel="WhatsApp पर रेट पाएं"
       >
         <QuickLeadForm lang="hi" topic="VLTD / GPS (Hindi home)" source="hi_home" />

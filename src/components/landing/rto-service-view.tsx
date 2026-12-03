@@ -124,12 +124,11 @@ export default function RtoServiceView({ svc, state }: { svc: RtoService; state?
         </Section>
       )}
 
-      <FaqSection faqs={faqs} showCall={false} tone={state ? "grey" : "white"} />
+      <FaqSection faqs={faqs} showContact={false} tone={state ? "grey" : "white"} />
 
       <FinalCta
         title={`Get your ${svc.short.toLowerCase()} done${where}.`}
         sub="Send a 20-second inquiry. You get the exact cost and document list before any work starts."
-        showCall={false}
         primary={<AnchorButton href="#quick-lead">Send RTO inquiry</AnchorButton>}
       />
 

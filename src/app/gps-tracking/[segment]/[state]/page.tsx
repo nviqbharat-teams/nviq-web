@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const state = getStateBySlug(p.state);
   if (!seg || !state) return {};
   const title = `${seg.name} GPS & AIS 140 VLTD in ${state.name}`;
-  const description = `${seg.name} in ${state.name}: AIS 140 VLTD with panic buttons, live GPS tracking and Vahan certificate in about 1 hour, across all ${state.name} RTOs. Call or WhatsApp for today's price.`;
+  const description = `${seg.name} in ${state.name}: AIS 140 VLTD with panic buttons, live GPS tracking and Vahan certificate in about 1 hour, across all ${state.name} RTOs. WhatsApp us for today's price.`;
   const url = `${BASE_URL}${segmentUrl(seg.slug, state.slug)}`;
   return {
     title,

@@ -20,7 +20,7 @@ import { FactsSection, PlacesSection, SourcesSection, WhoNeedsTable } from "@/co
 import { getMatrixState, nationalFacts, stateFacts, statusOf } from "@/data/vltd-matrix";
 import { stateApproval } from "@/lib/approvals";
 
-const HERO_LABELS = { callLabel: "कॉल करें", whatsappLabel: "WhatsApp पर रेट पाएं" };
+const HERO_LABELS = { whatsappLabel: "WhatsApp पर रेट पाएं" };
 
 function rtoCount(state: StateData) {
   return state.cities.reduce((n, c) => n + c.rtos.length, 0);
@@ -269,7 +269,7 @@ export function hiRtoCopy(state: StateData, city: CityData, rto: RtoOffice) {
     mining,
     stName,
     title: vltdRtoTitleHi(city, rto),
-    description: `${rto.name} (${rto.code}), ${stName} में फिटनेस, परमिट और रजिस्ट्रेशन के लिए पैनिक बटन वाला AIS 140 VLTD। लगभग 1 घंटे में Vahan सर्टिफिकेट${mining ? ` और ${state.miningPortal.name} व्हाइटलिस्ट` : ""}। आज का रेट: +91 92570 38713`,
+    description: `${rto.name} (${rto.code}), ${stName} में फिटनेस, परमिट और रजिस्ट्रेशन के लिए पैनिक बटन वाला AIS 140 VLTD। लगभग 1 घंटे में Vahan सर्टिफिकेट${mining ? ` और ${state.miningPortal.name} व्हाइटलिस्ट` : ""}। आज का रेट WhatsApp पर पाएं।`,
     h1: `${city.name} (${rto.code}) में VLTD डीलर और फिटमेंट`,
     intro: `${stateApproval(state.slug) ? `${stateApproval(state.slug)!.hi} ` : ""}${rto.name} में फिटनेस, परमिट या रजिस्ट्रेशन का काम है? पैनिक बटन वाला AIS 140 VLTD लगवाएं और लगभग 1 घंटे में फिटमेंट सर्टिफिकेट Vahan पर अपडेट पाएं${mining ? `, साथ में ${state.miningPortal.name} पर ट्रांजिट पास के लिए व्हाइटलिस्ट` : ""}।`,
     faqs: [
@@ -370,7 +370,7 @@ export function hiStateCopy(state: StateData) {
   return {
     stName,
     title: `${stName} में VLTD डीलर: AIS 140 GPS फिटमेंट, सभी ${n} RTO`,
-    description: `${stName} के सभी ${n} RTO में पैनिक बटन वाला AIS 140 VLTD, आपकी जगह पर फिटिंग और लगभग 1 घंटे में Vahan सर्टिफिकेट। ${stName} के VLTD नियम, स्रोत के साथ। आज का रेट: +91 92570 38713`,
+    description: `${stName} के सभी ${n} RTO में पैनिक बटन वाला AIS 140 VLTD, आपकी जगह पर फिटिंग और लगभग 1 घंटे में Vahan सर्टिफिकेट। ${stName} के VLTD नियम, स्रोत के साथ। आज का रेट WhatsApp पर पाएं।`,
     faqs: [
       { q: `${stName} में किन गाड़ियों को VLTD चाहिए?`, a: "बस, स्कूल वाहन, टैक्सी, कैब जैसे पब्लिक सर्विस व्हीकल और नेशनल परमिट गुड्स व्हीकल में CMVR नियम 125H के तहत पैनिक बटन वाला AIS 140 VLTD ज़रूरी है। फिटनेस, परमिट या रजिस्ट्रेशन से पहले यह Vahan पर चालू होना चाहिए।" },
       { q: `${stName} में VLTD लगवाने में कितना समय लगता है?`, a: "फिटिंग में लगभग 30 से 45 मिनट लगते हैं और सर्टिफिकेट लगभग 1 घंटे में Vahan पर अपडेट हो जाता है। टेक्नीशियन आपके घर, यार्ड या ट्रांसपोर्ट नगर में आता है।" },

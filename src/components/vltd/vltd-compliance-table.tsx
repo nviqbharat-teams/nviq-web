@@ -49,12 +49,6 @@ export function getComplianceRows(locationName: string, miningPortalName?: strin
       important: true,
     },
     {
-      feature: "Replacement Warranty",
-      nviq: "1 to 2 Years Doorstep Replacement",
-      others: "Limited 6-month repair warranty",
-      important: false,
-    },
-    {
       feature: "Dual SIM Roaming (Airtel + Vi)",
       nviq: "Automatic Network Failover in Remote Mines",
       others: "Single 2G/3G SIM (Loses connectivity)",

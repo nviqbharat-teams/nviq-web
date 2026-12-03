@@ -1,11 +1,10 @@
 "use client";
 
-// Sticky bottom bar on mobile/tablet (below the desktop-nav breakpoint): Call | WhatsApp | Get Price.
+// Sticky bottom bar on mobile/tablet (below the desktop-nav breakpoint): WhatsApp | Get Price.
 // Hidden inside the mobile app (html.is-app) and on the live-share page.
 // Clicks are tracked by instrumentation-client.
 import { usePathname } from "next/navigation";
-import { PhoneCall, MessageCircle, Tag, Handshake, Send } from "lucide-react";
-import { SALES_TEL_HREF } from "@/lib/contact";
+import { MessageCircle, Tag, Handshake, Send } from "lucide-react";
 import { isHindiPath, isInquiryOnlyPath, pageWhatsappHref } from "@/lib/nav-context";
 import { useLeadModal } from "@/context/lead-modal-context";
 
@@ -19,8 +18,8 @@ export default function StickyContactBar() {
   const isPartner = pathname.startsWith("/rto-partner");
   const inquiryOnly = isInquiryOnlyPath(pathname);
   const t = hindi
-    ? { call: "कॉल करें", wa: "WhatsApp", price: "रेट पाएं", join: "पार्टनर बनें", inquiry: "पूछताछ भेजें", apply: "पार्टनर फॉर्म भरें" }
-    : { call: "Call", wa: "WhatsApp", price: "Get Price", join: "Join", inquiry: "Send RTO inquiry", apply: "Apply as RTO partner" };
+    ? { wa: "WhatsApp", price: "रेट पाएं", join: "पार्टनर बनें", inquiry: "पूछताछ भेजें", apply: "पार्टनर फॉर्म भरें" }
+    : { wa: "WhatsApp", price: "Get Price", join: "Join", inquiry: "Send RTO inquiry", apply: "Apply as RTO partner" };
 
   const onPrice = () => {
     // Prefer the page's own form (it captures the lead with vehicle count / partner details).
@@ -64,13 +63,9 @@ export default function StickyContactBar() {
       <div className="h-16 xl:hidden sticky-contact-spacer" aria-hidden="true" />
       <nav
         aria-label="Quick contact"
-        className="sticky-contact-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-gray-200 bg-white/95 backdrop-blur shadow-[0_-4px_16px_rgba(0,0,0,0.06)] xl:hidden"
+        className="sticky-contact-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-gray-200 bg-white/95 backdrop-blur shadow-[0_-4px_16px_rgba(0,0,0,0.06)] xl:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        <a href={SALES_TEL_HREF} data-track="sticky_call" className="flex min-h-14 flex-col items-center justify-center gap-0.5 py-2 text-xs font-bold text-blue-700 active:bg-blue-50">
-          <PhoneCall className="h-5 w-5" />
-          {t.call}
-        </a>
         <a
           href={wa}
           target="_blank"

@@ -184,8 +184,8 @@ export default function TermsPage() {
               </a>
               <br />
               Phone:{" "}
-              <a href="tel:+919257038713" className="text-blue-600 hover:underline">
-                +91 92570 38713
+              <a href="/contact" className="text-blue-600 hover:underline">
+                see our Contact page
               </a>
             </p>
           </section>

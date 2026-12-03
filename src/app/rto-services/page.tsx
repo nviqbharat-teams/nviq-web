@@ -101,7 +101,6 @@ export default function RtoServicesHub() {
       <FinalCta
         title="Fitness or transfer due? Send an inquiry, we'll tell you what's pending."
         sub="Exact cost and document list before any work starts."
-        showCall={false}
         primary={<AnchorButton href="#quick-lead">Send RTO inquiry</AnchorButton>}
       />
     </KitPage>

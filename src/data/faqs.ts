@@ -23,7 +23,7 @@ export const HOME_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What if the device stops working?",
-    a: "Every NViQ device has a lifetime replacement warranty. Call or WhatsApp us and we replace it.",
+    a: "WhatsApp us with your vehicle number. We check it remotely and help get it back online. Device replacement is not free; if a new device is needed, we quote it upfront and update Vahan after fitting.",
   },
   {
     q: "Why is the price not on the website?",

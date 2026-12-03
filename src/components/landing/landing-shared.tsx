@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { rtoLabel } from "@/lib/rto-label";
-import { ChevronRight, PhoneCall, MessageCircle } from "lucide-react";
-import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, whatsappHref } from "@/lib/contact";
+import { ChevronRight, MessageCircle } from "lucide-react";
+import { whatsappHref } from "@/lib/contact";
 import {
   getAllStates,
   getStateCode,
@@ -48,17 +48,15 @@ export function LandingHero({
   intro,
   whatsappMessage,
   children,
-  callLabel,
   whatsappLabel,
 }: {
   badge: string;
   title: string;
   intro: string;
-  /** Omit on inquiry-only pages: then no call or WhatsApp buttons are shown */
+  /** Omit on inquiry-only pages: then no WhatsApp button is shown */
   whatsappMessage?: string;
   children?: React.ReactNode;
-  /** Button labels, e.g. Hindi on /hi pages */
-  callLabel?: string;
+  /** Button label, e.g. Hindi on /hi pages */
   whatsappLabel?: string;
 }) {
   return (
@@ -73,13 +71,7 @@ export function LandingHero({
           />
           <HeroIntro tone="light" className="mt-3 sm:mt-4 sm:text-base!">{intro}</HeroIntro>
           {whatsappMessage && (
-          <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">
-            <a
-              href={SALES_TEL_HREF}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 py-3 text-sm font-bold text-white shadow-md hover:bg-blue-700 sm:px-5"
-            >
-              <PhoneCall className="h-4 w-4" /> {callLabel ?? "Call"} {SALES_PHONE_DISPLAY}
-            </a>
+          <div className="mt-5 flex gap-2 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">
             <a
               href={whatsappHref(whatsappMessage)}
               target="_blank"

@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Barlow_Semi_Condensed } from "next/font/google";
-import { Check, MessageCircle, PhoneCall, X } from "lucide-react";
+import { Check, MessageCircle, X } from "lucide-react";
 import TravelHero from "@/components/home/travel-hero";
 import AppPreview from "@/components/home/app-preview";
 import { SEGMENTS } from "@/data/segments";
 import { TOOLS } from "@/components/tools/tool-page";
-import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, whatsappHref, SAME_AS } from "@/lib/contact";
+import { SALES_PHONE_DISPLAY, whatsappHref, SAME_AS } from "@/lib/contact";
 import { HOME_FAQS as FAQS } from "@/data/faqs";
 import type { Metadata } from "next";
 
@@ -71,7 +71,7 @@ const NEEDS = [
 
 // The real order of events, so the numbers mean something.
 const STEPS = [
-  { title: "Send your vehicle number", text: "On WhatsApp, a call, or the form above. We reply with today's price and a time that suits you." },
+  { title: "Send your vehicle number", text: "On WhatsApp or the form above. We reply with today's price and a time that suits you." },
   { title: "Technician comes to you", text: "At your home, yard, school or transport nagar. Fitting takes about 30–45 minutes." },
   { title: "Vahan is updated", text: "We activate the device and push it to Vahan. Your certificate is ready in about an hour." },
   { title: "Track from your phone", text: "Log in to the NViQ app the same day and see your vehicle live." },
@@ -82,8 +82,8 @@ const INCLUDED = [
   ["Fitting at your place", "A trained technician comes to you. No trip to a workshop."],
   ["Vahan activation and certificate", "Linked to Vahan, and to state mining portals where your vehicle needs it."],
   ["The NViQ tracking app", "Live location, route history, alerts and reports on your phone."],
-  ["Lifetime replacement warranty", "If the device stops working, we replace it."],
-  ["One number for help", `Call or WhatsApp ${SALES_PHONE_DISPLAY} for anything, before or after fitting.`],
+  ["Yearly plan", "The plan runs for one year and renews every year. We remind you before it is due."],
+  ["One place for help", "WhatsApp us for anything, before or after fitting."],
 ];
 
 const NOT_NEEDED = [
@@ -398,8 +398,8 @@ export default function Home() {
               <dd className="mt-2 leading-relaxed text-slate-300">Approved vendor on the Rajasthan VLTS portal. Vahan 4.0, Rajasthan DMG, MP Khanij, Gujarat i-Khanij and Haryana e-Ravanna.</dd>
             </div>
             <div>
-              <dt className="font-display text-xl font-semibold">A device that&apos;s covered for life</dt>
-              <dd className="mt-2 leading-relaxed text-slate-300">If it stops working, we replace it. One number to call, in Hindi or English.</dd>
+              <dt className="font-display text-xl font-semibold">Help after fitting</dt>
+              <dd className="mt-2 leading-relaxed text-slate-300">We remind you before your yearly renewal is due. Help on WhatsApp, in Hindi or English.</dd>
             </div>
           </dl>
         </div>
@@ -432,9 +432,9 @@ export default function Home() {
               <SectionHead title="Questions people ask us" />
             </div>
             <p className="mt-4 leading-relaxed text-slate-600">
-              Still unsure? Call{" "}
-              <a href={SALES_TEL_HREF} data-track="home_faq_call" className={link}>
-                {SALES_PHONE_DISPLAY}
+              Still unsure?{" "}
+              <a href={WA_GENERAL} target="_blank" rel="noopener noreferrer" data-track="home_faq_whatsapp" className={link}>
+                Message us on WhatsApp
               </a>
               , Monday to Saturday, 9 am to 7 pm.
             </p>
@@ -472,14 +472,6 @@ export default function Home() {
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               WhatsApp us
-            </a>
-            <a
-              href={SALES_TEL_HREF}
-              data-track="home_final_call"
-              className="flex h-14 items-center justify-center gap-2 bg-[#18202E] px-7 text-base font-bold text-white hover:bg-black focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#18202E]"
-            >
-              <PhoneCall className="h-5 w-5" aria-hidden="true" />
-              Call {SALES_PHONE_DISPLAY}
             </a>
           </div>
         </div>

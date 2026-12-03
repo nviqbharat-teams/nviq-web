@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, PhoneCall, ShieldCheck, Zap, ArrowRight, Truck, Sparkles, Building2, Lock } from "lucide-react";
+import { CheckCircle2, ShieldCheck, Zap, ArrowRight, Truck, Sparkles, Building2, Lock } from "lucide-react";
 import { submitInquiry } from "@/lib/api";
 import { getRefCode, trackLead } from "@/lib/lead-attribution";
 import { whatsappHref } from "@/lib/contact";
@@ -290,14 +290,6 @@ ${vehicleNumber ? `Vehicle: ${vehicleNumber}` : ""}
             </span>
             <ArrowRight className="h-4 w-4" />
           </button>
-
-          <a
-            href="tel:+919257038713"
-            className="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl font-medium text-gray-300 bg-gray-800 hover:bg-gray-700 border border-gray-700 transition-all text-sm"
-          >
-            <PhoneCall className="h-4 w-4 text-blue-400" />
-            <span>Call for Price</span>
-          </a>
         </div>
 
         {submitSuccess && (

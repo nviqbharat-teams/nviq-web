@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, SUPPORT_PHONE_DISPLAY, SUPPORT_TEL_HREF } from "@/lib/contact";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -35,7 +34,7 @@ const values = [
   {
     emoji: "💰",
     title: "Transparent Pricing",
-    desc: "No hidden charges, no surprise bills. What you see on our pricing page is exactly what you pay — for life.",
+    desc: "No hidden charges, no surprise bills. The price we quote is what you pay, and the yearly renewal price is told upfront.",
   },
 ];
 
@@ -43,7 +42,7 @@ const milestones = [
   { year: "2019", text: "Founded in Pune by ex-logistics professionals frustrated by overpriced, unreliable trackers." },
   { year: "2020", text: "Launched first AIS-140 certified tracker. First 50 fleets onboarded within 3 months." },
   { year: "2022", text: "Crossed 5,000 active vehicles. Expanded coverage to 18 states across India." },
-  { year: "2024", text: "Reached 10,000+ vehicles. Introduced lifetime plan and offline-first tracking mode." },
+  { year: "2024", text: "Reached 10,000+ vehicles. Introduced offline-first tracking mode." },
 ];
 
 export default function AboutPage() {
@@ -197,18 +196,14 @@ export default function AboutPage() {
                 </address>
               </div>
 
-              {/* Phone lines */}
+              {/* Contact */}
               <div className="p-8 md:p-10 flex flex-col gap-1 md:col-span-2 md:border-t md:border-slate-200">
                 <span className="text-[11px] font-bold tracking-[0.18em] uppercase text-slate-400 mb-1">
-                  Call Us
+                  Talk to us
                 </span>
                 <p className="text-[15px] text-slate-700 font-medium">
-                  Sales:{" "}
-                  <a href={SALES_TEL_HREF} className="font-bold text-blue-700 hover:underline">{SALES_PHONE_DISPLAY}</a>
-                </p>
-                <p className="text-[15px] text-slate-700 font-medium">
-                  Support:{" "}
-                  <a href={SUPPORT_TEL_HREF} data-track="about_support_call" className="font-bold text-blue-700 hover:underline">{SUPPORT_PHONE_DISPLAY}</a>
+                  Phone numbers and the inquiry form are on our{" "}
+                  <Link href="/contact" className="font-bold text-blue-700 hover:underline">Contact page</Link>.
                 </p>
               </div>
 

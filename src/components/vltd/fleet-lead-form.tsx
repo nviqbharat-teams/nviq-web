@@ -7,7 +7,7 @@ import React, { useState } from "react";
 import { MessageCircle } from "lucide-react";
 import { submitInquiry } from "@/lib/api";
 import { getRefCode, trackLead } from "@/lib/lead-attribution";
-import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, whatsappHref } from "@/lib/contact";
+import { whatsappHref } from "@/lib/contact";
 
 const SIZES = ["10–25", "26–50", "51–100", "100+"];
 const MIX = ["Buses", "School buses / vans", "Taxis & maxi cabs", "National-permit trucks", "Mining trucks", "Other"];
@@ -73,9 +73,9 @@ export default function FleetLeadForm() {
         <div className="mt-5 border-l-4 border-[#0F8A4B] bg-emerald-50 p-4 text-sm text-emerald-950" role="status">
           <p className="font-semibold">Request sent. WhatsApp is opening with your fleet details.</p>
           <p className="mt-1">
-            If it did not open, call{" "}
-            <a className="font-semibold underline" href={SALES_TEL_HREF}>
-              {SALES_PHONE_DISPLAY}
+            If it did not open,{" "}
+            <a className="font-semibold underline" href={whatsappHref("Hi NViQ, I want a fleet quote.")} target="_blank" rel="noopener noreferrer">
+              tap here to open WhatsApp
             </a>
             .
           </p>
