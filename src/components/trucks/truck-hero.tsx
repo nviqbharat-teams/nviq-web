@@ -1,5 +1,5 @@
 import React from "react";
-import { Smartphone, PhoneCall, ArrowRight } from "lucide-react";
+import { Smartphone, ArrowRight } from "lucide-react";
 import TruckQuoteForm from "@/components/trucks/truck-quote-form";
 import { HeroEyebrow, HeroHeadline, HeroIntro, HeroPoints } from "@/components/hero/hero-text";
 
@@ -72,14 +72,6 @@ export default function TruckHero({
               >
                 <Smartphone className="h-3.5 w-3.5 text-emerald-600" />
                 <span>WhatsApp Dispatch</span>
-              </a>
-
-              <a
-                href="tel:+919257038713"
-                className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-medium text-gray-600 hover:text-gray-900 text-xs sm:text-sm transition-colors"
-              >
-                <PhoneCall className="h-3.5 w-3.5 text-gray-400" />
-                <span>+91 92570 38713</span>
               </a>
             </div>
           </div>

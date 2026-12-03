@@ -106,7 +106,7 @@ const RTO_FAQS = [
   },
   {
     q: "What margin does a VLTD dealer make?",
-    a: "Dealer rates depend on your volume and state, so we share them on a call or WhatsApp rather than on the website.",
+    a: "Dealer rates depend on your volume and state, so we share them on WhatsApp rather than on the website.",
   },
   {
     q: "Do I need a fitment centre licence or retro-fitment centre registration?",
@@ -471,12 +471,11 @@ export default function RtoPartnerPage() {
         </div>
       </Section>
 
-      <FaqSection faqs={RTO_FAQS} title="Partner questions" showCall={false} tone="white" />
+      <FaqSection faqs={RTO_FAQS} title="Partner questions" showContact={false} tone="white" />
 
       <FinalCta
         title="Ready to grow your RTO passing business?"
         sub="Join RTO agents across India who use NViQ for zero-rejection AIS 140 VLTD fitments."
-        showCall={false}
         primary={<AnchorButton href="#apply">Send partner application</AnchorButton>}
       />
     </KitPage>

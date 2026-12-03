@@ -5,11 +5,11 @@
 // the one thing they always know by heart. Saves the inquiry, then opens WhatsApp
 // with the request filled in, same flow as QuickLeadForm.
 import React, { useState } from "react";
-import { MessageCircle, PhoneCall } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { submitInquiry } from "@/lib/api";
 import { Select } from "@/components/ui/select";
 import { getRefCode, trackLead } from "@/lib/lead-attribution";
-import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, whatsappHref } from "@/lib/contact";
+import { whatsappHref } from "@/lib/contact";
 
 const FLEET_OPTIONS = ["1", "2–5", "6–10", "11–50", "50+"];
 
@@ -72,7 +72,7 @@ export default function PlateLeadForm({ variant = "card" }: { variant?: "card" |
           <div className="rounded-[20px] bg-white p-5 text-left shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]" role="status">
             <p className="font-semibold text-emerald-800">Request sent. WhatsApp is opening with your details.</p>
             <p className="mt-1 text-sm text-slate-600">
-              If it did not open, call us on <a className="font-semibold underline" href={SALES_TEL_HREF}>{SALES_PHONE_DISPLAY}</a>.
+              If it did not open, <a className="font-semibold underline" href={whatsappHref("Hi NViQ, I want today's price.")} target="_blank" rel="noopener noreferrer">tap here to open WhatsApp</a>.
             </p>
           </div>
         ) : (
@@ -160,7 +160,7 @@ export default function PlateLeadForm({ variant = "card" }: { variant?: "card" |
       {done ? (
         <div className="mt-5 border-l-4 border-[#0F8A4B] bg-emerald-50 p-4 text-sm text-emerald-950" role="status">
           <p className="font-semibold">Request sent. WhatsApp is opening with your details.</p>
-          <p className="mt-1">If it did not open, call us on <a className="font-semibold underline" href={SALES_TEL_HREF}>{SALES_PHONE_DISPLAY}</a>.</p>
+          <p className="mt-1">If it did not open, <a className="font-semibold underline" href={whatsappHref("Hi NViQ, I want today's price.")} target="_blank" rel="noopener noreferrer">tap here to open WhatsApp</a>.</p>
         </div>
       ) : (
         <form onSubmit={onSubmit} className="mt-5 space-y-5" noValidate>
@@ -245,13 +245,6 @@ export default function PlateLeadForm({ variant = "card" }: { variant?: "card" |
         </form>
       )}
 
-      <p className="mt-4 flex items-center gap-2 text-sm text-slate-600">
-        <PhoneCall className="h-4 w-4 text-[#1D5BD8]" aria-hidden="true" />
-        Prefer to talk?{" "}
-        <a href={SALES_TEL_HREF} data-track="home_hero_call" className="font-semibold text-[#1D5BD8] underline-offset-2 hover:underline">
-          Call {SALES_PHONE_DISPLAY}
-        </a>
-      </p>
     </div>
   );
 }

@@ -30,7 +30,7 @@ export function segmentFaqs(seg: Segment, state?: StateData) {
     ...seg.faqs,
     {
       q: `Do you cover all RTOs in ${state.name} for ${seg.name.toLowerCase()}?`,
-      a: `Yes. We fit AIS 140 VLTD for ${seg.name.toLowerCase()} across all ${state.cities.reduce((n, c) => n + c.rtos.length, 0)} RTOs in ${state.name} and update the certificate on Vahan. Call or WhatsApp with your vehicle number and city.`,
+      a: `Yes. We fit AIS 140 VLTD for ${seg.name.toLowerCase()} across all ${state.cities.reduce((n, c) => n + c.rtos.length, 0)} RTOs in ${state.name} and update the certificate on Vahan. WhatsApp us your vehicle number and city.`,
     },
   ];
 }

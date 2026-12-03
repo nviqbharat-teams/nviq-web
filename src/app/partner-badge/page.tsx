@@ -3,7 +3,6 @@ import Link from "next/link";
 import PartnerBadgeBuilder, { type BadgeRto } from "@/components/tools/partner-badge-builder";
 import { BASE_URL, Breadcrumbs } from "@/components/landing/landing-shared";
 import { getAllStates } from "@/data/vltd-india";
-import { SALES_PHONE_DISPLAY, SALES_TEL_HREF } from "@/lib/contact";
 
 const title = "NViQ Partner Badge for RTO Agents, Dealers & Schools";
 const description = "Authorised NViQ partners: add the AIS 140 VLTD partner badge to your website so customers can verify you and book fitment for your RTO.";
@@ -40,8 +39,7 @@ export default function PartnerBadgePage() {
         </div>
         <p className="mt-8 text-sm text-gray-600">
           Not a partner yet?{" "}
-          <Link href="/rto-partner" className="font-semibold text-blue-700 hover:underline">Join the RTO Partner Program</Link>{" "}
-          or call <a href={SALES_TEL_HREF} className="font-semibold text-blue-700">{SALES_PHONE_DISPLAY}</a>.
+          <Link href="/rto-partner" className="font-semibold text-blue-700 hover:underline">Join the RTO Partner Program</Link>.
         </p>
       </div>
     </main>

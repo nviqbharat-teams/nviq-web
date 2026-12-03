@@ -70,7 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const approved = stateApproval(state.slug) ? `Approved vendor on ${stateApproval(state.slug)!.portal}. ` : "";
   const description = approved + (mining
     ? `Get approved AIS 140 VLTD fitment near ${rto.name} (${rto.code}). Same-day doorstep installation in ${city.name}, instant Vahan 4.0 certificate upload, & ${state.miningPortal.name} whitelist. RTO Consultant wholesale rates available.`
-    : `AIS 140 VLTD with panic buttons for fitness, permit & registration at ${rto.name} (${rto.code}), ${city.name}, ${state.name}. Fitment certificate on Vahan 4.0 in about 1 hour. Call +91 92570 38713 for today's price. Fleet & RTO agent rates.`);
+    : `AIS 140 VLTD with panic buttons for fitness, permit & registration at ${rto.name} (${rto.code}), ${city.name}, ${state.name}. Fitment certificate on Vahan 4.0 in about 1 hour. WhatsApp us for today's price. Fleet & RTO agent rates.`);
 
   return {
     title,

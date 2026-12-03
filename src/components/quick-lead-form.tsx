@@ -3,11 +3,11 @@
 // 2-field lead form (mobile + vehicle number/count). Saves the inquiry, then opens
 // WhatsApp with the request so sales can reply with the price immediately.
 import React, { useState } from "react";
-import { ArrowRight, PhoneCall, Lock } from "lucide-react";
+import { ArrowRight, Lock } from "lucide-react";
 import { submitInquiry } from "@/lib/api";
 import { Select } from "@/components/ui/select";
 import { getRefCode, trackLead } from "@/lib/lead-attribution";
-import { SALES_TEL_HREF, whatsappHref } from "@/lib/contact";
+import { whatsappHref } from "@/lib/contact";
 
 interface QuickLeadFormProps {
   /** What the visitor wants, e.g. "School Bus GPS in Rajasthan" or "Fitness Certificate in Jaipur" */
@@ -35,7 +35,6 @@ const LABELS = {
     vno: "Vehicle number (optional, helps us check Vahan)",
     submit: "Unlock My Price on WhatsApp",
     sending: "Sending…",
-    call: "Call for Price",
     done: "✓ Request received. WhatsApp is opening: your price is on the way.",
     invalid: "Please enter a valid 10-digit mobile number",
   },
@@ -50,7 +49,6 @@ const LABELS = {
     vno: "गाड़ी नंबर (वैकल्पिक, Vahan चेक करने में मदद)",
     submit: "WhatsApp पर मेरा रेट पाएं",
     sending: "भेज रहे हैं…",
-    call: "रेट के लिए कॉल करें",
     done: "✓ रिक्वेस्ट मिल गई। WhatsApp खुल रहा है: आपका रेट आ रहा है।",
     invalid: "कृपया सही 10 अंकों का मोबाइल नंबर डालें",
   },
@@ -179,13 +177,6 @@ export default function QuickLeadForm({
               {loading ? L.sending : L.submit}
               <ArrowRight className="h-4 w-4" />
             </button>
-            <a
-              href={SALES_TEL_HREF}
-              className={K ? "flex min-h-13 w-full sm:w-auto items-center justify-center gap-2 border border-slate-300 bg-white px-5 py-3 text-base font-semibold text-[#18202E] hover:bg-slate-50" : "inline-flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-800 hover:bg-gray-50"}
-            >
-              <PhoneCall className="h-4 w-4 text-blue-600" />
-              {L.call}
-            </a>
           </div>
         </form>
       )}

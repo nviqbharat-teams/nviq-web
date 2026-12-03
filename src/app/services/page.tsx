@@ -10,7 +10,6 @@ import {
   Handshake,
   MapPin,
   MessageCircle,
-  PhoneCall,
   ShieldCheck,
   Smartphone,
   Truck,
@@ -21,17 +20,17 @@ import { BASE_URL, Breadcrumbs, FaqJsonLd, FaqList } from "@/components/landing/
 import { SEGMENTS } from "@/data/segments";
 import { RTO_SERVICES } from "@/data/rto-services";
 import { TOOLS } from "@/components/tools/tool-page";
-import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, whatsappHref } from "@/lib/contact";
+import { whatsappHref } from "@/lib/contact";
 import { HeroEyebrow } from "@/components/hero/hero-text";
 
 // One page that explains everything NViQ does, in plain words a vehicle owner,
 // school, transporter or RTO agent understands at first read. Every section ends
-// in one clear next step (form, call or WhatsApp) so no visitor leaves without a way
+// in one clear next step (form or WhatsApp) so no visitor leaves without a way
 // to ask for a price. Claims here match the rest of the site; no invented numbers.
 
 const title = "All NViQ Services: AIS 140 VLTD, GPS Tracking, RTO Work & Partner Program";
 const description =
-  "Everything NViQ does in one place: AIS 140 VLTD fitment with Vahan certificate in about 1 hour, GPS tracking for every commercial vehicle, fitness, permit and RC work, and wholesale rates for RTO agents. Call or WhatsApp for today's price.";
+  "Everything NViQ does in one place: AIS 140 VLTD fitment with Vahan certificate in about 1 hour, GPS tracking for every commercial vehicle, fitness, permit and RC work, and wholesale rates for RTO agents. WhatsApp us for today's price.";
 
 export const metadata: Metadata = {
   title,
@@ -58,7 +57,7 @@ const SERVICES = [
     plain:
       "If your vehicle carries passengers or goods on a permit, the RTO will not pass fitness or issue a permit without an AIS 140 tracker and panic button. We bring the device, fit it at your place, and push it to Vahan. You get the certificate in about an hour, not in days.",
     who: ["Trucks & national-permit goods vehicles", "Buses, school vans & tourist coaches", "Taxis & cabs", "Ambulances & tankers"],
-    gets: ["Certified AIS 140 device + panic buttons", "Fitting at your doorstep", "Vahan activation & certificate", "Lifetime replacement warranty"],
+    gets: ["Certified AIS 140 device + panic buttons", "Fitting at your doorstep", "Vahan activation & certificate", "Yearly plan with renewal reminders"],
     href: "/vltd",
     cta: "See VLTD by state & RTO",
     wa: "Hi NViQ, I need AIS 140 VLTD fitment. Please share today's price.",
@@ -86,7 +85,7 @@ const SERVICES = [
     plain:
       "Tell us what the RTO wants from you. We check your papers, tell you what is missing, fit the VLTD if the work needs it, and handle the filing. You stay on the road; we handle the office work.",
     who: ["Owners renewing fitness", "Anyone needing a new permit", "Buyers & sellers transferring an RC", "Moving a vehicle to another state"],
-    gets: ["Document check before you go", "VLTD fitted if the work needs it", "Vahan filing & follow-up", "One person to call for updates"],
+    gets: ["Document check before you go", "VLTD fitted if the work needs it", "Vahan filing & follow-up", "One person for updates"],
     href: "/rto-services",
     cta: "See all RTO work",
     wa: "Hi NViQ, I need help with RTO work (fitness / permit / transfer).",
@@ -130,11 +129,10 @@ const STEPS = [
 
 // Why customers stay after the first fitment.
 const AFTER_SALE = [
-  { icon: ShieldCheck, title: "Lifetime replacement warranty", text: "Device stops working from normal wear? We replace and refit it free." },
-  { icon: Clock, title: "Lifetime plan, no renewals", text: "Pay once and keep tracking. No monthly bill to remember." },
+  { icon: Clock, title: "Yearly plan, clear renewal", text: "The plan runs for one year. We remind you before renewal so tracking and Vahan stay active." },
   { icon: Bell, title: "Alerts that protect your money", text: "Overspeed, idling, night ignition and route alerts, straight to your phone." },
   { icon: MapPin, title: "Live location sharing", text: "Send a live link to your customer, school parents or your family in one tap." },
-  { icon: PhoneCall, title: "Real people on call & WhatsApp", text: "One number for sales, fitment and support. No ticket queues." },
+  { icon: MessageCircle, title: "Real people on WhatsApp", text: "One chat for sales, fitment and support. No ticket queues." },
   { icon: Truck, title: "Grows with your fleet", text: "Add your next vehicle any time. One app for every vehicle you own." },
 ];
 
@@ -157,7 +155,7 @@ const FAQS = [
   },
   {
     q: "What if the device stops working later?",
-    a: "Every NViQ device has a lifetime replacement warranty. If it fails through normal wear and tear, we replace and refit it free of charge.",
+    a: "WhatsApp us with your vehicle number. We check it remotely and help get it back online. Device replacement is not free; if a new device is needed, we quote it upfront and update Vahan after fitting.",
   },
   {
     q: "I am an RTO agent. How do I earn with NViQ?",
@@ -188,15 +186,9 @@ export default function ServicesPage() {
             </h1>
             <p className="mt-3 sm:mt-5 line-clamp-3 sm:line-clamp-none text-[15px] sm:text-lg text-gray-700 leading-relaxed">
               AIS 140 VLTD fitted at your doorstep with the Vahan certificate in about 1 hour. GPS tracking that saves
-              fuel and stops theft. RTO work done without the queues. One team and one phone number for all of it.
+              fuel and stops theft. RTO work done without the queues. One team for all of it.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href={SALES_TEL_HREF}
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-md hover:bg-blue-700"
-              >
-                <PhoneCall className="h-4 w-4" /> Call {SALES_PHONE_DISPLAY}
-              </a>
               <a
                 href={whatsappHref("Hi NViQ, I want to know about your services and today's price.")}
                 target="_blank"
@@ -365,7 +357,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <FaqList faqs={FAQS} title="Questions people ask before they call" />
+        <FaqList faqs={FAQS} title="Questions people ask before they book" />
 
         {/* Final CTA with a second form for visitors who scrolled to the end */}
         <section className="my-14 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center rounded-3xl bg-gray-900 p-6 sm:p-10 text-white">
@@ -376,12 +368,6 @@ export default function ServicesPage() {
             <p className="mt-3 text-gray-300 leading-relaxed">
               Send your number now. You get your exact price on WhatsApp in minutes, and we fix a fitment time that suits you.
             </p>
-            <a
-              href={SALES_TEL_HREF}
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-gray-900 hover:bg-gray-100"
-            >
-              <PhoneCall className="h-4 w-4" /> Call {SALES_PHONE_DISPLAY}
-            </a>
           </div>
           <div className="lg:col-span-2 text-gray-900">
             <QuickLeadForm topic="All services (services hub, bottom)" source="services_hub_bottom" productOfInterest="general" />

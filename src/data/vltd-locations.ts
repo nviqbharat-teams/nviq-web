@@ -558,7 +558,7 @@ export const VLTD_LOCATIONS: StateData[] = [
       },
       {
         q: "What is the warranty and support for RTO consultants in Haryana?",
-        a: "All devices come with a 1-year to 2-year doorstep replacement warranty, dual SIM connectivity, and a dedicated RTO agent hotline for priority certificate clearances.",
+        a: "Every device comes with a yearly plan that renews every year, dual SIM connectivity, and priority support on WhatsApp for certificate clearances. Device replacement is not free.",
       },
     ],
     cities: [

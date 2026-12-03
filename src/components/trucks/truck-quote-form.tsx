@@ -58,7 +58,7 @@ export default function TruckQuoteForm({
       setSubmitted(true);
       trackEvent("form_submit", "truck_quick_quote", `${defaultLocation || "rajasthan"}_${vehicleType}`);
     } else {
-      setErrorMsg(res.message || "Something went wrong. Please call or WhatsApp us.");
+      setErrorMsg(res.message || "Something went wrong. Please WhatsApp us.");
     }
   };
 
