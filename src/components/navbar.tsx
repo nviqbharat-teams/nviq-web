@@ -8,7 +8,6 @@ import logoImg from "@/app/logo.jpeg";
 
 import { useLeadModal } from "@/context/lead-modal-context";
 import { useIsApp } from "@/context/is-app-context";
-import { SALES_PHONE_DISPLAY, SALES_TEL_HREF } from "@/lib/contact";
 import { isHindiPath, isInquiryOnlyPath, languageTwinHref, pageCta, pageWhatsappHref } from "@/lib/nav-context";
 
 // `match`: path prefix that marks the link active, when it differs from href.
@@ -83,8 +82,8 @@ export default function Navbar({ fixed = true }: NavbarProps) {
   const waHref = pageWhatsappHref(pathname, isHindi);
   const inquiryOnly = isInquiryOnlyPath(pathname);
   const t = isHindi
-    ? { more: "और", call: "कॉल करें", wa: "WhatsApp", lang: "English", tagline: "AIS 140 सर्टिफाइड · 1 घंटे में Vahan", trust: ["ARAI/ICAT सर्टिफाइड AIS 140 डिवाइस", "लगभग 1 घंटे में Vahan सर्टिफिकेट", "घर/यार्ड पर फिटमेंट"] }
-    : { more: "More", call: "Call now", wa: "WhatsApp", lang: "हिंदी", tagline: "AIS 140 certified · Vahan in 1 hr", trust: ["ARAI/ICAT certified AIS 140 devices", "Vahan certificate in about 1 hour", "Doorstep fitment at your yard"] };
+    ? { more: "और", wa: "WhatsApp", lang: "English", tagline: "AIS 140 सर्टिफाइड · 1 घंटे में Vahan", trust: ["ARAI/ICAT सर्टिफाइड AIS 140 डिवाइस", "लगभग 1 घंटे में Vahan सर्टिफिकेट", "घर/यार्ड पर फिटमेंट"] }
+    : { more: "More", wa: "WhatsApp", lang: "हिंदी", tagline: "AIS 140 certified · Vahan in 1 hr", trust: ["ARAI/ICAT certified AIS 140 devices", "Vahan certificate in about 1 hour", "Doorstep fitment at your yard"] };
 
   const ctaClass = "items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-lg transition-all duration-200";
   const renderCta = (className: string, onDone?: () => void) =>
@@ -215,16 +214,6 @@ export default function Navbar({ fixed = true }: NavbarProps) {
                 </Link>
 
                 {!inquiryOnly && (
-                <>
-                <a
-                  href={SALES_TEL_HREF}
-                  className="hidden 2xl:inline-flex flex-col items-end leading-tight px-2 text-right whitespace-nowrap"
-                  aria-label={`${t.call} ${SALES_PHONE_DISPLAY}`}
-                >
-                  <span className="text-[10px] font-semibold uppercase tracking-wide text-emerald-600">{t.call}</span>
-                  <span className="text-sm font-black text-gray-900">{SALES_PHONE_DISPLAY}</span>
-                </a>
-
                 <a
                   href={waHref}
                   target="_blank"
@@ -235,7 +224,6 @@ export default function Navbar({ fixed = true }: NavbarProps) {
                 >
                   <WhatsAppIcon />
                 </a>
-                </>
                 )}
 
                 {renderCta("hidden xl:inline-flex whitespace-nowrap px-4 py-2 shadow-sm hover:shadow-md hover:-translate-y-0.5")}

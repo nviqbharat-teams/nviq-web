@@ -3,7 +3,7 @@
 // scene is inline SVG so it costs no image download and stays sharp everywhere.
 import PlateLeadForm from "@/components/home/plate-lead-form";
 
-const TRUST = ["ARAI / ICAT certified", "Fitted at your door", "Lifetime replacement", "10,000+ vehicles"];
+const TRUST = ["ARAI / ICAT certified", "Fitted at your door", "Help on WhatsApp", "10,000+ vehicles"];
 
 // Side-view vehicles, all facing right, drawn to sit on the foreground road.
 const wheel = (cx: number, cy: number, r = 11) => (

@@ -4,8 +4,8 @@
 // for the final call to action. Server components only.
 import Link from "next/link";
 import { Barlow_Semi_Condensed } from "next/font/google";
-import { Check, ChevronRight, MessageCircle, PhoneCall } from "lucide-react";
-import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, whatsappHref } from "@/lib/contact";
+import { Check, ChevronRight, MessageCircle } from "lucide-react";
+import { whatsappHref } from "@/lib/contact";
 import { HeroEyebrow, HeroHeadline, HeroIntro, HeroPoints } from "@/components/hero/hero-text";
 
 export const display = Barlow_Semi_Condensed({
@@ -152,23 +152,6 @@ export function WhatsAppButton({ message, label = "WhatsApp us", track }: { mess
     >
       <MessageCircle className="h-5 w-5" aria-hidden="true" />
       {label}
-    </a>
-  );
-}
-
-export function CallButton({ track, label, onDark = true }: { track?: string; label?: string; onDark?: boolean }) {
-  return (
-    <a
-      href={SALES_TEL_HREF}
-      data-track={track}
-      className={`flex h-14 items-center justify-center gap-2 px-7 text-base font-bold focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 ${
-        onDark
-          ? "border border-white/30 text-white hover:bg-white/10 focus-visible:outline-white"
-          : "bg-[#18202E] text-white hover:bg-black focus-visible:outline-[#18202E]"
-      }`}
-    >
-      <PhoneCall className="h-5 w-5" aria-hidden="true" />
-      {label ?? `Call ${SALES_PHONE_DISPLAY}`}
     </a>
   );
 }
@@ -349,27 +332,27 @@ export function FactGrid({ facts }: { facts: { value: string; text: string; big?
 export function FaqSection({
   faqs,
   title = "Questions people ask us",
-  track = "faq_call",
+  track = "faq_whatsapp",
   tone = "grey",
-  showCall = true,
+  showContact = true,
 }: {
   faqs: { q: string; a: string }[];
   title?: string;
   track?: string;
   tone?: "white" | "grey";
-  /** false on inquiry-only pages (RTO services, RTO partner): no phone number shown */
-  showCall?: boolean;
+  /** false on inquiry-only pages (RTO services, RTO partner): no WhatsApp line shown */
+  showContact?: boolean;
 }) {
   return (
     <Section tone={tone} id="faq" labelledBy="faq-title">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <div>
           <SectionHead id="faq-title" title={title} />
-          {showCall && (
+          {showContact && (
           <p className="mt-4 leading-relaxed text-slate-600">
-            Still unsure? Call{" "}
-            <a href={SALES_TEL_HREF} data-track={track} className={textLink}>
-              {SALES_PHONE_DISPLAY}
+            Still unsure?{" "}
+            <a href={whatsappHref("Hi NViQ, I have a question.")} target="_blank" rel="noopener noreferrer" data-track={track} className={textLink}>
+              Message us on WhatsApp
             </a>
             , Monday to Saturday, 9 am to 7 pm.
           </p>
@@ -405,7 +388,6 @@ export function FinalCta({
   whatsappMessage,
   track = "final",
   primary,
-  showCall = true,
 }: {
   title: string;
   sub: string;
@@ -413,8 +395,6 @@ export function FinalCta({
   track?: string;
   /** Optional replacement for the WhatsApp button, e.g. an "Apply" anchor. */
   primary?: React.ReactNode;
-  /** false on inquiry-only pages: no call button, only `primary` */
-  showCall?: boolean;
 }) {
   return (
     <section data-boilerplate="cta" className="bg-[#1D5BD8] py-14 sm:py-20">
@@ -425,7 +405,6 @@ export function FinalCta({
         </div>
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
           {primary ?? (whatsappMessage && <WhatsAppButton message={whatsappMessage} track={`${track}_whatsapp`} />)}
-          {showCall && <CallButton track={`${track}_call`} onDark={false} />}
         </div>
       </div>
     </section>

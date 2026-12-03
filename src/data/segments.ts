@@ -241,7 +241,7 @@ export const SEGMENTS: Segment[] = [
       },
       {
         q: "How do dealers partner with NViQ?",
-        a: "Call or WhatsApp us. We set up a dealer account with wholesale rates, on-call technicians for your showroom and monthly billing.",
+        a: "WhatsApp us. We set up a dealer account with wholesale rates, technicians on standby for your showroom and monthly billing.",
       },
     ],
   },

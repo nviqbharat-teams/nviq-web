@@ -77,7 +77,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = vltdCityTitle(city);
   const description = (stateApproval(state.slug) ? `Approved vendor on ${stateApproval(state.slug)!.portal}. ` : "") + (mining
     ? `Govt-approved AIS 140 GPS installation in ${city.name}. Same-day fitment across ${city.majorIndustries.join(", ")}, 1-hour Vahan & ${state.miningPortal.name} certificate. RTO Consultant wholesale rates.`
-    : `AIS 140 VLTD fitment for all ${city.rtos.length} RTOs in ${city.name} (${rtoCodesStr}). Vahan 4.0 certificate in about 1 hour for fitness & permit. Fleet & RTO agent rates. Call +91 92570 38713 for today's price.`);
+    : `AIS 140 VLTD fitment for all ${city.rtos.length} RTOs in ${city.name} (${rtoCodesStr}). Vahan 4.0 certificate in about 1 hour for fitness & permit. Fleet & RTO agent rates. WhatsApp us for today's price.`);
 
   const isSingleRto = city.rtos.length === 1;
   const canonicalUrl = isSingleRto

@@ -194,12 +194,11 @@ export default async function RtoAgentCityPage({ params }: Props) {
         </div>
       </Section>
 
-      <FaqSection faqs={faqs} title={`RTO agent in ${city.name}: questions`} showCall={false} tone="white" />
+      <FaqSection faqs={faqs} title={`RTO agent in ${city.name}: questions`} showContact={false} tone="white" />
 
       <FinalCta
         title={`Get your ${city.name} RTO work moving today`}
         sub="Send a 20-second inquiry. You get the total cost before anything starts."
-        showCall={false}
         primary={<AnchorButton href="#quick-lead">Send RTO inquiry</AnchorButton>}
       />
 

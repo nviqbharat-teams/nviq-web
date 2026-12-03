@@ -8,7 +8,7 @@ import { SEGMENTS } from "@/data/segments";
 
 const title = "GPS Tracker & AIS 140 VLTD for Taxis, Buses, Schools & Fleets";
 const description =
-  "AIS 140 VLTD and GPS tracking for taxis, school and college buses, bus operators, trucks, vehicle dealers, ambulances and tankers. Vahan certificate in about 1 hour. Call or WhatsApp for today's price.";
+  "AIS 140 VLTD and GPS tracking for taxis, school and college buses, bus operators, trucks, vehicle dealers, ambulances and tankers. Vahan certificate in about 1 hour. WhatsApp us for today's price.";
 
 export const metadata: Metadata = {
   title,
@@ -48,7 +48,7 @@ export default function GpsTrackingHub() {
         title="GPS & AIS 140 VLTD for every commercial vehicle"
         highlight="for every commercial vehicle"
         intro="Taxi, school bus, tourist coach, truck or ambulance: pick your vehicle to see what the RTO needs, how tracking helps your business, and get today's price on WhatsApp."
-        points={["Live location every 5 seconds", "Technician comes to you", "Vahan certificate in ~1 hour", "Lifetime replacement warranty"]}
+        points={["Live location every 5 seconds", "Technician comes to you", "Vahan certificate in ~1 hour", "Yearly plan with renewal reminders"]}
       >
         <QuickLeadForm variant="kit" topic="VLTD / GPS (vehicle type hub)" source="segment_hub" />
       </PageHero>

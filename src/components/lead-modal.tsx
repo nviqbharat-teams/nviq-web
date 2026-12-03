@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useState } from "react";
-import { SALES_PHONE_DISPLAY } from "@/lib/contact";
+import { whatsappHref } from "@/lib/contact";
 import { submitInquiry, trackEvent } from "@/lib/api";
 import { Select } from "@/components/ui/select";
 
@@ -168,7 +168,7 @@ export function LeadModal({ open, plan, onClose }: LeadModalProps) {
           <div className="lead-modal__success" role="status">
             <p className="lead-modal__success-title">Request received</p>
             <p className="lead-modal__success-text">
-              Our team will call you shortly with your {PLAN_LABELS[plan].toLowerCase()} price. Need it right now? Call or WhatsApp {SALES_PHONE_DISPLAY}.
+              Our team will call you shortly with your {PLAN_LABELS[plan].toLowerCase()} price. Need it right now? <a href={whatsappHref("Hi NViQ, I want today's price.")} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>.
             </p>
             <button type="button" className="lead-modal__submit" onClick={onClose}>
               Close

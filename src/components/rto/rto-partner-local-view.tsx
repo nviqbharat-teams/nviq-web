@@ -347,12 +347,11 @@ export function RtoPartnerLocalView({
 
       <TruckDirectorySection tone="white" showRajasthanHubs={showRajasthanHubs} />
 
-      <FaqSection faqs={faqs} title={faqTitle} showCall={false} />
+      <FaqSection faqs={faqs} title={faqTitle} showContact={false} />
 
       <FinalCta
         title={`Ready to grow your RTO passing business in ${place}?`}
         sub="Dealer rates, priority certificate approvals and doorstep technicians for every commercial vehicle."
-        showCall={false}
         primary={<AnchorButton href="#apply">Send partner application</AnchorButton>}
       />
 

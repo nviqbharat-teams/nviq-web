@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Shield, Zap, Clock, Wrench, Building2, CheckCircle2, ArrowRight, PhoneCall } from "lucide-react";
+import { Shield, Zap, Clock, Wrench, Building2, CheckCircle2, ArrowRight } from "lucide-react";
 
 interface VltdHeroProps {
   title: string;
@@ -83,14 +83,6 @@ export default function VltdHero({
             <Building2 className="h-4 w-4 text-blue-700" />
             <span>RTO Agent? Unlock Wholesale Dealer Rates</span>
           </Link>
-
-          <a
-            href="tel:+919257038713"
-            className="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl font-semibold text-gray-700 bg-white hover:bg-gray-50 border border-gray-200 transition-all text-sm"
-          >
-            <PhoneCall className="h-4 w-4 text-blue-600" />
-            <span>Call +91 92570 38713</span>
-          </a>
         </div>
 
         {/* The 3 Core "Greeds" / Value Pillars (Clean White Cards) */}
