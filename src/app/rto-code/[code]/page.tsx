@@ -278,14 +278,6 @@ export default async function RtoCodePage({ params }: Props) {
                 >
                   Open in Google Maps
                 </a>
-                {details.phone && (
-                  <a
-                    href={`tel:${details.phone.replace(/[^0-9+]/g, "")}`}
-                    className="flex h-14 items-center justify-center border border-[#C9D0DB] px-7 text-base font-bold hover:border-[#1D5BD8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5BD8]"
-                  >
-                    Call the office
-                  </a>
-                )}
               </div>
             </div>
             <div>

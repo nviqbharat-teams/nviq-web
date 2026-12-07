@@ -4,7 +4,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { submitInquiry, trackEvent } from "@/lib/api";
 import { Select } from "@/components/ui/select";
-import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, SUPPORT_PHONE_DISPLAY, SUPPORT_TEL_HREF } from "@/lib/contact";
+import { SALES_PHONE_DISPLAY, SUPPORT_PHONE_DISPLAY } from "@/lib/contact";
+import { PhoneText } from "@/components/phone-text";
 
 export default function ContactClient() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", fleet: "", message: "" });
@@ -107,32 +108,21 @@ export default function ContactClient() {
                     </a>
                   </div>
 
-                  {/* Item 3: Call us */}
+                  {/* Item 3: Phone numbers (text only, not tappable or copyable) */}
                   <div>
                     <h3 className="text-[11px] font-bold uppercase tracking-wider mb-2 text-blue-200">
-                      Call us
+                      Phone
                     </h3>
                     <p className="text-sm text-white/90 leading-relaxed mb-1">
                       Mon–Sat, 9 AM–7 PM IST
                     </p>
                     <p className="text-sm text-white/90">
                       Sales:{" "}
-                      <a
-                        href={SALES_TEL_HREF}
-                        className="text-sm font-semibold text-white underline underline-offset-4 hover:text-blue-200 transition-colors"
-                      >
-                        {SALES_PHONE_DISPLAY}
-                      </a>
+                      <PhoneText number={SALES_PHONE_DISPLAY} className="text-sm font-semibold text-white" />
                     </p>
                     <p className="mt-1 text-sm text-white/90">
                       Support:{" "}
-                      <a
-                        href={SUPPORT_TEL_HREF}
-                        data-track="contact_support_call"
-                        className="text-sm font-semibold text-white underline underline-offset-4 hover:text-blue-200 transition-colors"
-                      >
-                        {SUPPORT_PHONE_DISPLAY}
-                      </a>
+                      <PhoneText number={SUPPORT_PHONE_DISPLAY} className="text-sm font-semibold text-white" />
                     </p>
                   </div>
                 </div>

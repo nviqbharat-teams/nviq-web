@@ -169,7 +169,7 @@ export default async function CityDetailPage({ params }: Props) {
     c.rtos.length === 1 ? `/vltd/${state.slug}/${c.slug}/${c.rtos[0].slug}` : `/vltd/${state.slug}/${c.slug}`;
 
   const steps = [
-    { title: "Send your vehicle number", text: `On WhatsApp, a call or the form above. We check Vahan and reply with today's price for ${city.name}.` },
+    { title: "Send your vehicle number", text: `On WhatsApp or the form above. We check Vahan and reply with today's price for ${city.name}.` },
     {
       title: "Technician comes to you",
       text: `At your yard or depot near ${city.majorIndustries.slice(0, 2).join(" or ") || city.name}, ${city.installationTurnaround.toLowerCase()}.`,

@@ -172,7 +172,7 @@ export default async function RtoDetailPage({ params }: Props) {
   ];
 
   const steps = [
-    { title: "Send your vehicle number", text: "On WhatsApp, a call or the form above. We check Vahan and reply with today's price." },
+    { title: "Send your vehicle number", text: "On WhatsApp or the form above. We check Vahan and reply with today's price." },
     { title: "Technician comes to you", text: `Anywhere in the ${rto.code} area, ${city.installationTurnaround.toLowerCase()}.` },
     { title: "Certificate synced in ~1 hour", text: mining ? `Pushed to Vahan 4.0 and ${state.miningPortal.name}.` : "Pushed to Vahan 4.0." },
     { title: `Passing at ${rto.code}`, text: `Take the vehicle to ${rto.name} the same day.` },
