@@ -4,11 +4,12 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Mail, MapPin, MessageCircle, PhoneCall } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import logoImg from "@/app/logo.jpeg";
 import { subscribeNewsletter, trackEvent } from "@/lib/api";
 import { useIsApp } from "@/context/is-app-context";
-import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, SUPPORT_PHONE_DISPLAY, SUPPORT_TEL_HREF } from "@/lib/contact";
+import { SALES_PHONE_DISPLAY, SUPPORT_PHONE_DISPLAY } from "@/lib/contact";
+import { PhoneText } from "@/components/phone-text";
 import { isInquiryOnlyPath, pageWhatsappHref } from "@/lib/nav-context";
 
 // Links grouped by what a visitor is looking for, not one long list.
@@ -103,7 +104,7 @@ export default function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <div>
             <p className="text-2xl font-bold leading-tight sm:text-3xl">Need a tracker fitted or RTO work done?</p>
-            <p className="mt-2 text-slate-300">Call or WhatsApp us, Monday to Saturday, 9 am to 7 pm. We reply in Hindi or English.</p>
+            <p className="mt-2 text-slate-300">WhatsApp us, Monday to Saturday, 9 am to 7 pm. We reply in Hindi or English.</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <a
@@ -115,14 +116,6 @@ export default function Footer() {
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               WhatsApp us
-            </a>
-            <a
-              href={SALES_TEL_HREF}
-              data-track="footer_call"
-              className={`flex h-12 items-center justify-center gap-2 bg-[#1D5BD8] px-6 font-bold text-white transition-colors hover:bg-[#164BB5] ${focusRing}`}
-            >
-              <PhoneCall className="h-5 w-5" aria-hidden="true" />
-              Call {SALES_PHONE_DISPLAY}
             </a>
           </div>
         </div>
@@ -145,16 +138,16 @@ export default function Footer() {
 
             <ul className="mt-6 space-y-3 text-[15px] text-slate-300">
               <li>
-                <a href={SALES_TEL_HREF} className={`inline-flex items-center gap-2.5 hover:text-white ${focusRing}`}>
-                  <PhoneCall className="h-4 w-4 text-[#60A5FA]" aria-hidden="true" />
-                  Sales: {SALES_PHONE_DISPLAY}
-                </a>
+                <span className="inline-flex items-center gap-2.5">
+                  <Phone className="h-4 w-4 text-[#60A5FA]" aria-hidden="true" />
+                  Sales: <PhoneText number={SALES_PHONE_DISPLAY} />
+                </span>
               </li>
               <li>
-                <a href={SUPPORT_TEL_HREF} data-track="footer_support_call" className={`inline-flex items-center gap-2.5 hover:text-white ${focusRing}`}>
-                  <PhoneCall className="h-4 w-4 text-[#60A5FA]" aria-hidden="true" />
-                  Support: {SUPPORT_PHONE_DISPLAY}
-                </a>
+                <span className="inline-flex items-center gap-2.5">
+                  <Phone className="h-4 w-4 text-[#60A5FA]" aria-hidden="true" />
+                  Support: <PhoneText number={SUPPORT_PHONE_DISPLAY} />
+                </span>
               </li>
               <li>
                 <a href="mailto:team@naviqbharat.com" className={`inline-flex items-center gap-2.5 hover:text-white ${focusRing}`}>

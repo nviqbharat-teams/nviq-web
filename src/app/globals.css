@@ -2317,3 +2317,14 @@ html.is-app [data-app-hide="true"] {
 .is-app .sticky-contact-spacer {
   display: none !important;
 }
+
+/* Phone numbers shown as text only (PhoneText): not tappable, selectable or copyable. */
+.phone-text {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+}
+.phone-text::before {
+  content: attr(data-phone);
+}

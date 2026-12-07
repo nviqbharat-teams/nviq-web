@@ -27,6 +27,8 @@ import { IsAppProvider } from "@/context/is-app-context";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.naviqbharat.com"),
+  // Stop phones from turning digits on the page into tap-to-call links.
+  formatDetection: { telephone: false },
   title: {
     default: "NViQ | AIS 140 VLTD & Mines GPS Tracker Platform India",
     template: "%s | NViQ",

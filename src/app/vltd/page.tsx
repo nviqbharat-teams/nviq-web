@@ -67,7 +67,7 @@ const GENERAL_FAQS = [
 const WA_MESSAGE = "Hi NViQ, I need AIS 140 & Mines VLTD fitment for my fleet. Please send details.";
 
 const STEPS = [
-  { title: "Send your vehicle number", text: "On WhatsApp, a call or the form above. We check Vahan and reply with today's price." },
+  { title: "Send your vehicle number", text: "On WhatsApp or the form above. We check Vahan and reply with today's price." },
   { title: "Technician comes to you", text: "At your yard, depot, mine pit or transport nagar. Panic buttons wired and tested on the spot." },
   { title: "Certificate synced in ~1 hour", text: "We push the fitment certificate to Vahan 4.0 and the state mining portal where your vehicle needs it." },
   { title: "Fitness or permit goes ahead", text: "Take the vehicle for passing the same day. Track it live in the NViQ app from day one." },
