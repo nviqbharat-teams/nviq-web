@@ -3,6 +3,8 @@ import { Barlow_Semi_Condensed } from "next/font/google";
 import { Check, MessageCircle, X } from "lucide-react";
 import TravelHero from "@/components/home/travel-hero";
 import AppPreview from "@/components/home/app-preview";
+import NeedsGrid from "@/components/home/needs-grid";
+import HowItWorks from "@/components/home/how-it-works";
 import { SEGMENTS } from "@/data/segments";
 import { TOOLS } from "@/components/tools/tool-page";
 import { SALES_PHONE_DISPLAY, whatsappHref, SAME_AS } from "@/lib/contact";
@@ -34,48 +36,6 @@ const display = Barlow_Semi_Condensed({
 });
 
 const WA_GENERAL = whatsappHref("Hi NViQ, I need AIS 140 VLTD / GPS for my vehicle. Please share today's price.");
-
-// What a visitor came for, in their own words.
-const NEEDS = [
-  {
-    problem: "The RTO is asking for a VLTD certificate for fitness or permit.",
-    answer: "We fit a government-approved AIS 140 tracker with panic buttons at your place and update Vahan in about an hour.",
-    link: "AIS 140 VLTD fitment",
-    href: "/vltd",
-  },
-  {
-    problem: "My old VLTD stopped working, or the company that fitted it has closed.",
-    answer: "Fitness doesn't have to wait for a dealer who won't answer. We fit a new approved device, tag it on Vahan and get it activated the same day.",
-    link: "Replace an old VLTD",
-    href: "/guides/vltd-replacement",
-  },
-  {
-    problem: "I want to see where my vehicles are and stop fuel theft.",
-    answer: "Watch every vehicle live on your phone, see where it went, and get an alert the moment a driver overspeeds or leaves the route.",
-    link: "GPS tracking for fleets",
-    href: "/gps-tracking",
-  },
-  {
-    problem: "I need fitness, permit, RC transfer or NOC done.",
-    answer: "Tell us what the RTO wants. We check your papers, fit the tracker if needed, and handle the filing while you stay on the road.",
-    link: "RTO services",
-    href: "/rto-services",
-  },
-  {
-    problem: "I'm an RTO agent and want better rates for my customers.",
-    answer: "Get wholesale prices, issue certificates from the partner app, and keep your margin. Our technician does the fitting.",
-    link: "RTO Partner Program",
-    href: "/rto-partner",
-  },
-];
-
-// The real order of events, so the numbers mean something.
-const STEPS = [
-  { title: "Send your vehicle number", text: "On WhatsApp or the form above. We reply with today's price and a time that suits you." },
-  { title: "Technician comes to you", text: "At your home, yard, school or transport nagar. Fitting takes about 30–45 minutes." },
-  { title: "Vahan is updated", text: "We activate the device and push it to Vahan. Your certificate is ready in about an hour." },
-  { title: "Track from your phone", text: "Log in to the NViQ app the same day and see your vehicle live." },
-];
 
 const INCLUDED = [
   ["ARAI / ICAT certified AIS 140 device", "The tracker the RTO accepts, with 2 emergency panic buttons."],
@@ -252,47 +212,10 @@ export default function Home() {
       <TravelHero />
 
       {/* SELF-SELECTION: find your own problem in one glance */}
-      <section className="py-16 sm:py-24" aria-labelledby="needs-title">
-        <div className={wrap}>
-          <div id="needs-title">
-            <SectionHead title="What do you need help with?" sub="Pick the line that sounds like you. Each one leads to the full details and a price for your case." />
-          </div>
-          <ul className="mt-10 border-t-2 border-[#18202E]">
-            {NEEDS.map((n) => (
-              <li key={n.href} className="grid gap-3 border-b border-[#D9DEE6] py-7 md:grid-cols-[1fr_1.1fr_13rem] md:items-baseline md:gap-10">
-                <p className="font-display text-xl font-semibold leading-snug sm:text-2xl">&ldquo;{n.problem}&rdquo;</p>
-                <p className="leading-relaxed text-slate-600">{n.answer}</p>
-                <Link href={n.href} className={`${link} md:justify-self-end`}>
-                  {n.link}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <NeedsGrid />
 
       {/* HOW IT WORKS: a real sequence, so numbered */}
-      <section className="bg-[#F2F4F7] py-16 sm:py-24" aria-labelledby="steps-title">
-        <div className={wrap}>
-          <div id="steps-title">
-            <SectionHead title="How it works" sub="Four steps, usually done the same day. You don't have to visit the RTO for the tracker." />
-          </div>
-          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="relative">
-                <div className="flex items-center gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#18202E] font-display text-xl font-bold text-[#60A5FA]">
-                    {i + 1}
-                  </span>
-                  {i < STEPS.length - 1 && <span className="hidden h-[3px] flex-1 bg-[repeating-linear-gradient(90deg,#18202E_0_14px,transparent_14px_24px)] lg:block" aria-hidden="true" />}
-                </div>
-                <h3 className="mt-5 font-display text-xl font-semibold">{s.title}</h3>
-                <p className="mt-2 leading-relaxed text-slate-600">{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <HowItWorks />
 
       {/* WHAT'S INCLUDED: remove doubt about hidden costs and extra work */}
       <section className="py-16 sm:py-24" aria-labelledby="included-title">
