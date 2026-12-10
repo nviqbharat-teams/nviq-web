@@ -6,6 +6,7 @@ import QuickLeadForm from "@/components/quick-lead-form";
 import { BASE_URL, Breadcrumbs } from "@/components/landing/landing-shared";
 import { CASE_STUDIES, getCaseStudy } from "@/data/case-studies";
 import { getSegment } from "@/data/segments";
+import { segmentVltdHref } from "@/lib/vltd-vehicle-href";
 import { getStateBySlug } from "@/data/vltd-india";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -69,7 +70,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </blockquote>
         )}
         <div className="mt-10 flex flex-wrap gap-3 text-sm">
-          {seg && <Link href={`/gps-tracking/${seg.slug}${state ? `/${state.slug}` : ""}`} className="font-bold text-blue-700 hover:underline">{seg.name} VLTD{state ? ` in ${state.name}` : ""} →</Link>}
+          {seg && <Link href={segmentVltdHref(seg.slug, state?.slug)} className="font-bold text-blue-700 hover:underline">{seg.name} VLTD{state ? ` in ${state.name}` : ""} →</Link>}
           {state && <Link href={`/vltd/${state.slug}`} className="font-bold text-blue-700 hover:underline">All {state.name} RTOs →</Link>}
         </div>
         <div className="mt-10">

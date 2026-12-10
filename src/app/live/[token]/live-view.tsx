@@ -197,7 +197,7 @@ export default function LiveView({ token }: { token: string }) {
           ) : !snapshot ? (
             <Spinner label="Loading live location…" />
           ) : !firstFix ? (
-            <p className="text-sm text-gray-600 text-center">Waiting for the vehicle&apos;s GPS position…</p>
+            <p className="text-sm text-gray-600 text-center">Waiting for the vehicle&apos;s VLTD tracking position…</p>
           ) : (
             <div className="text-center">
               <p className="text-sm text-gray-600 mb-1">Map unavailable</p>

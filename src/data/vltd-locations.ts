@@ -312,7 +312,7 @@ export const VLTD_LOCATIONS: StateData[] = [
     capital: "Bhopal",
     miningPortal: {
       name: "MP Khanij Nigam Online Tracking Portal",
-      description: "Mandatory AIS 140 GPS with dual emergency buttons for sand (ret), coal, iron ore, and ballast dumpers.",
+      description: "Mandatory AIS 140 VLTD with 1 emergency button for sand (ret), coal, iron ore, and ballast dumpers.",
       integrated: true,
       portalUrlName: "khanij.mp.gov.in",
     },
@@ -321,11 +321,11 @@ export const VLTD_LOCATIONS: StateData[] = [
     commonVehicleTypes: ["Sand Dumper (Ret)", "Coal Tippers", "Stone Crushers", "Agricultural Tractors/Trailers", "Commercial Buses", "Liquid Chemical Tankers"],
     stateFaqs: [
       {
-        q: "Is NViQ GPS compliant with MP Khanij Online tracking rules?",
+        q: "Is NViQ VLTD tracking compliant with MP Khanij Online tracking rules?",
         a: "Yes. NViQ is certified and registered with MP Khanij Nigam. The device automatically syncs telemetry with the government tracking servers for e-TP (e-Transit Pass) generation.",
       },
       {
-        q: "Can I do vehicle passing in Indore or Bhopal without visiting the RTO office for GPS testing?",
+        q: "Can I do vehicle passing in Indore or Bhopal without visiting the RTO office for VLTD tracking testing?",
         a: "Our certified technicians conduct the on-site fitment and instant panic-button testing upload. Your test report is synced directly to Vahan 4.0 so your RTO consultant can complete fitness passing smoothly.",
       },
       {
@@ -432,7 +432,7 @@ export const VLTD_LOCATIONS: StateData[] = [
     stateFaqs: [
       {
         q: "Is NViQ VLTD certified for hazardous chemical tankers in Gujarat?",
-        a: "Yes. Our devices come with PESO and IP67 certified flame-retardant wiring harnesses, panic buttons, and SOS alarms as mandated by Gujarat RTOs for petroleum and hazardous chemical carriers.",
+        a: "Yes. Our devices come with PESO and IP67 certified flame-retardant wiring harnesses, panic button, and SOS alarms as mandated by Gujarat RTOs for petroleum and hazardous chemical carriers.",
       },
       {
         q: "Can ceramic and tile transporters in Morbi get same-day bulk installation?",
@@ -540,7 +540,7 @@ export const VLTD_LOCATIONS: StateData[] = [
     capital: "Chandigarh",
     miningPortal: {
       name: "Haryana e-Ravanna Mines & Geology Portal",
-      description: "Mandatory GPS for sand, boulder, and gravel carriers with geo-fencing on Yamunanagar, Narnaul, and Mahendragarh quarry zones.",
+      description: "Mandatory VLTD tracking for sand, boulder, and gravel carriers with geo-fencing on Yamunanagar, Narnaul, and Mahendragarh quarry zones.",
       integrated: true,
       portalUrlName: "minesharyana.gov.in",
     },
@@ -549,7 +549,7 @@ export const VLTD_LOCATIONS: StateData[] = [
     commonVehicleTypes: ["NCR Commercial Cabs", "Mining Tippers & Dumpers", "E-Commerce Delivery Trucks", "Automobile Carriers", "School Buses"],
     stateFaqs: [
       {
-        q: "Is NViQ AIS 140 GPS accepted for NCR fitness passing in Gurugram and Faridabad?",
+        q: "Is NViQ AIS 140 VLTD accepted for NCR fitness passing in Gurugram and Faridabad?",
         a: "Yes. Our devices fulfill all Delhi-NCR STA and Haryana Transport Department guidelines including CAQM (Commission for Air Quality Management) fitness compliance requirements.",
       },
       {

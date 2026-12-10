@@ -122,14 +122,14 @@ const RTO_FAQS = [
   },
   {
     q: "Can I generate fitment certificates from my mobile phone, and what are the conditions?",
-    a: "Yes, authorized NViQ RTO partners can generate and download certified fitment certificates directly through their mobile phone or laptop. To ensure 100% compliance with MoRTH and Vahan 4.0 regulations, generation is completed once specific verification conditions are met: (1) physical device fitment with emergency panic buttons is completed, and (2) live GPS and SOS telemetry are successfully validated on the central server. Once verified, the certificate is generated and synced to the Vahan portal within 1 hour.",
+    a: "Yes, authorized NViQ RTO partners can generate and download certified fitment certificates directly through their mobile phone or laptop. To ensure 100% compliance with MoRTH and Vahan 4.0 regulations, generation is completed once specific verification conditions are met: (1) physical device fitment with an emergency panic button is completed, and (2) live VLTD tracking and SOS telemetry are successfully validated on the central server. Once verified, the certificate is generated and synced to the Vahan portal within 1 hour.",
   },
   {
     q: "Can local RTO service providers and driving school consultants near me join the program?",
     a: "Yes. Whether you are an independent RTO agent operating near your local RTO office, a commercial vehicle fitness consultant, an auto consultant, or an established RTO service center, you can join the NViQ RTO Partner Program with zero minimum order lock-in.",
   },
   {
-    q: "Do I need to buy large quantities of GPS devices upfront?",
+    q: "Do I need to buy large quantities of VLTD devices upfront?",
     a: "No. Unlike other manufacturers who demand high minimum order quantities, NViQ allows RTO consultants to start with zero inventory pressure. You can order as few units as you need or draw from our local hub stock on demand.",
   },
   {
@@ -138,7 +138,7 @@ const RTO_FAQS = [
   },
   {
     q: "How does NViQ ensure zero rejections during RTO vehicle fitness passing?",
-    a: "Every NViQ device is ARAI and ICAT certified under AIS 140 specifications with dual-cellular connectivity and emergency SOS panic buttons. Device telemetry is pre-synchronized to central Parivahan Vahan 4.0 servers, ensuring your fitment certificates are accepted immediately during vehicle fitness lane inspections.",
+    a: "Every NViQ device is ARAI and ICAT certified under AIS 140 specifications with dual-cellular connectivity and emergency SOS panic button. Device telemetry is pre-synchronized to central Parivahan Vahan 4.0 servers, ensuring your fitment certificates are accepted immediately during vehicle fitness lane inspections.",
   },
   {
     q: "Who handles physical fitment in the vehicle?",
@@ -169,7 +169,7 @@ const ADVANTAGES = [
   },
   {
     title: "Doorstep mobile technicians",
-    text: "No in-house electrician? Our certified technician wires the panic buttons and tests the device at your client's yard.",
+    text: "No in-house electrician? Our certified technician wires the panic button and tests the device at your client's yard.",
   },
   {
     title: "Automated annual renewals",
@@ -195,8 +195,8 @@ const APPS = [
   {
     tag: "गाड़ी मालिक के लिए",
     title: "सारे पेपर्स और लाइव लोकेशन ऐप",
-    text: "गाड़ी में GPS लगते ही मोबाइल पर लाइव लोकेशन दिखेगी और सारे पेपर्स ऐप में सुरक्षित रहेंगे।",
-    points: ["डिजिटल डॉक्यूमेंट लॉकर: फिटनेस सर्टिफिकेट, कैलिब्रेशन व बिल", "फिटमेंट के तुरंत बाद लाइव GPS", "सालाना पासिंग अलर्ट"],
+    text: "गाड़ी में VLTD लगते ही मोबाइल पर लाइव लोकेशन दिखेगी और सारे पेपर्स ऐप में सुरक्षित रहेंगे।",
+    points: ["डिजिटल डॉक्यूमेंट लॉकर: फिटनेस सर्टिफिकेट, कैलिब्रेशन व बिल", "फिटमेंट के तुरंत बाद लाइव VLTD ट्रैकिंग", "सालाना पासिंग अलर्ट"],
   },
 ];
 
@@ -337,7 +337,7 @@ export default function RtoPartnerPage() {
         }
         crumbs={[{ name: "Home", href: "/" }, { name: "RTO Consultant Partnership" }]}
         eyebrow="Govt approved AIS 140 VLTD · Parivahan Sewa ready"
-        title="Authorised AIS 140 GPS partner for RTO agents & consultants"
+        title="Authorised AIS 140 VLTD partner for RTO agents & consultants"
         highlight="for RTO agents & consultants"
         intro="Get commercial vehicle passing certificates fast, direct wholesale dealer rates, and doorstep technician fitting across India."
         points={["15-min Parivahan certificate sync", "Wholesale rates, best agent margins", "Fitting at your client's yard", "Zero rejections on fitness lanes"]}
@@ -354,7 +354,7 @@ export default function RtoPartnerPage() {
             <SectionHead
               id="apps-title"
               title="1 घंटे में पासिंग सर्टिफिकेट और दोनों के लिए मोबाइल ऐप"
-              sub="RTO एजेंट के लिए कलेक्शन और काम का लाइव हिसाब, और गाड़ी मालिक के लिए सारे सरकारी पेपर्स व लाइव GPS लोकेशन।"
+              sub="RTO एजेंट के लिए कलेक्शन और काम का लाइव हिसाब, और गाड़ी मालिक के लिए सारे सरकारी पेपर्स व लाइव VLTD ट्रैकिंग लोकेशन।"
             />
           </div>
           <ul className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">

@@ -30,13 +30,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!city) {
     return {
       title: "Commercial Truck Passing Hub",
-      description: "Doorstep AIS 140 GPS fitment for commercial trucks.",
+      description: "Doorstep AIS 140 VLTD fitment for commercial trucks.",
     };
   }
 
   const rtoCodesStr = Array.from(new Set(city.areas.map((a) => a.rtoCode))).join(", ");
   const title = `${city.name} (${rtoCodesStr}) Truck Passing & AIS 140 VLTD Fitment`;
-  const description = `Govt-approved AIS 140 GPS installation across ${city.name} (${rtoCodesStr}). Doorstep fitment across ${city.areas.map((a) => a.name).join(", ")}. Instant 1-hour Vahan & DMG Khanij e-Ravanna certificate.`;
+  const description = `Govt-approved AIS 140 VLTD installation across ${city.name} (${rtoCodesStr}). Doorstep fitment across ${city.areas.map((a) => a.name).join(", ")}. Instant 1-hour Vahan & DMG Khanij e-Ravanna certificate.`;
 
   return {
     title,
@@ -80,7 +80,7 @@ export default async function TruckPassingCityPage({ params }: Props) {
 
   const cityCategories = TRUCK_CATEGORIES.filter((c) => city.dominantCategories.includes(c.slug));
 
-  const waMessage = `Hi NViQ, I need truck AIS 140 GPS fitment & fitness certificate in ${city.name} (${rtoCodesStr}).`;
+  const waMessage = `Hi NViQ, I need truck AIS 140 VLTD fitment & fitness certificate in ${city.name} (${rtoCodesStr}).`;
 
   return (
     <KitPage>
@@ -100,10 +100,10 @@ export default async function TruckPassingCityPage({ params }: Props) {
           { name: city.name },
         ]}
         eyebrow={`Serving ${rtoCodesStr}`}
-        title={`${city.name} truck passing & GPS fitment`}
+        title={`${city.name} truck passing & VLTD fitment`}
         highlight={city.name}
         intro={city.citySummary}
-        points={[`${city.areas.length} transport yards covered`, "Certificate in ~60 minutes", "DMG Khanij e-Ravanna ready", "2 emergency panic buttons"]}
+        points={[`${city.areas.length} transport yards covered`, "Certificate in ~60 minutes", "DMG Khanij e-Ravanna ready", "1 emergency panic button"]}
         waMessage={waMessage}
         topic={`Truck passing & AIS 140 fitment (${city.name})`}
         source={`truck_passing_${city.slug}`}

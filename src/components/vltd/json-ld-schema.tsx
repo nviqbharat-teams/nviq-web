@@ -39,7 +39,7 @@ export default function JsonLdSchema({
     "@type": "Service",
     "@id": `${url}#service`,
     name: pageTitle,
-    serviceType: "AIS 140 VLTD GPS fitment and Vahan certificate",
+    serviceType: "AIS 140 VLTD fitment and Vahan certificate",
     description,
     url,
     areaServed: {

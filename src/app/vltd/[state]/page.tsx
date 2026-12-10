@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!state) {
     return {
       title: "State AIS 140 VLTD Portals",
-      description: "State-approved AIS 140 GPS fitment with instant certificate.",
+      description: "State-approved AIS 140 VLTD fitment with instant certificate.",
     };
   }
 
@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = vltdStateTitle(state, rtoCount);
   const description = (stateApproval(state.slug) ? `Approved vendor on ${stateApproval(state.slug)!.portal}. ` : "") + (mining
     ? `Govt-certified AIS 140 VLTD fitment across ${state.name}. Whitelisted for ${state.miningPortal.name} & Vahan 4.0. Guaranteed 1-hour certificate, doorstep fitment, and wholesale RTO consultant partnership.`
-    : `AIS 140 VLTD with panic buttons for fitness, permit & registration at all ${rtoCount} RTOs in ${state.name}. Vahan 4.0 certificate in about 1 hour. Fleet & RTO agent rates. WhatsApp us for today's price.`);
+    : `AIS 140 VLTD with a panic button for fitness, permit & registration at all ${rtoCount} RTOs in ${state.name}. Vahan 4.0 certificate in about 1 hour. Fleet & RTO agent rates. WhatsApp us for today's price.`);
 
   return {
     title,
@@ -119,7 +119,7 @@ export default async function StateDetailPage({ params }: Props) {
     },
     {
       title: `Accepted by ${state.transportDepartment}`,
-      text: "ARAI / ICAT certified AIS 140 device with 2 emergency panic buttons and dual-SIM failover.",
+      text: "ARAI / ICAT certified AIS 140 device with 1 emergency panic button and dual-SIM failover.",
     },
     {
       title: "Technician comes to you",
@@ -134,10 +134,10 @@ export default async function StateDetailPage({ params }: Props) {
   return (
     <KitPage>
       <JsonLdSchema
-        pageTitle={`${state.name} AIS 140 ${mining ? "& Mines " : ""}VLTD GPS`}
+        pageTitle={`${state.name} AIS 140 ${mining ? "& Mines " : ""}VLTD`}
         description={
           mining
-            ? `Government-approved AIS 140 GPS fitment across ${state.name}. Whitelisted for ${state.miningPortal.name}.`
+            ? `Government-approved AIS 140 VLTD fitment across ${state.name}. Whitelisted for ${state.miningPortal.name}.`
             : `AIS 140 VLTD fitment with Vahan 4.0 certificate across ${state.name}.`
         }
         url={`https://www.naviqbharat.com/vltd/${state.slug}`}
@@ -158,10 +158,10 @@ export default async function StateDetailPage({ params }: Props) {
         title={`VLTD dealer and fitment in ${state.name}`}
         intro={
           mining
-            ? `ARAI-certified AIS 140 devices with panic buttons, fitted at your yard or mine pit anywhere in ${state.name}. Certificate synced to Vahan 4.0 and ${state.miningPortal.name} in about an hour.`
-            : `ARAI-certified AIS 140 devices with panic buttons for buses, school vehicles, taxis and goods vehicles across ${state.name}. Fitment certificate updated on Vahan 4.0 in about an hour.`
+            ? `ARAI-certified AIS 140 devices with a panic button, fitted at your yard or mine pit anywhere in ${state.name}. Certificate synced to Vahan 4.0 and ${state.miningPortal.name} in about an hour.`
+            : `ARAI-certified AIS 140 devices with a panic button for buses, school vehicles, taxis and goods vehicles across ${state.name}. Fitment certificate updated on Vahan 4.0 in about an hour.`
         }
-        points={["2 emergency panic buttons", "Technician comes to you", "Certificate in ~1 hour", mining ? "Mining portal whitelisted" : `${rtoCount} RTOs covered`]}
+        points={["1 emergency panic button", "Technician comes to you", "Certificate in ~1 hour", mining ? "Mining portal whitelisted" : `${rtoCount} RTOs covered`]}
       >
         <QuickLeadForm
           variant="kit"
@@ -278,7 +278,7 @@ export default async function StateDetailPage({ params }: Props) {
 
       <FinalCta
         title={`Fitness or permit due in ${state.name}? Get the certificate in an hour.`}
-        sub="Certified AIS 140 with dual panic buttons, fitted at your depot or yard. Vahan 4.0 upload the same day."
+        sub="Certified AIS 140 with 1 panic button, fitted at your depot or yard. Vahan 4.0 upload the same day."
         whatsappMessage={waMessage}
         track="vltd_state_final"
       />

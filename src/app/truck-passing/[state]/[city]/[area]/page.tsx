@@ -32,13 +32,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!match) {
     return {
       title: "Transport Nagar Truck Passing Fitment Center",
-      description: "Doorstep AIS 140 GPS fitment for commercial trucks.",
+      description: "Doorstep AIS 140 VLTD fitment for commercial trucks.",
     };
   }
 
   const { city, area } = match;
   const title = `${area.name} (${area.rtoCode}) Truck Passing & AIS 140 Fitment Center`;
-  const description = `Doorstep AIS 140 GPS fitment at ${area.name}, ${city.name} (${area.rtoCode}). Technicians at ${area.truckYards.join(", ")}. 1-hour Vahan 4.0 certificate upload for ${area.rtoName} fitness passing.`;
+  const description = `Doorstep AIS 140 VLTD fitment at ${area.name}, ${city.name} (${area.rtoCode}). Technicians at ${area.truckYards.join(", ")}. 1-hour Vahan 4.0 certificate upload for ${area.rtoName} fitness passing.`;
 
   return {
     title,
@@ -97,7 +97,7 @@ export default async function TruckPassingAreaPage({ params }: Props) {
     },
   ];
 
-  const waMessage = `Hi NViQ, I need doorstep AIS 140 GPS fitment at ${area.name}, ${city.name} for ${area.rtoCode} passing.`;
+  const waMessage = `Hi NViQ, I need doorstep AIS 140 VLTD fitment at ${area.name}, ${city.name} for ${area.rtoCode} passing.`;
 
   return (
     <KitPage>
@@ -118,10 +118,10 @@ export default async function TruckPassingAreaPage({ params }: Props) {
           { name: area.name },
         ]}
         eyebrow={`${area.rtoCode} · ${area.name}`}
-        title={`${area.name} truck passing & GPS fitment`}
+        title={`${area.name} truck passing & VLTD fitment`}
         highlight={area.name}
         intro={`Doorstep AIS 140 VLTD fitment at ${area.name}, ${city.name}. Vahan 4.0 certificate in about an hour and Rajasthan DMG Khanij e-Ravanna whitelisted.`}
-        points={[`Technician in ${area.doorstepFitmentTime}`, `Synced to ${area.rtoCode} records`, "2 emergency panic buttons", "Zero battery drain"]}
+        points={[`Technician in ${area.doorstepFitmentTime}`, `Synced to ${area.rtoCode} records`, "1 emergency panic button", "Zero battery drain"]}
         waMessage={waMessage}
         topic={`Truck AIS 140 fitment (${area.name}, ${city.name})`}
         source={`truck_passing_${city.slug}_${area.slug}`}

@@ -1,0 +1,258 @@
+// Words for the home page sections, in English (/) and Hindi (/hi). Both pages render
+// the same sections in the same order, so a change to one language belongs in both.
+// Only claims already made elsewhere on the site (no new numbers, no prices here:
+// the starting price comes from src/lib/pricing.ts).
+export type Lang = "en" | "hi";
+
+export const HOME_COPY = {
+  en: {
+    hero: {
+      badge: "Govt-approved AIS 140 & mines VLTD · across India",
+      h1Lead: "AIS 140 VLTD & Mines GPS Fitted at Your Door.",
+      h1Accent: "Vahan Live in 1 Hour.",
+      pills: ["ARAI/ICAT Certified", "Doorstep Fitment", "Vahan & Mining Portal Ready"],
+      priceFrom: (p: string) => `From ${p} / vehicle / year, all-inclusive`,
+      priceNone: "One all-inclusive yearly price: device, SIM, fitting and Vahan",
+      priceNoneShort: "One yearly price · device, SIM, fitting, Vahan",
+    },
+    form: {
+      name: "Your name",
+      namePh: "Name",
+      vno: "Vehicle no. (optional)",
+      fleet: "Vehicles",
+      one: "vehicle",
+      many: "vehicles",
+      phone: "WhatsApp number",
+      phonePh: "Mobile no.",
+      submit: "Get instant price",
+      sending: "Sending…",
+      done: "Request sent. WhatsApp is opening with your details.",
+      notOpen: "If it did not open,",
+      tapHere: "tap here to open WhatsApp",
+      invalid: "Enter a 10-digit mobile number so we can send your price.",
+      waIntro: "Hi NViQ, please send today's price for AIS 140 VLTD.",
+    },
+    trust: {
+      label: "Trusted and whitelisted",
+      stats: [
+        ["10,000+", "vehicles on NViQ"],
+        ["36", "states & UTs served"],
+      ] as [string, string][],
+      portalsLabel: "Live on government portals",
+      portals: ["Vahan 4.0", "Rajasthan DMG", "MP Khanij", "Gujarat i-Khanij", "Haryana e-Ravanna"],
+      approved: "Approved vendor on the Rajasthan VLTS portal",
+    },
+    services: {
+      eyebrow: "Our services",
+      title: "Everything your vehicle needs, one team",
+      all: "See all services",
+      mainTag: "Most asked",
+      mainTitle: "AIS 140 VLTD fitment",
+      mainText:
+        "The RTO won’t pass fitness or issue a permit until a certified tracker shows on Vahan. We fit an ARAI / ICAT certified one at your place and update Vahan for you.",
+      mainVehicles: ["Trucks", "Tippers and dumpers", "Buses", "Taxis", "School vans"],
+      mainCta: "See price and details",
+      tiles: {
+        tracking: ["Live vehicle tracking", "Included with every VLTD: live map, alerts"],
+        rto: ["RTO services", "Fitness, permit, RC transfer, NOC"],
+        replacement: ["VLTD replacement", "Old device dead? New one, Vahan same day"],
+        partner: ["RTO partner program", "Wholesale rates for RTO agents"],
+      } as Record<string, [string, string]>,
+    },
+    checker: {
+      tag: "Free · 30 seconds",
+      title: "Check if your vehicle needs VLTD",
+      sub: "Pick your vehicle and state. We tell you what the rules say, then send the price if you need one.",
+      vehicle: "Your vehicle",
+      vehiclePh: "Select vehicle…",
+      state: "State",
+      cta: "Check now",
+    },
+    plan: {
+      eyebrow: "What the yearly plan includes",
+      title: "One price. Four things. Nothing extra to buy.",
+      sub: "No separate bills for the device, the SIM, the fitting and the Vahan work.",
+      pillars: [
+        { title: "Hardware + panic button", text: "ARAI / ICAT certified AIS 140 device, 1 panic button in the cabin and an internal backup battery." },
+        { title: "1-year SIM & data", text: "Already inside the device. No SIM to buy, no recharge for a year." },
+        { title: "Doorstep fitting + Vahan / mining activation", text: "Tamper-proof fitting at your place, device tagged on Vahan and linked to your state mining portal where needed." },
+        { title: "NViQ Live app", text: "Live location every 5 seconds, route history, overspeed and geofence alerts, engine cut-off and live share link." },
+      ],
+      renew: "Runs for one year and renews every year. We remind you before it is due.",
+      cta: "Get today's price",
+    },
+    steps: {
+      eyebrow: "How it works",
+      title: "Three steps. Ready for RTO passing the same day.",
+      items: [
+        { when: "1 minute", title: "Share your vehicle number", text: "Fill in the form or message us on WhatsApp. We confirm the right device and a time that suits you." },
+        { when: "30–45 mins", title: "We fit it where your vehicle is", text: "Home, yard, school, quarry or transport nagar. No trip to a workshop or the RTO." },
+        { when: "About 1 hour", title: "Certificate on Vahan, go for passing", text: "Your fitment certificate shows on Vahan and live tracking starts on your phone." },
+      ],
+      cta: "Start on WhatsApp",
+    },
+    segments: {
+      eyebrow: "Who we serve",
+      title: "One vehicle or five hundred",
+      singleTitle: "I have one vehicle",
+      singleSub: "See what the rules say for your vehicle, then get it fitted at your door.",
+      fleetTitle: "I run a fleet (10–500+)",
+      fleetSub: "Transporters, mining operators, bus and cab operators, schools and companies.",
+      fleetPoints: [
+        "One visit at your yard or mine pit for many vehicles",
+        "One invoice and one renewal date for the whole fleet",
+        "Every vehicle on one map, with trip and halt reports",
+        "Vahan and state mining portal work done for each vehicle",
+      ],
+      fleetCta: "Fleet & mining plans",
+      fleetWa: "Talk to our fleet team",
+      labels: { mandatory: "VLTD required", depends: "Depends on permit", recommended: "Recommended" } as Record<string, string>,
+    },
+    faq: {
+      eyebrow: "FAQ",
+      title: "Questions people ask before they book",
+      still: "Still unsure?",
+      wa: "Message us on WhatsApp",
+      hours: ", Monday to Saturday, 9 am to 7 pm.",
+    },
+  },
+  hi: {
+    hero: {
+      badge: "सरकार से मान्य AIS 140 और माइंस VLTD · पूरे भारत में",
+      h1Lead: "AIS 140 VLTD और माइंस GPS आपके दरवाज़े पर फिट।",
+      h1Accent: "1 घंटे में Vahan पर लाइव।",
+      pills: ["ARAI/ICAT प्रमाणित", "दरवाज़े पर फिटमेंट", "Vahan और माइनिंग पोर्टल तैयार"],
+      priceFrom: (p: string) => `${p} / गाड़ी / साल से, सब कुछ शामिल`,
+      priceNone: "एक ही सालाना रेट: डिवाइस, सिम, फिटिंग और Vahan सब शामिल",
+      priceNoneShort: "एक सालाना रेट · डिवाइस, सिम, फिटिंग, Vahan",
+    },
+    form: {
+      name: "आपका नाम",
+      namePh: "नाम",
+      vno: "गाड़ी नंबर (वैकल्पिक)",
+      fleet: "गाड़ियां",
+      one: "गाड़ी",
+      many: "गाड़ियां",
+      phone: "WhatsApp नंबर",
+      phonePh: "मोबाइल नंबर",
+      submit: "तुरंत रेट पाएं",
+      sending: "भेज रहे हैं…",
+      done: "रिक्वेस्ट मिल गई। WhatsApp आपकी जानकारी के साथ खुल रहा है।",
+      notOpen: "अगर नहीं खुला तो",
+      tapHere: "यहां टैप करके WhatsApp खोलें",
+      invalid: "रेट भेजने के लिए 10 अंकों का मोबाइल नंबर डालें।",
+      waIntro: "नमस्ते NViQ, AIS 140 VLTD का आज का रेट भेजिए।",
+    },
+    trust: {
+      label: "भरोसेमंद और व्हाइटलिस्टेड",
+      stats: [
+        ["10,000+", "गाड़ियां NViQ पर"],
+        ["36", "राज्य और UT में सेवा"],
+      ] as [string, string][],
+      portalsLabel: "सरकारी पोर्टल पर लाइव",
+      portals: ["Vahan 4.0", "Rajasthan DMG", "MP Khanij", "Gujarat i-Khanij", "Haryana e-Ravanna"],
+      approved: "राजस्थान VLTS पोर्टल पर मान्य वेंडर",
+    },
+    services: {
+      eyebrow: "हमारी सेवाएं",
+      title: "आपकी गाड़ी का हर काम, एक ही टीम",
+      all: "सभी सेवाएं देखें",
+      mainTag: "सबसे ज़्यादा मांग",
+      mainTitle: "AIS 140 VLTD फिटमेंट",
+      mainText:
+        "जब तक Vahan पर प्रमाणित ट्रैकर नहीं दिखता, RTO फिटनेस पास नहीं करता और परमिट नहीं देता। हम आपकी जगह पर ARAI / ICAT प्रमाणित डिवाइस लगाते हैं और Vahan अपडेट करते हैं।",
+      mainVehicles: ["ट्रक", "टिपर और डंपर", "बस", "टैक्सी", "स्कूल वैन"],
+      mainCta: "रेट और जानकारी देखें",
+      tiles: {
+        tracking: ["लाइव गाड़ी ट्रैकिंग", "हर VLTD के साथ: लाइव मैप, अलर्ट"],
+        rto: ["RTO के काम", "फिटनेस, परमिट, RC ट्रांसफर, NOC"],
+        replacement: ["VLTD बदलवाएं", "पुराना डिवाइस बंद? नया लगवाएं, उसी दिन Vahan"],
+        partner: ["RTO पार्टनर प्रोग्राम", "RTO एजेंट के लिए होलसेल रेट"],
+      } as Record<string, [string, string]>,
+    },
+    checker: {
+      tag: "मुफ़्त · 30 सेकंड",
+      title: "जांचें कि आपकी गाड़ी को VLTD चाहिए या नहीं",
+      sub: "अपनी गाड़ी और राज्य चुनें। हम बताएंगे कि नियम क्या कहते हैं, और ज़रूरत हो तो रेट भेजेंगे।",
+      vehicle: "आपकी गाड़ी",
+      vehiclePh: "गाड़ी चुनें…",
+      state: "राज्य",
+      cta: "अभी जांचें",
+    },
+    plan: {
+      eyebrow: "सालाना प्लान में क्या शामिल है",
+      title: "एक रेट। चार चीज़ें। अलग से कुछ नहीं खरीदना।",
+      sub: "डिवाइस, सिम, फिटिंग और Vahan के काम का अलग-अलग बिल नहीं।",
+      pillars: [
+        { title: "डिवाइस + पैनिक बटन", text: "ARAI / ICAT प्रमाणित AIS 140 डिवाइस, केबिन में 1 पैनिक बटन और अंदर बैकअप बैटरी।" },
+        { title: "1 साल का सिम और डेटा", text: "डिवाइस में पहले से लगा है। साल भर न सिम खरीदना, न रिचार्ज।" },
+        { title: "दरवाज़े पर फिटिंग + Vahan / माइनिंग एक्टिवेशन", text: "आपकी जगह पर छेड़छाड़-रोधी फिटिंग, Vahan पर डिवाइस टैग और ज़रूरत हो तो राज्य माइनिंग पोर्टल से लिंक।" },
+        { title: "NViQ Live ऐप", text: "हर 5 सेकंड में लाइव लोकेशन, रूट हिस्ट्री, ओवरस्पीड और जियोफेंस अलर्ट, इंजन कट-ऑफ और लाइव शेयर लिंक।" },
+      ],
+      renew: "प्लान एक साल चलता है और हर साल रिन्यू होता है। ड्यू होने से पहले हम याद दिलाते हैं।",
+      cta: "आज का रेट पाएं",
+    },
+    steps: {
+      eyebrow: "कैसे होता है",
+      title: "तीन कदम। उसी दिन RTO पासिंग के लिए तैयार।",
+      items: [
+        { when: "1 मिनट", title: "अपना गाड़ी नंबर भेजें", text: "फॉर्म भरें या WhatsApp करें। हम सही डिवाइस और आपके हिसाब का समय तय करते हैं।" },
+        { when: "30–45 मिनट", title: "जहां गाड़ी है, वहीं फिटिंग", text: "घर, यार्ड, स्कूल, खदान या ट्रांसपोर्ट नगर। वर्कशॉप या RTO जाने की ज़रूरत नहीं।" },
+        { when: "लगभग 1 घंटा", title: "Vahan पर सर्टिफिकेट, पासिंग के लिए जाएं", text: "फिटमेंट सर्टिफिकेट Vahan पर दिखने लगता है और फ़ोन पर लाइव ट्रैकिंग शुरू हो जाती है।" },
+      ],
+      cta: "WhatsApp पर शुरू करें",
+    },
+    segments: {
+      eyebrow: "किसके लिए",
+      title: "एक गाड़ी हो या पांच सौ",
+      singleTitle: "मेरे पास एक गाड़ी है",
+      singleSub: "देखें आपकी गाड़ी के लिए नियम क्या कहते हैं, फिर दरवाज़े पर फिट करवाएं।",
+      fleetTitle: "मेरा फ्लीट है (10–500+)",
+      fleetSub: "ट्रांसपोर्टर, माइनिंग ऑपरेटर, बस और कैब ऑपरेटर, स्कूल और कंपनियां।",
+      fleetPoints: [
+        "कई गाड़ियों के लिए आपके यार्ड या खदान पर एक ही विज़िट",
+        "पूरे फ्लीट का एक बिल और एक रिन्यूअल तारीख",
+        "हर गाड़ी एक मैप पर, ट्रिप और रुकने की रिपोर्ट के साथ",
+        "हर गाड़ी का Vahan और राज्य माइनिंग पोर्टल का काम हमारा",
+      ],
+      fleetCta: "फ्लीट और माइनिंग प्लान",
+      fleetWa: "फ्लीट टीम से बात करें",
+      labels: { mandatory: "VLTD ज़रूरी", depends: "परमिट पर निर्भर", recommended: "सलाह दी जाती है" } as Record<string, string>,
+    },
+    faq: {
+      eyebrow: "सवाल-जवाब",
+      title: "बुकिंग से पहले लोग ये पूछते हैं",
+      still: "अब भी कोई सवाल?",
+      wa: "WhatsApp पर पूछें",
+      hours: ", सोमवार से शनिवार, सुबह 9 से शाम 7 बजे तक।",
+    },
+  },
+} as const;
+
+/** The home page's top six objections, in both languages (also the FAQPage schema). */
+export const HOME_TOP_FAQS_HI: { q: string; a: string }[] = [
+  {
+    q: "क्या मेरी गाड़ी के लिए VLTD ज़रूरी है?",
+    a: "बस, स्कूल वैन, टैक्सी, कैब और दूसरी पब्लिक सर्विस गाड़ियों को CMVR नियम 125H के तहत पैनिक बटन वाला AIS 140 VLTD चाहिए, और नेशनल परमिट वाली मालवाहक गाड़ियों को भी। RTO फिटनेस, परमिट और रजिस्ट्रेशन के समय इसे जांचता है। पक्का नहीं है? हमारा मुफ़्त VLTD चेकर इस्तेमाल करें या WhatsApp पर पूछें।",
+  },
+  {
+    q: "क्या डिवाइस मुझे खुद लगाना होगा?",
+    a: "नहीं। हमारा टेक्नीशियन आपके घर, यार्ड, स्कूल या खदान पर आकर लगाता है। फिटिंग में लगभग 30–45 मिनट लगते हैं।",
+  },
+  {
+    q: "Vahan पर सर्टिफिकेट कितनी जल्दी दिखेगा?",
+    a: "फिटिंग के लगभग 1 घंटे बाद, इसलिए आपका RTO का काम आमतौर पर उसी दिन आगे बढ़ सकता है।",
+  },
+  {
+    q: "क्या NViQ राज्य माइनिंग पोर्टल पर मान्य है?",
+    a: "हां। NViQ डिवाइस Vahan 4.0 और Rajasthan DMG, MP Khanij, Gujarat i-Khanij और Haryana e-Ravanna पर व्हाइटलिस्टेड हैं।",
+  },
+  {
+    q: "अगर डिवाइस काम करना बंद कर दे तो?",
+    a: "अपने गाड़ी नंबर के साथ WhatsApp करें। हम दूर से जांचकर उसे फिर से ऑनलाइन करने में मदद करते हैं। डिवाइस बदलना मुफ़्त नहीं है; नया डिवाइस चाहिए तो पहले ही रेट बताते हैं और फिटिंग के बाद Vahan अपडेट करते हैं।",
+  },
+  {
+    q: "वेबसाइट पर रेट क्यों नहीं है?",
+    a: "रेट इस पर निर्भर है कि आपके पास कितनी गाड़ियां हैं और वे कहां हैं। अपना नंबर भेजें, हम आमतौर पर कुछ ही मिनट में पूरा सब-कुछ-शामिल रेट बता देते हैं।",
+  },
+];

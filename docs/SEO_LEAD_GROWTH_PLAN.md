@@ -86,7 +86,7 @@ Still manual: submit the sitemap and run URL Inspection on the top 50 pages. Min
 
 
 **Built (Step 3 + RTO work):**
-- `/gps-tracking/[segment]` (+ `/[state]` for RJ, UP, GJ, DL, HR, PB, BR) covers 10 buyer types: taxi-cab, school-bus, college-bus, bus-operator, truck-transporter, vehicle-dealer, ambulance, tanker, staff-transport and mining-tipper. Content lives in `src/data/segments.ts`.
+- **Merged into VLTD on 2026-12-10:** `/gps-tracking/[segment]` (+ `/[state]`) now 308-redirects to the matching `/vltd/vehicle/...`, `/vltd/[state]/[vehicle]` or `/vltd/[state]` page (mapping in `src/lib/vltd-vehicle-href.ts`). It used to cover 10 buyer types: taxi-cab, school-bus, college-bus, bus-operator, truck-transporter, vehicle-dealer, ambulance, tanker, staff-transport and mining-tipper. Content lives in `src/data/segments.ts`.
 - `/rto-services/[service]` (+ `/[state]`) covers 10 RTO jobs: fitness certificate, national permit, tourist permit, taxi permit, bus permit, goods permit, new commercial registration, RC transfer, NOC and hypothecation removal. Content lives in `src/data/rto-services.ts`. Each page bundles VLTD where the RTO work needs it.
 - Every page has a 2-field quick lead form (`src/components/quick-lead-form.tsx`) that saves the inquiry and opens WhatsApp.
 - No prices anywhere: they're unlocked on WhatsApp or by phone. Sales number (calls + WhatsApp) is +91 92570 38713, set in `src/lib/contact.ts`.
@@ -126,7 +126,7 @@ The penalty calculator was skipped: there is no reliable official penalty figure
 - [ ] Use a native-quality translation (not raw machine output), plus `hreflang` `en-IN`/`hi-IN` in metadata.
 
 
-**Built:** `/hi` hub, `/hi/vltd/...` for every RTO in RJ, UP, GJ, DL, HR, PB, BR (≈400 pages), `/hi/gps-tracking/[segment]` (+ state), `/hi/rto-services/[service]` (+ state). That's 561 Hindi URLs, all with `lang="hi"`, hreflang pairs with the English pages and a Hindi lead form. Copy is in `src/data/hi/`. Not translated yet: the free tools (they link to the English tools).
+**Built:** `/hi` hub, `/hi/vltd/...` for every RTO in RJ, UP, GJ, DL, HR, PB, BR (≈400 pages), `/hi/gps-tracking/[segment]` (+ state; redirected to VLTD pages since 2026-12-10), `/hi/rto-services/[service]` (+ state). That's 561 Hindi URLs, all with `lang="hi"`, hreflang pairs with the English pages and a Hindi lead form. Copy is in `src/data/hi/`. Not translated yet: the free tools (they link to the English tools).
 
 ---
 

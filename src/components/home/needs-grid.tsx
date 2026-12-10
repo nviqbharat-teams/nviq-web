@@ -1,12 +1,15 @@
-// "What do you need help with?" on the home page. Picture-first: a visitor on a
-// phone should recognise their situation from the drawing and a few words, then
-// tap. The main service (VLTD for fitness/permit) is a plain, text-led card that
-// says what happens and how long it takes.
+// Home section 3, "Our services": five cards (the main AIS 140 VLTD card and four
+// drawn tiles), then the "Check if your vehicle needs VLTD" banner. The smaller
+// paperwork services are linked from the directory at the foot of the page.
+// The timings live only in How it works, below.
 // Illustrations are inline SVG in the same flat style as the hero (no downloads).
 // Only claims already made elsewhere on the site.
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
+import SectionHead from "@/components/home/section-head";
+import CheckerBanner from "@/components/home/checker-banner";
+import { HOME_COPY, type Lang } from "@/components/home/home-copy";
 
 const focus = "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1D5BD8]";
 
@@ -96,59 +99,51 @@ function PartnerArt() {
 
 /* ---------- tiles ---------- */
 
-type Need = { title: string; hint: string; href: string; tint: string; Art: () => ReactNode };
+type Service = { key: string; href: string; track: string; tint: string; Art: () => ReactNode };
 
-const NEEDS: Need[] = [
-  { title: "Old VLTD stopped working", hint: "New device, Vahan same day", href: "/guides/vltd-replacement", tint: "bg-[#FDECEC]", Art: ReplaceArt },
-  { title: "Track my vehicles live", hint: "Live map, theft alerts", href: "/gps-tracking", tint: "bg-[#EAF1FE]", Art: TrackArt },
-  { title: "Fitness, permit, RC, NOC", hint: "We handle the RTO work", href: "/rto-services", tint: "bg-[#FFF4D6]", Art: PapersArt },
-  { title: "I'm an RTO agent", hint: "Wholesale partner rates", href: "/rto-partner", tint: "bg-[#EEF0FB]", Art: PartnerArt },
+const SERVICES: Service[] = [
+  { key: "tracking", href: "/vltd#tracking", track: "home_service_tracking", tint: "bg-[#EAF1FE]", Art: TrackArt },
+  { key: "rto", href: "/rto-services", track: "home_service_rto", tint: "bg-[#FFF4D6]", Art: PapersArt },
+  { key: "replacement", href: "/guides/vltd-replacement", track: "home_service_replacement", tint: "bg-[#FDECEC]", Art: ReplaceArt },
+  { key: "partner", href: "/rto-partner", track: "home_service_partner", tint: "bg-[#EEF0FB]", Art: PartnerArt },
 ];
 
-// What actually happens, in order, with the times we already quote elsewhere.
-const VLTD_STEPS = [
-  { when: "30–45 min", what: "Technician fits the AIS 140 tracker and 2 panic buttons at your yard, depot or home." },
-  { when: "About 1 hr", what: "Device is activated and the fitment is updated on Vahan. Certificate is ready." },
-  { when: "Same day", what: "Take the vehicle for fitness or file the permit." },
-];
+type Copy = (typeof HOME_COPY)[Lang]["services"];
 
-function MainTile() {
+function MainTile({ t }: { t: Copy }) {
   return (
     <Link
       href="/vltd"
-      data-track="home_need_vltd"
+      data-track="home_service_vltd"
       className={`group flex flex-col rounded-3xl bg-[#18202E] p-6 text-white sm:col-span-2 sm:p-8 lg:row-span-2 ${focus}`}
     >
-      <p className="text-sm font-semibold text-[#FFC83D]">AIS 140 VLTD fitment</p>
-      <h3 className="mt-2 font-display text-[30px] font-bold leading-[1.05] sm:text-[40px]">VLTD for fitness or permit</h3>
-      <p className="mt-3 max-w-md leading-relaxed text-white/75 sm:text-lg">
-        The RTO won&rsquo;t pass fitness or issue a permit until a certified tracker shows on Vahan. Here&rsquo;s how it goes with us.
-      </p>
+      <p className="text-sm font-semibold text-[#FFC83D]">{t.mainTag}</p>
+      <h3 className="mt-2 font-display text-[30px] font-bold leading-[1.05] sm:text-[40px]">{t.mainTitle}</h3>
+      <p className="mt-3 max-w-md leading-relaxed text-white/75 sm:text-lg">{t.mainText}</p>
 
-      <ol className="mt-6 border-t border-white/15 sm:mt-8">
-        {VLTD_STEPS.map((s) => (
-          <li key={s.when} className="grid grid-cols-[6.5rem_1fr] gap-3 border-b border-white/15 py-3.5 sm:grid-cols-[8rem_1fr] sm:py-4">
-            <span className="font-display text-lg font-semibold text-[#FFC83D]">{s.when}</span>
-            <span className="leading-snug text-white/85">{s.what}</span>
+      <ul className="mt-auto flex flex-wrap gap-2 pt-6 sm:pt-8" aria-label={t.mainTitle}>
+        {t.mainVehicles.map((v) => (
+          <li key={v} className="rounded-full border border-white/20 px-3 py-1 text-sm font-semibold text-white/85">
+            {v}
           </li>
         ))}
-      </ol>
+      </ul>
 
-      <p className="mt-4 text-sm text-white/60">Trucks, buses, taxis, school vans. ARAI / ICAT certified device.</p>
-
-      <span className="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-white underline decoration-[#FFC83D] decoration-2 underline-offset-4">
-        See price and details
+      <span className="inline-flex items-center gap-2 pt-6 font-semibold text-white underline decoration-[#FFC83D] decoration-2 underline-offset-4">
+        {t.mainCta}
         <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
       </span>
     </Link>
   );
 }
 
-function Tile({ need }: { need: Need }) {
+function Tile({ service: need, t }: { service: Service; t: Copy }) {
   const { Art } = need;
+  const [title, hint] = t.tiles[need.key];
   return (
     <Link
       href={need.href}
+      data-track={need.track}
       className={`group flex flex-col overflow-hidden rounded-3xl border border-[#E3E7EE] bg-white transition-shadow duration-200 hover:shadow-[0_18px_40px_-20px_rgba(24,32,46,0.45)] motion-reduce:transition-none ${focus}`}
     >
       <div className={`${need.tint} flex h-28 items-center justify-center px-3 pt-3 sm:h-36`}>
@@ -158,8 +153,8 @@ function Tile({ need }: { need: Need }) {
       </div>
       <div className="flex flex-1 items-end justify-between gap-2 p-4 sm:p-5 lg:p-6">
         <div>
-          <h3 className="font-display text-[17px] font-semibold leading-tight text-[#18202E] sm:text-xl">{need.title}</h3>
-          <p className="mt-1 text-[13px] text-slate-500 sm:text-sm">{need.hint}</p>
+          <h3 className="font-display text-[17px] font-semibold leading-tight text-[#18202E] sm:text-xl">{title}</h3>
+          <p className="mt-1 text-[13px] text-slate-500 sm:text-sm">{hint}</p>
         </div>
         <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F2F4F7] text-[#18202E] transition-colors group-hover:bg-[#1D5BD8] group-hover:text-white sm:flex">
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -169,27 +164,35 @@ function Tile({ need }: { need: Need }) {
   );
 }
 
-export default function NeedsGrid() {
+export default function NeedsGrid({ lang = "en", states }: { lang?: Lang; states: { slug: string; name: string }[] }) {
+  const t = HOME_COPY[lang].services;
   return (
     <section className="py-16 sm:py-24" aria-labelledby="needs-title">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <h2 id="needs-title" className="font-display text-3xl font-semibold leading-[1.1] text-[#18202E] sm:text-[40px]">
-            What do you need help with?
-          </h2>
-          <p className="text-slate-500 sm:text-lg">Tap the one that sounds like you.</p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHead id="needs-title" eyebrow={t.eyebrow} title={t.title} />
+          <Link
+            href="/services"
+            data-track="home_services_all"
+            className={`inline-flex items-center gap-1.5 font-semibold text-[#1D5BD8] underline-offset-4 hover:underline sm:text-lg ${focus}`}
+          >
+            {t.all}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
 
         <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4 lg:grid-rows-2">
           <li className="col-span-2 flex lg:row-span-2 [&>a]:flex-1">
-            <MainTile />
+            <MainTile t={t} />
           </li>
-          {NEEDS.map((n) => (
-            <li key={n.href} className="flex [&>a]:flex-1">
-              <Tile need={n} />
+          {SERVICES.map((s) => (
+            <li key={s.href} className="flex [&>a]:flex-1">
+              <Tile service={s} t={t} />
             </li>
           ))}
         </ul>
+
+        <CheckerBanner lang={lang} states={states} />
       </div>
     </section>
   );

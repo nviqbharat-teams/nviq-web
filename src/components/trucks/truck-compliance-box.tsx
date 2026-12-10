@@ -51,14 +51,14 @@ export default function TruckComplianceBox({
           </p>
         </div>
 
-        {/* Pillar 3: Dual Panic Buttons */}
+        {/* Pillar 3: Panic Button */}
         <div className="bg-gray-50 border border-gray-200/80 rounded-xl p-4">
           <div className="flex items-center gap-2 text-indigo-700 font-semibold text-xs mb-1.5">
             <Cpu className="h-3.5 w-3.5 text-indigo-600" />
-            <span>Dual SOS Panic Buttons</span>
+            <span>SOS Panic Button</span>
           </div>
           <p className="text-xs text-gray-600 leading-relaxed">
-            ARAI/ICAT certified with 2 emergency cabin panic buttons, internal battery backup, and police command push.
+            ARAI/ICAT certified with 1 emergency cabin panic button, internal battery backup, and police command push.
           </p>
         </div>
       </div>

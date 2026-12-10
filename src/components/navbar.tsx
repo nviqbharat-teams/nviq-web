@@ -9,6 +9,8 @@ import logoImg from "@/app/logo.jpeg";
 import { useLeadModal } from "@/context/lead-modal-context";
 import { useIsApp } from "@/context/is-app-context";
 import { isHindiPath, isInquiryOnlyPath, languageTwinHref, pageCta, pageWhatsappHref } from "@/lib/nav-context";
+import { appPlayHref } from "@/lib/app-download";
+import GooglePlayBadge, { PlayLogo } from "@/components/app/google-play-badge";
 
 // `match`: path prefix that marks the link active, when it differs from href.
 type NavLink = { href: string; label: string; hint?: string; badge?: string; match?: string };
@@ -16,8 +18,7 @@ type NavLink = { href: string; label: string; hint?: string; badge?: string; mat
 // Ordered by buyer intent: the core paid offer first, then other services,
 // then the partner (earn) offer and free tools. Trust/info pages sit under "More".
 const PRIMARY_EN: NavLink[] = [
-  { href: "/vltd", label: "VLTD Fitment", hint: "AIS 140 + Vahan certificate in 1 hour" },
-  { href: "/gps-tracking", label: "GPS Tracking", hint: "Trucks, buses, school vans, cabs" },
+  { href: "/vltd", label: "VLTD Fitment", hint: "AIS 140 & mines VLTD, live tracking included" },
   { href: "/rto-services", label: "RTO Services", hint: "Fitness, transfer, NOC help" },
   { href: "/rto-partner", label: "RTO Partner", hint: "Wholesale rates for RTO agents", badge: "Earn" },
   { href: "/tools", label: "Free Tools", hint: "VLTD checker, price calculator" },
@@ -32,7 +33,6 @@ const MORE_EN: NavLink[] = [
 
 const PRIMARY_HI: NavLink[] = [
   { href: "/hi/vltd/rajasthan", match: "/hi/vltd", label: "VLTD फिटमेंट", hint: "AIS 140 + 1 घंटे में Vahan सर्टिफिकेट" },
-  { href: "/hi#gps", match: "/hi/gps-tracking", label: "GPS ट्रैकिंग", hint: "ट्रक, बस, स्कूल वैन, कैब" },
   { href: "/hi#rto-services", match: "/hi/rto-services", label: "RTO सेवाएं", hint: "फिटनेस, परमिट, पासिंग" },
   { href: "/rto-partner", label: "RTO पार्टनर", hint: "RTO एजेंट के लिए होलसेल रेट", badge: "कमाएं" },
   { href: "/tools", label: "फ्री टूल्स", hint: "VLTD चेकर, रेट कैलकुलेटर" },
@@ -82,8 +82,8 @@ export default function Navbar({ fixed = true }: NavbarProps) {
   const waHref = pageWhatsappHref(pathname, isHindi);
   const inquiryOnly = isInquiryOnlyPath(pathname);
   const t = isHindi
-    ? { more: "और", wa: "WhatsApp", lang: "English", tagline: "AIS 140 सर्टिफाइड · 1 घंटे में Vahan", trust: ["ARAI/ICAT सर्टिफाइड AIS 140 डिवाइस", "लगभग 1 घंटे में Vahan सर्टिफिकेट", "घर/यार्ड पर फिटमेंट"] }
-    : { more: "More", wa: "WhatsApp", lang: "हिंदी", tagline: "AIS 140 certified · Vahan in 1 hr", trust: ["ARAI/ICAT certified AIS 140 devices", "Vahan certificate in about 1 hour", "Doorstep fitment at your yard"] };
+    ? { more: "और", wa: "WhatsApp", app: "ऐप", appMenu: "लाइव ट्रैकिंग ऐप: अपनी गाड़ी फ़ोन पर देखें", lang: "English", tagline: "AIS 140 सर्टिफाइड · 1 घंटे में Vahan", trust: ["ARAI/ICAT सर्टिफाइड AIS 140 डिवाइस", "लगभग 1 घंटे में Vahan सर्टिफिकेट", "घर/यार्ड पर फिटमेंट"] }
+    : { more: "More", wa: "WhatsApp", app: "Get App", appMenu: "Live tracking app: watch your vehicle on your phone", lang: "हिंदी", tagline: "AIS 140 certified · Vahan in 1 hr", trust: ["ARAI/ICAT certified AIS 140 devices", "Vahan certificate in about 1 hour", "Doorstep fitment at your yard"] };
 
   const ctaClass = "items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-lg transition-all duration-200";
   const renderCta = (className: string, onDone?: () => void) =>
@@ -226,6 +226,19 @@ export default function Navbar({ fixed = true }: NavbarProps) {
                 </a>
                 )}
 
+                {!inquiryOnly && (
+                <a
+                  href={appPlayHref("navbar", isHindi ? "hi" : "en")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="app_navbar"
+                  className="hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-black px-3 py-2 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-md"
+                >
+                  <PlayLogo className="h-4 w-4" />
+                  {t.app}
+                </a>
+                )}
+
                 {renderCta("hidden xl:inline-flex whitespace-nowrap px-4 py-2 shadow-sm hover:shadow-md hover:-translate-y-0.5")}
 
                 {/* Hamburger */}
@@ -297,6 +310,13 @@ export default function Navbar({ fixed = true }: NavbarProps) {
                   </Link>
                 ))}
               </div>
+
+              {!inquiryOnly && (
+                <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-[#0B1220] p-3">
+                  <p className="text-sm font-semibold leading-snug text-white">{t.appMenu}</p>
+                  <GooglePlayBadge placement="mobile_menu" hindi={isHindi} size="sm" onDark />
+                </div>
+              )}
             </div>
           )}
         </header>

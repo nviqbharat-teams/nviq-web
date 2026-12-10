@@ -1,12 +1,17 @@
 "use client";
 
 // Interactive free tools: "Does my vehicle need AIS 140 VLTD?" and the fitness checklist.
-// Both end in the 2-field quick lead form, pre-filled with what the visitor told us.
-import React, { useMemo, useState } from "react";
+// Both end in the quick lead form, which carries what the visitor chose (vehicleCategory,
+// state, permitType) into the inquiry and the WhatsApp message.
+// Both accept ?vehicle=<id>&state=<slug>&permit=<type> so other pages (the home page
+// checker banner, segment links) can open them with the answer already chosen.
+import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { CheckCircle2, XCircle, HelpCircle, Share2, ClipboardList } from "lucide-react";
 import QuickLeadForm from "@/components/quick-lead-form";
+import { segmentVltdHref } from "@/lib/vltd-vehicle-href";
 import { trackLead } from "@/lib/lead-attribution";
+import { trackEvent } from "@/lib/track";
 import { Select } from "@/components/ui/select";
 import {
   VEHICLE_TYPES,
@@ -31,13 +36,39 @@ const PERMITS: { id: PermitType; label: string }[] = [
 const selectCls =
   "mt-1 w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500";
 
+const noopSubscribe = () => () => {};
+
 function useInputs(states: ToolState[], defaultState: string) {
   const [vehicle, setVehicle] = useState("");
   const [permit, setPermit] = useState<PermitType>("unknown");
   const [stateSlug, setStateSlug] = useState(defaultState);
+  // Pre-fill from the URL once it is known. The pages are static, so the server (and the
+  // hydration pass) sees no query string; the client snapshot then brings the real one,
+  // and the choices are applied during render (React's "adjust state on change" pattern).
+  const search = useSyncExternalStore(noopSubscribe, () => window.location.search, () => "");
+  const [appliedSearch, setAppliedSearch] = useState("");
+  if (search !== appliedSearch) {
+    setAppliedSearch(search);
+    const q = new URLSearchParams(search);
+    const v = q.get("vehicle");
+    const stq = q.get("state");
+    const p = q.get("permit") as PermitType | null;
+    if (v && VEHICLE_TYPES.some((x) => x.id === v)) setVehicle(v);
+    if (stq && states.some((x) => x.slug === stq)) setStateSlug(stq);
+    if (p && PERMITS.some((x) => x.id === p)) setPermit(p);
+  }
   const st = states.find((s) => s.slug === stateSlug) || states[0];
   const isGoods = VEHICLE_TYPES.find((v) => v.id === vehicle)?.group === "goods";
   return { vehicle, setVehicle, permit, setPermit, stateSlug, setStateSlug, st, isGoods };
+}
+
+/** What the visitor chose, in the field names sales and analytics use. */
+function toolContext(i: ReturnType<typeof useInputs>): Record<string, string> {
+  return {
+    vehicleCategory: VEHICLE_TYPES.find((v) => v.id === i.vehicle)?.label || i.vehicle,
+    state: i.st.name,
+    permitType: i.isGoods ? PERMITS.find((p) => p.id === i.permit)?.label || i.permit : "",
+  };
 }
 
 function Inputs({
@@ -99,6 +130,21 @@ export function VltdChecker({ states, defaultState }: { states: ToolState[]; def
   const vehicleLabel = VEHICLE_TYPES.find((v) => v.id === i.vehicle)?.label || "";
   const segment = VEHICLE_TYPES.find((v) => v.id === i.vehicle)?.segment;
 
+  // One vltd_checker_complete per distinct answer (not on every re-render).
+  const lastReported = useRef("");
+  useEffect(() => {
+    if (!result) return;
+    const key = `${i.vehicle}|${i.st.slug}|${i.isGoods ? i.permit : "none"}`;
+    if (lastReported.current === key) return;
+    lastReported.current = key;
+    trackEvent("vltd_checker_complete", {
+      vehicle_category: i.vehicle,
+      state: i.st.slug,
+      permit_type: i.isGoods ? i.permit : "none",
+      verdict: result.verdict,
+    });
+  }, [result, i.vehicle, i.st.slug, i.permit, i.isGoods]);
+
   const style =
     result?.verdict === "required"
       ? { box: "border-blue-300 bg-blue-50", icon: <CheckCircle2 className="h-6 w-6 text-blue-700" />, tag: "Required" }
@@ -127,7 +173,7 @@ export function VltdChecker({ states, defaultState }: { states: ToolState[]; def
               <p className="mt-3 text-sm font-semibold text-gray-900">{result.next}</p>
               <div className="mt-3 flex flex-wrap gap-3 text-sm">
                 {segment && (
-                  <Link href={`/gps-tracking/${segment}/${i.st.slug}`} className="font-bold text-blue-700 hover:underline">
+                  <Link href={segmentVltdHref(segment, i.st.slug)} className="font-bold text-blue-700 hover:underline">
                     {vehicleLabel} VLTD in {i.st.name} →
                   </Link>
                 )}
@@ -144,16 +190,18 @@ export function VltdChecker({ states, defaultState }: { states: ToolState[]; def
         <QuickLeadForm
           topic={`AIS 140 VLTD for ${vehicleLabel} in ${i.st.name}`}
           source={`tool_checker_${i.vehicle}`}
+          context={{ ...toolContext(i), verdict: result.verdict }}
           heading="Get it fitted: unlock today's price"
           subheading="Share your number. We confirm on Vahan and send your exact price on WhatsApp within minutes."
         />
       )}
       {result && result.verdict === "not_required" && (
         <QuickLeadForm
-          topic={`GPS tracker (theft protection) for ${vehicleLabel} in ${i.st.name}`}
+          topic={`VLTD tracker (theft protection) for ${vehicleLabel} in ${i.st.name}`}
           source={`tool_checker_${i.vehicle}`}
           productOfInterest="gps_fleet_tracking"
-          heading="Want a GPS tracker anyway?"
+          context={{ ...toolContext(i), verdict: result.verdict }}
+          heading="Want a VLTD tracker anyway?"
           subheading="Live location and theft alerts on your phone. Share your number for today's price."
         />
       )}
@@ -226,6 +274,7 @@ export function FitnessChecklistTool({ states, defaultState }: { states: ToolSta
           topic={`Fitness for ${vehicleLabel} in ${i.st.name}${missing.length ? ` (pending: ${missing.slice(0, 3).map((m) => m.item).join(", ")})` : ""}`}
           source={`tool_checklist_${i.vehicle}`}
           productOfInterest="general"
+          context={{ ...toolContext(i), pending: missing.map((m) => m.item).join("; ") }}
           heading={missing.length ? `${missing.length} items pending? We sort them out` : "All set? Book your VLTD / fitness help"}
           subheading="Share your number and vehicle. We check Vahan and tell you exactly what is pending, with the total cost."
         />

@@ -24,17 +24,18 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { LeadModalProvider } from "@/context/lead-modal-context";
 import { IsAppProvider } from "@/context/is-app-context";
+import AppDownloadBand from "@/components/app/app-download-band";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.naviqbharat.com"),
   // Stop phones from turning digits on the page into tap-to-call links.
   formatDetection: { telephone: false },
   title: {
-    default: "NViQ | AIS 140 VLTD & Mines GPS Tracker Platform India",
+    default: "NViQ | AIS 140 VLTD & Mines VLTD Tracker Platform India",
     template: "%s | NViQ",
   },
   description:
-    "Government-approved AIS 140 VLTD devices and Mines GPS tracking platform in India. Whitelisted for Vahan 4.0, Rajasthan DMG, MP Khanij, Gujarat i-Khanij & Haryana e-Ravanna. Guaranteed 1-hour passing certificate, doorstep fitment, and wholesale RTO consultant partner network.",
+    "Government-approved AIS 140 VLTD devices and Mines VLTD tracking platform in India. Whitelisted for Vahan 4.0, Rajasthan DMG, MP Khanij, Gujarat i-Khanij & Haryana e-Ravanna. Guaranteed 1-hour passing certificate, doorstep fitment, and wholesale RTO consultant partner network.",
   keywords: [
     "AIS 140 VLTD GPS",
     "Mines VLTD GPS tracker",
@@ -53,9 +54,9 @@ export const metadata: Metadata = {
   creator: "NViQ Bharat",
   publisher: "NVIQ BHARAT TECHNOLOGY PRIVATE LIMITED",
   openGraph: {
-    title: "NViQ | AIS 140 VLTD & Mines GPS Tracker Platform India",
+    title: "NViQ | AIS 140 VLTD & Mines VLTD Tracker Platform India",
     description:
-      "Govt-approved AIS 140 VLTD GPS trackers with panic buttons. Instant 1-hour Vahan 4.0 & State Mining Portal certificate upload. Doorstep fitment across Rajasthan, MP, Gujarat, Haryana & Pan-India.",
+      "Govt-approved AIS 140 VLTD trackers with a panic button. Instant 1-hour Vahan 4.0 & State Mining Portal certificate upload. Doorstep fitment across Rajasthan, MP, Gujarat, Haryana & Pan-India.",
     url: "https://www.naviqbharat.com",
     siteName: "NViQ Bharat",
     images: [
@@ -63,7 +64,7 @@ export const metadata: Metadata = {
         url: "/logo.jpeg",
         width: 800,
         height: 600,
-        alt: "NViQ AIS 140 VLTD & Fleet GPS Tracking",
+        alt: "NViQ AIS 140 VLTD & Fleet VLTD Tracking",
       },
     ],
     locale: "en_IN",
@@ -71,9 +72,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NViQ | AIS 140 VLTD & Mines GPS Tracker Platform India",
+    title: "NViQ | AIS 140 VLTD & Mines VLTD Tracker Platform India",
     description:
-      "Govt-approved AIS 140 VLTD GPS trackers with panic buttons. 1-hour certificate sync on Vahan 4.0 and State Mining Portals.",
+      "Govt-approved AIS 140 VLTD trackers with a panic button. 1-hour certificate sync on Vahan 4.0 and State Mining Portals.",
     images: ["/logo.jpeg"],
   },
   alternates: {
@@ -140,6 +141,7 @@ export default function RootLayout({
           <LeadModalProvider>
             <Navbar />
             <main className="flex-grow">{children}</main>
+            <AppDownloadBand />
             <Footer />
             <StickyContactBar />
           </LeadModalProvider>

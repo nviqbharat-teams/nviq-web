@@ -1,15 +1,18 @@
 import Link from "next/link";
 import { Barlow_Semi_Condensed } from "next/font/google";
-import { Check, MessageCircle, X } from "lucide-react";
-import TravelHero from "@/components/home/travel-hero";
-import AppPreview from "@/components/home/app-preview";
-import NeedsGrid from "@/components/home/needs-grid";
-import HowItWorks from "@/components/home/how-it-works";
-import { SEGMENTS } from "@/data/segments";
-import { TOOLS } from "@/components/tools/tool-page";
-import { SALES_PHONE_DISPLAY, whatsappHref, SAME_AS } from "@/lib/contact";
-import { HOME_FAQS as FAQS } from "@/data/faqs";
 import type { Metadata } from "next";
+import TravelHero from "@/components/home/travel-hero";
+import TrustBar from "@/components/home/trust-bar";
+import NeedsGrid from "@/components/home/needs-grid";
+import PlanPillars from "@/components/home/plan-pillars";
+import HowItWorks from "@/components/home/how-it-works";
+import SegmentSplit from "@/components/home/segment-split";
+import HomeFaq from "@/components/home/home-faq";
+import SectionHead from "@/components/home/section-head";
+import { homeJsonLd } from "@/components/home/home-schema";
+import { toolStates } from "@/components/tools/tool-page";
+import { whatsappHref } from "@/lib/contact";
+import { HOME_TOP_FAQS } from "@/data/faqs";
 
 // Title and description come from the root layout. This adds the hreflang pair with
 // the Hindi homepage, which points back here (src/app/hi/page.tsx).
@@ -24,10 +27,12 @@ export const metadata: Metadata = {
   },
 };
 
-// Home page. Written for a vehicle owner reading on a phone: say what we do in
-// plain words, let them find their own problem, show exactly what they get and
-// what happens after, answer the doubts, and keep one next step in reach.
-// Only claims already made elsewhere on the site; no prices (unlocked on WhatsApp).
+// Home page, written for a vehicle owner reading on a phone. Section order (the Hindi
+// home, src/app/hi/page.tsx, renders the same sections 1–7 in Hindi):
+//   1 hero + quote form · 2 trust & govt portals · 3 services + VLTD checker
+//   4 yearly plan (4 cards, app badge) · 5 three steps · 6 single vs fleet
+//   7 top six FAQs (FAQPage schema) · 8 state / RTO / truck directory, then the footer.
+// Only claims already made elsewhere on the site.
 
 const display = Barlow_Semi_Condensed({
   subsets: ["latin"],
@@ -35,31 +40,7 @@ const display = Barlow_Semi_Condensed({
   variable: "--font-display-face",
 });
 
-const WA_GENERAL = whatsappHref("Hi NViQ, I need AIS 140 VLTD / GPS for my vehicle. Please share today's price.");
-
-const INCLUDED = [
-  ["ARAI / ICAT certified AIS 140 device", "The tracker the RTO accepts, with 2 emergency panic buttons."],
-  ["Fitting at your place", "A trained technician comes to you. No trip to a workshop."],
-  ["Vahan activation and certificate", "Linked to Vahan, and to state mining portals where your vehicle needs it."],
-  ["The NViQ tracking app", "Live location, route history, alerts and reports on your phone."],
-  ["Yearly plan", "The plan runs for one year and renews every year. We remind you before it is due."],
-  ["One place for help", "WhatsApp us for anything, before or after fitting."],
-];
-
-const NOT_NEEDED = [
-  "Stand in RTO queues to get the certificate updated",
-  "Find a dealer, then a mechanic, then someone for Vahan",
-  "Buy a new device when the old one fails",
-];
-
-const APP_FEATURES = [
-  ["See it live", "Location refreshes every 5 seconds, even on highways and in mines."],
-  ["Know where it went", "Full route history with every stop, halt and idle time."],
-  ["Get told when something's wrong", "Alerts for overspeed, leaving a set area, and ignition on at night."],
-  ["Stop theft", "Cut the engine from your phone if the vehicle is taken."],
-  ["Share a live link", "Send your customer, a parent or the family a link that shows the vehicle moving."],
-  ["Trip and km reports", "Daily distance and trip reports for billing and fuel checks."],
-];
+const WA_GENERAL = whatsappHref("Hi NViQ, I need AIS 140 VLTD for my vehicle. Please share today's price.");
 
 const DIRECTORY = [
   {
@@ -100,7 +81,7 @@ const DIRECTORY = [
     title: "Truck fitment",
     links: [
       ["Marble trolla passing", "/trucks/marble-trolla"],
-      ["Mining dumper GPS", "/trucks/mining-dumper"],
+      ["Mining dumper VLTD tracking", "/trucks/mining-dumper"],
       ["Bajri tipper fitment", "/trucks/bajri-truck"],
       ["Cement bulker AIS 140", "/trucks/cement-bulker"],
       ["Rajasthan truck passing", "/truck-passing/rajasthan"],
@@ -108,311 +89,58 @@ const DIRECTORY = [
       ["Rajasthan VLTD rules 2026", "/guides/rajasthan-vltd-rules"],
     ],
   },
+  {
+    // The smaller paperwork services (they used to sit under the services grid).
+    title: "Vehicle papers",
+    links: [
+      ["Fitness certificate", "/rto-services/fitness-certificate"],
+      ["Goods permit", "/rto-services/goods-permit"],
+      ["RC transfer", "/rto-services/rc-transfer"],
+      ["NOC for other state", "/rto-services/noc-other-state"],
+      ["Hypothecation removal", "/rto-services/hypothecation-removal"],
+      ["Road tax & tax clearance", "/services/road-tax-clearance"],
+      ["Challan help", "/services/challan-help"],
+      ["Insurance renewal", "/services/insurance-renewal"],
+    ],
+  },
 ];
 
-const VLTD_LABEL: Record<string, string> = {
-  mandatory: "VLTD required",
-  depends: "Depends on permit",
-  recommended: "Recommended",
-};
-
-const homeJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://www.naviqbharat.com/#website",
-      url: "https://www.naviqbharat.com",
-      name: "NViQ Bharat",
-      description: "AIS 140 VLTD & Mines GPS Tracker Platform India",
-      potentialAction: {
-        "@type": "SearchAction",
-        target: "https://www.naviqbharat.com/vltd?q={search_term_string}",
-        "query-input": "required name=search_term_string",
-      },
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://www.naviqbharat.com/#organization",
-      name: "NVIQ BHARAT TECHNOLOGY PRIVATE LIMITED",
-      alternateName: "NViQ Bharat",
-      url: "https://www.naviqbharat.com",
-      logo: "https://www.naviqbharat.com/logo.jpeg",
-      telephone: SALES_PHONE_DISPLAY,
-      // Same address as the footer, Contact page and Google Business Profile (keep all four identical).
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "320, 3rd floor, Wonder Mall, Company Bagh Road, Katla, Sector 7",
-        addressLocality: "Alwar",
-        addressRegion: "Rajasthan",
-        postalCode: "301001",
-        addressCountry: "IN",
-      },
-      areaServed: ["Rajasthan", "Delhi", "Haryana", "Punjab", "Chandigarh", "Uttar Pradesh", "Uttarakhand", "Himachal Pradesh", "Jammu and Kashmir", "Ladakh", "Gujarat", "Bihar", "India"],
-      ...(SAME_AS.length > 0 && { sameAs: SAME_AS }),
-      contactPoint: [
-        {
-          "@type": "ContactPoint",
-          telephone: SALES_PHONE_DISPLAY,
-          contactType: "customer service",
-          areaServed: "IN",
-          availableLanguage: ["en", "Hindi"],
-        },
-      ],
-    },
-    {
-      "@type": "Product",
-      "@id": "https://www.naviqbharat.com/#vltd-product",
-      name: "NViQ AIS 140 VLTD & Mines GPS Tracker",
-      image: "https://www.naviqbharat.com/logo.jpeg",
-      description:
-        "Government-approved AIS 140 GPS tracker for commercial vehicles, mining tippers, and dumpers with emergency panic buttons and Vahan 4.0 sync.",
-      brand: { "@type": "Brand", name: "NViQ" },
-    },
-    {
-      "@type": "Service",
-      "@id": "https://www.naviqbharat.com/#vltd-service",
-      name: "AIS 140 VLTD Fitment & Mining Portal Whitelist Certification",
-      serviceType: "Automotive GPS Tracking & Compliance Certification",
-      provider: { "@id": "https://www.naviqbharat.com/#organization" },
-      areaServed: { "@type": "Country", name: "India" },
-      description:
-        "Doorstep installation of ARAI/ICAT certified AIS 140 devices with certificate upload to Vahan 4.0 and state mining portals (Rajasthan DMG, MP Khanij, Gujarat i-Khanij, Haryana e-Ravanna) in about 1 hour.",
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://www.naviqbharat.com/#faq",
-      mainEntity: FAQS.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    },
-  ],
-};
-
-function SectionHead({ title, sub, dark = false }: { title: string; sub?: string; dark?: boolean }) {
-  return (
-    <div className="max-w-2xl">
-      <h2 className={`font-display text-3xl font-semibold leading-[1.1] sm:text-[40px] ${dark ? "text-white" : "text-[#18202E]"}`}>{title}</h2>
-      {sub && <p className={`mt-3 text-base leading-relaxed sm:text-lg ${dark ? "text-slate-300" : "text-slate-600"}`}>{sub}</p>}
-    </div>
-  );
-}
+const jsonLd = homeJsonLd(HOME_TOP_FAQS);
 
 const wrap = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 const link = "font-semibold text-[#1D5BD8] underline decoration-[#1D5BD8]/30 underline-offset-4 hover:decoration-[#1D5BD8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5BD8]";
 
 export default function Home() {
+  const states = toolStates().map(({ slug, name }) => ({ slug, name }));
   return (
     <div className={`${display.variable} bg-white text-[#18202E]`}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* HERO: travel-style banner with one search-style bar to start */}
       <TravelHero />
-
-      {/* SELF-SELECTION: find your own problem in one glance */}
-      <NeedsGrid />
-
-      {/* HOW IT WORKS: a real sequence, so numbered */}
+      <TrustBar />
+      <NeedsGrid states={states} />
+      <PlanPillars waHref={WA_GENERAL} />
       <HowItWorks />
+      <SegmentSplit />
+      <HomeFaq faqs={HOME_TOP_FAQS} waHref={WA_GENERAL} />
 
-      {/* WHAT'S INCLUDED: remove doubt about hidden costs and extra work */}
-      <section className="py-16 sm:py-24" aria-labelledby="included-title">
-        <div className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20`}>
-          <div>
-            <div id="included-title">
-              <SectionHead title="One price covers all of it" sub="No separate bills for the device, the fitting and the Vahan work. Here is everything you get." />
-            </div>
-            <div className="mt-10 border-l-4 border-[#1D5BD8] bg-[#F2F4F7] p-6">
-              <h3 className="font-display text-lg font-semibold">What you won&apos;t have to do</h3>
-              <ul className="mt-3 space-y-2.5">
-                {NOT_NEEDED.map((t) => (
-                  <li key={t} className="flex items-start gap-2.5 text-slate-700">
-                    <X className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <dl className="grid content-start border-t border-[#D9DEE6] sm:grid-cols-2 sm:gap-x-10">
-            {INCLUDED.map(([title, text]) => (
-              <div key={title} className="border-b border-[#D9DEE6] py-6">
-                <dt className="flex items-start gap-2.5 font-semibold">
-                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#0F8A4B]" aria-hidden="true" />
-                  {title}
-                </dt>
-                <dd className="mt-1.5 pl-[30px] leading-relaxed text-slate-600">{text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* AFTER FITMENT: why the tracker keeps paying back (retention) */}
-      <section className="bg-[#F2F4F7] py-16 sm:py-24" aria-labelledby="app-title">
-        <div className={`${wrap} grid gap-14 lg:grid-cols-[1.3fr_1fr] lg:items-center`}>
-          <div>
-            <div id="app-title">
-              <SectionHead
-                title="After fitting, the tracker keeps working for you"
-                sub="The certificate is only the start. The same device shows you, every day, where your vehicles are and how they are driven."
-              />
-            </div>
-            <dl className="mt-10 grid gap-x-10 gap-y-7 sm:grid-cols-2">
-              {APP_FEATURES.map(([title, text]) => (
-                <div key={title}>
-                  <dt className="font-display text-lg font-semibold">{title}</dt>
-                  <dd className="mt-1 leading-relaxed text-slate-600">{text}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <AppPreview />
-        </div>
-      </section>
-
-      {/* WHO IT'S FOR: let each buyer see their vehicle named */}
-      <section className="py-16 sm:py-24" aria-labelledby="segments-title">
+      {/* 8. DIRECTORY: local pages for people and crawlers */}
+      <section className="py-16 sm:py-24" aria-labelledby="directory-title">
         <div className={wrap}>
-          <div id="segments-title">
-            <SectionHead title="Made for your kind of vehicle" sub="See what the rules say for your vehicle and what tracking does for your business." />
-          </div>
-          <ul className="mt-10 grid border-t border-[#D9DEE6] sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
-            {SEGMENTS.map((s) => (
-              <li key={s.slug} className="border-b border-[#D9DEE6]">
-                <Link
-                  href={`/gps-tracking/${s.slug}`}
-                  className="group flex items-center justify-between gap-4 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1D5BD8]"
-                >
-                  <span className="font-semibold group-hover:text-[#1D5BD8] group-hover:underline group-hover:underline-offset-4">{s.name}</span>
-                  <span
-                    className={`shrink-0 px-2 py-0.5 text-xs font-semibold ${
-                      s.needsVltd === "mandatory" ? "bg-[#1D5BD8] text-white" : "bg-[#F2F4F7] text-slate-600"
-                    }`}
-                  >
-                    {VLTD_LABEL[s.needsVltd]}
-                  </span>
+          <SectionHead
+            id="directory-title"
+            eyebrow="Near you"
+            title="Find NViQ near your RTO"
+            sub={
+              <>
+                Fitment and RTO help across all 36 states and UTs.{" "}
+                <Link href="/vltd#states" className={link}>
+                  See every state
                 </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* TRUST: specific facts, not adjectives */}
-      <section className="bg-[#18202E] py-16 text-white sm:py-24" aria-labelledby="trust-title">
-        <div className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20`}>
-          <div id="trust-title">
-            <SectionHead dark title="Why owners stay with NViQ" sub="You fit a tracker once, but you'll need help for years. We built the service around that." />
-          </div>
-          <dl className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
-            <div>
-              <dt className="font-display text-4xl font-bold text-[#60A5FA]">10,000+</dt>
-              <dd className="mt-2 leading-relaxed text-slate-300">vehicles across India already run on NViQ trackers.</dd>
-            </div>
-            <div>
-              <dt className="font-display text-4xl font-bold text-[#60A5FA]">~1 hour</dt>
-              <dd className="mt-2 leading-relaxed text-slate-300">from fitting to certificate on Vahan, so you lose a morning, not a week.</dd>
-            </div>
-            <div>
-              <dt className="font-display text-xl font-semibold">Approved where it matters</dt>
-              <dd className="mt-2 leading-relaxed text-slate-300">Approved vendor on the Rajasthan VLTS portal. Vahan 4.0, Rajasthan DMG, MP Khanij, Gujarat i-Khanij and Haryana e-Ravanna.</dd>
-            </div>
-            <div>
-              <dt className="font-display text-xl font-semibold">Help after fitting</dt>
-              <dd className="mt-2 leading-relaxed text-slate-300">We remind you before your yearly renewal is due. Help on WhatsApp, in Hindi or English.</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      {/* FREE TOOLS: help before the sale builds trust */}
-      <section className="py-16 sm:py-24" aria-labelledby="tools-title">
-        <div className={wrap}>
-          <div id="tools-title">
-            <SectionHead title="Check before you spend" sub="Free tools, no sign-up. Get a clear answer in under a minute." />
-          </div>
-          <ul className="mt-10 grid gap-8 md:grid-cols-3">
-            {TOOLS.map((t) => (
-              <li key={t.href} className="border-t-2 border-[#18202E] pt-5">
-                <Link href={t.href} className={`${link} font-display text-xl`}>
-                  {t.name}
-                </Link>
-                <p className="mt-2 leading-relaxed text-slate-600">{t.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* FAQ: answer the doubts that stop people from calling */}
-      <section id="faq" className="bg-[#F2F4F7] py-16 sm:py-24" aria-labelledby="faq-title">
-        <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20`}>
-          <div>
-            <div id="faq-title">
-              <SectionHead title="Questions people ask us" />
-            </div>
-            <p className="mt-4 leading-relaxed text-slate-600">
-              Still unsure?{" "}
-              <a href={WA_GENERAL} target="_blank" rel="noopener noreferrer" data-track="home_faq_whatsapp" className={link}>
-                Message us on WhatsApp
-              </a>
-              , Monday to Saturday, 9 am to 7 pm.
-            </p>
-          </div>
-          <div className="border-t border-[#C9D0DB]">
-            {FAQS.map((f) => (
-              <details key={f.q} className="group border-b border-[#C9D0DB]">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 font-semibold text-[#18202E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1D5BD8] [&::-webkit-details-marker]:hidden">
-                  <span className="text-[17px] leading-snug">{f.q}</span>
-                  <span className="mt-0.5 font-display text-2xl leading-none text-[#1D5BD8] transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true">
-                    +
-                  </span>
-                </summary>
-                <p className="max-w-2xl pb-6 leading-relaxed text-slate-700">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FINAL NUDGE: one clear next step */}
-      <section className="bg-[#1D5BD8] py-14 sm:py-20">
-        <div className={`${wrap} flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between`}>
-          <div className="max-w-2xl">
-            <h2 className="font-display text-3xl font-bold leading-[1.1] text-white sm:text-[44px]">Fitness or permit due soon? Don&apos;t wait for the last day.</h2>
-            <p className="mt-3 text-lg text-white/85">Send your vehicle number now and get a fitting slot that suits you.</p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <a
-              href={WA_GENERAL}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track="home_final_whatsapp"
-              className="flex h-14 items-center justify-center gap-2 bg-[#0F8A4B] px-7 text-base font-bold text-white hover:bg-[#0B7440] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#18202E]"
-            >
-              <MessageCircle className="h-5 w-5" aria-hidden="true" />
-              WhatsApp us
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* DIRECTORY: local pages for people and crawlers */}
-      <section className="border-t border-[#D9DEE6] py-14" aria-labelledby="directory-title">
-        <div className={wrap}>
-          <h2 id="directory-title" className="font-display text-2xl font-semibold">
-            Find NViQ near your RTO
-          </h2>
-          <p className="mt-1 text-slate-600">
-            Fitment and RTO help across all 36 states and UTs.{" "}
-            <Link href="/rto-partner" className={link}>
-              See every state
-            </Link>
-          </p>
-          <div className="mt-8 grid gap-10 md:grid-cols-3">
+              </>
+            }
+          />
+          <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {DIRECTORY.map((col) => (
               <div key={col.title}>
                 <h3 className="font-semibold">{col.title}</h3>

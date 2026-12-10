@@ -31,14 +31,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!city || !cat) {
     return {
-      title: "City Truck GPS Fitment",
+      title: "City Truck VLTD Fitment",
       description: "Approved AIS 140 VLTD fitment for commercial trucks.",
     };
   }
 
   const rtoCodesStr = Array.from(new Set(city.areas.map((a) => a.rtoCode))).join(", ");
   const title = `${city.name} ${cat.title} AIS 140 VLTD Fitment (${rtoCodesStr})`;
-  const description = `Govt-approved AIS 140 GPS fitment for ${cat.title} in ${city.name} (${rtoCodesStr}). Doorstep installation across ${city.areas.map((a) => a.name).join(", ")}. 1-hour Vahan & Rajasthan DMG Khanij e-Ravanna certificate.`;
+  const description = `Govt-approved AIS 140 VLTD fitment for ${cat.title} in ${city.name} (${rtoCodesStr}). Doorstep installation across ${city.areas.map((a) => a.name).join(", ")}. 1-hour Vahan & Rajasthan DMG Khanij e-Ravanna certificate.`;
 
   return {
     title,
@@ -85,12 +85,12 @@ export default async function CityTruckCategoryPage({ params }: Props) {
 
   const cityCatFaqs = [
     {
-      q: `Where in ${city.name} can I get my ${cat.title} fitted with AIS 140 GPS?`,
+      q: `Where in ${city.name} can I get my ${cat.title} fitted with AIS 140 VLTD?`,
       a: `NViQ provides doorstep technician fitment across ${city.name} including ${city.areas.map((a) => a.name).join(", ")}. Technicians reach your parking yard within 1 to 2 hours.`,
     },
     {
       q: `Does NViQ guarantee DMG Khanij e-Ravanna whitelist for ${cat.title} in ${city.name}?`,
-      a: `Yes. All NViQ devices are pre-configured with 2 emergency panic buttons and whitelisted on the Rajasthan DMG Khanij Online Portal, allowing immediate e-Ravanna generation without fines.`,
+      a: `Yes. All NViQ devices are pre-configured with 1 emergency panic button and whitelisted on the Rajasthan DMG Khanij Online Portal, allowing immediate e-Ravanna generation without fines.`,
     },
     {
       q: `How does fitness passing work at ${city.name} RTO offices (${rtoCodesStr})?`,
@@ -121,10 +121,10 @@ export default async function CityTruckCategoryPage({ params }: Props) {
           { name: city.name },
         ]}
         eyebrow={`Serving ${rtoCodesStr}`}
-        title={`${city.name} ${cat.title} GPS fitment`}
+        title={`${city.name} ${cat.title} VLTD fitment`}
         highlight={city.name}
         intro={`Doorstep AIS 140 VLTD fitment for ${cat.title} in ${city.name}. Vahan 4.0 certificate in about an hour and Rajasthan DMG Khanij e-Ravanna whitelisted.`}
-        points={[`Fitment at ${city.name} yards`, "Certificate in ~60 minutes", "DMG Khanij e-Ravanna ready", "2 emergency panic buttons"]}
+        points={[`Fitment at ${city.name} yards`, "Certificate in ~60 minutes", "DMG Khanij e-Ravanna ready", "1 emergency panic button"]}
         waMessage={waMessage}
         topic={`AIS 140 VLTD fitment for ${cat.title} (${city.name})`}
         source={`trucks_${cat.slug}_${city.slug}`}

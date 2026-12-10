@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!match) {
     return {
       title: "AIS 140 VLTD Fitment Center",
-      description: "Government-approved AIS 140 GPS fitment with instant certificate.",
+      description: "Government-approved AIS 140 VLTD fitment with instant certificate.",
     };
   }
 
@@ -70,7 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const approved = stateApproval(state.slug) ? `Approved vendor on ${stateApproval(state.slug)!.portal}. ` : "";
   const description = approved + (mining
     ? `Get approved AIS 140 VLTD fitment near ${rto.name} (${rto.code}). Same-day doorstep installation in ${city.name}, instant Vahan 4.0 certificate upload, & ${state.miningPortal.name} whitelist. RTO Consultant wholesale rates available.`
-    : `AIS 140 VLTD with panic buttons for fitness, permit & registration at ${rto.name} (${rto.code}), ${city.name}, ${state.name}. Fitment certificate on Vahan 4.0 in about 1 hour. WhatsApp us for today's price. Fleet & RTO agent rates.`);
+    : `AIS 140 VLTD with a panic button for fitness, permit & registration at ${rto.name} (${rto.code}), ${city.name}, ${state.name}. Fitment certificate on Vahan 4.0 in about 1 hour. WhatsApp us for today's price. Fleet & RTO agent rates.`);
 
   return {
     title,
@@ -131,7 +131,7 @@ export default async function RtoDetailPage({ params }: Props) {
       },
     {
       q: `What does VLTD fitment cost at ${rto.code}?`,
-      a: `One price covers device, 2 panic buttons, fitting, 1-year SIM and the Vahan certificate. It depends on your vehicle count; use the calculator above.`,
+      a: `One price covers device, 1 panic button, fitting, 1-year SIM and the Vahan certificate. It depends on your vehicle count; use the calculator above.`,
     },
   ];
 
@@ -161,13 +161,13 @@ export default async function RtoDetailPage({ params }: Props) {
       }
       : {
         title: "Fleet and RTO agent rates",
-        text: "One all-inclusive package: device, 2 panic buttons, fitting, 1-year SIM and the certificate.",
+        text: "One all-inclusive package: device, 1 panic button, fitting, 1-year SIM and the certificate.",
       },
     stateApproval(state.slug)
       ? { title: `Approved on ${stateApproval(state.slug)!.portal}`, text: stateApproval(state.slug)!.en }
       : {
         title: "ARAI / ICAT certified device",
-        text: "AIS 140 VLTD with 2 emergency panic buttons and dual-SIM failover.",
+        text: "AIS 140 VLTD with 1 emergency panic button and dual-SIM failover.",
       },
   ];
 
@@ -205,9 +205,9 @@ export default async function RtoDetailPage({ params }: Props) {
         intro={
           mining
             ? `Fitness passing or mining transit pass due at ${rto.name}? Doorstep installation ${city.installationTurnaround.toLowerCase()}, certificate synced to Vahan 4.0 and ${state.miningPortal.name} in about an hour.`
-            : `Fitness, permit or registration due at ${rto.name}? AIS 140 VLTD with panic buttons fitted ${city.installationTurnaround.toLowerCase()}, certificate updated on Vahan 4.0 in about an hour.`
+            : `Fitness, permit or registration due at ${rto.name}? AIS 140 VLTD with a panic button fitted ${city.installationTurnaround.toLowerCase()}, certificate updated on Vahan 4.0 in about an hour.`
         }
-        points={["2 emergency panic buttons", "Technician comes to you", "Certificate in ~1 hour", mining ? "Mining portal whitelisted" : "Fleet & agent rates"]}
+        points={["1 emergency panic button", "Technician comes to you", "Certificate in ~1 hour", mining ? "Mining portal whitelisted" : "Fleet & agent rates"]}
       >
         <QuickLeadForm
           variant="kit"
@@ -336,7 +336,7 @@ export default async function RtoDetailPage({ params }: Props) {
 
       <FinalCta
         title={`Passing due at ${rto.code}? Get the certificate in an hour.`}
-        sub="Certified AIS 140 with dual panic buttons, fitted at your depot or yard. Vahan 4.0 upload the same day."
+        sub="Certified AIS 140 with 1 panic button, fitted at your depot or yard. Vahan 4.0 upload the same day."
         whatsappMessage={waMessage}
         track="vltd_rto_final"
       />

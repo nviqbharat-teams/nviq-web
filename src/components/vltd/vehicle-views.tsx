@@ -61,7 +61,7 @@ function kindOf(v: Vehicle): Kind {
 // When the VLTD gets checked, by kind of vehicle. Each line restates a sourced fact.
 const CHECKS: Record<Kind, { title: string; text: string }[]> = {
   psv: [
-    { title: "Fitness and permit", text: "Since the Supreme Court order of 13 May 2026: no fitness certificate or permit without the VLTD and emergency buttons verified on Vahan." },
+    { title: "Fitness and permit", text: "Since the Supreme Court order of 13 May 2026: no fitness certificate or permit without the VLTD and emergency button verified on Vahan." },
     { title: "Registration and transfer (UP)", text: "UP also checks at registration, renewal and ownership transfer (from 1 January 2026)." },
   ],
   np: [
@@ -277,7 +277,7 @@ export function VehicleView({ v }: { v: Vehicle }) {
 
       <FinalCta
         title={`Need a VLTD for your ${v.short.toLowerCase()}?`}
-        sub="Approved AIS 140 device with panic buttons, fitted at your place, updated on Vahan the same day."
+        sub="Approved AIS 140 device with a panic button, fitted at your place, updated on Vahan the same day."
         whatsappMessage={`Hi NViQ, I need an AIS 140 VLTD for my ${v.short.toLowerCase()}. Please share today's price.`}
         track="vltd_vehicle_final"
       />
@@ -414,7 +414,7 @@ export function StateVehicleView({ s, v }: { s: StateMatrixData; v: Vehicle }) {
 
       <FinalCta
         title={`${v.short} in ${s.name}? Get the VLTD fitted this week.`}
-        sub="Approved AIS 140 device with panic buttons, fitted at your place, updated on Vahan the same day."
+        sub="Approved AIS 140 device with a panic button, fitted at your place, updated on Vahan the same day."
         whatsappMessage={`Hi NViQ, I need an AIS 140 VLTD for my ${v.short.toLowerCase()} in ${s.name}. Please share today's price.`}
         track="vltd_state_vehicle_final"
       />

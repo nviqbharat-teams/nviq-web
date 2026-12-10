@@ -31,8 +31,8 @@ export function getComplianceRows(locationName: string, miningPortalName?: strin
       important: true,
     },
     {
-      feature: "Certified Emergency Panic Buttons",
-      nviq: "2x Illuminated SOS Buttons with Siren",
+      feature: "Certified Emergency Panic Button",
+      nviq: "Illuminated SOS button with siren",
       others: "Cheap uncertified switch or missing",
       important: false,
     },

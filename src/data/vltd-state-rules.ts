@@ -25,7 +25,7 @@ const CMVR: StateRuleSource = { name: "Central Motor Vehicles Rules, 1989 (Rule 
 /** The national rule, true in every state. Shown after the state's own points. */
 export const NATIONAL = {
   en: [
-    "Under CMVR Rule 125H, public service vehicles (buses, school vehicles, taxis and cabs) and national-permit goods vehicles need an AIS 140 VLTD with emergency buttons.",
+    "Under CMVR Rule 125H, public service vehicles (buses, school vehicles, taxis and cabs) and national-permit goods vehicles need an AIS 140 VLTD with an emergency button.",
     "The device must be an ARAI / ICAT approved model, tagged to the vehicle on Vahan and activated by the state backend before fitness, permit or registration work.",
   ],
   hi: [

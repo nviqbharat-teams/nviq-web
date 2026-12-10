@@ -11,7 +11,7 @@ import type { Guide } from "@/data/guides";
 const REVIEWED = "2026-12-02";
 
 const SC_ORDER = {
-  name: "LiveLaw: Supreme Court, 13 May 2026: no fitness certificate or permit for public service vehicles without tracking devices and panic buttons",
+  name: "LiveLaw: Supreme Court, 13 May 2026: no fitness certificate or permit for public service vehicles without tracking devices and panic button",
   url: "https://www.livelaw.in/top-stories/no-fitness-certificate-or-permit-for-public-service-vehicles-without-tracking-devices-emergency-panic-buttons-supreme-court-534056",
 };
 const AITP_RULES = {
@@ -57,7 +57,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
     ],
     eyebrow: "Permit due? Fit the VLTD first",
     answer:
-      "For buses, taxis, maxi cabs, school vehicles and other public service vehicles, the permit now comes after the VLTD. On 13 May 2026 the Supreme Court directed that no public service vehicle be granted a permit (Section 66, Motor Vehicles Act) or a fitness certificate unless its VLTD and emergency buttons are verified and show in the Vahan database. So before you apply for or renew an All India Tourist Permit, a taxi, contract carriage or stage carriage permit, get an approved AIS 140 VLTD fitted, tagged and activated on Vahan. For national-permit trucks, several states, Rajasthan among them, check the VLTD before issuing or renewing the national permit.",
+      "For buses, taxis, maxi cabs, school vehicles and other public service vehicles, the permit now comes after the VLTD. On 13 May 2026 the Supreme Court directed that no public service vehicle be granted a permit (Section 66, Motor Vehicles Act) or a fitness certificate unless its VLTD and emergency button are verified and show in the Vahan database. So before you apply for or renew an All India Tourist Permit, a taxi, contract carriage or stage carriage permit, get an approved AIS 140 VLTD fitted, tagged and activated on Vahan. For national-permit trucks, several states, Rajasthan among them, check the VLTD before issuing or renewing the national permit.",
     points: ["Permit and fitness both check Vahan", "Fit and activate before you apply", "Most fitments go live on Vahan in about 1 hour"],
     sections: [
       {
@@ -75,7 +75,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
         h2: "The right order: VLTD first, permit second",
         steps: [
           { title: "Check the vehicle on Vahan", text: "Fitness, insurance, tax and PUC must be valid. A permit or renewal also fails if any of these are pending." },
-          { title: "Fit an approved AIS 140 VLTD", text: "The device and the emergency buttons are fitted by an authorised dealer of a maker approved in your state." },
+          { title: "Fit an approved AIS 140 VLTD", text: "The device and the emergency button are fitted by an authorised dealer of a maker approved in your state." },
           { title: "Tag and activate on Vahan", text: "The dealer links the device IMEI to your chassis or registration number; the state backend checks data and the panic button and sends activation to Vahan." },
           { title: "Apply or renew the permit online", text: "AITP applications and renewals are made online on the portal in Form 1 under the All India Tourist Vehicles (Permit) Rules, 2023. National permit authorisation is paid online on the Parivahan national permit service. State permits go through your state's Vahan permit services." },
           { title: "Keep the VLTD subscription running", text: "The device must keep sending data. An expired subscription or dead device shows up at the next permit or fitness check." },
@@ -101,9 +101,9 @@ export const SEARCH_GUIDES_EN: Guide[] = [
     ],
     faqs: [
       { q: "Is VLTD mandatory for national permit renewal?", a: "Rule 125H requires a VLTD on national-permit goods vehicles. Whether your RTO checks it at renewal depends on the state: Rajasthan does, Maharashtra has eased it. Fitting it before renewal avoids a rejected application." },
-      { q: "Is AIS 140 GPS mandatory for the All India Tourist Permit?", a: "Yes. Tourist vehicles are public service vehicles, and the Supreme Court order of 13 May 2026 bars a permit for any public service vehicle without a verified VLTD and emergency buttons on Vahan." },
+      { q: "Is AIS 140 GPS mandatory for the All India Tourist Permit?", a: "Yes. Tourist vehicles are public service vehicles, and the Supreme Court order of 13 May 2026 bars a permit for any public service vehicle without a verified VLTD and emergency button on Vahan." },
       { q: "My permit renewal is stuck because of VLTD. What do I do?", a: "Check whether Vahan shows an active VLTD for your chassis number. If not, the device is untagged, not activated or offline. The dealer who fitted it can fix tagging and activation; if they cannot, an approved device can be refitted and activated, usually the same day." },
-      { q: "Is the panic button needed for a commercial permit?", a: "For public service vehicles, yes. The order requires both the VLTD and emergency buttons to be verified, and the state backend tests the panic button before activation." },
+      { q: "Is the panic button needed for a commercial permit?", a: "For public service vehicles, yes. The order requires both the VLTD and emergency button to be verified, and the state backend tests the panic button before activation." },
       { q: "Can I apply for the permit first and fit the VLTD later?", a: "Not for public service vehicles any more. The permit check looks for the VLTD on Vahan, so fit and activate it first." },
     ],
     leadTopic: "VLTD for permit (national / tourist / taxi / bus)",
@@ -139,7 +139,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
         steps: [
           { title: "Manufacturer: registers the device model and units", text: "The maker uploads the type approval certificate of its AIS 140 model to the Vahan VLTD maker portal and gets maker login credentials, then registers each device (IMEI, SIM details) on Vahan." },
           { title: "Manufacturer: authorises dealers", text: "Vahan lets a manufacturer create authorised agencies (dealers) that carry out registration and activation on its behalf." },
-          { title: "Dealer: fits and tags", text: "The dealer fits the device and buttons and tags the device to your vehicle's chassis or engine number on Vahan or the state registration application. Your mobile number is verified by OTP." },
+          { title: "Dealer: fits and tags", text: "The dealer fits the device and panic button and tags the device to your vehicle's chassis or engine number on Vahan or the state registration application. Your mobile number is verified by OTP." },
           { title: "State backend: activates", text: "The state's monitoring backend checks live data and the emergency button, then sends activation to Vahan. Some states also have an inspector approve the fitment." },
           { title: "RTO: sees it at fitness or permit", text: "Once active on Vahan, the VLTD fitment certificate can be downloaded and the RTO work continues." },
         ],
@@ -326,13 +326,13 @@ export const SEARCH_GUIDES_EN: Guide[] = [
       {
         h2: "When it is worth fitting anyway",
         paras: [
-          "If the vehicle may move to a national permit, carry minerals, or be sold to an operator who needs one, an AIS 140 device fitted now avoids a second fitment later. Fleet owners also use the same device for live tracking and halt reports.",
+          "If the vehicle may move to a national permit, carry minerals, or be sold to an operator who needs one, an AIS 140 device fitted now avoids a second fitment later. Fleet owners also use the same device for live VLTD tracking and halt reports.",
           "Not sure about your vehicle? Send the RC on WhatsApp and we tell you whether your state and load need a VLTD before you spend anything.",
         ],
       },
     ],
     faqs: [
-      { q: "Does a Bolero Pickup need an AIS 140 GPS for fitness?", a: "Not under Rule 125H if it runs on a state or local goods permit. It does if it carries minerals or your state adds a rule. Ask us with the vehicle number and we confirm for your state." },
+      { q: "Does a Bolero Pickup need an AIS 140 VLTD for fitness?", a: "Not under Rule 125H if it runs on a state or local goods permit. It does if it carries minerals or your state adds a rule. Ask us with the vehicle number and we confirm for your state." },
       { q: "Is VLTD mandatory for a Tata Ace?", a: "Usually not: it is a small goods vehicle on a local permit. It becomes needed if it carries minerals or runs on a national permit." },
       { q: "Do tankers carrying hazardous goods need a VLTD?", a: "On a national permit, yes. Otherwise it depends on the state and the contract: oil companies and hazardous-goods clients often require tracking." },
       { q: "Is VLTD needed for an ambulance?", a: "Ambulances are not clearly public service vehicles under Rule 125H, so most RTOs do not ask. Confirm with your RTO before fitness." },
@@ -488,7 +488,7 @@ export const SEARCH_GUIDES_HI: Guide[] = [
     ],
     faqs: [
       { q: "क्या मैं खुद Vahan में VLTD की जानकारी डाल सकता हूं?", a: "नहीं। मालिक के लिए इसका कोई लॉगिन नहीं है। टैगिंग कंपनी या अधिकृत डीलर करता है, आप सिर्फ OTP से पुष्टि करते हैं।" },
-      { q: "गाड़ी का GPS सर्टिफिकेट कैसे निकालें?", a: "एक्टिवेशन Vahan पर आने के बाद डिवाइस की कंपनी या डीलर फिटमेंट सर्टिफिकेट डाउनलोड करके देता है। NViQ यह लगभग 1 घंटे में कर देता है।" },
+      { q: "गाड़ी का VLTD ट्रैकिंग सर्टिफिकेट कैसे निकालें?", a: "एक्टिवेशन Vahan पर आने के बाद डिवाइस की कंपनी या डीलर फिटमेंट सर्टिफिकेट डाउनलोड करके देता है। NViQ यह लगभग 1 घंटे में कर देता है।" },
     ],
     leadTopic: "Vahan में VLTD टैगिंग (हिंदी)",
     related: ["vltd-certificate", "vltd-not-showing-in-vahan", "vltd-for-permit"],

@@ -1,5 +1,5 @@
 // Real customer case studies → /case-studies/[slug], plus "nearby success stories"
-// on matching RTO (/vltd/...) and vehicle-type (/gps-tracking/...) pages.
+// on matching RTO (/vltd/...) and VLTD vehicle (/vltd/vehicle/...) pages.
 //
 // ⚠️ Add ONLY real jobs, with the customer's permission. No made-up numbers,
 // names or quotes: Google and buyers both punish fake reviews. While this list is

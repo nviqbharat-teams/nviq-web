@@ -1,17 +1,28 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { rtoLabel } from "@/lib/rto-label";
-import QuickLeadForm from "@/components/quick-lead-form";
-import { Breadcrumbs, LandingHero, getPriorityStates } from "@/components/landing/landing-shared";
+import { getPriorityStates } from "@/components/landing/landing-shared";
+import { display } from "@/components/landing/kit";
+import TravelHero from "@/components/home/travel-hero";
+import TrustBar from "@/components/home/trust-bar";
+import NeedsGrid from "@/components/home/needs-grid";
+import PlanPillars from "@/components/home/plan-pillars";
+import HowItWorks from "@/components/home/how-it-works";
+import SegmentSplit from "@/components/home/segment-split";
+import HomeFaq from "@/components/home/home-faq";
+import { HOME_TOP_FAQS_HI } from "@/components/home/home-copy";
+import { homeJsonLd } from "@/components/home/home-schema";
+import { toolStates } from "@/components/tools/tool-page";
+import { whatsappHref } from "@/lib/contact";
+import { VEHICLE_HELP } from "@/data/vehicle-help";
 import { getAllStates } from "@/data/vltd-india";
 import { hasHindiState } from "@/lib/hreflang";
-import { SEGMENTS } from "@/data/segments";
+import { VEHICLE_PAGE_SLUGS, getVehicle } from "@/data/vltd-matrix";
 import { RTO_SERVICES } from "@/data/rto-services";
-import { SEGMENTS_HI } from "@/data/hi/segments-hi";
 import { RTO_SERVICES_HI } from "@/data/hi/rto-services-hi";
 import { stateHi } from "@/data/hi/places-hi";
 
-const title = "AIS 140 VLTD और GPS ट्रैकर | टैक्सी, बस, स्कूल बस, ट्रक | RTO काम";
+const title = "AIS 140 VLTD और VLTD ट्रैकर | टैक्सी, बस, स्कूल बस, ट्रक | RTO काम";
 const description =
   "टैक्सी, स्कूल बस, बस ऑपरेटर, ट्रक और डीलरों के लिए पैनिक बटन वाला AIS 140 VLTD। लगभग 1 घंटे में Vahan सर्टिफिकेट। फिटनेस, परमिट, RC ट्रांसफर में मदद। राजस्थान, UP, दिल्ली, हरियाणा, पंजाब, गुजरात, बिहार।";
 
@@ -25,27 +36,31 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: "https://www.naviqbharat.com/hi", siteName: "NViQ", locale: "hi_IN", type: "website" },
 };
 
+const WA_HI = whatsappHref("नमस्ते NViQ, मुझे AIS 140 VLTD चाहिए। आज का रेट बताइए।");
+const jsonLd = homeJsonLd(HOME_TOP_FAQS_HI, "hi");
+
+// Hindi home: the same sections 1–7 as the English home (src/app/page.tsx), in Hindi,
+// then the Hindi directory (vehicles, RTO work, states, RTO codes) as section 8.
 export default function HindiHome() {
+  const states = toolStates().map(({ slug, name }) => ({ slug, name: stateHi(slug, name) }));
   return (
-    <main lang="hi" className="min-h-screen bg-white text-gray-900">
-      <Breadcrumbs items={[{ name: "होम" }]} />
-      <LandingHero
-        badge="हिंदी में पूरी जानकारी"
-        title="AIS 140 VLTD, GPS ट्रैकर और RTO का काम, एक ही जगह"
-        intro="टैक्सी, स्कूल बस, बस ऑपरेटर, ट्रक ट्रांसपोर्टर और वाहन डीलर: पैनिक बटन वाला AIS 140 VLTD लगवाएं, लगभग 1 घंटे में Vahan सर्टिफिकेट पाएं और फिटनेस, परमिट व ट्रांसफर का काम बिना चक्कर के करवाएं।"
-        whatsappMessage="नमस्ते NViQ, मुझे AIS 140 VLTD / GPS चाहिए। आज का रेट बताइए।"
-        whatsappLabel="WhatsApp पर रेट पाएं"
-      >
-        <QuickLeadForm lang="hi" topic="VLTD / GPS (Hindi home)" source="hi_home" />
-      </LandingHero>
+    <main lang="hi" className={`${display.variable} min-h-screen bg-white text-gray-900`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <TravelHero lang="hi" />
+      <TrustBar lang="hi" />
+      <NeedsGrid lang="hi" states={states} />
+      <PlanPillars lang="hi" waHref={WA_HI} />
+      <HowItWorks lang="hi" />
+      <SegmentSplit lang="hi" />
+      <HomeFaq lang="hi" faqs={HOME_TOP_FAQS_HI} waHref={WA_HI} />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
         <section id="gps" className="scroll-mt-24">
           <h2 className="text-xl font-black mb-4">अपनी गाड़ी चुनें</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            {SEGMENTS.map((s) => (
-              <Link key={s.slug} href={`/hi/gps-tracking/${s.slug}`} className="rounded-xl border border-gray-200 p-4 font-bold hover:border-blue-400">
-                {SEGMENTS_HI[s.slug].name}
+            {VEHICLE_PAGE_SLUGS.map((slug) => getVehicle(slug)!).map((v) => (
+              <Link key={v.slug} href={`/vltd/vehicle/${v.slug}`} className="rounded-xl border border-gray-200 p-4 font-bold hover:border-blue-400">
+                {v.nameHi}
               </Link>
             ))}
           </div>
@@ -57,6 +72,11 @@ export default function HindiHome() {
             {RTO_SERVICES.map((s) => (
               <Link key={s.slug} href={`/hi/rto-services/${s.slug}`} className="rounded-full border border-gray-300 px-4 py-1.5 text-sm font-semibold hover:border-blue-400">
                 {RTO_SERVICES_HI[s.slug].short}
+              </Link>
+            ))}
+            {VEHICLE_HELP.map((v) => (
+              <Link key={v.slug} href={`/hi/services/${v.slug}`} className="rounded-full border border-gray-300 px-4 py-1.5 text-sm font-semibold hover:border-blue-400">
+                {v.hi.short}
               </Link>
             ))}
           </div>

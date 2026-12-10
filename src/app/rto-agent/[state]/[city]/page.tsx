@@ -151,7 +151,7 @@ export default async function RtoAgentCityPage({ params }: Props) {
             items={[
               { title: "No repeat trips", text: "We check Vahan first, so you know what is pending before you visit." },
               { title: "No hidden charges", text: "Government fee and our charge, told as one total before work starts." },
-              { title: "GPS problems fixed on the spot", text: "If passing is blocked on AIS 140 VLTD, we fit and update it in about an hour." },
+              { title: "VLTD problems fixed on the spot", text: "If passing is blocked on AIS 140 VLTD, we fit and update it in about an hour." },
               { title: "Know where your work is", text: "We keep you updated until the work is done." },
             ]}
           />
@@ -178,7 +178,7 @@ export default async function RtoAgentCityPage({ params }: Props) {
           steps={[
             { title: "Tell us the work", text: "Use the form: your city and RTO, the work, your name and mobile." },
             { title: "Vahan check and total cost", text: "We tell you what is pending, the documents and the total cost." },
-            { title: "Share documents", text: "Upload photos with your inquiry or later. If GPS is needed, a technician comes to you." },
+            { title: "Share documents", text: "Upload photos with your inquiry or later. If VLTD tracking is needed, a technician comes to you." },
             { title: "Work done", text: `Filed at ${codes}, with updates until it is complete.` },
           ]}
         />
@@ -207,7 +207,7 @@ export default async function RtoAgentCityPage({ params }: Props) {
           <p className="text-slate-700">
             Are you an RTO agent or consultant in {city.name}?{" "}
             <Link href="/rto-partner" className={textLink}>
-              Join the NViQ partner network for dealer rates on AIS 140 GPS
+              Join the NViQ partner network for dealer rates on AIS 140 VLTD
             </Link>
           </p>
         </div>

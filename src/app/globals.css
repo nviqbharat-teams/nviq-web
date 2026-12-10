@@ -2328,3 +2328,9 @@ html.is-app [data-app-hide="true"] {
 .phone-text::before {
   content: attr(data-phone);
 }
+
+/* App download band: gentle bob for the floating notification cards */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}

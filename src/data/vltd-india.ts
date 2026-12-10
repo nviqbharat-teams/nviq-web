@@ -60,7 +60,7 @@ function genericState(m: MasterState): StateData {
     miningPortal: {
       // `integrated: false` tells pages to use Vahan / fitness copy instead of mining-portal claims.
       name: "Vahan 4.0",
-      description: `AIS 140 VLTD with emergency panic buttons is required for public service vehicles and national-permit goods vehicles (CMVR Rule 125H). Fitment details are updated on Vahan 4.0 for fitness, permit and registration work across ${m.name}.`,
+      description: `AIS 140 VLTD with an emergency panic button is required for public service vehicles and national-permit goods vehicles (CMVR Rule 125H). Fitment details are updated on Vahan 4.0 for fitness, permit and registration work across ${m.name}.`,
       integrated: false,
       portalUrlName: "vahan.parivahan.gov.in",
     },
@@ -70,7 +70,7 @@ function genericState(m: MasterState): StateData {
     stateFaqs: [
       {
         q: `Which vehicles need AIS 140 VLTD in ${m.name}?`,
-        a: `Public service vehicles (buses, school buses, taxis, cabs) and national-permit goods vehicles registered in ${m.name} need an AIS 140 VLTD with emergency panic buttons, as per CMVR Rule 125H. The device must be active before fitness, permit or registration work at the RTO.`,
+        a: `Public service vehicles (buses, school buses, taxis, cabs) and national-permit goods vehicles registered in ${m.name} need an AIS 140 VLTD with an emergency panic button, as per CMVR Rule 125H. The device must be active before fitness, permit or registration work at the RTO.`,
       },
       {
         q: `How fast do I get the VLTD fitment certificate in ${m.name}?`,

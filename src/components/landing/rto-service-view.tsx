@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import RtoServiceInquiryForm from "@/components/rto/rto-service-inquiry-form";
 import { RTO_SERVICES, type RtoService } from "@/data/rto-services";
 import { SEGMENTS } from "@/data/segments";
+import { segmentVltdHref } from "@/lib/vltd-vehicle-href";
 import { rtoWorkOptions } from "@/data/rto-works";
 import type { StateData } from "@/data/vltd-india";
 import { BASE_URL, FaqJsonLd, StateRtoLinks, getPriorityStates } from "./landing-shared";
@@ -88,8 +89,8 @@ export default function RtoServiceView({ svc, state }: { svc: RtoService; state?
               <div className="mt-6">
                 <ChipLinks
                   items={segments.map((s) => ({
-                    href: `/gps-tracking/${s.slug}${state ? `/${state.slug}` : ""}`,
-                    name: `VLTD / GPS for ${s.name}${where}`,
+                    href: segmentVltdHref(s.slug, state?.slug),
+                    name: `VLTD for ${s.name}${where}`,
                   }))}
                 />
               </div>

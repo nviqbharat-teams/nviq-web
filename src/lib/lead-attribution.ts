@@ -98,8 +98,8 @@ export function getPageGeo(pathname: string): PageGeo {
   } else if (["vltd", "rto-partner", "truck-passing"].includes(root)) {
     state = seg[1] || "";
     city = seg[2] || "";
-  } else if (root === "gps-tracking" || root === "rto-services") {
-    // /gps-tracking/[segment]/[state], /rto-services/[service]/[state]
+  } else if (root === "rto-services") {
+    // /rto-services/[service]/[state]
     state = seg[2] || "";
   } else if (root === "trucks") {
     // /trucks/[category]/[state]/[city]
@@ -187,7 +187,7 @@ export function getRefCode(geo: PageGeo = getPageGeo(window.location.pathname)):
   return `${geo.pageType.toUpperCase()}-${where}`;
 }
 
-export type LeadEvent = "call_click" | "whatsapp_click" | "quote_submit" | "partner_lead_submit" | "documents_upload";
+export type LeadEvent = "call_click" | "whatsapp_click" | "app_download_click" | "quote_submit" | "partner_lead_submit" | "documents_upload";
 
 // Same as the gtag() defined in layout.tsx: it only pushes the `arguments` object onto
 // dataLayer, so this works even before the GA script (afterInteractive) has loaded.
@@ -229,7 +229,7 @@ export function trackLead(event: LeadEvent, label = ""): void {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         sessionId,
-        eventType: event === "call_click" || event === "whatsapp_click" ? "click" : "form_submit",
+        eventType: event === "call_click" || event === "whatsapp_click" || event === "app_download_click" ? "click" : "form_submit",
         elementId: event,
         elementText: [geo.priorityTier, geo.stateCode, geo.rtoCode, label].filter(Boolean).join("|").slice(0, 250),
         pagePath: window.location.pathname,

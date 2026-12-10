@@ -6,7 +6,7 @@ import { BASE_URL } from "@/components/landing/landing-shared";
 const path = "/tools/vltd-price";
 const title = "AIS 140 VLTD Price for Your Fleet | Unlock Today's Price";
 const description =
-  "Choose how many vehicles need AIS 140 VLTD and unlock today's all-inclusive price on WhatsApp: device, 2 panic buttons, installation, 1-year SIM and Vahan certificate. Fleet and RTO agent slabs.";
+  "Choose how many vehicles need AIS 140 VLTD and unlock today's all-inclusive price on WhatsApp: device, 1 panic button, installation, 1-year SIM and Vahan certificate. Fleet and RTO agent slabs.";
 
 export const metadata: Metadata = {
   title,
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "What is included in the VLTD price?",
-    a: "One all-inclusive package: AIS 140 device, 2 emergency panic buttons, installation, 1-year SIM and data, and the fitment certificate updated on Vahan.",
+    a: "One all-inclusive package: AIS 140 device, 1 emergency panic button, installation, 1-year SIM and data, and the fitment certificate updated on Vahan.",
   },
   {
     q: "Why is the price not shown directly?",

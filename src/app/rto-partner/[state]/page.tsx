@@ -124,7 +124,7 @@ export default async function RtoStatePartnerPage({ params }: Props) {
     },
     {
       q: `Which commercial vehicles in ${state.name} require AIS 140 VLTD devices?`,
-      a: `All national permit commercial trucks, multi-axle trailers, tippers, petroleum/chemical tankers, private and government school buses, tempo travellers, and All India Tourist Permit (AITP) passenger carriers across ${state.name} are legally mandated to have AIS 140 VLTD trackers with panic buttons.`,
+      a: `All national permit commercial trucks, multi-axle trailers, tippers, petroleum/chemical tankers, private and government school buses, tempo travellers, and All India Tourist Permit (AITP) passenger carriers across ${state.name} are legally mandated to have AIS 140 VLTD trackers with a panic button.`,
     },
     {
       q: `Does NViQ provide doorstep technician support across ${state.name}'s transport hubs?`,
@@ -144,7 +144,7 @@ export default async function RtoStatePartnerPage({ params }: Props) {
     },
     {
       q: `Does NViQ provide emergency panic button wiring and calibration assistance in ${state.name}?`,
-      a: `Yes. Every device kit includes ARAI-certified SOS buttons. Our certified technicians handle concealed wiring, ignition cut-off, and tamper-proof calibration required by ${state.name} fitness test lanes.`,
+      a: `Yes. Every device kit includes ARAI-certified SOS button. Our certified technicians handle concealed wiring, ignition cut-off, and tamper-proof calibration required by ${state.name} fitness test lanes.`,
     },
   ];
 
@@ -209,7 +209,7 @@ export default async function RtoStatePartnerPage({ params }: Props) {
       jsonLd={jsonLd}
       crumbs={[{ name: "Home", href: "/" }, { name: "RTO Partner Network", href: "/rto-partner" }, { name: state.name }]}
       eyebrow="Govt approved AIS 140 VLTD · Parivahan Sewa ready"
-      title={`Authorised AIS 140 GPS partner in ${state.name}`}
+      title={`Authorised AIS 140 VLTD partner in ${state.name}`}
       highlight={state.name}
       intro={`Get commercial vehicle passing certificates fast, direct wholesale dealer rates, and doorstep technician fitting across all ${state.cities.length} cities in ${state.name}.`}
       points={["15-min Parivahan certificate sync", "Wholesale rates, best agent margins", "Fitting at your client's yard", `${totalRtos} RTO offices covered`]}

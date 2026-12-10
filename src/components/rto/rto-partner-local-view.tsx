@@ -51,8 +51,8 @@ export function RtoPartnerAppsSection() {
     {
       tag: "गाड़ी मालिक के लिए",
       title: "सारे पेपर्स और लाइव लोकेशन ऐप",
-      text: "गाड़ी में GPS लगते ही मोबाइल पर लाइव लोकेशन दिखेगी और सारे पेपर्स ऐप में सुरक्षित रहेंगे।",
-      points: ["डिजिटल डॉक्यूमेंट लॉकर: फिटनेस सर्टिफिकेट, कैलिब्रेशन व बिल", "फिटमेंट के तुरंत बाद लाइव GPS", "सालाना पासिंग अलर्ट"],
+      text: "गाड़ी में VLTD लगते ही मोबाइल पर लाइव लोकेशन दिखेगी और सारे पेपर्स ऐप में सुरक्षित रहेंगे।",
+      points: ["डिजिटल डॉक्यूमेंट लॉकर: फिटनेस सर्टिफिकेट, कैलिब्रेशन व बिल", "फिटमेंट के तुरंत बाद लाइव VLTD ट्रैकिंग", "सालाना पासिंग अलर्ट"],
     },
   ];
   return (
@@ -63,7 +63,7 @@ export function RtoPartnerAppsSection() {
           <SectionHead
             id="apps-title"
             title="1 घंटे में पासिंग सर्टिफिकेट और दोनों के लिए मोबाइल ऐप"
-            sub="RTO एजेंट के लिए कलेक्शन और काम का लाइव हिसाब, और गाड़ी मालिक के लिए सारे सरकारी पेपर्स व लाइव GPS लोकेशन।"
+            sub="RTO एजेंट के लिए कलेक्शन और काम का लाइव हिसाब, और गाड़ी मालिक के लिए सारे सरकारी पेपर्स व लाइव VLTD ट्रैकिंग लोकेशन।"
           />
         </div>
         <ul className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
@@ -196,7 +196,7 @@ export function RtoPartnerLocalView({
     },
     {
       title: "Doorstep mobile technicians",
-      text: `Our certified technician wires the panic buttons and tests the device at your client's yard in ${place}.`,
+      text: `Our certified technician wires the panic button and tests the device at your client's yard in ${place}.`,
     },
     {
       title: "Automated annual renewals",

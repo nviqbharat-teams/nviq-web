@@ -22,7 +22,7 @@ export const PARTNER_WORK = [
   { value: "rc_transfer", label: "RC transfer" },
   { value: "noc", label: "NOC other state" },
   { value: "hypothecation", label: "Loan / hypothecation removal" },
-  { value: "vltd", label: "AIS 140 VLTD / GPS fitment" },
+  { value: "vltd", label: "AIS 140 VLTD fitment" },
   { value: "driving_licence", label: "Driving licence (Sarathi)" },
   { value: "insurance_puc", label: "Insurance / PUC" },
 ] as const;

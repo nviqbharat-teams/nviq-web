@@ -10,7 +10,7 @@ export function isHindiPath(pathname: string): boolean {
 /**
  * The same page in the other language, when it exists; else that language's home.
  * Hindi pages exist for: /hi, /hi/vltd/[state] and /hi/vltd/[state]/[city]/[rto] (main + focus + north belt),
- * /hi/gps-tracking/[segment](/[state]) and /hi/rto-services/[service](/[state]).
+ * and /hi/rto-services/[service](/[state]).
  */
 export function languageTwinHref(pathname: string): string {
   if (isHindiPath(pathname)) return pathname.replace(/^\/hi/, "") || "/";
@@ -21,8 +21,8 @@ export function languageTwinHref(pathname: string): string {
 
   if (seg[0] === "vltd" && seg.length === 2 && hindiState) return `/hi${pathname}`;
   if (seg[0] === "vltd" && seg.length === 4 && geo.rtoCode && hindiState) return `/hi${pathname}`;
-  if ((seg[0] === "gps-tracking" || seg[0] === "rto-services") && seg.length === 2) return `/hi${pathname}`;
-  if ((seg[0] === "gps-tracking" || seg[0] === "rto-services") && seg.length === 3 && hindiState) return `/hi${pathname}`;
+  if (seg[0] === "rto-services" && seg.length === 2) return `/hi${pathname}`;
+  if (seg[0] === "rto-services" && seg.length === 3 && hindiState) return `/hi${pathname}`;
   return "/hi";
 }
 
@@ -55,10 +55,7 @@ export function pageCta(pathname: string, hindi: boolean): NavCta {
   if (root === "vltd" && rtoCode) {
     return { kind: "lead", label: hindi ? `${rtoCode} का रेट पाएं` : `Get ${rtoCode} Price` };
   }
-  if (root === "gps-tracking") {
-    return { kind: "lead", label: hindi ? "GPS का रेट पाएं" : "Get GPS Quote" };
-  }
-  return { kind: "lead", label: hindi ? "आज का रेट पाएं" : "Get Today's Price" };
+  return { kind: "lead", label: hindi ? "आज का रेट पाएं" : "Get today's price" };
 }
 
 /** WhatsApp link with a message that already says what the visitor needs. */
@@ -70,9 +67,8 @@ export function pageWhatsappHref(pathname: string, hindi: boolean): string {
   let need: string;
   if (root === "rto-partner") need = hindi ? "RTO पार्टनर (होलसेल रेट) के बारे में जानकारी चाहिए" : "I want to join as an RTO partner (wholesale rates)";
   else if (root === "vltd" && rtoCode) need = hindi ? `${rtoCode} में AIS 140 VLTD फिटमेंट चाहिए` : `I need AIS 140 VLTD fitment at ${rtoCode}`;
-  else if (root === "gps-tracking") need = hindi ? "मेरी गाड़ी के लिए GPS ट्रैकर चाहिए" : "I need a GPS tracker for my vehicle";
   else if (root === "rto-services") need = hindi ? "RTO सर्विस में मदद चाहिए" : "I need help with an RTO service";
-  else need = hindi ? "मुझे AIS 140 VLTD / GPS चाहिए" : "I need AIS 140 VLTD / GPS for my vehicle";
+  else need = hindi ? "मुझे AIS 140 VLTD चाहिए" : "I need AIS 140 VLTD for my vehicle";
 
   return whatsappHref(hindi ? `नमस्ते NViQ, ${need}। आज का रेट भेजें।` : `Hi NViQ, ${need}. Please share today's price.`);
 }
