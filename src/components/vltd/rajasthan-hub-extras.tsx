@@ -39,7 +39,7 @@ export default function RajasthanHubExtras() {
             <h2 className="font-display text-2xl font-semibold">Why VLTD prices vary in Rajasthan</h2>
             <p className="mt-4 leading-relaxed text-slate-700">
               During the July 2026 strike, transporters said devices cost far more in Rajasthan than in other states, and blamed too few authorised vendors{" "}
-              {src(np.sourceUrl)}. Quotes also differ in what they include: the device, panic buttons, SIM and backend subscription, fitting, and activation on Vahan
+              {src(np.sourceUrl)}. Quotes also differ in what they include: the device, panic button, SIM and backend subscription, fitting, and activation on Vahan
               and the state backend.
             </p>
             <p className="mt-4 leading-relaxed text-slate-700">
@@ -84,7 +84,7 @@ export default function RajasthanHubExtras() {
         <Steps
           steps={[
             { title: "Check your vehicle needs it", text: "See the table above, or use the free AIS 140 checker." },
-            { title: "Fit an enlisted, approved device", text: "Device and panic buttons fitted, wiring covered, IMEI visible." },
+            { title: "Fit an enlisted, approved device", text: "Device and panic button fitted, wiring covered, IMEI visible." },
             { title: "Tagging and activation", text: "The dealer tags the device on Vahan and the Rajasthan backend activates it." },
             { title: "Fitness at your RTO", text: "Once activation shows on Vahan, book and take the fitness test." },
           ]}

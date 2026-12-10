@@ -34,7 +34,7 @@ export default function RtoPartnerPrivileges({
             1 घंटे में पासिंग सर्टिफिकेट और दोनों के लिए मोबाइल ऐप
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-gray-600 leading-relaxed">
-            RTO एजेंट के लिए कलेक्शन और काम का लाइव हिसाब, और गाड़ी मालिक के लिए सारे सरकारी पेपर्स व लाइव GPS लोकेशन।
+            RTO एजेंट के लिए कलेक्शन और काम का लाइव हिसाब, और गाड़ी मालिक के लिए सारे सरकारी पेपर्स व लाइव VLTD ट्रैकिंग लोकेशन।
           </p>
         </div>
 
@@ -172,7 +172,7 @@ export default function RtoPartnerPrivileges({
                 सारे पेपर्स और लाइव लोकेशन ऐप
               </h3>
               <p className="mt-1 text-xs text-gray-600 leading-relaxed">
-                गाड़ी में GPS लगते ही मोबाइल पर लाइव लोकेशन दिखेगी और सारे पेपर्स ऐप में सुरक्षित रहेंगे।
+                गाड़ी में VLTD लगते ही मोबाइल पर लाइव लोकेशन दिखेगी और सारे पेपर्स ऐप में सुरक्षित रहेंगे।
               </p>
 
               {/* Minimal Visual Widget */}
@@ -194,7 +194,7 @@ export default function RtoPartnerPrivileges({
                   <div className="flex items-center gap-2">
                     <Navigation className="h-3.5 w-3.5 text-emerald-600" />
                     <div>
-                      <div className="font-bold text-gray-900 text-xs">फिटमेंट के तुरंत बाद लाइव GPS</div>
+                      <div className="font-bold text-gray-900 text-xs">फिटमेंट के तुरंत बाद लाइव VLTD ट्रैकिंग</div>
                       <div className="text-[10px] text-gray-400">गाड़ी कहां है, स्पीड और इग्निशन चालू/बंद</div>
                     </div>
                   </div>

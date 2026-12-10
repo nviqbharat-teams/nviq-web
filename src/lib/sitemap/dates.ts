@@ -7,7 +7,7 @@
 //
 // Dates as of 2026-12-02, taken from the git history of each template and its data.
 export const UPDATED = {
-  home: "2026-12-02",
+  home: "2026-12-10",
   about: "2026-11-30",
   contact: "2026-11-30",
   faq: "2026-11-24",
@@ -15,7 +15,6 @@ export const UPDATED = {
   services: "2026-11-24",
   tools: "2026-11-24",
   caseStudies: "2026-11-24",
-  gpsTracking: "2026-11-30",
   rtoServices: "2026-11-30",
   partner: "2026-11-30",
   vltdHub: "2026-11-30",
@@ -26,7 +25,7 @@ export const UPDATED = {
   rtoAgentHub: "2026-11-24",
   rtoAgentCity: "2026-11-30",
   guides: "2026-12-02",
-  hiHome: "2026-12-02",
+  hiHome: "2026-12-10",
   hi: "2026-12-02",
   trucks: "2026-12-02",
 } as const;

@@ -50,10 +50,10 @@ export const TRUCK_CATEGORIES: TruckCategory[] = [
     hindiTitle: "मार्बल ट्रॉला व भारी ट्रेलर",
     wheelAxle: "14-Wheel to 22-Wheel Heavy Multi-Axle",
     shortDesc: "Govt-approved AIS 140 VLTD fitment for 14-to-22 wheeler marble block & slab trailers across Kishangarh, Rajsamand, Makrana & Udaipur.",
-    fullDesc: "Marble trollas represent the lifeline of Rajasthan's natural stone export economy. Operating across high-tonnage corridors from Kishangarh, Makrana, and Kelwa to Gujarat and North India, these 14-wheeler, 18-wheeler, and 22-wheeler trailers carry massive marble and granite blocks. Under Rajasthan Department of Mines & Geology (DMG) and MoRTH rules, every marble carrier must have an ARAI-certified AIS 140 GPS tracker with dual SOS panic buttons connected to the Khanij Online Portal for e-Ravanna transit pass generation and Vahan 4.0 fitness passing.",
+    fullDesc: "Marble trollas represent the lifeline of Rajasthan's natural stone export economy. Operating across high-tonnage corridors from Kishangarh, Makrana, and Kelwa to Gujarat and North India, these 14-wheeler, 18-wheeler, and 22-wheeler trailers carry massive marble and granite blocks. Under Rajasthan Department of Mines & Geology (DMG) and MoRTH rules, every marble carrier must have an ARAI-certified AIS 140 VLTD tracker with 1 SOS panic button connected to the Khanij Online Portal for e-Ravanna transit pass generation and Vahan 4.0 fitness passing.",
     compliancePoints: [
       "Mandatory Rajasthan DMG Khanij Online Portal whitelist for e-Ravanna transit pass",
-      "Dual emergency SOS panic buttons wired inside cabin for driver and co-driver safety",
+      "Emergency SOS panic button wired inside cabin for driver and co-driver safety",
       "Instant 60-minute fitment certificate generation synced to Vahan 4.0 database",
       "Heavy-duty IP67 dustproof & vibration-resistant casing for rough quarry operation",
       "Internal battery backup to prevent tracking loss during battery cut-offs",
@@ -81,13 +81,13 @@ export const TRUCK_CATEGORIES: TruckCategory[] = [
     englishTitle: "Mining Tippers & Heavy Rock Haulers",
     hindiTitle: "खनन डंपर व भारी रॉक हॉलर्स",
     wheelAxle: "10-Wheel, 12-Wheel & 14-Wheel Heavy Tipper",
-    shortDesc: "Certified AIS 140 VLTD with panic buttons for mineral quarry dumpers, rock haulers, and open-cast mining fleets across Rajasthan.",
-    fullDesc: "Mining tippers and dumpers operate under extreme dust, vibration, and heavy-duty load conditions across Rajasthan's limestone, zinc, silica sand, and lignite mines. Rajasthan DMG enforcement strictly blocks any dumper without an active, government-whitelisted AIS 140 VLTD unit from downloading e-Ravanna transit passes. NViQ supplies ruggedized, ARAI/ICAT approved mining GPS units with real-time panic alert push to state mining surveillance servers and 1-hour Vahan fitness clearance.",
+    shortDesc: "Certified AIS 140 VLTD with a panic button for mineral quarry dumpers, rock haulers, and open-cast mining fleets across Rajasthan.",
+    fullDesc: "Mining tippers and dumpers operate under extreme dust, vibration, and heavy-duty load conditions across Rajasthan's limestone, zinc, silica sand, and lignite mines. Rajasthan DMG enforcement strictly blocks any dumper without an active, government-whitelisted AIS 140 VLTD unit from downloading e-Ravanna transit passes. NViQ supplies ruggedized, ARAI/ICAT approved mining VLTD units with real-time panic alert push to state mining surveillance servers and 1-hour Vahan fitness clearance.",
     compliancePoints: [
       "100% compliant with Rajasthan DMG Khanij Online surveillance mandate",
       "Real-time geofence violation alerts for unauthorized mining lease exits",
       "High-durability IP67 waterproof hardware withstands high-pressure quarry washing",
-      "Dual SOS panic buttons for instant driver distress signal transmission",
+      "SOS panic button for instant driver distress signal transmission",
       "Over-the-air firmware updates and tamper-proof cable harness fitment",
     ],
     typicalRoutes: [
@@ -146,9 +146,9 @@ export const TRUCK_CATEGORIES: TruckCategory[] = [
     hindiTitle: "सीमेंट बल्कर व फ्लाई ऐश टैंकर",
     wheelAxle: "14-Wheel, 16-Wheel & 22-Wheel Bulker Trailers",
     shortDesc: "Heavy-duty AIS 140 VLTD with telemetry sensors for loose cement bulkers, fly-ash tankers, and plant dispatch fleets in Chittorgarh & Nimbahera.",
-    fullDesc: "Chittorgarh and Nimbahera host India's dense cluster of mega cement plants, including Wonder Cement, JK Cement, Birla Corporation, and UltraTech. Thousands of specialized bulkers transport loose OPC/PPC cement and fly-ash 24/7 along NH-27 and NH-48. Industrial safety mandates and RTO fitness passing require robust AIS 140 VLTD units with dual panic buttons, SOS distress signaling, and tamper detection.",
+    fullDesc: "Chittorgarh and Nimbahera host India's dense cluster of mega cement plants, including Wonder Cement, JK Cement, Birla Corporation, and UltraTech. Thousands of specialized bulkers transport loose OPC/PPC cement and fly-ash 24/7 along NH-27 and NH-48. Industrial safety mandates and RTO fitness passing require robust AIS 140 VLTD units with 1 panic button, SOS distress signaling, and tamper detection.",
     compliancePoints: [
-      "Full compliance with Cement Plant Safety protocols and automated gate-entry RFID/GPS standards",
+      "Full compliance with Cement Plant Safety protocols and automated gate-entry RFID/VLTD tracking standards",
       "Instant Vahan 4.0 sync for annual commercial vehicle fitness passing without RTO delays",
       "Emergency panic button fitment wired for both driver and co-driver",
       "Live trip speed monitoring to prevent highway overspeeding citations",
@@ -177,14 +177,14 @@ export const TRUCK_CATEGORIES: TruckCategory[] = [
     englishTitle: "Stone Crusher Tippers & Gitti Haulers",
     hindiTitle: "पत्थर क्रशर व गिट्टी हॉलर्स",
     wheelAxle: "10-Wheel & 12-Wheel Heavy Duty Tippers",
-    shortDesc: "Rugged AIS 140 VLTD with panic buttons for Kota stone, ballast crushers, and m-sand commercial haulers.",
-    fullDesc: "Crusher tippers carry heavy aggregate (gitti) and stone rubble from quarries to highway expansion projects across Rajasthan. Working in severe dust environments around VKI Jaipur, Ramganj Mandi, Matsya Alwar, and Mandore Jodhpur, these vehicles require industrial-grade IP67 GPS trackers that endure vibration while complying with RTO fitness and state environmental tracking norms.",
+    shortDesc: "Rugged AIS 140 VLTD with a panic button for Kota stone, ballast crushers, and m-sand commercial haulers.",
+    fullDesc: "Crusher tippers carry heavy aggregate (gitti) and stone rubble from quarries to highway expansion projects across Rajasthan. Working in severe dust environments around VKI Jaipur, Ramganj Mandi, Matsya Alwar, and Mandore Jodhpur, these vehicles require industrial-grade IP67 VLTD trackers that endure vibration while complying with RTO fitness and state environmental tracking norms.",
     compliancePoints: [
       "Vibration and shock-resistant casing built specifically for rocky quarry routes",
       "Authorized DMG Khanij transit pass generation for crushed aggregate transit",
       "Doorstep technician service directly at crusher zones and stone weighing scales (Dharakanta)",
       "Vahan 4.0 online certificate upload within 60 minutes of installation",
-      "Driver panic buttons wired cleanly with zero battery drain guarantee",
+      "Driver panic button wired cleanly with zero battery drain guarantee",
     ],
     typicalRoutes: [
       "Ramganj Mandi Stone Belt ➔ Kota & MP Border Delivery",
@@ -209,11 +209,11 @@ export const TRUCK_CATEGORIES: TruckCategory[] = [
     englishTitle: "Petroleum, Crude Oil & Chemical Tankers",
     hindiTitle: "पेट्रोलियम व केमिकल टैंकर",
     wheelAxle: "10-Wheel, 12-Wheel & Multi-Axle Hazchem Tankers",
-    shortDesc: "PESO & AIS 140 certified VLTD trackers with panic buttons for crude oil, petroleum, and industrial chemical haulers.",
+    shortDesc: "PESO & AIS 140 certified VLTD trackers with a panic button for crude oil, petroleum, and industrial chemical haulers.",
     fullDesc: "Operating from the Barmer Cairn Vedanta oil fields, HPCL Pachpadra refinery, IOCL Jaipur pipeline terminal, and Kota chemical industrial zones, hazardous material tankers face stringent safety checks. Every tanker must carry MoRTH-notified AIS 140 VLTD with continuous location ping, emergency distress push, and tamper alerting to maintain national road safety and RTO fitness certification.",
     compliancePoints: [
       "Certified under AIS 140 standard for hazardous goods and petroleum transport (Hazchem)",
-      "Dual panic button installation for cabin safety compliance",
+      "Panic button installation for cabin safety compliance",
       "National Vahan 4.0 database sync for hassle-free annual RTO fitness passing",
       "Intelligent tampering alert sent if GPS power cable is disconnected",
       "Accurate telemetry with live speed tracking and harsh braking alerts",
@@ -247,7 +247,7 @@ export const TRUCK_CATEGORIES: TruckCategory[] = [
       "Pre-approved for Inland Container Depot (ICD) gate entry and multi-modal logistics",
       "Instant Vahan 4.0 certificate generation for heavy goods vehicle (HGV) annual passing",
       "Nationwide high-sensitivity GPS chip with dual network 4G SIM fallback",
-      "Driver safety panic buttons and real-time ignition status monitoring",
+      "Driver safety panic button and real-time ignition status monitoring",
       "Integration with fleet management dashboards for tyre and fuel operational efficiency",
     ],
     typicalRoutes: [
@@ -273,14 +273,14 @@ export const TRUCK_CATEGORIES: TruckCategory[] = [
     englishTitle: "All India Tourist Permit (AITP) Coaches & School Buses",
     hindiTitle: "टूरिस्ट कोच व स्कूल बस",
     wheelAxle: "2-Axle & Multi-Axle Passenger Carriers",
-    shortDesc: "MoRTH AIS 140 VLTD with multiple panic buttons for Rajasthan tourist luxury coaches, sleeper buses, and school transit fleets.",
-    fullDesc: "Under Ministry of Road Transport and Highways (MoRTH) and Rajasthan Transport Department mandates, all commercial passenger buses—including All India Tourist Permit (AITP) luxury coaches, inter-city private sleepers, and school buses—must have AIS 140 VLTD with emergency panic buttons installed at every passenger window row. Fitness certificates cannot be renewed without verified Vahan 4.0 panic button test reports.",
+    shortDesc: "MoRTH AIS 140 VLTD with a panic button for Rajasthan tourist luxury coaches, sleeper buses, and school transit fleets.",
+    fullDesc: "Under Ministry of Road Transport and Highways (MoRTH) and Rajasthan Transport Department mandates, all commercial passenger buses—including All India Tourist Permit (AITP) luxury coaches, inter-city private sleepers, and school buses—must have AIS 140 VLTD with an emergency panic button installed. Fitness certificates cannot be renewed without verified Vahan 4.0 panic button test reports.",
     compliancePoints: [
       "Mandatory for All India Tourist Permit (AITP) issuance and annual renewal",
       "Multi-point passenger panic button installation with buzzer and LED indicators",
       "Same-day doorstep fitment across bus depots, transport yards, and school campuses",
       "Instant push to Rajasthan Parivahan Sewa / Vahan 4.0 database",
-      "Passenger safety live tracking accessible by fleet manager and school administration",
+      "Passenger safety live VLTD tracking accessible by fleet manager and school administration",
     ],
     typicalRoutes: [
       "Jaipur ➔ Delhi / Agra Golden Triangle Tourist Circuit",
@@ -367,7 +367,7 @@ export const RAJASTHAN_TRUCK_CITIES: TruckingCity[] = [
       },
       {
         q: "Are NViQ devices approved for Rajasthan DMG mining e-Ravanna in Jaipur?",
-        a: "Yes. Our devices are pre-configured with emergency panic buttons and whitelisted on the Rajasthan DMG Khanij Online Portal for e-Ravanna generation.",
+        a: "Yes. Our devices are pre-configured with an emergency panic button and whitelisted on the Rajasthan DMG Khanij Online Portal for e-Ravanna generation.",
       },
     ],
   },
@@ -408,7 +408,7 @@ export const RAJASTHAN_TRUCK_CITIES: TruckingCity[] = [
         truckYards: ["Expressway Dhaba Truck Stop", "Tyre Retreading & Repair Cluster", "Inter-State Fleet Staging Depot"],
         dominantFleets: ["Long-Haul Multi-Axle Trollas", "Container Logistics Trailers"],
         doorstepFitmentTime: "Within 1 to 2 Hours",
-        passingDetails: "24/7 on-call technician deployment for highway transit trucks requiring emergency GPS certificate replacement.",
+        passingDetails: "24/7 on-call technician deployment for highway transit trucks requiring emergency VLTD tracking certificate replacement.",
       },
       {
         name: "Ajmer Transport Hub",
@@ -427,8 +427,8 @@ export const RAJASTHAN_TRUCK_CITIES: TruckingCity[] = [
     ],
     cityFaqs: [
       {
-        q: "Why do Kishangarh marble trollas need AIS 140 VLTD with panic buttons?",
-        a: "Rajasthan Department of Mines & Geology mandates that all marble block and slab carriers must have an approved AIS 140 tracker with 2 panic buttons to generate valid e-Ravanna transit passes. Without it, trucks face heavy mineral transit penalties.",
+        q: "Why do Kishangarh marble trollas need AIS 140 VLTD with a panic button?",
+        a: "Rajasthan Department of Mines & Geology mandates that all marble block and slab carriers must have an approved AIS 140 tracker with 1 panic button to generate valid e-Ravanna transit passes. Without it, trucks face heavy mineral transit penalties.",
       },
       {
         q: "Can I get doorstep fitment directly at the Kishangarh Marble Association yard?",
@@ -478,8 +478,8 @@ export const RAJASTHAN_TRUCK_CITIES: TruckingCity[] = [
     ],
     cityFaqs: [
       {
-        q: "Are NViQ GPS devices accepted by cement plant automated gate systems in Nimbahera?",
-        a: "Yes. NViQ AIS 140 devices adhere to MoRTH AIS 140 protocols and provide reliable GPS feeds compatible with industrial weighbridge and plant gate dispatch systems.",
+        q: "Are NViQ VLTD devices accepted by cement plant automated gate systems in Nimbahera?",
+        a: "Yes. NViQ AIS 140 devices adhere to MoRTH AIS 140 protocols and provide reliable VLTD tracking feeds compatible with industrial weighbridge and plant gate dispatch systems.",
       },
       {
         q: "How does an RJ-09 fleet owner get wholesale pricing for 10+ bulkers?",
@@ -571,12 +571,12 @@ export const RAJASTHAN_TRUCK_CITIES: TruckingCity[] = [
         truckYards: ["Chittar Sandstone Loading Hub", "Quarry Weighbridge Staging Area", "Red Stone Tipper Park"],
         dominantFleets: ["Sandstone Block Dumpers", "Heavy 10-Wheel Tippers", "Rubble Carriers"],
         doorstepFitmentTime: "Within 2 to 3 Hours",
-        passingDetails: "DMG Khanij Online compliance guarantee with dual panic button integration.",
+        passingDetails: "DMG Khanij Online compliance guarantee with panic button integration.",
       },
     ],
     cityFaqs: [
       {
-        q: "Is NViQ GPS certified for Jodhpur sandstone and chittar stone tippers?",
+        q: "Is NViQ VLTD tracking certified for Jodhpur sandstone and chittar stone tippers?",
         a: "Yes. All NViQ devices are certified for Rajasthan DMG Khanij transit passes and Parivahan Vahan 4.0 fitness passing.",
       },
     ],
@@ -623,8 +623,8 @@ export const RAJASTHAN_TRUCK_CITIES: TruckingCity[] = [
     ],
     cityFaqs: [
       {
-        q: "Do auto carriers and container trucks in Bhiwadi need AIS 140 GPS for NCR entry?",
-        a: "Yes. Delhi-NCR transport regulations strictly enforce functional AIS 140 VLTD with panic buttons for commercial vehicle fitness and permits.",
+        q: "Do auto carriers and container trucks in Bhiwadi need AIS 140 VLTD for NCR entry?",
+        a: "Yes. Delhi-NCR transport regulations strictly enforce functional AIS 140 VLTD with a panic button for commercial vehicle fitness and permits.",
       },
     ],
   },
@@ -717,8 +717,8 @@ export const RAJASTHAN_TRUCK_CITIES: TruckingCity[] = [
     ],
     cityFaqs: [
       {
-        q: "Do Kota stone tippers in Ramganj Mandi require panic buttons for e-Ravanna?",
-        a: "Yes. Rajasthan DMG Khanij portal mandates ARAI-approved AIS 140 GPS with 2 connected emergency SOS buttons to generate transit passes.",
+        q: "Do Kota stone tippers in Ramganj Mandi require panic button for e-Ravanna?",
+        a: "Yes. Rajasthan DMG Khanij portal mandates ARAI-approved AIS 140 VLTD with 1 connected emergency SOS button to generate transit passes.",
       },
     ],
   },
@@ -811,7 +811,7 @@ export const RAJASTHAN_TRUCK_CITIES: TruckingCity[] = [
         truckYards: ["Petroleum Tanker Staging Depot", "Balotra Textile Fleet Yard", "Bentonite Mineral Park"],
         dominantFleets: ["Crude Oil Tankers", "Heavy Construction Equipment", "Bentonite Tippers"],
         doorstepFitmentTime: "Within 2 to 3 Hours",
-        passingDetails: "High-spec Hazchem compliance with dual panic buttons and RJ-04 fitness passing.",
+        passingDetails: "High-spec Hazchem compliance with 1 panic button and RJ-04 fitness passing.",
       },
     ],
     cityFaqs: [

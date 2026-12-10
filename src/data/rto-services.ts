@@ -72,7 +72,7 @@ const ALL_RTO_SERVICES: RtoService[] = [
     intro:
       "A national permit lets your goods vehicle run across India. The permit needs a valid RC, fitness and an AIS 140 VLTD on Vahan. We help you get every piece ready so the permit is issued without back-and-forth.",
     vltdNeeded: true,
-    vltdNote: "National-permit goods vehicles must have an AIS 140 VLTD with panic buttons.",
+    vltdNote: "National-permit goods vehicles must have an AIS 140 VLTD with a panic button.",
     whoNeeds: ["Trucks and trailers running across states", "Tankers on inter-state routes", "Transport companies"],
     documents: ["RC", "Valid fitness certificate", "Insurance", "PUC", "Road tax receipt", "AIS 140 VLTD certificate", "Owner ID and address proof"],
     steps: [
@@ -84,7 +84,7 @@ const ALL_RTO_SERVICES: RtoService[] = [
     faqs: [
       {
         q: "Is VLTD compulsory for national permit?",
-        a: "Yes. National-permit goods vehicles need an AIS 140 VLTD with emergency buttons, and it must show on Vahan for the permit to be issued or renewed.",
+        a: "Yes. National-permit goods vehicles need an AIS 140 VLTD with an emergency button, and it must show on Vahan for the permit to be issued or renewed.",
       },
     ],
     relatedSegments: ["truck-transporter", "tanker"],
@@ -99,7 +99,7 @@ const ALL_RTO_SERVICES: RtoService[] = [
     intro:
       "Tourist taxis, tempo travellers and tourist buses need a tourist permit to run across states. The vehicle also needs an AIS 140 VLTD on Vahan. We prepare the documents and fit the VLTD so your permit is not held up.",
     vltdNeeded: true,
-    vltdNote: "Tourist vehicles are public service vehicles, so AIS 140 VLTD with panic buttons is required.",
+    vltdNote: "Tourist vehicles are public service vehicles, so AIS 140 VLTD with a panic button is required.",
     whoNeeds: ["Tourist taxis", "Tempo travellers", "Tourist buses and coaches", "Travel agencies"],
     documents: ["RC", "Fitness certificate", "Insurance", "PUC", "Road tax receipt", "AIS 140 VLTD certificate", "Driver licence with PSV badge"],
     steps: [
@@ -124,21 +124,21 @@ const ALL_RTO_SERVICES: RtoService[] = [
     metaDescription:
       "Get a new taxi permit or renew your cab permit (contract carriage). Document check, AIS 140 VLTD and panic button fitment, Vahan update in one visit.",
     intro:
-      "Running a car as a taxi needs a contract carriage permit, yellow plates and an AIS 140 VLTD with panic buttons. We help you with the paperwork and fit the VLTD in the same visit.",
+      "Running a car as a taxi needs a contract carriage permit, yellow plates and an AIS 140 VLTD with a panic button. We help you with the paperwork and fit the VLTD in the same visit.",
     vltdNeeded: true,
-    vltdNote: "Taxis are public service vehicles, so AIS 140 VLTD with panic buttons is mandatory.",
+    vltdNote: "Taxis are public service vehicles, so AIS 140 VLTD with a panic button is mandatory.",
     whoNeeds: ["New taxi owners", "Cab owners renewing permits", "App-based cab drivers"],
     documents: ["RC (commercial)", "Fitness certificate", "Insurance", "PUC", "Road tax receipt", "AIS 140 VLTD certificate", "Driver licence with PSV badge"],
     steps: [
       "Share vehicle number",
       "We check commercial registration, fitness and VLTD",
-      "VLTD and panic buttons fitted if missing",
+      "VLTD and panic button fitted if missing",
       "Permit application filed with your RTO",
     ],
     faqs: [
       {
         q: "Do I need a VLTD for a taxi permit?",
-        a: "Yes. Taxis are public service vehicles and need an AIS 140 VLTD with panic buttons, active on Vahan, for permit and fitness.",
+        a: "Yes. Taxis are public service vehicles and need an AIS 140 VLTD with a panic button, active on Vahan, for permit and fitness.",
       },
     ],
     relatedSegments: ["taxi-cab", "staff-transport"],
@@ -151,9 +151,9 @@ const ALL_RTO_SERVICES: RtoService[] = [
     metaDescription:
       "Bus permit help for school buses, staff buses and private operators (stage and contract carriage). Document check, AIS 140 VLTD fitment and Vahan update.",
     intro:
-      "School buses, staff buses and private buses need a stage or contract carriage permit, and every one needs an AIS 140 VLTD with panic buttons. We prepare your file and fit the VLTD across the fleet.",
+      "School buses, staff buses and private buses need a stage or contract carriage permit, and every one needs an AIS 140 VLTD with a panic button. We prepare your file and fit the VLTD across the fleet.",
     vltdNeeded: true,
-    vltdNote: "Buses are public service vehicles, so AIS 140 VLTD with panic buttons is mandatory.",
+    vltdNote: "Buses are public service vehicles, so AIS 140 VLTD with a panic button is mandatory.",
     whoNeeds: ["School and college buses", "Staff buses", "Private and tourist bus operators"],
     documents: ["RC", "Fitness certificate", "Insurance", "PUC", "Road tax receipt", "AIS 140 VLTD certificate", "Route / contract details"],
     steps: [
@@ -165,7 +165,7 @@ const ALL_RTO_SERVICES: RtoService[] = [
     faqs: [
       {
         q: "Do school buses need a permit and VLTD?",
-        a: "School buses run on a contract carriage or educational institution permit depending on the state, and they need an AIS 140 VLTD with panic buttons as public service vehicles.",
+        a: "School buses run on a contract carriage or educational institution permit depending on the state, and they need an AIS 140 VLTD with a panic button as public service vehicles.",
       },
     ],
     relatedSegments: ["school-bus", "college-bus", "bus-operator", "staff-transport"],

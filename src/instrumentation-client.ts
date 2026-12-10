@@ -1,9 +1,11 @@
 // Runs before hydration on every page (Next.js instrumentation-client convention).
 // 1. Captures first-touch attribution (landing page, referrer, UTM, gclid).
-// 2. Tracks every call (tel:) and WhatsApp (wa.me / api.whatsapp.com) click site-wide,
+// 2. Tracks every call (tel:), WhatsApp (wa.me / api.whatsapp.com) and Play Store app click site-wide,
 //    tagged with state / RTO / priority tier, and appends a "Ref:" code to the
 //    WhatsApp prefill so each chat can be traced back to the page it came from.
 import { captureFirstTouch, getRefCode, trackLead } from "./lib/lead-attribution";
+import { isAppStoreHref } from "./lib/app-download";
+import { ctaType, trackEvent } from "./lib/track";
 
 try {
   captureFirstTouch();
@@ -31,6 +33,17 @@ document.addEventListener(
   "click",
   (e) => {
     try {
+      // Every tagged call to action (data-track on a link or button) reports cta_click
+      // with where it sits (the data-track value) and what kind of action it is.
+      const tagged = (e.target as Element | null)?.closest?.("[data-track]") as HTMLElement | null;
+      if (tagged) {
+        trackEvent("cta_click", {
+          location: tagged.dataset.track,
+          type: ctaType(tagged.getAttribute("href") || ""),
+          text: (tagged.textContent || "").trim().replace(/\s+/g, " "),
+        });
+      }
+
       const anchor = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!anchor) return;
       const href = anchor.getAttribute("href") || "";
@@ -43,6 +56,8 @@ document.addEventListener(
       } else if (isWhatsApp(anchor.href)) {
         addRefToWhatsApp(anchor);
         setTimeout(() => !e.defaultPrevented && trackLead("whatsapp_click", label), 0);
+      } else if (isAppStoreHref(anchor.href)) {
+        trackLead("app_download_click", label);
       }
     } catch {
       // never block the click

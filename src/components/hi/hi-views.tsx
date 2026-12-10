@@ -3,21 +3,20 @@
 import Link from "next/link";
 import { GUIDES_HI } from "@/data/guides";
 import { rtoLabel } from "@/lib/rto-label";
-import { AlertTriangle, CheckCircle2, FileText, ListChecks, Info } from "lucide-react";
+import { AlertTriangle, FileText, ListChecks, Info } from "lucide-react";
 import QuickLeadForm from "@/components/quick-lead-form";
 import RtoServiceInquiryForm from "@/components/rto/rto-service-inquiry-form";
 import { rtoWorkOptions } from "@/data/rto-works";
 import { BASE_URL, Breadcrumbs, FaqJsonLd, FaqList, LandingHero, getPriorityStates } from "@/components/landing/landing-shared";
-import { SEGMENTS, type Segment } from "@/data/segments";
 import { RTO_SERVICES, type RtoService } from "@/data/rto-services";
-import { SEGMENTS_HI } from "@/data/hi/segments-hi";
 import { RTO_SERVICES_HI } from "@/data/hi/rto-services-hi";
 import { stateHi } from "@/data/hi/places-hi";
 import { getSiblingRtos, hasMiningIntegration, type StateData, type CityData, type RtoOffice } from "@/data/vltd-india";
 import { vltdRtoTitleHi } from "@/lib/vltd-titles";
 import VltdStateRules from "@/components/vltd/vltd-state-rules";
 import { FactsSection, PlacesSection, SourcesSection, WhoNeedsTable } from "@/components/vltd/matrix-sections";
-import { getMatrixState, nationalFacts, stateFacts, statusOf } from "@/data/vltd-matrix";
+import { VEHICLE_PAGE_SLUGS, getMatrixState, getVehicle, nationalFacts, stateFacts, statusOf } from "@/data/vltd-matrix";
+import { vltdVehicleHref } from "@/lib/vltd-vehicle-href";
 import { stateApproval } from "@/lib/approvals";
 
 const HERO_LABELS = { whatsappLabel: "WhatsApp पर रेट पाएं" };
@@ -71,113 +70,6 @@ function HiStateChips({ hrefFor, current }: { hrefFor: (s: string) => string; cu
         </Link>
       ))}
     </div>
-  );
-}
-
-// ── Segment (vehicle type) ───────────────────────────────────────────────────
-
-export function HiSegmentView({ seg, state }: { seg: Segment; state?: StateData }) {
-  const t = SEGMENTS_HI[seg.slug];
-  const stName = state ? stateHi(state.slug, state.name) : "";
-  const where = state ? ` (${stName})` : "";
-  const faqs = state
-    ? [...t.faqs, { q: `क्या आप ${stName} के सभी RTO में ${t.name} के लिए VLTD लगाते हैं?`, a: `हाँ। हम ${stName} के सभी ${rtoCount(state)} RTO में ${t.name} के लिए AIS 140 VLTD लगाते हैं और Vahan पर सर्टिफिकेट अपडेट करते हैं। गाड़ी नंबर और शहर के साथ कॉल या WhatsApp करें।` }]
-    : t.faqs;
-  const path = `/hi/gps-tracking/${seg.slug}${state ? `/${state.slug}` : ""}`;
-  const crumbs = [
-    { name: "होम", href: "/hi" },
-    { name: t.name, href: state ? `/hi/gps-tracking/${seg.slug}` : undefined },
-    ...(state ? [{ name: stName }] : []),
-  ];
-  const services = RTO_SERVICES.filter((s) => s.relatedSegments.includes(seg.slug));
-
-  return (
-    <main lang="hi" className="min-h-screen bg-white text-gray-900">
-      <FaqJsonLd faqs={faqs} breadcrumbs={crumbs.map((c) => ({ name: c.name, item: `${BASE_URL}${c.href ?? path}` }))} />
-      <Breadcrumbs items={crumbs} />
-      <LandingHero
-        badge={state ? `${t.name} · ${stName}` : t.name}
-        title={`${t.h1}${where}`}
-        intro={t.intro}
-        whatsappMessage={`नमस्ते NViQ, मुझे ${t.name}${where} के लिए AIS 140 VLTD / GPS चाहिए। आज का रेट बताइए।`}
-        {...HERO_LABELS}
-      >
-        <QuickLeadForm lang="hi" topic={`${seg.name} VLTD / GPS${state ? ` in ${state.name}` : ""} (Hindi page)`} source={`hi_segment_${seg.slug}${state ? `_${state.slug}` : ""}`} />
-      </LandingHero>
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-        <section className={`rounded-2xl border p-6 ${seg.needsVltd === "mandatory" ? "border-blue-300 bg-blue-50/60" : "border-blue-200 bg-blue-50/50"}`}>
-          <div className="flex items-start gap-3">
-            <AlertTriangle className="h-5 w-5 text-blue-700 shrink-0 mt-0.5" />
-            <div>
-              <h2 className="font-black">
-                {seg.needsVltd === "mandatory" ? `क्या ${t.name} में VLTD अनिवार्य है? हाँ।` : `क्या ${t.name} में VLTD चाहिए? यह निर्भर करता है।`}
-              </h2>
-              <p className="mt-1 text-sm text-gray-700">{t.needsNote}</p>
-            </div>
-          </div>
-        </section>
-
-        <Link href="/tools/ais-140-checker" className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-5 py-4 text-sm hover:border-emerald-400">
-          <span><strong className="text-emerald-900">पक्का नहीं कि आपकी गाड़ी में VLTD चाहिए?</strong> <span className="text-gray-700">फ्री चेकर: 10 सेकंड में जवाब।</span></span>
-          <span className="font-bold text-emerald-800 whitespace-nowrap">चेक करें →</span>
-        </Link>
-
-        <section className="mt-12">
-          <h2 className="text-xl font-black mb-4">हम कौन सी परेशानियां हल करते हैं</h2>
-          <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {t.pains.map((p) => (
-              <li key={p} className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm">{p}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mt-12">
-          <h2 className="text-xl font-black mb-4">NViQ के साथ आपको क्या मिलता है</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {t.features.map((f) => (
-              <div key={f.title} className="rounded-2xl border border-gray-200 p-5">
-                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-                <h3 className="mt-2 font-bold">{f.title}</h3>
-                <p className="mt-1 text-sm text-gray-600">{f.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {services.length > 0 && (
-          <section className="mt-12">
-            <h2 className="text-xl font-black mb-3">RTO के काम जिनमें हम मदद करते हैं</h2>
-            <div className="flex flex-wrap gap-2">
-              {services.map((s) => (
-                <Link key={s.slug} href={`/hi/rto-services/${s.slug}${state ? `/${state.slug}` : ""}`} className="rounded-xl border border-gray-300 px-4 py-2 text-sm font-semibold hover:border-blue-400">
-                  {RTO_SERVICES_HI[s.slug]?.short || s.short}{where}
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {state && <HiStateRtoLinks state={state} />}
-        <FaqList faqs={faqs} title="अक्सर पूछे जाने वाले सवाल" />
-
-        <section className="mt-12">
-          <h2 className="text-lg font-black mb-3">राज्य के अनुसार {t.name} VLTD / GPS</h2>
-          <HiStateChips hrefFor={(s) => `/hi/gps-tracking/${seg.slug}/${s}`} current={state?.slug} />
-        </section>
-        <section className="mt-12">
-          <h2 className="text-lg font-black mb-3">दूसरी गाड़ियां</h2>
-          <div className="flex flex-wrap gap-2">
-            {SEGMENTS.filter((s) => s.slug !== seg.slug).map((s) => (
-              <Link key={s.slug} href={`/hi/gps-tracking/${s.slug}${state ? `/${state.slug}` : ""}`} className="rounded-full border border-gray-300 px-4 py-1.5 text-sm hover:border-blue-400">
-                {SEGMENTS_HI[s.slug]?.name || s.name}
-              </Link>
-            ))}
-          </div>
-        </section>
-        <EnglishLink href={path.replace(/^\/hi/, "")} />
-      </div>
-    </main>
   );
 }
 
@@ -275,7 +167,7 @@ export function hiRtoCopy(state: StateData, city: CityData, rto: RtoOffice) {
     faqs: [
       { q: `${rto.code} में VLTD सर्टिफिकेट कितनी जल्दी मिलता है?`, a: "सर्टिफाइड टेक्नीशियन द्वारा डिवाइस और पैनिक बटन टेस्ट करने के बाद लगभग 60 मिनट में फिटमेंट सर्टिफिकेट Vahan पर अपडेट हो जाता है, ताकि आपकी जांच तुरंत हो सके।" },
       { q: `${rto.code} में किन गाड़ियों को AIS 140 VLTD चाहिए?`, a: `पब्लिक सर्विस व्हीकल (बस, स्कूल बस, टैक्सी, कैब) और नेशनल परमिट गुड्स व्हीकल में CMVR नियम 125H के तहत पैनिक बटन वाला AIS 140 VLTD ज़रूरी है। ${rto.name} में फिटनेस, परमिट या रजिस्ट्रेशन से पहले यह Vahan पर चालू होना चाहिए।` },
-      { q: `${rto.code} में VLTD फिटमेंट का रेट क्या है?`, a: "यह एक ऑल-इन्क्लूसिव पैकेज है: डिवाइस, 2 पैनिक बटन, फिटिंग, 1 साल का SIM और Vahan सर्टिफिकेट। रेट गाड़ियों की संख्या पर निर्भर है; फ्लीट और RTO एजेंट को कम स्लैब मिलता है। अपना नंबर दें, कुछ मिनट में सही रेट WhatsApp पर भेजेंगे।" },
+      { q: `${rto.code} में VLTD फिटमेंट का रेट क्या है?`, a: "यह एक ऑल-इन्क्लूसिव पैकेज है: डिवाइस, 1 पैनिक बटन, फिटिंग, 1 साल का SIM और Vahan सर्टिफिकेट। रेट गाड़ियों की संख्या पर निर्भर है; फ्लीट और RTO एजेंट को कम स्लैब मिलता है। अपना नंबर दें, कुछ मिनट में सही रेट WhatsApp पर भेजेंगे।" },
       { q: `${rto.code} के RTO एजेंट होलसेल रेट कैसे पाएं?`, a: "RTO एजेंट हमारे RTO पार्टनर प्रोग्राम में रजिस्टर करके होलसेल रेट, हर क्लाइंट पर मार्जिन और मोबाइल ऐप से सर्टिफिकेट बना सकते हैं।" },
     ],
   };
@@ -313,7 +205,7 @@ export function HiRtoView({ state, city, rto }: { state: StateData; city: CityDa
         </div>
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="p-5 rounded-2xl border border-blue-100 bg-blue-50/40"><div className="text-2xl font-black text-blue-700">60 मिनट</div><div className="text-xs font-bold mt-1">Vahan 4.0 सिंक</div></div>
-          <div className="p-5 rounded-2xl border border-emerald-100 bg-emerald-50/40"><div className="text-2xl font-black text-emerald-700">2 पैनिक बटन</div><div className="text-xs font-bold mt-1">AIS 140 सर्टिफाइड</div></div>
+          <div className="p-5 rounded-2xl border border-emerald-100 bg-emerald-50/40"><div className="text-2xl font-black text-emerald-700">1 पैनिक बटन</div><div className="text-xs font-bold mt-1">AIS 140 सर्टिफाइड</div></div>
           <div className="p-5 rounded-2xl border border-blue-100 bg-blue-50/40"><div className="text-2xl font-black text-blue-800">रेट लॉक्ड</div><div className="text-xs font-bold mt-1">WhatsApp पर 30 सेकंड में पाएं</div></div>
         </div>
         <Link href="/tools/ais-140-checker" className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-5 py-4 text-sm hover:border-emerald-400">
@@ -347,11 +239,11 @@ export function HiRtoView({ state, city, rto }: { state: StateData; city: CityDa
           </section>
         )}
         <section className="mt-12">
-          <h2 className="text-lg font-black mb-3">गाड़ी के अनुसार VLTD / GPS</h2>
+          <h2 className="text-lg font-black mb-3">गाड़ी के अनुसार VLTD</h2>
           <div className="flex flex-wrap gap-2">
-            {SEGMENTS.map((s) => (
-              <Link key={s.slug} href={`/hi/gps-tracking/${s.slug}/${state.slug}`} className="rounded-full border border-gray-300 px-4 py-1.5 text-sm hover:border-blue-400">
-                {SEGMENTS_HI[s.slug]?.name || s.name}
+            {VEHICLE_PAGE_SLUGS.map((slug) => getVehicle(slug)!).map((v) => (
+              <Link key={v.slug} href={vltdVehicleHref(v.slug, state.slug)} className="rounded-full border border-gray-300 px-4 py-1.5 text-sm hover:border-blue-400">
+                {v.nameHi}
               </Link>
             ))}
           </div>
@@ -369,12 +261,12 @@ export function hiStateCopy(state: StateData) {
   const n = rtoCount(state);
   return {
     stName,
-    title: `${stName} में VLTD डीलर: AIS 140 GPS फिटमेंट, सभी ${n} RTO`,
+    title: `${stName} में VLTD डीलर: AIS 140 VLTD फिटमेंट, सभी ${n} RTO`,
     description: `${stName} के सभी ${n} RTO में पैनिक बटन वाला AIS 140 VLTD, आपकी जगह पर फिटिंग और लगभग 1 घंटे में Vahan सर्टिफिकेट। ${stName} के VLTD नियम, स्रोत के साथ। आज का रेट WhatsApp पर पाएं।`,
     faqs: [
       { q: `${stName} में किन गाड़ियों को VLTD चाहिए?`, a: "बस, स्कूल वाहन, टैक्सी, कैब जैसे पब्लिक सर्विस व्हीकल और नेशनल परमिट गुड्स व्हीकल में CMVR नियम 125H के तहत पैनिक बटन वाला AIS 140 VLTD ज़रूरी है। फिटनेस, परमिट या रजिस्ट्रेशन से पहले यह Vahan पर चालू होना चाहिए।" },
       { q: `${stName} में VLTD लगवाने में कितना समय लगता है?`, a: "फिटिंग में लगभग 30 से 45 मिनट लगते हैं और सर्टिफिकेट लगभग 1 घंटे में Vahan पर अपडेट हो जाता है। टेक्नीशियन आपके घर, यार्ड या ट्रांसपोर्ट नगर में आता है।" },
-      { q: "VLTD का रेट क्या है?", a: "डिवाइस, 2 पैनिक बटन, फिटिंग, SIM और Vahan सर्टिफिकेट एक ही पैकेज में। रेट गाड़ियों की संख्या पर निर्भर है; फ्लीट और RTO एजेंट को कम रेट मिलता है। गाड़ी नंबर WhatsApp करें, कुछ मिनट में रेट भेजेंगे।" },
+      { q: "VLTD का रेट क्या है?", a: "डिवाइस, 1 पैनिक बटन, फिटिंग, SIM और Vahan सर्टिफिकेट एक ही पैकेज में। रेट गाड़ियों की संख्या पर निर्भर है; फ्लीट और RTO एजेंट को कम रेट मिलता है। गाड़ी नंबर WhatsApp करें, कुछ मिनट में रेट भेजेंगे।" },
       { q: "पुराना VLTD बंद है या कंपनी बंद हो गई, क्या करें?", a: "अगर कंपनी आपके राज्य में सर्विस नहीं दे रही तो नया अप्रूव्ड डिवाइस लगवाना सबसे जल्दी हल है। हम उसी दिन लगाकर Vahan पर अपडेट करते हैं।" },
     ],
   };
@@ -397,7 +289,7 @@ export function HiStateView({ state }: { state: StateData }) {
             "@type": "Service",
             "@id": `${BASE_URL}${path}#service`,
             name: c.title,
-            serviceType: "AIS 140 VLTD GPS fitment and Vahan certificate",
+            serviceType: "AIS 140 VLTD fitment and Vahan certificate",
             description: c.description,
             url: `${BASE_URL}${path}`,
             inLanguage: "hi",

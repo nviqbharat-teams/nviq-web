@@ -257,7 +257,7 @@ export default async function RtoCodePage({ params }: Props) {
         <QuickLeadForm
           variant="kit"
           heading={`Vehicle registered at ${spoken}?`}
-          subheading="Need AIS 140 GPS, fitness passing or permit help? Share your number and we call back."
+          subheading="Need AIS 140 VLTD, fitness passing or permit help? Share your number and we call back."
           topic={`RTO services for ${spoken} (${rto.cityName}, ${rto.stateName})`}
           source={`rto_code_${canonical}`}
           productOfInterest="ais_140_vltd"
@@ -426,7 +426,7 @@ export default async function RtoCodePage({ params }: Props) {
           </li>
           <li>
             <Link href={vltdHref} className={textLink}>
-              AIS 140 VLTD (GPS) fitment
+              AIS 140 VLTD fitment
             </Link>{" "}
             with the certificate on Vahan 4.0 in about an hour.
           </li>
@@ -449,8 +449,8 @@ export default async function RtoCodePage({ params }: Props) {
 
       <FinalCta
         title={`Commercial vehicle registered at ${spoken}?`}
-        sub="AIS 140 GPS, fitness passing and permit help. Message us on WhatsApp."
-        whatsappMessage={`Hi NViQ, my vehicle is registered at ${spoken} (${rto.cityName}, ${rto.stateName}). I need help with AIS 140 GPS / fitness passing.`}
+        sub="AIS 140 VLTD, fitness passing and permit help. Message us on WhatsApp."
+        whatsappMessage={`Hi NViQ, my vehicle is registered at ${spoken} (${rto.cityName}, ${rto.stateName}). I need help with AIS 140 VLTD / fitness passing.`}
         track="rto_code_final"
       />
 

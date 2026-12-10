@@ -22,13 +22,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!cat) {
     return {
-      title: "Commercial Truck AIS 140 GPS",
-      description: "Government-approved AIS 140 GPS fitment for commercial vehicles.",
+      title: "Commercial Truck AIS 140 VLTD",
+      description: "Government-approved AIS 140 VLTD fitment for commercial vehicles.",
     };
   }
 
-  const title = `${cat.title} AIS 140 VLTD GPS Fitment | 1-Hour Passing Certificate`;
-  const description = `${cat.shortDesc} Guaranteed 1-hour Vahan 4.0 certificate, dual panic buttons, and state mining e-Ravanna authorization.`;
+  const title = `${cat.title} AIS 140 VLTD Fitment | 1-Hour Passing Certificate`;
+  const description = `${cat.shortDesc} Guaranteed 1-hour Vahan 4.0 certificate, 1 panic button, and state mining e-Ravanna authorization.`;
 
   return {
     title,
@@ -65,7 +65,7 @@ export default async function TruckCategoryDetailPage({ params }: Props) {
   const catFaqs = [
     {
       q: `Is AIS 140 VLTD compulsory for ${cat.title}?`,
-      a: `Yes. Under MoRTH guidelines and state transport rules, every ${cat.title} must have an active AIS 140 tracker with emergency panic buttons installed to renew annual fitness and operate on national highways.`,
+      a: `Yes. Under MoRTH guidelines and state transport rules, every ${cat.title} must have an active AIS 140 tracker with an emergency panic button installed to renew annual fitness and operate on national highways.`,
     },
     {
       q: `Can ${cat.title} owners get fitment certificates uploaded to Vahan on the same day?`,
@@ -87,7 +87,7 @@ export default async function TruckCategoryDetailPage({ params }: Props) {
   return (
     <KitPage>
       <JsonLdSchema
-        pageTitle={`${cat.title} AIS 140 VLTD GPS Fitment`}
+        pageTitle={`${cat.title} AIS 140 VLTD Fitment`}
         description={cat.shortDesc}
         url={`https://www.naviqbharat.com/trucks/${resolved.category}`}
         locationName="India & Rajasthan Corridors"
@@ -102,7 +102,7 @@ export default async function TruckCategoryDetailPage({ params }: Props) {
           { name: cat.title },
         ]}
         eyebrow={cat.wheelAxle}
-        title={`${cat.title} GPS fitment & passing`}
+        title={`${cat.title} VLTD fitment & passing`}
         highlight={cat.title}
         intro={cat.shortDesc}
         points={cat.compliancePoints.slice(0, 4)}

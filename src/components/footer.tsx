@@ -11,6 +11,7 @@ import { useIsApp } from "@/context/is-app-context";
 import { SALES_PHONE_DISPLAY, SUPPORT_PHONE_DISPLAY } from "@/lib/contact";
 import { PhoneText } from "@/components/phone-text";
 import { isInquiryOnlyPath, pageWhatsappHref } from "@/lib/nav-context";
+import GooglePlayBadge from "@/components/app/google-play-badge";
 
 // Links grouped by what a visitor is looking for, not one long list.
 const COLUMNS = [
@@ -18,23 +19,22 @@ const COLUMNS = [
     title: "Services",
     links: [
       { href: "/vltd", label: "AIS 140 VLTD fitment" },
-      { href: "/gps-tracking", label: "GPS tracking" },
       { href: "/rto-services", label: "RTO services" },
       { href: "/rto-services/fitness-certificate", label: "Fitness certificate" },
       { href: "/truck-passing/rajasthan", label: "Rajasthan truck passing" },
-      { href: "/trucks", label: "Truck fleet GPS" },
+      { href: "/trucks", label: "Truck fleet VLTD tracking" },
       { href: "/services", label: "All services" },
     ],
   },
   {
     title: "By vehicle",
     links: [
-      { href: "/gps-tracking/truck-transporter", label: "Trucks" },
-      { href: "/gps-tracking/school-bus", label: "School buses & vans" },
-      { href: "/gps-tracking/bus-operator", label: "Buses" },
-      { href: "/gps-tracking/taxi-cab", label: "Taxis & cabs" },
-      { href: "/gps-tracking/mining-tipper", label: "Mining dumpers & tippers" },
-      { href: "/gps-tracking/vehicle-dealer", label: "Vehicle dealers" },
+      { href: "/vltd/vehicle/national-permit-truck", label: "National-permit trucks" },
+      { href: "/vltd/vehicle/mining-truck", label: "Mining dumpers & tippers" },
+      { href: "/vltd/vehicle/school-bus", label: "School buses & vans" },
+      { href: "/vltd/vehicle/private-bus", label: "Route buses" },
+      { href: "/vltd/vehicle/tourist-bus", label: "Tourist & staff buses" },
+      { href: "/vltd/vehicle/taxi", label: "Taxis & cabs" },
     ],
   },
   {
@@ -135,6 +135,13 @@ export default function Footer() {
             <p className="mt-4 max-w-sm leading-relaxed text-slate-300">
               Government-approved AIS 140 trackers fitted at your door, Vahan updated in about an hour, and an app to watch every vehicle live.
             </p>
+
+            {!isInquiryOnlyPath(pathname) && (
+              <div className="mt-6">
+                <p className="mb-2 text-sm font-semibold text-slate-300">Track your vehicle live on the NViQ VLTD app</p>
+                <GooglePlayBadge placement="footer" onDark />
+              </div>
+            )}
 
             <ul className="mt-6 space-y-3 text-[15px] text-slate-300">
               <li>

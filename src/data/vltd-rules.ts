@@ -60,9 +60,9 @@ export function checkVltd({ vehicle, permit, stateName, stateHasMining }: CheckI
       headline: `AIS 140 VLTD is not required for a ${v.label.toLowerCase()}`,
       reasons: [
         "CMVR Rule 125H exempts two-wheelers, three-wheelers, e-rickshaws and vehicles that do not need a permit.",
-        "A GPS tracker is still useful for theft protection and live location.",
+        "A VLTD tracker is still useful for theft protection and live location.",
       ],
-      next: "Want a GPS tracker for theft protection? Ask for a quote.",
+      next: "Want a VLTD tracker for theft protection? Ask for a quote.",
     };
   }
 
@@ -71,7 +71,7 @@ export function checkVltd({ vehicle, permit, stateName, stateHasMining }: CheckI
       verdict: "required",
       headline: `Yes: AIS 140 VLTD is mandatory for a ${v.label.toLowerCase()}`,
       reasons: [
-        "It is a public service vehicle, so CMVR Rule 125H requires an AIS 140 VLTD with emergency panic buttons.",
+        "It is a public service vehicle, so CMVR Rule 125H requires an AIS 140 VLTD with an emergency panic button.",
         `The RTO in ${stateName} checks it on Vahan during fitness, permit and registration work.`,
       ],
       next: "Get it fitted and updated on Vahan before your fitness or permit date.",
@@ -84,7 +84,7 @@ export function checkVltd({ vehicle, permit, stateName, stateHasMining }: CheckI
       headline: "Usually yes for permit ambulances",
       reasons: [
         `Many states, including ${stateName} in most cases, treat permit ambulances as public service vehicles and ask for AIS 140 VLTD at fitness.`,
-        "Hospital, 108 and 102 contracts usually require GPS tracking anyway.",
+        "Hospital, 108 and 102 contracts usually require VLTD tracking anyway.",
       ],
       next: "Share your vehicle number and we confirm on Vahan.",
     };
@@ -96,7 +96,7 @@ export function checkVltd({ vehicle, permit, stateName, stateHasMining }: CheckI
       verdict: "required",
       headline: `Yes: AIS 140 VLTD is mandatory for a national-permit ${v.label.toLowerCase()}`,
       reasons: [
-        "National-permit goods vehicles need an AIS 140 VLTD with emergency buttons.",
+        "National-permit goods vehicles need an AIS 140 VLTD with an emergency button.",
         "Without it on Vahan, the permit and fitness cannot be renewed.",
       ],
       next: "Get it fitted and updated on Vahan before your permit or fitness date.",
@@ -131,7 +131,7 @@ export function checkVltd({ vehicle, permit, stateName, stateHasMining }: CheckI
       headline: "Depends on permit and load",
       reasons: [
         "State-permit tankers need a VLTD only where the state or the hazardous-goods rules require it.",
-        "Oil and gas companies usually require GPS tracking in their transport contracts.",
+        "Oil and gas companies usually require VLTD tracking in their transport contracts.",
       ],
       next: "Share your vehicle number and contract type. We confirm what applies.",
     };
@@ -169,7 +169,7 @@ export function fitnessChecklist(vehicle: string, permit: PermitType, stateName:
   ];
   if (v?.group !== "exempt") list.push({ item: "Valid permit", note: "Renew it in the same window if it is expiring" });
   if (vltd.verdict === "required") {
-    list.push({ item: "AIS 140 VLTD fitment certificate", note: "Device must be live and updated on Vahan, with 2 panic buttons" });
+    list.push({ item: "AIS 140 VLTD fitment certificate", note: "Device must be live and updated on Vahan, with 1 panic button" });
   } else if (vltd.verdict === "depends") {
     list.push({ item: "AIS 140 VLTD certificate (if applicable)", note: vltd.headline });
   }

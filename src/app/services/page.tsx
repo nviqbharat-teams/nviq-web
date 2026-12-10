@@ -18,7 +18,9 @@ import {
 import QuickLeadForm from "@/components/quick-lead-form";
 import { BASE_URL, Breadcrumbs, FaqJsonLd, FaqList } from "@/components/landing/landing-shared";
 import { SEGMENTS } from "@/data/segments";
+import { segmentVltdHref } from "@/lib/vltd-vehicle-href";
 import { RTO_SERVICES } from "@/data/rto-services";
+import { VEHICLE_HELP } from "@/data/vehicle-help";
 import { TOOLS } from "@/components/tools/tool-page";
 import { whatsappHref } from "@/lib/contact";
 import { HeroEyebrow } from "@/components/hero/hero-text";
@@ -28,9 +30,9 @@ import { HeroEyebrow } from "@/components/hero/hero-text";
 // in one clear next step (form or WhatsApp) so no visitor leaves without a way
 // to ask for a price. Claims here match the rest of the site; no invented numbers.
 
-const title = "All NViQ Services: AIS 140 VLTD, GPS Tracking, RTO Work & Partner Program";
+const title = "All NViQ Services: AIS 140 & Mines VLTD, Live Tracking, RTO Work & Partner Program";
 const description =
-  "Everything NViQ does in one place: AIS 140 VLTD fitment with Vahan certificate in about 1 hour, GPS tracking for every commercial vehicle, fitness, permit and RC work, and wholesale rates for RTO agents. WhatsApp us for today's price.";
+  "Everything NViQ does in one place: AIS 140 and mines VLTD fitment with Vahan certificate in about 1 hour, live tracking on the same device, fitness, permit and RC work, and wholesale rates for RTO agents. WhatsApp us for today's price.";
 
 export const metadata: Metadata = {
   title,
@@ -56,8 +58,8 @@ const SERVICES = [
     oneLine: "The government-approved tracker your RTO asks for, fitted and linked to Vahan the same day.",
     plain:
       "If your vehicle carries passengers or goods on a permit, the RTO will not pass fitness or issue a permit without an AIS 140 tracker and panic button. We bring the device, fit it at your place, and push it to Vahan. You get the certificate in about an hour, not in days.",
-    who: ["Trucks & national-permit goods vehicles", "Buses, school vans & tourist coaches", "Taxis & cabs", "Ambulances & tankers"],
-    gets: ["Certified AIS 140 device + panic buttons", "Fitting at your doorstep", "Vahan activation & certificate", "Yearly plan with renewal reminders"],
+    who: ["Trucks & national-permit goods vehicles", "Mining dumpers & tippers", "Buses, school vans & tourist coaches", "Taxis & cabs"],
+    gets: ["Certified AIS 140 device + panic button", "Fitting at your doorstep", "Vahan activation & certificate", "Yearly plan with renewal reminders"],
     href: "/vltd",
     cta: "See VLTD by state & RTO",
     wa: "Hi NViQ, I need AIS 140 VLTD fitment. Please share today's price.",
@@ -65,16 +67,16 @@ const SERVICES = [
   {
     id: "gps",
     icon: MapPin,
-    tag: "Save fuel & stop theft",
-    name: "GPS Tracking for Your Fleet",
-    oneLine: "See every vehicle live on your phone, and know where your money goes on every trip.",
+    tag: "Included with every VLTD",
+    name: "Live Tracking on Your VLTD",
+    oneLine: "The same AIS 140 VLTD that clears the RTO shows every vehicle live on your phone. No second device.",
     plain:
       "Open the app and see where each vehicle is right now, where it went today, how fast it drove and how long it stood idle. Get an alert the moment a driver overspeeds, leaves the route or the engine starts at night. Share a live location link with your customer or a parent in one tap.",
     who: ["Transporters with 1 to 500+ trucks", "Schools & colleges", "Bus & cab operators", "Dealers, staff transport, mining tippers"],
     gets: ["Live location every 5 seconds", "Route history & trip reports", "Overspeed, geofence & ignition alerts", "Engine cut-off for theft"],
-    href: "/gps-tracking",
-    cta: "Pick your vehicle type",
-    wa: "Hi NViQ, I want GPS tracking for my vehicles. Please share the price.",
+    href: "/vltd#tracking",
+    cta: "See what tracking shows you",
+    wa: "Hi NViQ, I need AIS 140 VLTD with live tracking for my vehicles. Please share today's price.",
   },
   {
     id: "rto",
@@ -139,7 +141,7 @@ const AFTER_SALE = [
 const FAQS = [
   {
     q: "Is VLTD really compulsory for my vehicle?",
-    a: "Under CMVR Rule 125H, public service vehicles (buses, taxis, school vans) and national-permit goods vehicles need an AIS 140 VLTD with panic buttons. Without it, most RTOs will not pass fitness or issue a permit. Use our free AIS 140 checker to see the answer for your exact vehicle and state.",
+    a: "Under CMVR Rule 125H, public service vehicles (buses, taxis, school vans) and national-permit goods vehicles need an AIS 140 VLTD with a panic button. Without it, most RTOs will not pass fitness or issue a permit. Use our free AIS 140 checker to see the answer for your exact vehicle and state.",
   },
   {
     q: "How fast will I get the Vahan certificate?",
@@ -185,7 +187,7 @@ export default function ServicesPage() {
               <span className="text-blue-600">We handle the rest.</span>
             </h1>
             <p className="mt-3 sm:mt-5 line-clamp-3 sm:line-clamp-none text-[15px] sm:text-lg text-gray-700 leading-relaxed">
-              AIS 140 VLTD fitted at your doorstep with the Vahan certificate in about 1 hour. GPS tracking that saves
+              AIS 140 VLTD fitted at your doorstep with the Vahan certificate in about 1 hour. VLTD tracking that saves
               fuel and stops theft. RTO work done without the queues. One team for all of it.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -273,12 +275,12 @@ export default function ServicesPage() {
                   </div>
                 </div>
 
-                {s.id === "gps" && (
+                {s.id === "vltd" && (
                   <div className="mt-6 flex flex-wrap gap-2">
                     {SEGMENTS.map((seg) => (
                       <Link
                         key={seg.slug}
-                        href={`/gps-tracking/${seg.slug}`}
+                        href={segmentVltdHref(seg.slug)}
                         className="rounded-full border border-gray-300 bg-white px-3 py-1 text-xs font-semibold text-gray-700 hover:border-blue-400"
                       >
                         {seg.name}
@@ -295,6 +297,15 @@ export default function ServicesPage() {
                         className="rounded-full border border-gray-300 bg-white px-3 py-1 text-xs font-semibold text-gray-700 hover:border-blue-400"
                       >
                         {r.short}
+                      </Link>
+                    ))}
+                    {VEHICLE_HELP.map((v) => (
+                      <Link
+                        key={v.slug}
+                        href={`/services/${v.slug}`}
+                        className="rounded-full border border-gray-300 bg-white px-3 py-1 text-xs font-semibold text-gray-700 hover:border-blue-400"
+                      >
+                        {v.en.short}
                       </Link>
                     ))}
                   </div>

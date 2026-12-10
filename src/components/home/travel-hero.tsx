@@ -1,9 +1,12 @@
 // Home hero in the style of a travel site: a wide sunrise-over-the-highway
-// scene, one big centred line, and a single search-style bar to start. The
+// scene, the H1, three proof pills and the 4-field quote bar. Everything that sells
+// (H1, pills, form, price line) fits in the first 600px on phones and laptops: on short
+// or narrow screens the block starts at the top instead of being centred. The
 // scene is inline SVG so it costs no image download and stays sharp everywhere.
+import { BadgeCheck } from "lucide-react";
 import PlateLeadForm from "@/components/home/plate-lead-form";
-
-const TRUST = ["ARAI / ICAT certified", "Fitted at your door", "Help on WhatsApp", "10,000+ vehicles"];
+import { HOME_COPY, type Lang } from "@/components/home/home-copy";
+import { STARTING_PRICE_INR, formatInr } from "@/lib/pricing";
 
 // Side-view vehicles, all facing right, drawn to sit on the foreground road.
 const wheel = (cx: number, cy: number, r = 11) => (
@@ -58,6 +61,24 @@ function Taxi({ className = "" }: { className?: string }) {
   );
 }
 
+function Tipper({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 200 92" className={className} aria-hidden="true">
+      {/* tipping body with a load of stone */}
+      <path d="M14 20 Q40 6 74 10 Q104 8 128 18 Z" fill="#B08968" />
+      <path d="M6 20 H134 L128 64 H14Z" fill="#F59E0B" />
+      <path d="M6 20 H134 L132 30 H8Z" fill="#D97706" />
+      <text x="70" y="50" textAnchor="middle" fontSize="13" fontWeight="800" fill="#18202E" fontFamily="sans-serif">MINES</text>
+      <rect x="128" y="58" width="12" height="8" fill="#2A3352" />
+      <path d="M138 26 H172 Q180 26 184 36 L194 54 V72 H138Z" fill="#1F2A44" />
+      <path d="M154 32 H172 Q176 32 179 38 L186 52 H154Z" fill="#BFDBFE" />
+      <rect x="188" y="60" width="7" height="5" rx="1" fill="#FFE9A8" />
+      <rect x="10" y="64" width="184" height="8" fill="#18202E" />
+      {[wheel(36, 76, 12), wheel(66, 76, 12), wheel(168, 76, 12)]}
+    </svg>
+  );
+}
+
 function SchoolVan({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 160 82" className={className} aria-hidden="true">
@@ -73,11 +94,13 @@ function SchoolVan({ className = "" }: { className?: string }) {
   );
 }
 
+// Every tag says the same thing on purpose: each vehicle has a live AIS 140 VLTD.
 const FLEET = [
-  { name: "Truck", speed: "62 km/h", Art: Truck, size: "w-[92px] sm:w-[190px] lg:w-[230px] short:lg:w-[176px]" },
-  { name: "Bus", speed: "48 km/h", Art: Bus, size: "w-[88px] sm:w-[172px] lg:w-[210px] short:lg:w-[160px] short:lg:w-[124px]" },
-  { name: "Taxi", speed: "36 km/h", Art: Taxi, size: "w-[66px] sm:w-[120px] lg:w-[150px] short:lg:w-[116px]" },
-  { name: "School van", speed: "30 km/h", Art: SchoolVan, size: "hidden sm:block sm:w-[130px] lg:w-[160px] short:lg:w-[124px]" },
+  { name: "Truck", Art: Truck, size: "w-[84px] sm:w-[170px] lg:w-[210px] short:lg:w-[164px]" },
+  { name: "Mining tipper", Art: Tipper, size: "w-[78px] sm:w-[150px] lg:w-[184px] short:lg:w-[146px]" },
+  { name: "Bus", Art: Bus, size: "w-[80px] sm:w-[156px] lg:w-[190px] short:lg:w-[150px]" },
+  { name: "Taxi", Art: Taxi, size: "hidden sm:block sm:w-[110px] lg:w-[136px] short:lg:w-[110px]" },
+  { name: "School van", Art: SchoolVan, size: "hidden lg:block lg:w-[148px] short:lg:w-[118px]" },
 ];
 
 /** Foreground highway with the vehicles we track, each tagged live. */
@@ -85,18 +108,21 @@ function FleetRoad() {
   return (
     <div className="absolute inset-x-0 bottom-0" aria-hidden="true">
       <div className="relative mx-auto flex max-w-6xl items-end justify-around px-2">
-        {FLEET.map(({ name, speed, Art, size }) => (
-          <div key={name} className={`flex flex-col items-center ${size.includes("hidden") ? "hidden sm:flex" : ""}`}>
+        {FLEET.map(({ name, Art, size }) => (
+          <div
+            key={name}
+            className={`flex flex-col items-center ${size.includes("hidden lg:") ? "hidden lg:flex" : size.includes("hidden") ? "hidden sm:flex" : ""}`}
+          >
             <span className="mb-1.5 flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-[10px] sm:mb-2 sm:px-2.5 sm:py-1 font-bold text-[#18202E] shadow-lg sm:text-xs">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70 motion-reduce:hidden" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
               {name}
-              <span className="hidden font-semibold text-slate-500 sm:inline">· {speed}</span>
+              <span className="hidden font-semibold text-emerald-700 sm:inline">· VLTD live</span>
             </span>
             <span className="mb-1 h-2 w-px bg-white/60 sm:h-3" />
-            <Art className={`${size.replace("hidden sm:block ", "")} relative -mb-[6px] h-auto drop-shadow-[0_10px_12px_rgba(0,0,0,0.45)]`} />
+            <Art className={`${size.replace(/hidden (sm|lg):block /, "")} relative -mb-[6px] h-auto drop-shadow-[0_10px_12px_rgba(0,0,0,0.45)]`} />
           </div>
         ))}
       </div>
@@ -148,35 +174,51 @@ function HighwayScene() {
   );
 }
 
-export default function TravelHero() {
+export default function TravelHero({ lang = "en" }: { lang?: Lang }) {
+  const t = HOME_COPY[lang].hero;
   return (
-    <section className="relative isolate flex h-[calc(100svh-57px)] min-h-[640px] max-h-[960px] xl:h-[100svh] xl:min-h-[600px] flex-col overflow-hidden pt-16 text-white">
+    <section className="relative isolate flex h-[calc(100svh-57px)] min-h-[690px] max-h-[960px] sm:min-h-[600px] xl:h-[100svh] flex-col overflow-hidden pt-16 text-white">
       <HighwayScene />
       <FleetRoad />
       {/* keeps the text readable over the brightest part of the sky */}
       <div className="absolute inset-0 -z-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(10,22,48,0.55),transparent_65%)]" aria-hidden="true" />
 
-      <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 pb-[132px] pt-6 text-center sm:px-6 sm:pb-[190px] lg:pb-[205px] short:lg:pb-[170px]">
-        <p className={`rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-white/90 ring-1 ring-inset ring-white/20 backdrop-blur-sm sm:text-sm short:py-1`}>
-          AIS 140 VLTD &amp; GPS tracking · across India
+      <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-start px-4 pb-[132px] pt-4 text-center sm:justify-center sm:px-6 sm:pb-[190px] lg:pb-[205px] short:justify-start short:pt-5 short:sm:pb-[150px]">
+        <p className="hidden rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold tracking-wide text-white/90 ring-1 ring-inset ring-white/20 backdrop-blur-sm sm:block short:hidden">
+          {t.badge}
         </p>
 
-        <h1 className="mt-3 text-balance font-display text-[30px] font-bold leading-[1.08] drop-shadow-[0_2px_20px_rgba(0,0,0,0.35)] sm:mt-5 sm:text-[38px] lg:text-[52px] short:mt-3 short:lg:text-[44px]">
-          Tracker at your door. <span className="text-[#FFC83D]">Vahan in an hour.</span>
+        <h1 className="text-balance font-display text-[26px] font-bold leading-[1.1] drop-shadow-[0_2px_20px_rgba(0,0,0,0.35)] sm:mt-5 sm:text-[38px] lg:text-[50px] short:mt-0 short:lg:text-[42px]">
+          {t.h1Lead} <span className="text-[#FFC83D]">{t.h1Accent}</span>
         </h1>
 
-        <div className={`mt-6 w-full max-w-4xl sm:mt-7 short:mt-4`}>
-          <PlateLeadForm variant="bar" />
-        </div>
-
-        <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1.5 text-left text-xs font-medium text-white/85 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-5 sm:gap-y-2 sm:text-sm short:mt-3">
-          {TRUST.map((t) => (
-            <li key={t} className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FFC83D]" aria-hidden="true" />
-              {t}
+        <ul className="mt-3 flex flex-wrap justify-center gap-1.5 sm:mt-4 sm:gap-2" aria-label={lang === "hi" ? "हमारी खूबियां" : "Why NViQ"}>
+          {t.pills.map((p) => (
+            <li
+              key={p}
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-2.5 py-1 text-xs font-semibold text-white ring-1 ring-inset ring-white/25 backdrop-blur-sm sm:px-3 sm:text-sm"
+            >
+              <BadgeCheck className="h-3.5 w-3.5 text-[#FFC83D] sm:h-4 sm:w-4" aria-hidden="true" />
+              {p}
             </li>
           ))}
         </ul>
+
+        <div className="mt-4 w-full max-w-5xl sm:mt-6 short:mt-4">
+          <PlateLeadForm lang={lang} />
+        </div>
+
+        {/* Price anchor: the real starting price once the owner sets it (src/lib/pricing.ts). */}
+        <p className="mt-3 text-[13px] font-medium text-white/90 sm:text-sm">
+          {STARTING_PRICE_INR ? (
+            <span className="font-bold text-[#FFC83D]">{t.priceFrom(formatInr(STARTING_PRICE_INR))}</span>
+          ) : (
+            <>
+              <span className="sm:hidden">{t.priceNoneShort}</span>
+              <span className="hidden sm:inline">{t.priceNone}</span>
+            </>
+          )}
+        </p>
       </div>
     </section>
   );

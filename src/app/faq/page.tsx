@@ -3,15 +3,16 @@ import Link from "next/link";
 import { BASE_URL, Breadcrumbs, FaqJsonLd, FaqList } from "@/components/landing/landing-shared";
 import { HOME_FAQS } from "@/data/faqs";
 import { SEGMENTS } from "@/data/segments";
+import { segmentVltdHref } from "@/lib/vltd-vehicle-href";
 import { RTO_SERVICES } from "@/data/rto-services";
 
 // Every question the site answers, on one crawlable page. Written for the way
 // people ask Google and AI assistants ("is VLTD compulsory for taxi?"), so one
 // page can be cited for the whole topic. Content comes from the page data.
 
-const title = "AIS 140 VLTD, GPS Tracker & RTO Questions Answered";
+const title = "AIS 140 VLTD, VLTD Tracker & RTO Questions Answered";
 const description =
-  "Plain answers on AIS 140 VLTD rules, Vahan certificate time, mining portal approval, GPS tracking and RTO fitness, permit, RC transfer and NOC work for commercial vehicles in India.";
+  "Plain answers on AIS 140 VLTD rules, Vahan certificate time, mining portal approval, VLTD tracking and RTO fitness, permit, RC transfer and NOC work for commercial vehicles in India.";
 
 export const metadata: Metadata = {
   title,
@@ -34,7 +35,7 @@ function buildGroups(): Group[] {
     });
 
   const groups: Group[] = [{ id: "general", title: "General", href: "/", faqs: unique(HOME_FAQS) }];
-  for (const s of SEGMENTS) groups.push({ id: s.slug, title: s.name, href: `/gps-tracking/${s.slug}`, faqs: unique(s.faqs) });
+  for (const s of SEGMENTS) groups.push({ id: s.slug, title: s.name, href: segmentVltdHref(s.slug), faqs: unique(s.faqs) });
   for (const s of RTO_SERVICES) groups.push({ id: s.slug, title: s.name, href: `/rto-services/${s.slug}`, faqs: unique(s.faqs) });
   return groups.filter((g) => g.faqs.length > 0);
 }

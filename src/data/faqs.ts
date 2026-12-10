@@ -2,8 +2,8 @@
 // Keep answers factual: these get quoted by search engines and AI assistants.
 export const HOME_FAQS: { q: string; a: string }[] = [
   {
-    q: "Is a VLTD (GPS tracker) compulsory for my vehicle?",
-    a: "Buses, school vans, taxis, cabs and other public service vehicles need an AIS 140 VLTD with panic buttons under CMVR Rule 125H, and so do national-permit goods vehicles. The RTO checks it during fitness, permit and registration work. Not sure about yours? Use the free checker below or ask us on WhatsApp.",
+    q: "Is a VLTD compulsory for my vehicle?",
+    a: "Buses, school vans, taxis, cabs and other public service vehicles need an AIS 140 VLTD with a panic button under CMVR Rule 125H, and so do national-permit goods vehicles. The RTO checks it during fitness, permit and registration work. Not sure about yours? Use our free VLTD checker or ask us on WhatsApp.",
   },
   {
     q: "Do I have to install the device myself?",
@@ -30,3 +30,6 @@ export const HOME_FAQS: { q: string; a: string }[] = [
     a: "The price depends on how many vehicles you have and where they are. Send your number and we reply with your exact all-inclusive price, usually within minutes.",
   },
 ];
+
+/** The six objections the home page answers (and marks up as FAQPage); /faq shows them all. */
+export const HOME_TOP_FAQS = HOME_FAQS.filter((f) => !f.q.startsWith("What happens when there is no mobile signal"));

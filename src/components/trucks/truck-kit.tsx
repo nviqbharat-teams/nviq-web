@@ -89,8 +89,8 @@ export function TruckComplianceSection({
               text: "Digital fitment certificate uploaded to Parivahan Sewa within an hour, ready for the fitness lane.",
             },
             {
-              title: "Two SOS panic buttons",
-              text: "ARAI/ICAT certified, with 2 cabin panic buttons, internal battery backup and police command push.",
+              title: "SOS panic button",
+              text: "ARAI/ICAT certified, with 1 cabin panic button, internal battery backup and police command push.",
             },
           ]}
         />

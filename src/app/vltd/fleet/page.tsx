@@ -69,7 +69,7 @@ export default function FleetPage() {
           <TickList
             cols={1}
             items={[
-              { title: "All-inclusive price per vehicle", text: "Device, panic buttons, SIM and subscription, fitting and Vahan activation." },
+              { title: "All-inclusive price per vehicle", text: "Device, panic button, SIM and subscription, fitting and Vahan activation." },
               { title: "Renewal cost per vehicle", text: "What the yearly subscription costs after the first period." },
               { title: "Replacement time", text: "How fast a failed device is replaced." },
               { title: "State enlistment", text: "Whether the maker is enlisted in each state you run in (Rajasthan, Uttarakhand and others enlist makers)." },
@@ -78,7 +78,26 @@ export default function FleetPage() {
         </div>
       </Section>
 
-      <Section labelledBy="rules-title">
+      {/* Vehicle dealers: the home page and the old /gps-tracking/vehicle-dealer link land here. */}
+      <Section id="dealers" labelledBy="dealers-title">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+          <SectionHead
+            id="dealers-title"
+            title="For vehicle dealers: VLTD before registration"
+            sub="New buses, taxis and national-permit trucks need an AIS 140 VLTD on Vahan before registration. We fit at your showroom or stockyard so deliveries are not held up."
+          />
+          <TickList
+            cols={1}
+            items={[
+              { title: "Fitment at your showroom", text: "A technician at your showroom or stockyard on call." },
+              { title: "Fast Vahan update", text: "Certificate updated in about 1 hour, so registration is not held up." },
+              { title: "One account, monthly billing", text: "One statement for all fitments across your customers." },
+            ]}
+          />
+        </div>
+      </Section>
+
+      <Section tone="grey" labelledBy="rules-title">
         <SectionHead id="rules-title" title="Which of your vehicles need it" />
         <div className="mt-6">
           <ChipLinks items={VEHICLES.filter((v) => v.priority !== "P3").map((v) => ({ href: vehicleHref(v), name: v.short }))} />
@@ -96,7 +115,7 @@ export default function FleetPage() {
         </p>
       </Section>
 
-      <FaqSection faqs={FAQS} title="Fleet VLTD questions" track="vltd_fleet_faq_call" />
+      <FaqSection faqs={FAQS} title="Fleet VLTD questions" track="vltd_fleet_faq_call" tone="white" />
 
       <FinalCta
         title="Fitting 10 vehicles or more?"

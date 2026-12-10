@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!match) {
     return {
       title: "RTO Fitness Passing & AIS 140 VLTD",
-      description: "Doorstep AIS 140 GPS fitment for commercial trucks.",
+      description: "Doorstep AIS 140 VLTD fitment for commercial trucks.",
     };
   }
 
@@ -99,7 +99,7 @@ export default async function TruckPassingAreaRtoPage({ params }: Props) {
       a: `Only your Vehicle Registration Certificate (RC) copy and chassis number. Our technician installs the device, runs the panic button live ping test, and generates the Parivahan Vahan 4.0 certificate within 60 minutes.`,
     },
     {
-      q: `Will my vehicle pass inspection at ${area.rtoName} without GPS physically checked?`,
+      q: `Will my vehicle pass inspection at ${area.rtoName} without VLTD tracking physically checked?`,
       a: `Once our digital certificate is uploaded, the Vahan 4.0 system marks the VLTD status as 'Verified & Active'. The RTO vehicle inspector verifies the online record and checks the physical device in the cabin during passing.`,
     },
     {
@@ -130,10 +130,10 @@ export default async function TruckPassingAreaRtoPage({ params }: Props) {
           { name: `${area.rtoCode} Passing` },
         ]}
         eyebrow={`${area.rtoCode} · ${area.name}`}
-        title={`${area.rtoCode} (${area.rtoName}) truck passing & GPS fitment`}
+        title={`${area.rtoCode} (${area.rtoName}) truck passing & VLTD fitment`}
         highlight={area.rtoCode}
         intro={`Doorstep AIS 140 VLTD fitment at ${area.name}. Vahan 4.0 certificate in about an hour and Rajasthan DMG Khanij e-Ravanna whitelisted.`}
-        points={[`Technician in ${area.doorstepFitmentTime}`, "Certificate in ~60 minutes", "DMG Khanij e-Ravanna ready", "2 emergency panic buttons"]}
+        points={[`Technician in ${area.doorstepFitmentTime}`, "Certificate in ~60 minutes", "DMG Khanij e-Ravanna ready", "1 emergency panic button"]}
         waMessage={waMessage}
         topic={`${area.rtoCode} truck passing AIS 140 fitment (${area.name})`}
         source={`truck_passing_${city.slug}_${area.slug}_rto`}
@@ -148,8 +148,8 @@ export default async function TruckPassingAreaRtoPage({ params }: Props) {
         />
         <Steps
           steps={[
-            { title: "Doorstep fitment", text: `Technician reaches your ${area.name} yard within ${area.doorstepFitmentTime} to wire the AIS 140 unit and 2 panic buttons.` },
-            { title: "Live SOS ping test", text: "Panic buttons are triggered to verify alert delivery to police and transport emergency servers." },
+            { title: "Doorstep fitment", text: `Technician reaches your ${area.name} yard within ${area.doorstepFitmentTime} to wire the AIS 140 unit and 1 panic button.` },
+            { title: "Live SOS ping test", text: "The panic button is triggered to verify alert delivery to police and transport emergency servers." },
             { title: "Vahan 4.0 sync in ~1 hour", text: `The fitment certificate is pushed to Parivahan Sewa under ${area.rtoCode}.` },
             { title: "Fitness clearance", text: `The ${area.rtoName} inspector sees the active certificate online and your passing goes ahead.` },
           ]}

@@ -168,8 +168,8 @@ Track it: every badge link carries `utm_source=partner_badge`.
 ### B. Listings (one-time, all free)
 - [ ] IndiaMART, Justdial, TradeIndia, Sulekha: business listing, link to `/vltd` or the city page
 - [ ] State transport / bus-operator / truck-union associations (RJ, UP, HR, PB, DL, GJ, BR): member or vendor listing
-- [ ] School associations / school transport contractor groups: vendor listing (link `/gps-tracking/school-bus`)
-- [ ] Dealer networks (commercial vehicle dealers you supply): "VLTD partner" on their site (link `/gps-tracking/vehicle-dealer`)
+- [ ] School associations / school transport contractor groups: vendor listing (link `/vltd/vehicle/school-bus`)
+- [ ] Dealer networks (commercial vehicle dealers you supply): "VLTD partner" on their site (link `/vltd`)
 
 ### C. Content people link to
 - [ ] Monthly "AIS 140 rules update" post (new state notifications, deadlines). Send it to local news / transport blogs / YouTube creators in the trucking niche

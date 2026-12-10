@@ -6,7 +6,7 @@ import { BASE_URL } from "@/components/landing/landing-shared";
 const path = "/tools/ais-140-checker";
 const title = "Does My Vehicle Need AIS 140 VLTD? Free Checker";
 const description =
-  "Free AIS 140 VLTD checker: pick your vehicle type, state and permit to see if a VLTD with panic buttons is mandatory for fitness, permit and registration. Taxi, bus, school bus, truck, tanker, tipper.";
+  "Free AIS 140 VLTD checker: pick your vehicle type, state and permit to see if a VLTD with a panic button is mandatory for fitness, permit and registration. Taxi, bus, school bus, truck, tanker, tipper.";
 
 export const metadata: Metadata = {
   title,
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Which vehicles need AIS 140 VLTD?",
-    a: "Under CMVR Rule 125H, public service vehicles (buses, school buses, taxis, cabs, tourist vehicles) and national-permit goods vehicles need an AIS 140 VLTD with emergency panic buttons. Some states also require it for mining, sand and hazardous goods vehicles.",
+    a: "Under CMVR Rule 125H, public service vehicles (buses, school buses, taxis, cabs, tourist vehicles) and national-permit goods vehicles need an AIS 140 VLTD with an emergency panic button. Some states also require it for mining, sand and hazardous goods vehicles.",
   },
   {
     q: "Which vehicles are exempt from VLTD?",

@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolved = await params;
   if (resolved.state !== "rajasthan") {
     return {
-      title: "Commercial Truck GPS Fitment",
+      title: "Commercial Truck VLTD Fitment",
       description: "State-approved AIS 140 VLTD fitment for commercial vehicles.",
     };
   }
@@ -34,13 +34,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = getTruckCategoryBySlug(resolved.category);
   if (!cat) {
     return {
-      title: "Rajasthan Truck AIS 140 GPS",
-      description: "Govt-approved AIS 140 GPS fitment across Rajasthan.",
+      title: "Rajasthan Truck AIS 140 VLTD",
+      description: "Govt-approved AIS 140 VLTD fitment across Rajasthan.",
     };
   }
 
-  const title = `Rajasthan ${cat.title} AIS 140 VLTD GPS | DMG Khanij e-Ravanna Approved`;
-  const description = `Govt-certified AIS 140 GPS installation for ${cat.title} across Rajasthan. 1-hour Vahan 4.0 certificate, Rajasthan DMG Khanij portal whitelist for e-Ravanna, and doorstep fitment at major Transport Nagars.`;
+  const title = `Rajasthan ${cat.title} AIS 140 VLTD | DMG Khanij e-Ravanna Approved`;
+  const description = `Govt-certified AIS 140 VLTD installation for ${cat.title} across Rajasthan. 1-hour Vahan 4.0 certificate, Rajasthan DMG Khanij portal whitelist for e-Ravanna, and doorstep fitment at major Transport Nagars.`;
 
   return {
     title,
@@ -91,7 +91,7 @@ export default async function StateTruckCategoryPage({ params }: Props) {
   const stateCatFaqs = [
     {
       q: `Why is AIS 140 mandatory for ${cat.title} in Rajasthan?`,
-      a: `Under Rajasthan Department of Mines & Geology (DMG) and MoRTH orders, all ${cat.title} vehicles must have ARAI-approved AIS 140 devices with panic buttons to generate e-Ravanna transit passes and pass annual RTO fitness.`,
+      a: `Under Rajasthan Department of Mines & Geology (DMG) and MoRTH orders, all ${cat.title} vehicles must have ARAI-approved AIS 140 devices with a panic button to generate e-Ravanna transit passes and pass annual RTO fitness.`,
     },
     {
       q: `Can I get doorstep fitment for ${cat.title} at mining pits or sawmills?`,
@@ -108,8 +108,8 @@ export default async function StateTruckCategoryPage({ params }: Props) {
   return (
     <KitPage>
       <JsonLdSchema
-        pageTitle={`Rajasthan ${cat.title} AIS 140 VLTD GPS Fitment`}
-        description={`Govt-approved AIS 140 GPS fitment for ${cat.title} across Rajasthan.`}
+        pageTitle={`Rajasthan ${cat.title} AIS 140 VLTD Fitment`}
+        description={`Govt-approved AIS 140 VLTD fitment for ${cat.title} across Rajasthan.`}
         url={`https://www.naviqbharat.com/trucks/${resolved.category}/${resolved.state}`}
         locationName="Rajasthan"
         faqs={stateCatFaqs}
@@ -124,10 +124,10 @@ export default async function StateTruckCategoryPage({ params }: Props) {
           { name: "Rajasthan" },
         ]}
         eyebrow="Rajasthan fleet passing"
-        title={`Rajasthan ${cat.title} GPS fitment`}
+        title={`Rajasthan ${cat.title} VLTD fitment`}
         highlight={cat.title}
         intro={`Doorstep AIS 140 VLTD fitment for ${cat.title} across Rajasthan. Pre-whitelisted for DMG Khanij e-Ravanna, with the Vahan 4.0 certificate in about an hour.`}
-        points={["DMG Khanij e-Ravanna ready", "2 emergency panic buttons", "Certificate in ~60 minutes", "Technician comes to you"]}
+        points={["DMG Khanij e-Ravanna ready", "1 emergency panic button", "Certificate in ~60 minutes", "Technician comes to you"]}
         waMessage={waMessage}
         topic={`AIS 140 VLTD fitment for ${cat.title} (Rajasthan)`}
         source={`trucks_${cat.slug}_rajasthan`}

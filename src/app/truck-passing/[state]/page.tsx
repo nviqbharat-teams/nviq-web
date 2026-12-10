@@ -21,12 +21,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (resolved.state !== "rajasthan") {
     return {
       title: "Commercial Truck Passing & AIS 140 VLTD",
-      description: "Doorstep AIS 140 GPS fitment and RTO fitness passing for commercial trucks.",
+      description: "Doorstep AIS 140 VLTD fitment and RTO fitness passing for commercial trucks.",
     };
   }
 
   const title = "Rajasthan Truck Passing & AIS 140 VLTD Fitment | DMG Khanij e-Ravanna";
-  const description = "Govt-approved AIS 140 GPS fitment for commercial trucks, marble trollas, bajri tippers, and cement bulkers across Rajasthan. Instant 1-hour Vahan 4.0 certificate & DMG Khanij Online whitelist.";
+  const description = "Govt-approved AIS 140 VLTD fitment for commercial trucks, marble trollas, bajri tippers, and cement bulkers across Rajasthan. Instant 1-hour Vahan 4.0 certificate & DMG Khanij Online whitelist.";
 
   return {
     title,
@@ -71,7 +71,7 @@ export default async function TruckPassingStatePage({ params }: Props) {
   const stateFaqs = [
     {
       q: "Which truck categories in Rajasthan are legally required to install AIS 140 VLTD?",
-      a: "Under MoRTH norms and Rajasthan Department of Mines & Geology (DMG) orders, all commercial goods vehicles including marble trollas, sand/bajri dumpers, cement bulkers, hazardous tankers, and passenger coaches must have an active AIS 140 device with 2 panic buttons to pass annual fitness.",
+      a: "Under MoRTH norms and Rajasthan Department of Mines & Geology (DMG) orders, all commercial goods vehicles including marble trollas, sand/bajri dumpers, cement bulkers, hazardous tankers, and passenger coaches must have an active AIS 140 device with 1 panic button to pass annual fitness.",
     },
     {
       q: "How does NViQ help truck owners avoid ₹25,000+ illegal mining fines in Rajasthan?",
@@ -101,11 +101,11 @@ export default async function TruckPassingStatePage({ params }: Props) {
       <TruckPageHero
         crumbs={[{ name: "Home", href: "/" }, { name: "Truck Categories", href: "/trucks" }, { name: "Rajasthan Truck Passing" }]}
         eyebrow="Rajasthan fleet passing"
-        title="Rajasthan truck passing & AIS 140 GPS fitment"
+        title="Rajasthan truck passing & AIS 140 VLTD fitment"
         highlight="truck passing"
         intro="Doorstep fitment for marble trollas, bajri tippers, bulkers and freight fleets across Rajasthan. Vahan 4.0 certificate in about an hour and DMG Khanij e-Ravanna whitelisted."
         points={["Fitment at transport nagars", "Certificate in ~60 minutes", "DMG Khanij e-Ravanna ready", `${cities.length} cities covered`]}
-        waMessage="Hi NViQ, I need truck AIS 140 GPS fitment & fitness certificate in Rajasthan."
+        waMessage="Hi NViQ, I need truck AIS 140 VLTD fitment & fitness certificate in Rajasthan."
         topic="Truck passing & AIS 140 fitment (Rajasthan)"
         source="truck_passing_rajasthan"
         track="truck_passing_state"
@@ -124,7 +124,7 @@ export default async function TruckPassingStatePage({ params }: Props) {
       <FinalCta
         title="Need your truck passed this week?"
         sub="Send your vehicle number on WhatsApp and we confirm the slot and price right away."
-        whatsappMessage="Hi NViQ, I need truck AIS 140 GPS fitment & fitness certificate in Rajasthan."
+        whatsappMessage="Hi NViQ, I need truck AIS 140 VLTD fitment & fitness certificate in Rajasthan."
         track="truck_passing_state_final"
       />
     </KitPage>

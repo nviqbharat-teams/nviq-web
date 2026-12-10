@@ -79,7 +79,7 @@ const EN: Guide[] = [
         ],
         steps: [
           { title: "Manufacturer registers the device", text: "The device maker uploads make, model, unique ID, IMEI and SIM (ICCID) details to Vahan. Only registered devices can be tagged to a vehicle." },
-          { title: "Dealer fits and tags it", text: "The authorised dealer fits the device and panic buttons, then links the device IMEI to your registration or chassis number in Vahan and the state backend. Your mobile number is verified by OTP." },
+          { title: "Dealer fits and tags it", text: "The authorised dealer fits the device and panic button, then links the device IMEI to your registration or chassis number in Vahan and the state backend. Your mobile number is verified by OTP." },
           { title: "State backend activates it", text: "The state monitoring centre checks that the device is sending AIS 140 data and that the panic button works, then sends the activation to Vahan." },
           { title: "Inspection (in some states)", text: "In states such as West Bengal, a motor vehicle inspector checks the fitment in a mobile app and approves it." },
           { title: "Certificate and fitness", text: "Once activation reaches Vahan, the manufacturer or dealer can download the VLTD fitment certificate and the RTO can continue fitness, permit or registration." },
@@ -144,7 +144,7 @@ const EN: Guide[] = [
         steps: [
           { title: "Choose an approved device", text: "Pick an AIS 140 device whose model is approved (ARAI / ICAT) and accepted by your state." },
           { title: "Give documents to the dealer", text: "RC, owner KYC and a mobile number for OTP." },
-          { title: "Fitment and tagging", text: "The dealer fits the device and panic buttons, then tags the device IMEI to your registration or chassis number." },
+          { title: "Fitment and tagging", text: "The dealer fits the device and panic button, then tags the device IMEI to your registration or chassis number." },
           { title: "Activation", text: "The state backend confirms the device is sending data and the panic button works, then sends the activation to Vahan." },
           { title: "Inspection, where required", text: "Some states need a motor vehicle inspector to approve the fitment in an app first." },
           { title: "Certificate download", text: "The manufacturer or dealer downloads the VLTD fitment certificate from Vahan and shares it with you." },
@@ -186,18 +186,18 @@ const EN: Guide[] = [
     title: "What is VLTD? The AIS 140 tracker explained for vehicle owners",
     searchTitle: "What Is VLTD? AIS 140 Tracker & Panic Button Explained",
     metaDescription:
-      "VLTD (Vehicle Location Tracking Device) is a GPS tracker with emergency panic buttons, built to the AIS 140 standard and required by CMVR Rule 125H on public service and national-permit vehicles. What it does and who needs it.",
+      "VLTD (Vehicle Location Tracking Device) is a GPS tracker with an emergency panic button, built to the AIS 140 standard and required by CMVR Rule 125H on public service and national-permit vehicles. What it does and who needs it.",
     keywords: ["what is VLTD", "VLTD full form", "VLTD meaning", "AIS 140 meaning", "VLTD device"],
     eyebrow: "VLTD basics",
     answer:
-      "VLTD stands for Vehicle Location Tracking Device. It is a GPS tracker with emergency (panic) buttons, built to the AIS 140 standard, that sends the vehicle's live location to the state's monitoring centre. Under CMVR Rule 125H, public service vehicles (buses, taxis, school buses) and national-permit goods vehicles must have one, and the RTO checks it on Vahan before fitness, permit and registration.",
+      "VLTD stands for Vehicle Location Tracking Device. It is a GPS tracker with an emergency (panic) button, built to the AIS 140 standard, that sends the vehicle's live location to the state's monitoring centre. Under CMVR Rule 125H, public service vehicles (buses, taxis, school buses) and national-permit goods vehicles must have one, and the RTO checks it on Vahan before fitness, permit and registration.",
     points: ["Full form: Vehicle Location Tracking Device", "Standard: AIS 140", "Rule: CMVR 125H"],
     sections: [
       {
         h2: "What a VLTD does",
         list: [
-          "Sends live GPS location to the state monitoring centre and the owner's app",
-          "Emergency panic buttons send an alert with the location when pressed",
+          "Sends live VLTD tracking location to the state monitoring centre and the owner's app",
+          "Emergency panic button send an alert with the location when pressed",
           "Works on a SIM with a data plan, so it needs an active subscription",
           "Is registered on Vahan and tagged to one vehicle",
         ],
@@ -205,7 +205,7 @@ const EN: Guide[] = [
       {
         h2: "VLTD vs a normal GPS tracker",
         paras: [
-          "Any GPS tracker shows location. A VLTD is a GPS tracker whose model has been tested and approved to AIS 140 by an agency such as ARAI or ICAT, has panic buttons, and is registered on Vahan. Only a VLTD counts for fitness and permits.",
+          "Any GPS tracker shows location. A VLTD is a GPS tracker whose model has been tested and approved to AIS 140 by an agency such as ARAI or ICAT, has panic button, and is registered on Vahan. Only a VLTD counts for fitness and permits.",
         ],
       },
       {
@@ -224,10 +224,10 @@ const EN: Guide[] = [
       },
     ],
     faqs: [
-      { q: "What is the full form of VLTD?", a: "Vehicle Location Tracking Device. It is usually fitted together with emergency (panic) buttons, so you may also see 'VLT device with emergency button'." },
-      { q: "What is AIS 140?", a: "AIS 140 is the Automotive Industry Standard for intelligent transport systems in public transport vehicles. It sets how vehicle tracking devices and emergency buttons must work." },
+      { q: "What is the full form of VLTD?", a: "Vehicle Location Tracking Device. It is fitted together with an emergency (panic) button, so you may also see 'VLT device with emergency button'." },
+      { q: "What is AIS 140?", a: "AIS 140 is the Automotive Industry Standard for intelligent transport systems in public transport vehicles. It sets how VLTD tracking devices and their emergency button must work." },
       { q: "Is VLTD mandatory for private cars?", a: "No. Private (white plate) cars and vehicles that need no permit are exempt under Rule 125H." },
-      { q: "How many panic buttons are needed?", a: "It depends on the vehicle. As one example, the West Bengal SOP asks for one dedicated driver button in national-permit trucks and multiple buttons along both sides of a bus." },
+      { q: "How many panic buttons does NViQ fit?", a: "One. Every NViQ VLTD comes with 1 emergency panic button, wired within reach and tested before activation." },
     ],
     leadTopic: "AIS 140 VLTD (general enquiry)",
     related: ["which-vehicles-need-vltd", "check-approved-vltd", "vltd-price"],
@@ -239,11 +239,11 @@ const EN: Guide[] = [
     title: "Which vehicles need VLTD? Rule 125H explained",
     searchTitle: "Which Vehicles Need VLTD? CMVR Rule 125H Explained",
     metaDescription:
-      "CMVR Rule 125H: buses, school buses, taxis, cabs and national-permit goods vehicles need an AIS 140 VLTD with panic buttons. Two-wheelers, three-wheelers, e-rickshaws and non-permit vehicles are exempt. Check your vehicle in 10 seconds.",
+      "CMVR Rule 125H: buses, school buses, taxis, cabs and national-permit goods vehicles need an AIS 140 VLTD with a panic button. Two-wheelers, three-wheelers, e-rickshaws and non-permit vehicles are exempt. Check your vehicle in 10 seconds.",
     keywords: ["VLTD mandatory vehicles", "rule 125H CMVR", "VLTD mandatory for goods vehicle", "is VLTD compulsory", "VLTD for truck", "VLTD device mandatory for which vehicles", "commercial vehicle GPS mandatory rules India", "commercial vehicle emergency button rules", "RTO passing ke liye kaun sa GPS chahiye"],
     eyebrow: "Is it mandatory for me?",
     answer:
-      "Under CMVR Rule 125H, an AIS 140 VLTD with emergency buttons is mandatory for public service vehicles (buses, school buses, taxis and cabs) and for national-permit goods vehicles. Two-wheelers, three-wheelers, e-rickshaws and vehicles that do not need a permit are exempt. Mining states such as Rajasthan, MP, Gujarat and Haryana also require it on vehicles carrying minerals.",
+      "Under CMVR Rule 125H, an AIS 140 VLTD with an emergency button is mandatory for public service vehicles (buses, school buses, taxis and cabs) and for national-permit goods vehicles. Two-wheelers, three-wheelers, e-rickshaws and vehicles that do not need a permit are exempt. Mining states such as Rajasthan, MP, Gujarat and Haryana also require it on vehicles carrying minerals.",
     points: ["Buses, taxis, school buses: yes", "National-permit trucks: yes", "Two/three-wheelers, e-rickshaws: no"],
     sections: [
       {
@@ -353,7 +353,7 @@ const EN: Guide[] = [
       },
     ],
     faqs: [
-      { q: "Where is the official AIS 140 approved list?", a: "MoRTH links to the ARAI and ICAT lists of approved AIS 140 vehicle tracking devices. Both agencies update them several times a year." },
+      { q: "Where is the official AIS 140 approved list?", a: "MoRTH links to the ARAI and ICAT lists of approved AIS 140 VLTD tracking devices. Both agencies update them several times a year." },
       { q: "Is every AIS 140 device accepted in every state?", a: "Not always. Some states empanel specific manufacturers on their backend. Confirm with the dealer before fitment." },
       { q: "Can I buy a VLTD online and fit it myself?", a: "Fitting is possible, but tagging and activation on Vahan are done only by the manufacturer's authorised dealer. Without that the RTO will not accept it." },
     ],
@@ -367,21 +367,21 @@ const EN: Guide[] = [
     title: "VLTD fitness inspection: what the RTO checks",
     searchTitle: "VLTD Fitness Inspection Checklist: What the RTO Checks",
     metaDescription:
-      "What the inspector checks on your VLTD at fitness: mounting, IMEI label, panic buttons, wiring, LEDs, live location and panic alert. A checklist based on state AIS 140 SOPs so you pass the first time.",
+      "What the inspector checks on your VLTD at fitness: mounting, IMEI label, panic button, wiring, LEDs, live location and panic alert. A checklist based on state AIS 140 SOPs so you pass the first time.",
     keywords: ["VLTD inspection", "VLTD fitness check", "panic button check fitness", "AIS 140 inspection RTO", "VLTD checklist", "VLTD certificate required for vehicle fitness", "commercial vehicle passing without VLTD", "RTO fitness and VLTD verification online", "VLTD activation before RTO passing"],
     eyebrow: "Pass first time",
     answer:
-      "At fitness the RTO first checks Vahan for an activated VLTD tagged to your vehicle. Where a physical check is done, the inspector looks at the mounting, the IMEI label, the number of panic buttons, covered wiring and the LED lights, then confirms the live location updates and that pressing a panic button raises an alert. Fix these before the test and the VLTD part passes in minutes.",
-    points: ["Vahan shows the VLTD activated", "Panic buttons raise an alert", "Wiring covered, IMEI visible"],
+      "At fitness the RTO first checks Vahan for an activated VLTD tagged to your vehicle. Where a physical check is done, the inspector looks at the mounting, the IMEI label, the panic button, covered wiring and the LED lights, then confirms the live location updates and that pressing a panic button raises an alert. Fix these before the test and the VLTD part passes in minutes.",
+    points: ["Vahan shows the VLTD activated", "Panic button raises an alert", "Wiring covered, IMEI visible"],
     sections: [
       {
         h2: "Physical checks",
         list: [
           "Device mounted as per AIS 140, out of passengers' reach",
           "IMEI printed and visible on the device",
-          "Correct number of panic buttons for the vehicle type",
+          "Panic button fitted within reach and working",
           "Wiring shielded or covered, no loose or exposed wires",
-          "Stickers marking the device and panic buttons",
+          "Stickers marking the device and panic button",
           "Status LEDs on the device working",
         ],
       },
@@ -418,18 +418,18 @@ const EN: Guide[] = [
     title: "VLTD price: what decides the cost of an AIS 140 tracker",
     searchTitle: "VLTD Price: What Decides AIS 140 Tracker Cost",
     metaDescription:
-      "What makes up the price of an AIS 140 VLTD: approved device model, panic buttons, SIM and backend subscription, fitment and Vahan activation, and mining-portal integration. How to compare quotes fairly.",
+      "What makes up the price of an AIS 140 VLTD: approved device model, panic button, SIM and backend subscription, fitment and Vahan activation, and mining-portal integration. How to compare quotes fairly.",
     keywords: ["VLTD price", "AIS 140 GPS price", "VLTD cost", "VLTD installation charges", "AIS 140 tracker price", "VLDT device price", "best AIS 140 GPS tracker for truck", "AIS 140 GPS price in Rajasthan", "RTO GPS tracker price for bolero pickup", "truck GPS sarkar wala price", "AIS 140 GPS price for Bolero Pickup", "bulk AIS 140 GPS devices price"],
     eyebrow: "VLTD price",
     answer:
-      "A VLTD quote should cover five things: an approved AIS 140 device, the panic buttons your vehicle needs, a SIM and backend subscription for the required period, fitment, and tagging plus activation on Vahan (and your state mining portal, if needed). Quotes that look cheap often leave out the subscription or activation, which you then pay for at fitness. Compare the all-inclusive price per vehicle.",
+      "A VLTD quote should cover five things: an approved AIS 140 device, the panic button your vehicle needs, a SIM and backend subscription for the required period, fitment, and tagging plus activation on Vahan (and your state mining portal, if needed). Quotes that look cheap often leave out the subscription or activation, which you then pay for at fitness. Compare the all-inclusive price per vehicle.",
     points: ["Compare all-inclusive price", "Check subscription period", "Ask if activation is included"],
     sections: [
       {
         h2: "What goes into the price",
         list: [
           "Device: an ARAI / ICAT approved AIS 140 model accepted by your state",
-          "Panic buttons: one for a truck driver; more for buses and taxis",
+          "Panic button: 1 per device, wired within reach",
           "SIM and backend subscription: how long it is valid matters",
           "Fitment: at your location or at a centre",
           "Tagging and activation on Vahan, and on the mining portal for mining vehicles",
@@ -513,7 +513,7 @@ const EN: Guide[] = [
           "The manufacturer's phone, website or dealer network no longer works",
           "The dealer says the manufacturer is not enabled on your state's backend",
           "The device is not on the current ARAI / ICAT approved list (linked from MoRTH)",
-          "The device is physically damaged, burnt or missing, or its panic buttons are broken",
+          "The device is physically damaged, burnt or missing, or its panic button is broken",
           "Renewal has been 'pending' for weeks with no one taking responsibility",
         ],
       },
@@ -525,8 +525,8 @@ const EN: Guide[] = [
             text: "The new dealer checks your registration and chassis number, and what Vahan currently shows for the old device.",
           },
           {
-            title: "New device and panic buttons fitted",
-            text: "An approved AIS 140 device and the emergency buttons your vehicle needs are fitted, with covered wiring.",
+            title: "New device and panic button fitted",
+            text: "An approved AIS 140 device and the emergency button your vehicle needs are fitted, with covered wiring.",
           },
           {
             title: "Tagged on Vahan",
@@ -574,7 +574,7 @@ const EN: Guide[] = [
       },
       {
         q: "Should I remove the old device?",
-        a: "Ask the technician to remove or disconnect the old device and its buttons, so the panic buttons the inspector presses are the ones linked to the new device.",
+        a: "Ask the technician to remove or disconnect the old device and its button, so the panic button the inspector presses is the one linked to the new device.",
       },
     ],
     leadTopic: "Replace old / dead VLTD (company closed)",
@@ -603,7 +603,7 @@ const EN: Guide[] = [
     ],
     eyebrow: "Rajasthan",
     answer:
-      "In Rajasthan, buses, school vehicles, taxis, cabs and national-permit goods vehicles need an AIS 140 VLTD with emergency buttons, active on Vahan, before fitness, permit or registration. Rajasthan runs its own backend at vlts.rajasthan.gov.in, and only devices from makers enlisted there can be activated for Rajasthan vehicles. Mineral transport also needs one: under the rules amended on 3 January 2025, no rawanna is issued for a vehicle without a tracking device.",
+      "In Rajasthan, buses, school vehicles, taxis, cabs and national-permit goods vehicles need an AIS 140 VLTD with an emergency button, active on Vahan, before fitness, permit or registration. Rajasthan runs its own backend at vlts.rajasthan.gov.in, and only devices from makers enlisted there can be activated for Rajasthan vehicles. Mineral transport also needs one: under the rules amended on 3 January 2025, no rawanna is issued for a vehicle without a tracking device.",
     points: ["Use a maker enlisted on vlts.rajasthan.gov.in", "Mining: no tracker, no rawanna", "Book early if fitness is due"],
     sections: [
       {
@@ -638,7 +638,7 @@ const EN: Guide[] = [
         h2: "Getting fitness done in Rajasthan",
         steps: [
           { title: "Check your vehicle needs it", text: "Use the vehicle type list above or the free AIS 140 checker." },
-          { title: "Fit an enlisted, approved device", text: "Device and panic buttons fitted, wiring covered, IMEI visible." },
+          { title: "Fit an enlisted, approved device", text: "Device and panic button fitted, wiring covered, IMEI visible." },
           { title: "Tagging and activation", text: "The dealer tags the device to your vehicle on Vahan and the Rajasthan backend activates it." },
           { title: "Fitness at your RTO", text: "Once activation shows on Vahan, book and take the fitness test at your RTO." },
         ],
@@ -670,7 +670,7 @@ const EN: Guide[] = [
     slug: "mining-vltd-rawanna",
     lang: "en",
     title: "Mining vehicle VLTD: e-Rawanna, DMG and the tracker your dumper needs",
-    searchTitle: "Mining Vehicle VLTD: e-Rawanna & DMG GPS Rules",
+    searchTitle: "Mining Vehicle VLTD: e-Rawanna & DMG VLTD tracking Rules",
     metaDescription:
       "Rawanna not issued or truck flagged on the mining portal? Why mineral-transport vehicles need an AIS 140 tracker in Rajasthan, how it links to e-Rawanna, and how other north-India states handle mining passes.",
     keywords: ["e rawanna gps", "mining truck VLTD", "DMG Rajasthan GPS", "dumper GPS Rajasthan", "tipper VLTD", "rawanna not issued GPS", "e ravana haryana gps", "mining vehicle GPS tracking system Rajasthan", "dump truck RTO passing and VLTD certificate"],
@@ -724,18 +724,18 @@ const EN: Guide[] = [
     title: "VLTD vs normal GPS tracker: why only one passes fitness",
     searchTitle: "VLTD vs Normal GPS Tracker: Which Passes Fitness?",
     metaDescription:
-      "A normal GPS tracker shows location in an app. A VLTD is an ARAI / ICAT approved AIS 140 device with panic buttons, tagged on Vahan and reporting to the state. Why the RTO accepts only the VLTD, and when a normal tracker is enough.",
+      "A normal GPS tracker shows location in an app. A VLTD is an ARAI / ICAT approved AIS 140 device with a panic button, tagged on Vahan and reporting to the state. Why the RTO accepts only the VLTD, and when a normal tracker is enough.",
     keywords: ["VLTD vs GPS", "AIS 140 vs normal GPS", "is normal GPS valid for fitness", "difference between VLTD and GPS tracker", "AIS 140 GPS meaning"],
     eyebrow: "Before you buy",
     answer:
-      "Both track location, but only a VLTD counts at the RTO. A VLTD is an AIS 140 device whose model is approved by ARAI or ICAT, has emergency panic buttons, is tagged to your vehicle on Vahan and sends data to the state backend. A normal GPS tracker sends location only to its own app, so Vahan never sees it and fitness or permit work for vehicles that need a VLTD cannot go ahead.",
+      "Both track location, but only a VLTD counts at the RTO. A VLTD is an AIS 140 device whose model is approved by ARAI or ICAT, has emergency panic button, is tagged to your vehicle on Vahan and sends data to the state backend. A normal GPS tracker sends location only to its own app, so Vahan never sees it and fitness or permit work for vehicles that need a VLTD cannot go ahead.",
     points: ["Fitness needs an approved AIS 140 VLTD", "Normal GPS is fine for private use", "A VLTD also works as your fleet tracker"],
     sections: [
       {
         h2: "Side by side",
         list: [
           "Approval: VLTD model approved by ARAI / ICAT under AIS 140; normal GPS has no such approval",
-          "Panic buttons: VLTD has emergency buttons for passengers or driver; normal GPS usually has none",
+          "Panic button: VLTD has an emergency panic button; normal GPS usually has none",
           "Who sees the data: VLTD reports to the state backend and Vahan; normal GPS only to the seller's app",
           "Tagging: VLTD is linked to your registration number on Vahan; normal GPS is not",
           "Valid for fitness and permit: VLTD yes; normal GPS no",
@@ -804,30 +804,30 @@ const EN: Guide[] = [
   {
     slug: "vltd-panic-buttons",
     lang: "en",
-    title: "VLTD panic buttons: how many you need and how they are tested at fitness",
-    searchTitle: "VLTD Panic Buttons: How Many & How They're Tested",
+    title: "VLTD panic button: what it does and how it is tested at fitness",
+    searchTitle: "VLTD Panic Button: How It Works & How It's Tested",
     metaDescription:
-      "Every AIS-140 VLTD comes with emergency (panic) buttons. Why the number differs by vehicle and state, how the state backend and inspector test them before activation and fitness, and what fails the check.",
+      "Every AIS-140 VLTD comes with an emergency (panic) button. How the state backend and inspector test it before activation and fitness, and what fails the check.",
     keywords: ["VLTD panic button", "panic button in bus", "how many panic buttons", "panic button test fitness", "AIS 140 emergency button", "panic button not working", "AIS 140 VLTD device with panic button", "panic button wiring and installation for commercial vehicle", "panic button mandatory for commercial permit"],
-    eyebrow: "Panic buttons",
+    eyebrow: "Panic button",
     answer:
-      "An AIS-140 VLTD works with emergency (panic) buttons that send an alert to the state backend. How many your vehicle needs depends on its type and your state's procedure: a truck driver usually needs one within reach, while buses need buttons where passengers can reach them. The state backend tests the button before it activates the device, and since the Supreme Court order of 13 May 2026 no public service vehicle gets fitness or a permit unless the VLTD and emergency buttons are verified on Vahan.",
-    points: ["Buttons must reach the state backend", "Tested before activation", "Checked again at fitness"],
+      "An AIS-140 VLTD works with an emergency (panic) button that sends an alert to the state backend. NViQ fits 1 panic button with every device, within easy reach. The state backend tests the button before it activates the device, and since the Supreme Court order of 13 May 2026 no public service vehicle gets fitness or a permit unless the VLTD and emergency button are verified on Vahan.",
+    points: ["Alert must reach the state backend", "Tested before activation", "Checked again at fitness"],
     sections: [
       {
-        h2: "How many buttons",
+        h2: "One panic button, within reach",
         paras: [
-          "The number is set by your state's VLTD procedure and the vehicle type. NViQ's standard package includes 2 panic buttons; buses and passenger vehicles may need more, placed where passengers can reach them. Confirm the number for your vehicle with your RTO or the fitting dealer before the visit.",
-          "Delhi's September 2026 order, for example, requires panic buttons in buses to work at all times and be readily accessible to passengers.",
+          "NViQ's VLTD comes with 1 emergency panic button, fitted where it can be reached quickly and tested on the spot.",
+          "Delhi's September 2026 order, for example, requires the panic button in buses to work at all times and be readily accessible to passengers.",
         ],
       },
       {
-        h2: "How the buttons are tested",
+        h2: "How the button is tested",
         steps: [
-          { title: "At fitting", text: "The technician wires the buttons and presses each one while the dealer watches for the alert." },
+          { title: "At fitting", text: "The technician wires the panic button and presses it while the dealer watches for the alert." },
           { title: "Before activation", text: "The state monitoring centre checks panic-button alerts before it activates the device (Odisha's rules state this; other states follow the same AIS-140 practice)." },
           { title: "At inspection", text: "In states with a physical check, the motor vehicle inspector presses the button and looks for the alert on the backend or the inspection app." },
-          { title: "At fitness and permit", text: "The RTO checks that the VLTD and emergency buttons are verified on Vahan." },
+          { title: "At fitness and permit", text: "The RTO checks that the VLTD and emergency button are verified on Vahan." },
         ],
       },
       {
@@ -836,18 +836,18 @@ const EN: Guide[] = [
           "A button that is disconnected, broken or hidden where it cannot be reached",
           "Exposed or loose wiring",
           "A device that is offline, so the alert never reaches the backend",
-          "Buttons wired to an old device after a replacement",
+          "A button still wired to an old device after a replacement",
         ],
       },
       {
         h2: "Button not working?",
-        paras: ["Send your vehicle number on WhatsApp. NViQ checks the device and buttons at your place and fixes the wiring, or replaces the device if its maker no longer serves your state."],
+        paras: ["Send your vehicle number on WhatsApp. NViQ checks the device and button at your place and fixes the wiring, or replaces the device if its maker no longer serves your state."],
       },
     ],
     faqs: [
-      { q: "Does every VLTD have a panic button?", a: "Yes. AIS-140 VLTDs work with emergency buttons, and the Supreme Court order of 13 May 2026 requires both to be verified on Vahan for fitness and permits of public service vehicles." },
+      { q: "Does every VLTD have a panic button?", a: "Yes. AIS-140 VLTDs work with an emergency button, and the Supreme Court order of 13 May 2026 requires both to be verified on Vahan for fitness and permits of public service vehicles." },
       { q: "Can a faulty panic button stop fitness?", a: "Yes. If the button's alert does not reach the state backend, activation or the fitness check can fail." },
-      { q: "Do trucks need panic buttons too?", a: "A national-permit truck's VLTD comes with an emergency button for the driver. Ask your RTO how many your state's procedure requires." },
+      { q: "Do trucks need a panic button too?", a: "Yes. A national-permit truck's VLTD comes with 1 emergency panic button for the driver." },
     ],
     leadTopic: "VLTD panic button",
     related: ["vltd-inspection-checklist", "vltd-not-showing-in-vahan", "vltd-replacement"],
@@ -877,7 +877,7 @@ const EN: Guide[] = [
           "The device make, model and IMEI, and whether the maker still serves your state",
           "That the device shows as active on Vahan (ask the seller for the latest fitment or renewal certificate)",
           "The subscription end date, so renewal is not due the week after you buy",
-          "That the panic buttons work",
+          "That the panic button works",
           "The dealer who fitted it, and their number",
         ],
       },
@@ -910,20 +910,20 @@ const EN: Guide[] = [
   {
     slug: "school-bus-gps-rules-rajasthan",
     lang: "en",
-    title: "School bus GPS rules in Rajasthan (2026)",
-    searchTitle: "School Bus GPS Rules in Rajasthan (2026)",
+    title: "School bus VLTD tracking rules in Rajasthan (2026)",
+    searchTitle: "School Bus VLTD tracking Rules in Rajasthan (2026)",
     metaDescription:
-      "School buses and vans in Rajasthan need an AIS-140 VLTD with panic buttons, active on Vahan, for fitness and permits. What the national rules and the Supreme Court order require, Rajasthan's VLTS portal, and what other states have added.",
+      "School buses and vans in Rajasthan need an AIS-140 VLTD with a panic button, active on Vahan, for fitness and permits. What the national rules and the Supreme Court order require, Rajasthan's VLTS portal, and what other states have added.",
     keywords: ["school bus GPS rules Rajasthan", "school van VLTD Rajasthan", "school bus panic button", "school bus AIS 140", "school bus fitness Rajasthan", "Rajasthan school bus GPS rules", "school van GPS and panic button rules", "school bus VLTD live tracking portal"],
     eyebrow: "Schools & school transport",
     answer:
-      "In Rajasthan, school buses and school vans are public service vehicles, so they need an AIS-140 VLTD with emergency buttons under CMVR Rule 125H. Since the Supreme Court order of 13 May 2026, no fitness certificate or permit is granted unless the VLTD and buttons are verified on Vahan, and school vehicles registered up to 31 December 2018 must be retrofitted. We found no separate Rajasthan school-bus VLTD order in 2026; the national rules apply, through Rajasthan's own VLTS backend.",
+      "In Rajasthan, school buses and school vans are public service vehicles, so they need an AIS-140 VLTD with an emergency button under CMVR Rule 125H. Since the Supreme Court order of 13 May 2026, no fitness certificate or permit is granted unless the VLTD and panic button are verified on Vahan, and school vehicles registered up to 31 December 2018 must be retrofitted. We found no separate Rajasthan school-bus VLTD order in 2026; the national rules apply, through Rajasthan's own VLTS backend.",
     points: ["Needed for fitness and permit", "Older buses must be retrofitted", "Use a maker enlisted in Rajasthan"],
     sections: [
       {
         h2: "What applies to Rajasthan school vehicles",
         list: [
-          "An AIS-140 VLTD with emergency buttons (CMVR Rule 125H)",
+          "An AIS-140 VLTD with an emergency button (CMVR Rule 125H)",
           "Verified on Vahan before fitness or permit (Supreme Court, 13 May 2026)",
           "Retrofit for school vehicles registered up to 31 December 2018 (same order)",
           "A device from a maker enlisted on vlts.rajasthan.gov.in, so it activates on the Rajasthan backend",
@@ -940,15 +940,15 @@ const EN: Guide[] = [
         steps: [
           { title: "List every vehicle on school duty", text: "Including vans and hired vehicles, with their fitness dates." },
           { title: "Fit before the fitness date", text: "Fitting takes about 30–45 minutes per vehicle at the school or depot." },
-          { title: "Share live tracking with parents", text: "The same device shows the bus live in the NViQ app, and a live link can be shared." },
+          { title: "Share live VLTD tracking with parents", text: "The same device shows the bus live in the NViQ app, and a live link can be shared." },
         ],
       },
     ],
     faqs: [
-      { q: "Is GPS compulsory for school vans in Rajasthan?", a: "A school van on school duty is a public service vehicle, so it needs an AIS-140 VLTD with emergency buttons for fitness and permits." },
+      { q: "Is VLTD tracking compulsory for school vans in Rajasthan?", a: "A school van on school duty is a public service vehicle, so it needs an AIS-140 VLTD with an emergency button for fitness and permits." },
       { q: "Our school bus is from 2017. Do we need a VLTD?", a: "Yes. The Supreme Court ordered retrofitting in public service vehicles registered up to 31 December 2018." },
     ],
-    leadTopic: "School bus GPS (Rajasthan)",
+    leadTopic: "School bus VLTD tracking (Rajasthan)",
     related: ["rajasthan-vltd-rules", "vltd-pre-2019-retrofit", "vltd-panic-buttons"],
     reviewed: "2026-12-02",
     sources: [
@@ -968,7 +968,7 @@ const EN: Guide[] = [
     keywords: ["VLTD retrofit", "old bus VLTD", "pre 2019 vehicle VLTD", "VLTD for old vehicle", "supreme court VLTD order", "old vehicle VLTD rules for fitness and permit"],
     eyebrow: "Older vehicles",
     answer:
-      "Yes. On 13 May 2026 the Supreme Court directed every state to retrofit VLTDs and panic buttons in public service vehicles registered up to 31 December 2018, and said no public service vehicle may get a fitness certificate or permit without a VLTD and emergency buttons verified on Vahan. So an older bus, taxi or maxi cab that never had a VLTD will need one at its next fitness or permit renewal.",
+      "Yes. On 13 May 2026 the Supreme Court directed every state to retrofit VLTDs and panic buttons in public service vehicles registered up to 31 December 2018, and said no public service vehicle may get a fitness certificate or permit without a VLTD and emergency button verified on Vahan. So an older bus, taxi or maxi cab that never had a VLTD will need one at its next fitness or permit renewal.",
     points: ["Covers vehicles registered up to 31 Dec 2018", "Needed at the next fitness or permit", "Same approved AIS-140 device as new vehicles"],
     sections: [
       {
@@ -990,7 +990,7 @@ const EN: Guide[] = [
         h2: "Retrofit in a day",
         steps: [
           { title: "Send your vehicle number", text: "We check what Vahan shows and confirm the device for your state." },
-          { title: "Fitting at your place", text: "Device and panic buttons fitted in about 30–45 minutes." },
+          { title: "Fitting at your place", text: "Device and panic button fitted in about 30–45 minutes." },
           { title: "Tagged and activated", text: "Certificate updated on Vahan in about an hour, ready for fitness." },
         ],
       },
@@ -1115,7 +1115,7 @@ const HI: Guide[] = [
     title: "VLTD क्या है? AIS 140 ट्रैकर आसान भाषा में",
     searchTitle: "VLTD क्या है? फुल फॉर्म, AIS 140 और पैनिक बटन",
     metaDescription:
-      "VLTD (व्हीकल लोकेशन ट्रैकिंग डिवाइस) पैनिक बटन वाला GPS ट्रैकर है जो AIS 140 मानक पर बना है। CMVR नियम 125H के तहत बस, टैक्सी, स्कूल बस और नेशनल परमिट ट्रक में ज़रूरी।",
+      "VLTD (व्हीकल लोकेशन ट्रैकिंग डिवाइस) पैनिक बटन वाला VLTD ट्रैकर है जो AIS 140 मानक पर बना है। CMVR नियम 125H के तहत बस, टैक्सी, स्कूल बस और नेशनल परमिट ट्रक में ज़रूरी।",
     keywords: ["VLTD क्या है", "VLTD kya hai", "VLTD फुल फॉर्म", "AIS 140 क्या है", "VLTD meaning in Hindi"],
     eyebrow: "VLTD की बुनियादी जानकारी",
     answer:
@@ -1124,7 +1124,7 @@ const HI: Guide[] = [
     sections: [
       {
         h2: "VLTD क्या करता है",
-        list: ["लाइव GPS लोकेशन राज्य मॉनिटरिंग सेंटर और मालिक के ऐप पर भेजता है", "पैनिक बटन दबाने पर लोकेशन के साथ अलर्ट जाता है", "SIM और डेटा प्लान से चलता है, इसलिए सब्सक्रिप्शन चालू रहना चाहिए", "Vahan पर रजिस्टर होकर एक गाड़ी से टैग होता है"],
+        list: ["लाइव VLTD ट्रैकिंग लोकेशन राज्य मॉनिटरिंग सेंटर और मालिक के ऐप पर भेजता है", "पैनिक बटन दबाने पर लोकेशन के साथ अलर्ट जाता है", "SIM और डेटा प्लान से चलता है, इसलिए सब्सक्रिप्शन चालू रहना चाहिए", "Vahan पर रजिस्टर होकर एक गाड़ी से टैग होता है"],
       },
       {
         h2: "किसे ज़रूरी है",
@@ -1257,7 +1257,7 @@ const HI: Guide[] = [
     slug: "vltd-price",
     lang: "hi",
     title: "VLTD कितने का आता है? AIS 140 ट्रैकर का रेट किन चीज़ों से तय होता है",
-    searchTitle: "VLTD कितने का आता है? AIS 140 GPS का रेट समझें",
+    searchTitle: "VLTD कितने का आता है? AIS 140 VLTD का रेट समझें",
     metaDescription:
       "VLTD का रेट किन चीज़ों से बनता है: अप्रूव्ड डिवाइस, पैनिक बटन, SIM और बैकएंड सब्सक्रिप्शन, फिटिंग और Vahan एक्टिवेशन। कोटेशन की सही तुलना कैसे करें।",
     keywords: ["vltd kitne ka aata hai", "vltd ki keemat", "vltd ka rate", "वीएलटीडी कीमत", "gps kitne ka lagta hai truck me", "sarkar wala GPS tracker kitne ka aata hai", "emergency button wala GPS kaha milega"],

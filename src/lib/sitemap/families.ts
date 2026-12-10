@@ -1,8 +1,8 @@
 // One sitemap per page family, so Search Console shows indexing for each type.
 // Only pages we want indexed are listed: no redirects, no noindex pages.
 import { getAllStates, getStateCode, MAIN_STATE_CODES, FOCUS_STATE_CODES } from "@/data/vltd-india";
-import { SEGMENTS } from "@/data/segments";
 import { RTO_SERVICES } from "@/data/rto-services";
+import { VEHICLE_HELP } from "@/data/vehicle-help";
 import { CASE_STUDIES } from "@/data/case-studies";
 import { GUIDES, GUIDES_HI } from "@/data/guides";
 import { ALL_INDIA_STATES, ALL_INDIA_RTOS } from "@/data/india-rto-master";
@@ -22,7 +22,7 @@ export type SitemapEntry = { url: string; lastmod: string };
 
 const entry = (path: string, lastmod: string): SitemapEntry => ({ url: `${BASE_URL}${path}`, lastmod });
 
-// Main + focus states: the states with segment / RTO-service state pages and Hindi twins.
+// Main + focus states: the states with RTO-service state pages and Hindi twins.
 const priorityStateSlugs = () =>
   [...MAIN_STATE_CODES, ...FOCUS_STATE_CODES]
     .map((code) => getAllStates().find((s) => getStateCode(s.slug) === code)?.slug)
@@ -37,6 +37,8 @@ function pages(): SitemapEntry[] {
     entry("/privacy-policy", UPDATED.legal),
     entry("/terms", UPDATED.legal),
     entry("/services", UPDATED.services),
+    // Road tax, challan and insurance help (Hindi twins are in the hi family).
+    ...VEHICLE_HELP.map((v) => entry(`/services/${v.slug}`, v.updated)),
     entry("/tools", UPDATED.tools),
     entry("/tools/ais-140-checker", UPDATED.tools),
     entry("/tools/fitness-checklist", UPDATED.tools),
@@ -50,11 +52,6 @@ function pages(): SitemapEntry[] {
     CASE_STUDIES.forEach((c) => out.push(entry(`/case-studies/${c.slug}`, UPDATED.caseStudies)));
   }
   const states = priorityStateSlugs();
-  out.push(entry("/gps-tracking", UPDATED.gpsTracking));
-  for (const seg of SEGMENTS) {
-    out.push(entry(`/gps-tracking/${seg.slug}`, UPDATED.gpsTracking));
-    states.forEach((st) => out.push(entry(`/gps-tracking/${seg.slug}/${st}`, UPDATED.gpsTracking)));
-  }
   out.push(entry("/rto-services", UPDATED.rtoServices));
   for (const svc of RTO_SERVICES) {
     out.push(entry(`/rto-services/${svc.slug}`, UPDATED.rtoServices));
@@ -115,11 +112,11 @@ function rtoAgent(): SitemapEntry[] {
 
 function hindi(): SitemapEntry[] {
   const states = priorityStateSlugs();
-  const out = [entry("/hi", UPDATED.hiHome), ...GUIDES_HI.map((g) => entry(`/hi/guides/${g.slug}`, UPDATED.hi))];
-  for (const seg of SEGMENTS) {
-    out.push(entry(`/hi/gps-tracking/${seg.slug}`, UPDATED.hi));
-    states.forEach((st) => out.push(entry(`/hi/gps-tracking/${seg.slug}/${st}`, UPDATED.hi)));
-  }
+  const out = [
+    entry("/hi", UPDATED.hiHome),
+    ...GUIDES_HI.map((g) => entry(`/hi/guides/${g.slug}`, UPDATED.hi)),
+    ...VEHICLE_HELP.map((v) => entry(`/hi/services/${v.slug}`, v.updated)),
+  ];
   for (const svc of RTO_SERVICES) {
     out.push(entry(`/hi/rto-services/${svc.slug}`, UPDATED.hi));
     states.forEach((st) => out.push(entry(`/hi/rto-services/${svc.slug}/${st}`, UPDATED.hi)));
