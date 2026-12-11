@@ -7,7 +7,7 @@ import { SERVICE_OPTIONS } from "@/components/landing/rto-service-view";
 import { RTO_SERVICES } from "@/data/rto-services";
 import { getStateBySlug as getServiceState } from "@/data/vltd-india";
 import { getAgentCity, rtoAgentHref } from "@/lib/rto-agent";
-import { rtoCodeSlug, spokenCode } from "@/lib/rto-code";
+import { rtoCodeHref, spokenCode } from "@/lib/rto-code";
 import {
   KitPage,
   PageHero,
@@ -189,7 +189,7 @@ export default async function RtoAgentCityPage({ params }: Props) {
         <div className="mt-10">
           <LinkRows
             cols={city.rtos.length > 2 ? 3 : 2}
-            items={city.rtos.map((r) => ({ href: `/rto-code/${rtoCodeSlug(r.code)}`, name: r.name, tag: spokenCode(r.code), strong: true }))}
+            items={city.rtos.map((r) => ({ href: rtoCodeHref({ code: r.code, stateSlug: state.slug }), name: r.name, tag: spokenCode(r.code), strong: true }))}
           />
         </div>
       </Section>

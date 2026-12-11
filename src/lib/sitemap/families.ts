@@ -11,7 +11,7 @@ import { getRtoOfficeDetails } from "@/data/rto-office-details";
 import { getRtoLocal } from "@/data/rto-local";
 import { isIndexedRtoPage, isServedState, isServedStateCode } from "@/lib/seo-scope";
 import { rtoAgentHref } from "@/lib/rto-agent";
-import { rtoCodeSlug } from "@/lib/rto-code";
+import { rtoCodeSlug, hasOfficePage, rtosInState, rtoStateHref } from "@/lib/rto-code";
 import { UPDATED, latest } from "./dates";
 import { hasHindiState } from "@/lib/hreflang";
 import { RULES_AS_OF, VEHICLE_PAGE_SLUGS, getMatrixState, stateVehiclePairs } from "@/data/vltd-matrix";
@@ -90,11 +90,16 @@ function vltd(): SitemapEntry[] {
   return out;
 }
 
-/** RTO code lookup pages ("TN 57 which district"): informational, kept for every state. */
+/**
+ * RTO code lookup: the hub, one table page per state, and an office page only for codes
+ * with checked office details. Thin per-code pages redirect to their state table
+ * (Google manual action on /rto-code/, Dec 2026).
+ */
 function rtoCode(): SitemapEntry[] {
   return [
     entry("/rto-code", UPDATED.rtoCodeHub),
-    ...ALL_INDIA_RTOS.map((r) =>
+    ...ALL_INDIA_STATES.filter((s) => rtosInState(s.slug).length).map((s) => entry(rtoStateHref(s.slug), UPDATED.rtoCode)),
+    ...ALL_INDIA_RTOS.filter((r) => hasOfficePage(r.code)).map((r) =>
       entry(`/rto-code/${rtoCodeSlug(r.code)}`, latest(UPDATED.rtoCode, getRtoOfficeDetails(r.code)?.checked)),
     ),
   ];
