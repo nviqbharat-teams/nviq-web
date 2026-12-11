@@ -5,6 +5,7 @@ import {
   getRtoRegionName,
   type FlattenedRto,
 } from "@/data/india-rto-master";
+import { getRtoOfficeDetails } from "@/data/rto-office-details";
 
 /** "TN-57" -> "tn-57" */
 export const rtoCodeSlug = (code: string) => code.toLowerCase();
@@ -18,6 +19,24 @@ export function findRtoByCodeParam(param: string): FlattenedRto | undefined {
   if (!m) return undefined;
   const num = m[2].replace(/^(\d)([A-Z]?)$/, "0$1$2"); // 1 -> 01
   return ALL_INDIA_RTOS.find((r) => r.code === `${m[1]}-${num}`) ?? ALL_INDIA_RTOS.find((r) => r.code === `${m[1]}-${m[2]}`);
+}
+
+/**
+ * A code gets its own page only when we hold checked office details (at least the
+ * address). Every other code is a row on its state page: a page per code with nothing
+ * but "XX 00 = district" was flagged by Google as scaled thin content (manual action,
+ * Dec 2026). Do not lower this bar to get more pages indexed.
+ */
+export const hasOfficePage = (code: string) => Boolean(getRtoOfficeDetails(code)?.address);
+
+export const findStateBySlug = (slug: string) => ALL_INDIA_STATES.find((s) => s.slug === slug);
+
+/** "/rto-code/tamil-nadu": every code of the state in one table. */
+export const rtoStateHref = (stateSlug: string) => `/rto-code/${stateSlug}`;
+
+/** Where to link a code: its office page, or its row on the state page. */
+export function rtoCodeHref(rto: { code: string; stateSlug: string }): string {
+  return hasOfficePage(rto.code) ? `/rto-code/${rtoCodeSlug(rto.code)}` : `${rtoStateHref(rto.stateSlug)}#${rtoCodeSlug(rto.code)}`;
 }
 
 const codeNumber = (code: string) => parseInt(code.split("-")[1], 10);

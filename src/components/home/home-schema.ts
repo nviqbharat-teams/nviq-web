@@ -63,26 +63,31 @@ export function homeJsonLd(faqs: { q: string; a: string }[], lang: "en" | "hi" =
           },
         ],
       },
-      {
-        "@type": "Product",
-        "@id": `${SITE}/#vltd-product`,
-        name: "NViQ AIS 140 VLTD & Mines VLTD Tracker",
-        image: `${SITE}/logo.jpeg`,
-        description:
-          "Government-approved AIS 140 VLTD tracker for commercial vehicles, mining tippers, and dumpers with an emergency panic button and Vahan 4.0 sync.",
-        brand: { "@type": "Brand", name: "NViQ" },
-        ...(STARTING_PRICE_INR && {
-          offers: {
-            "@type": "Offer",
-            price: STARTING_PRICE_INR,
-            priceCurrency: "INR",
-            availability: "https://schema.org/InStock",
-            url: pageUrl,
-            seller: { "@id": `${SITE}/#organization` },
-            description: "Yearly plan per vehicle: device with panic button, 1-year SIM and data, doorstep fitting, Vahan and mining portal activation, NViQ app.",
-          },
-        }),
-      },
+      // Google rejects a Product without offers, review or aggregateRating, so the
+      // Product is emitted only once a real starting price is set in lib/pricing.ts.
+      // Never add made-up ratings or reviews to fill the gap.
+      ...(STARTING_PRICE_INR
+        ? [
+            {
+              "@type": "Product",
+              "@id": `${SITE}/#vltd-product`,
+              name: "NViQ AIS 140 VLTD & Mines VLTD Tracker",
+              image: `${SITE}/logo.jpeg`,
+              description:
+                "Government-approved AIS 140 VLTD tracker for commercial vehicles, mining tippers, and dumpers with an emergency panic button and Vahan 4.0 sync.",
+              brand: { "@type": "Brand", name: "NViQ" },
+              offers: {
+                "@type": "Offer",
+                price: STARTING_PRICE_INR,
+                priceCurrency: "INR",
+                availability: "https://schema.org/InStock",
+                url: pageUrl,
+                seller: { "@id": `${SITE}/#organization` },
+                description: "Yearly plan per vehicle: device with panic button, 1-year SIM and data, doorstep fitting, Vahan and mining portal activation, NViQ app.",
+              },
+            },
+          ]
+        : []),
       {
         "@type": "Service",
         "@id": `${SITE}/#vltd-service`,

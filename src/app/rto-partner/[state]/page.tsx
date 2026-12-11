@@ -9,6 +9,7 @@ import {
 } from "@/data/india-rto-master";
 import { RtoPartnerLocalView } from "@/components/rto/rto-partner-local-view";
 import { vltdHrefForCode } from "@/data/vltd-india";
+import { rtoCodeHref } from "@/lib/rto-code";
 
 export const dynamicParams = true;
 export const revalidate = 604800;
@@ -222,7 +223,7 @@ export default async function RtoStatePartnerPage({ params }: Props) {
         sub: "Pick your city to see the RTO offices, doorstep fitting coverage and local passing lanes.",
         cols: 3,
         items: state.cities.map((city) => ({
-          href: vltdHrefForCode(state.slug, city.rtos[0].code, true) ?? `/rto-code/${city.rtos[0].code.toLowerCase()}`,
+          href: vltdHrefForCode(state.slug, city.rtos[0].code, true) ?? rtoCodeHref({ code: city.rtos[0].code, stateSlug: state.slug }),
           name: city.name,
           tag: `${city.rtos.length} ${city.rtos.length > 1 ? "RTOs" : "RTO"}`,
           text: city.rtos.map((r) => `${getRtoRegionName(r.name, city.name)} (${r.code})`).join(", "),
