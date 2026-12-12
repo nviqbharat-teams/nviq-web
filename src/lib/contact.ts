@@ -4,13 +4,17 @@ export const SALES_PHONE_DISPLAY = "+91 92570 38713";
 export const SALES_TEL_HREF = `tel:${SALES_PHONE_E164}`;
 const SALES_WA_NUMBER = "919257038713";
 
+// All sales lines, shown together wherever numbers are listed (footer, Contact page, schema).
+// The first one is the main line used by call/WhatsApp buttons above.
+export const SALES_PHONES_DISPLAY = ["+91 92570 38713", "+91 92570 38711", "+91 92570 38712"] as const;
+
 export function whatsappHref(message: string): string {
   return `https://wa.me/${SALES_WA_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
 // Support line (existing customers / after-sales). Shown only in footer, About and Contact.
-export const SUPPORT_PHONE_E164 = "+919257038712";
-export const SUPPORT_PHONE_DISPLAY = "+91 92570 38712";
+export const SUPPORT_PHONE_E164 = "+919257038714";
+export const SUPPORT_PHONE_DISPLAY = "+91 92570 38714";
 export const SUPPORT_TEL_HREF = `tel:${SUPPORT_PHONE_E164}`;
 
 // Official NViQ profiles on other sites. Listed as `sameAs` in the Organization schema
