@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { submitInquiry, trackEvent } from "@/lib/api";
 import { Select } from "@/components/ui/select";
-import { SALES_PHONE_DISPLAY, SUPPORT_PHONE_DISPLAY } from "@/lib/contact";
+import { SALES_PHONES_DISPLAY, SUPPORT_PHONE_DISPLAY } from "@/lib/contact";
 import { PhoneText } from "@/components/phone-text";
 
 export default function ContactClient() {
@@ -118,7 +118,12 @@ export default function ContactClient() {
                     </p>
                     <p className="text-sm text-white/90">
                       Sales:{" "}
-                      <PhoneText number={SALES_PHONE_DISPLAY} className="text-sm font-semibold text-white" />
+                      {SALES_PHONES_DISPLAY.map((n, i) => (
+                        <span key={n}>
+                          {i > 0 && ", "}
+                          <PhoneText number={n} className="text-sm font-semibold text-white" />
+                        </span>
+                      ))}
                     </p>
                     <p className="mt-1 text-sm text-white/90">
                       Support:{" "}

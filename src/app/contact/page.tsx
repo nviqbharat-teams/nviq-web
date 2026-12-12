@@ -1,4 +1,4 @@
-import { SAME_AS } from "@/lib/contact";
+import { SALES_PHONES_DISPLAY, SAME_AS } from "@/lib/contact";
 import { Metadata } from "next";
 import ContactClient from "./contact-client";
 
@@ -125,16 +125,16 @@ export default function ContactPage() {
           },
         ],
         contactPoint: [
-          {
+          ...SALES_PHONES_DISPLAY.map((telephone) => ({
             "@type": "ContactPoint",
-            telephone: "+91 92570 38713",
+            telephone,
             contactType: "sales",
             areaServed: "IN",
             availableLanguage: ["en", "Hindi"],
-          },
+          })),
           {
             "@type": "ContactPoint",
-            telephone: "+91 92570 38712",
+            telephone: "+91 92570 38714",
             contactType: "customer support",
             areaServed: "IN",
             availableLanguage: ["en", "Hindi"],
