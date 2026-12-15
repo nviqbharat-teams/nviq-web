@@ -5,6 +5,9 @@ import { BASE_URL } from "@/components/landing/landing-shared";
 import { KitPage, PageHero, Section, SectionHead, Steps, FaqSection, FinalCta, textLink } from "@/components/landing/kit";
 import { GUIDE_AUTHOR, GUIDE_SOURCES, getGuide, hasHindiGuide, type Guide } from "@/data/guides";
 
+// Readers of these guides already have a device that is not working: offer a check, not a price.
+const CHECK_GUIDES = new Set(["vltd-status-check", "vltd-not-showing-in-vahan", "vltd-vahan-errors", "vltd-vahan-tagging", "vltd-device-offline"]);
+
 const T = {
   en: {
     home: "Home",
@@ -103,7 +106,7 @@ export default function GuideView({ guide }: { guide: Guide }) {
         points={guide.points}
         contact={{ message: waMessage, track: `guide_${guide.slug}_hero` }}
       >
-        <QuickLeadForm variant="kit" lang={guide.lang} topic={guide.leadTopic} source={`guide_${guide.lang}_${guide.slug}`} />
+        <QuickLeadForm variant="kit" lang={guide.lang} topic={guide.leadTopic} source={`guide_${guide.lang}_${guide.slug}`} intent={CHECK_GUIDES.has(guide.slug) ? "check" : "price"} />
       </PageHero>
 
       <Section>

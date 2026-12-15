@@ -155,6 +155,9 @@ export function StateRtoCodes({ state }: { state: MasterState }) {
         <Link href="/rto-code" className={textLink}>
           RTO codes of other states, and how to read a number plate
         </Link>
+        <p className="mt-5 max-w-3xl text-slate-600">
+          NViQ is a private company that fits vehicle tracking devices. This is not a government website and we are not an RTO. For official work, use the office&rsquo;s own contact details or parivahan.gov.in.
+        </p>
       </Section>
     </KitPage>
   );

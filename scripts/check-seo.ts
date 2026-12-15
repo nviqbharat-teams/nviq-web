@@ -28,7 +28,7 @@ const decode = (s: string) =>
 
 /** Claims with no document behind them. Remove one from this list only with a PROOF_DOCS entry. */
 const CLAIMS =
-  /govt[- ]approved|government[- ]approved (AIS|device|tracker|VLTD)|whitelisted|zero rejection|10,000\+|(in|within) (about )?(1|an|one) hour|60[- ]minute|1[- ]hour|Vahan 4\.0 approved|unlock price|₹X/i;
+  /govt[- ]approved|government[- ]approved (AIS|device|tracker|VLTD)|whitelisted|zero rejection|10,000\+|(in|within) (about )?(1|an|one) hour|60[- ]minute|1[- ]hour|Vahan 4\.0 approved|unlock price|same[- ]day|उसी दिन|₹X/i;
 
 /** Removed from Google; `status` is what each must answer. */
 const REMOVED: { path: string; status: number }[] = [

@@ -65,6 +65,7 @@ export default function RtoCodeIndexPage() {
           after it are the series and the last four digits are the vehicle&rsquo;s own number. A vehicle keeps its code when it moves within the
           state; it gets a new one only if it is re-registered in another state.
         </p>
+        <p className="mt-6 max-w-3xl text-slate-600">NViQ is a private company that fits vehicle tracking devices. This is not a government website and we are not an RTO.</p>
       </Section>
     </KitPage>
   );

@@ -41,7 +41,8 @@ for (const f of [...NATIONAL_FACTS, ...MATRIX_STATES.flatMap((s) => s.facts)]) {
   if (ids.has(f.id)) errors.push(`duplicate fact id "${f.id}"`);
   ids.add(f.id);
   if (!DATE.test(f.date)) errors.push(`fact "${f.id}" has an invalid date "${f.date}"`);
-  if (f.date > RULES_AS_OF) errors.push(`fact "${f.id}" is dated after RULES_AS_OF`);
+  // A single fact may be newer than RULES_AS_OF, the date every state was last reviewed.
+  if (f.date > new Date().toISOString().slice(0, 10)) errors.push(`fact "${f.id}" is dated in the future`);
   if (!/^https:\/\/\S+$/.test(f.sourceUrl)) errors.push(`fact "${f.id}" has no https source URL`);
   if (!f.sourceName.trim()) errors.push(`fact "${f.id}" has no source name`);
   for (const v of f.vehicles) if (!vehicleSlugs.has(v)) errors.push(`fact "${f.id}" names unknown vehicle "${v}"`);

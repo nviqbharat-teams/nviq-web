@@ -71,16 +71,24 @@ const EN: Guide[] = [
   {
     slug: "vltd-not-showing-in-vahan",
     lang: "en",
-    title: "VLTD not showing in Vahan at fitness? Causes and fixes",
-    searchTitle: "VLTD Not Showing in Vahan? Fix It Before Fitness",
+    title: "VLTD details not found or not showing in Vahan: causes and fixes",
+    searchTitle: "VLTD Details Not Found in Vahan? Causes and Fixes",
     metaDescription:
-      "Fitness stuck because your VLTD is not showing in Vahan? The 7 common causes (device not tagged, activation not received, SIM or subscription expired, panic button fault) and how to fix each one.",
+      "\"VLTD details not found against this vehicle\", \"not installed\" or \"not active\"? What each message usually means, the 7 common causes and who fixes each one.",
     keywords: ["VLTD not showing in Vahan", "VLTD details not updated in Vahan", "fitness pending VLTD", "VLTD activation pending", "AIS 140 not showing Vahan", "RTO fitness appointment blocked due to VLTD", "VLTD data not reflecting on Vahan 4.0"],
     eyebrow: "Fitness stuck? Start here",
     answer:
       "A VLTD shows in Vahan only after three things happen: the device is registered on Vahan by its manufacturer, it is tagged to your vehicle's registration or chassis number, and the state backend sends its activation to Vahan. If any of the three is missing, the RTO sees no VLTD and fitness cannot go ahead. Most cases are fixed by the dealer who fitted the device, or by refitting an approved device that is properly tagged.",
-    points: ["Check the 7 causes below in order", "Most fixes take hours, not days", "Have your RC and device IMEI ready"],
+    points: ["Check the 7 causes below in order", "The dealer or maker fixes most of them", "Have your RC and device IMEI ready"],
     sections: [
+      {
+        h2: "What the message usually means",
+        steps: [
+          { title: "\"VLTD details not found against this vehicle\"", text: "Vahan has no device linked to your vehicle. It was never tagged, or it was tagged to a wrong number. Go to causes 1 and 2." },
+          { title: "\"VLTD device not installed on this vehicle\"", text: "This is usually the same problem, even when you can see the device in the vehicle. Vahan knows only what the dealer has entered. Ask the dealer for the IMEI they tagged." },
+          { title: "\"VLTD device not active on this vehicle\"", text: "A device is linked, but Vahan has no activation for it, or it has stopped sending data. Go to causes 3 to 6." },
+        ],
+      },
       {
         h2: "How a VLTD reaches Vahan",
         paras: [
@@ -132,7 +140,7 @@ const EN: Guide[] = [
       { q: "Do I need a new device if my dealer has closed?", a: "Not always. Another authorised dealer of the same manufacturer may be able to service it. If the manufacturer is not active in your state, fitting a new approved device is often faster." },
     ],
     leadTopic: "VLTD not showing in Vahan (fitness stuck)",
-    related: ["vltd-vahan-tagging", "vltd-device-offline", "vltd-certificate", "vltd-renewal", "vltd-replacement"],
+    related: ["vltd-status-check", "vltd-vahan-tagging", "vltd-device-offline", "vltd-certificate", "vltd-renewal", "vltd-replacement"],
     reviewed: "2026-12-15",
   },
   {
@@ -169,6 +177,10 @@ const EN: Guide[] = [
         ],
       },
       {
+        h2: "Activation, installation or integration certificate?",
+        paras: ["People use several names: fitment, installation, activation or integration certificate. The one the RTO work depends on is the fitment certificate from Vahan, issued after activation. If someone asks for an \"integration certificate\", ask which office wants it: a mines department may mean proof that the device is linked to its own portal, which is a separate step."],
+      },
+      {
         h2: "Lost an old certificate?",
         paras: ["Ask the same maker or dealer to download it again: the record stays linked to your vehicle. If the device was replaced since then, you need the certificate of the new device, not the old one."],
       },
@@ -196,7 +208,7 @@ const EN: Guide[] = [
       { q: "Can the owner download the VLTD certificate from Vahan?", a: "In most states the certificate on Vahan is downloaded by the manufacturer or its authorised dealer. Some states, such as Odisha, also let the owner download a fitment certificate from the state backend portal." },
       { q: "Is the VLTD certificate the same as the device's ARAI certificate?", a: "No. The ARAI / ICAT certificate approves the device model. The VLTD fitment certificate proves that an approved device is fitted, tagged and active on your specific vehicle." },
       { q: "Is the VLTD certificate valid forever?", a: "The fitment stays valid while the device works and its subscription is active. Many states expect the subscription to be renewed every year before the fitness test." },
-      { q: "How fast can I get the VLTD certificate?", a: "When the device is approved and working, it is ready once the state backend activates the device. That can be the same day or take longer." },
+      { q: "How fast can I get the VLTD certificate?", a: "When the device is approved and working, it is ready once the state backend activates the device. The time differs by state, so ask the dealer before you book fitness." },
     ],
     leadTopic: "VLTD fitment certificate",
     related: ["vltd-not-showing-in-vahan", "which-vehicles-need-vltd", "vltd-renewal"],
@@ -302,20 +314,39 @@ const EN: Guide[] = [
   {
     slug: "vltd-renewal",
     lang: "en",
-    title: "VLTD renewal: the yearly subscription you need before fitness",
-    searchTitle: "VLTD Renewal: Yearly Subscription Before Fitness",
+    title: "VLTD recharge and renewal: how to do it, and what it should cost",
+    searchTitle: "VLTD Recharge & Renewal Online: Plan and Charges",
     metaDescription:
-      "A VLTD needs an active data subscription. Many states, such as West Bengal, ask owners to renew it every year before the fitness test and get a renewal certificate. How renewal works and what happens if it lapses.",
+      "How to recharge a VLTD SIM online in Rajasthan by vehicle number, how renewal works in other states, what the official price lists say about charges, and what to do if the maker has closed.",
     keywords: ["VLTD renewal", "VLTD subscription renewal", "AIS 140 renewal", "VLTD SIM recharge", "VLTD annual charges", "VLTD renewal charges online", "VLTD SIM recharge price", "VLTD annual maintenance charges", "VLTD recharge Rajasthan portal", "VLTD annual subscription renewal online"],
-    eyebrow: "VLTD renewal",
+    eyebrow: "VLTD recharge",
     answer:
-      "Your VLTD needs an active SIM and data subscription to send location to the state backend. If it lapses, the device stops reporting, Vahan can show it as inactive and fitness gets blocked. Renew through the device's manufacturer or authorised dealer before your fitness date. The West Bengal SOP, for example, asks owners to renew every year before the fitness test and to keep the renewal certificate.",
-    points: ["Renew before the fitness date", "Only via the manufacturer or dealer", "Keep the renewal certificate"],
+      "Your VLTD needs an active SIM and data subscription to send location to the state backend. If it lapses, the device stops reporting, Vahan can show it as inactive and fitness gets blocked. In Rajasthan, the state portal has an e-SIM recharge page that takes your vehicle number or the device IMEI. In other states, renew through the device's maker or its authorised dealer. Do it before your fitness date.",
+    points: ["Renew before the fitness date", "Rajasthan: recharge page on the state portal", "Keep the renewal certificate"],
     sections: [
       {
-        h2: "How renewal works",
+        h2: "VLTD recharge online in Rajasthan",
         steps: [
-          { title: "Find your device's manufacturer", text: "It is on the device label and the fitment certificate. Renewal is done only through that manufacturer's network." },
+          { title: "Open the recharge page", text: "Go to vlts.rajasthan.gov.in and choose SIM Recharge in the menu." },
+          { title: "Enter the vehicle number or IMEI", text: "The page takes either one, plus a captcha. The IMEI is printed on the device." },
+          { title: "Page does not find your device?", text: "Call the maker or the dealer who fitted it. They can see the plan and its expiry date." },
+        ],
+      },
+      {
+        h2: "Recharge rules in Rajasthan",
+        paras: ["The state's July 2026 order says a maker may not charge more for the SIM plan than the telecom company does, and may not refuse a recharge or SIM portability. If you were overcharged, the order provides for a refund within 7 days. You can write to transport.vlts@rajasthan.gov.in."],
+      },
+      {
+        h2: "What does a recharge cost?",
+        paras: [
+          "There is no single national rate. One official figure helps you compare: in Chhattisgarh's list of maximum prices, a device with a 2-year e-SIM costs ₹2,000 more than the same device with a 1-year e-SIM, GST included. Four makers are priced on that list.",
+          "We found no official free recharge. If an app or caller offers one, do not share an OTP.",
+        ],
+      },
+      {
+        h2: "How renewal works in other states",
+        steps: [
+          { title: "Find your device's manufacturer", text: "It is on the device label and the fitment certificate. Outside a state portal such as Rajasthan's, renewal goes through that maker's network." },
           { title: "Pay the renewal", text: "The manufacturer or dealer renews the SIM / data plan and backend service for the next period." },
           { title: "Get the renewal certificate", text: "Ask for a certificate showing the new validity, and carry it to the fitness test." },
           { title: "Confirm the device is reporting", text: "Check the live location in your app, or ask the dealer to confirm the state backend shows it online." },
@@ -339,21 +370,23 @@ const EN: Guide[] = [
       },
     ],
     faqs: [
+      { q: "How do I recharge a VLTD online?", a: "In Rajasthan, use the SIM Recharge page on vlts.rajasthan.gov.in with your vehicle number or IMEI. Elsewhere, ask the device's maker or its dealer: many have their own app or payment link." },
       { q: "How often does a VLTD need renewal?", a: "Usually once a year, before the fitness test. The exact validity depends on your state and the plan sold with the device." },
-      { q: "Can I put my own SIM in the VLTD?", a: "No. The SIM is registered with the device on Vahan and the state backend. Renewal must go through the manufacturer or its dealer." },
+      { q: "Can I put my own SIM in the VLTD?", a: "No. The SIM is registered with the device on Vahan and the state backend. Recharge it through the state portal, the maker or its dealer. In Rajasthan the order also gives you SIM portability." },
       { q: "Is a new device needed every year?", a: "No. The device stays; only the subscription is renewed, as long as the device works and its manufacturer is still active in your state." },
     ],
     leadTopic: "VLTD renewal / subscription",
-    related: ["vltd-not-showing-in-vahan", "vltd-certificate", "vltd-replacement"],
+    related: ["vltd-status-check", "vltd-not-showing-in-vahan", "vltd-certificate", "vltd-replacement"],
     reviewed: "2026-12-15",
+    sources: [{ name: "Rajasthan VLT & EAS portal: e-SIM recharge by vehicle number or IMEI", url: "https://vlts.rajasthan.gov.in/recharge-request" }, { name: "Rajasthan Transport Department: Office Order 05/2026 on VLTD, 13 July 2026 (Hindi)", url: "https://transport.rajasthan.gov.in/content/dam/transport/transport-dept/pdf/officeorders/OfficeOrder2026/office%20order%2005-2026.pdf" }, { name: "Chhattisgarh Transport: maximum prices of empanelled VLTDs", url: "https://cgtransport.gov.in/Notification/PriceListofEmpaneledVLTDeviceManufacturersInTransportDepartment.pdf" }],
   },
   {
     slug: "check-approved-vltd",
     lang: "en",
-    title: "How to check if a VLTD is government approved",
-    searchTitle: "Is This VLTD Approved? Check ARAI / ICAT AIS 140 List",
+    title: "VLTD approved vendor list: where to find it, and how to check a device",
+    searchTitle: "VLTD Approved Vendor List 2026: ARAI, ICAT, States",
     metaDescription:
-      "Before you buy a VLTD, check its model against the ARAI and ICAT AIS 140 approved lists (linked from MoRTH) and confirm your state accepts that manufacturer. A 3-step check that avoids failed fitness.",
+      "Where to find the official VLTD approved vendor lists: ARAI and ICAT for all India, plus Rajasthan, Odisha, Chhattisgarh and Tripura. And a 3-step check before you pay.",
     keywords: ["AIS 140 approved list", "VLTD approved manufacturers", "ARAI approved VLTD", "ICAT approved AIS 140", "check VLTD approval", "government approved VLTD manufacturers list", "AIS 140 device approval list 2026", "Rajasthan RTO approved VLTD list", "ICAT ARAI approved VLTD device manufacturers", "best AIS 140 GPS brand"],
     eyebrow: "Before you buy",
     answer:
@@ -366,6 +399,17 @@ const EN: Guide[] = [
           { title: "Get the exact model and approval number", text: "Ask the seller for the device make, model and its type approval certificate (TAC) number." },
           { title: "Match it on the official list", text: "Open the ARAI and ICAT AIS 140 lists linked from MoRTH and find the same make, model and certificate." },
           { title: "Confirm your state", text: "Ask the dealer to confirm the manufacturer is enabled on your state's VLTD backend. Some states keep their own empanelled list." },
+        ],
+      },
+      {
+        h2: "Official lists, state by state",
+        steps: [
+          { title: "All India", text: "The ARAI and ICAT lists name every approved model. Both are PDFs, linked under Sources below. A model on these lists still has to be accepted by your state." },
+          { title: "Rajasthan", text: "Since July 2026 you may choose any maker on the central VLTD maker portal, but only a model onboarded on vlts.rajasthan.gov.in can be fitted. The portal showed 15 registered makers on 15 December 2026. Its home page gives the count, not the names, so ask the seller for proof." },
+          { title: "Odisha", text: "vltd.odishatransport.gov.in has separate pages for makers and fitment centres. The state's rules tell owners to check the maker, the centre, the model and its MRP there before fitting." },
+          { title: "Chhattisgarh", text: "The transport department publishes a PDF of empanelled makers with their models and maximum prices." },
+          { title: "Tripura", text: "The transport department's PDF lists empanelled makers as on 22 August 2025, with separate lists for new vehicles and for retro-fitting." },
+          { title: "Gujarat, Haryana and Uttar Pradesh", text: "We could not find an official state list online for these three when we checked on 15 December 2026. Ask your RTO which makers are active, and treat a PDF from a seller as a claim to check." },
         ],
       },
       {
@@ -390,6 +434,14 @@ const EN: Guide[] = [
     leadTopic: "Approved AIS 140 VLTD",
     related: ["what-is-vltd", "vltd-price", "vltd-certificate"],
     reviewed: "2026-12-15",
+    sources: [
+      { name: "Rajasthan VLT & EAS portal (Transport Department)", url: "https://vlts.rajasthan.gov.in/" },
+      { name: "Rajasthan Transport Department: Office Order 05/2026 on VLTD, 13 July 2026 (Hindi)", url: "https://transport.rajasthan.gov.in/content/dam/transport/transport-dept/pdf/officeorders/OfficeOrder2026/office%20order%2005-2026.pdf" },
+      { name: "Odisha VLTD portal: registered makers", url: "https://vltd.odishatransport.gov.in/manufacturer" },
+      { name: "Odisha: steps for owners before fitment", url: "https://odishatransport.gov.in/Application/uploadDocuments/Notification/Rules_1703258242.pdf" },
+      { name: "Chhattisgarh Transport: maximum prices of empanelled VLTDs", url: "https://cgtransport.gov.in/Notification/PriceListofEmpaneledVLTDeviceManufacturersInTransportDepartment.pdf" },
+      { name: "Tripura: empanelled VLTD makers, 22 August 2025", url: "https://tripura.gov.in/sites/default/files/Notification-VLTD-Empanelment%20List.pdf" },
+    ],
   },
   {
     slug: "vltd-inspection-checklist",
@@ -445,10 +497,10 @@ const EN: Guide[] = [
   {
     slug: "vltd-price",
     lang: "en",
-    title: "VLTD price: what decides the cost of an AIS 140 tracker",
-    searchTitle: "VLTD Price: What Decides AIS 140 Tracker Cost",
+    title: "VLTD price in India: device, fitting and yearly plan",
+    searchTitle: "VLTD Device Price in India 2026: What You Should Pay",
     metaDescription:
-      "What makes up the price of an AIS 140 VLTD: approved device model, panic button, SIM and backend subscription, fitment and Vahan activation, and mining-portal integration. How to compare quotes fairly.",
+      "Official VLTD price figures you can compare a quote with, the price rules in Rajasthan, what a quote should include, and the questions to ask before you pay.",
     keywords: ["VLTD price", "AIS 140 GPS price", "VLTD cost", "VLTD installation charges", "AIS 140 tracker price", "VLDT device price", "best AIS 140 GPS tracker for truck", "AIS 140 GPS price in Rajasthan", "RTO GPS tracker price for bolero pickup", "truck GPS sarkar wala price", "AIS 140 GPS price for Bolero Pickup", "bulk AIS 140 GPS devices price"],
     eyebrow: "VLTD price",
     answer:
@@ -469,8 +521,22 @@ const EN: Guide[] = [
       {
         h2: "Is there a fixed government price?",
         paras: [
-          "We found no national price list and no state price cap. West Bengal's procedure says the price is settled between the vehicle owner and the dealer. So two dealers in one town can quote different amounts for the same model.",
+          "We found no national price. States differ. Chhattisgarh publishes maximum prices, Odisha tells owners to check the model's MRP on its portal, and West Bengal leaves the price to the owner and the dealer.",
         ],
+      },
+      {
+        h2: "Official price figures you can compare with",
+        paras: ["These are Chhattisgarh's maximum prices, GST included, for the four empanelled makers with a price on the list. The list carries no date. They are not NViQ's prices."],
+        list: [
+          "Device with 1-year e-SIM and 1 panic button: ₹11,500 to ₹11,700",
+          "Device with 2-year e-SIM and 1 panic button: ₹13,500 to ₹13,700",
+          "Each extra panic button with wiring: ₹350 to ₹380",
+          "Fitting: one maker's letter in the same file quotes ₹500 per vehicle",
+        ],
+      },
+      {
+        h2: "VLTD price in Rajasthan",
+        paras: ["Rajasthan's order of 13 July 2026 does not name a price. It says devices must cost about the same as in other states and that the seller must give a GST invoice. If you are overcharged for the device, fitting or SIM recharge, the maker gets a written warning and you are due a refund within 7 days. A second offence takes the maker off the state portal for 3 months."],
       },
       {
         h2: "VLTD price in your state",
@@ -501,7 +567,7 @@ const EN: Guide[] = [
     leadTopic: "VLTD price",
     related: ["check-approved-vltd", "vltd-replacement", "what-is-vltd"],
     reviewed: "2026-12-15",
-    sources: [{ name: "West Bengal: SOP for VLTD fitment", url: "https://wbxpress.com/sops-vehicle-location-tracking-system-device-fitment/" }],
+    sources: [{ name: "Chhattisgarh Transport: maximum prices of empanelled VLTDs", url: "https://cgtransport.gov.in/Notification/PriceListofEmpaneledVLTDeviceManufacturersInTransportDepartment.pdf" }, { name: "Rajasthan Transport Department: Office Order 05/2026 on VLTD, 13 July 2026 (Hindi)", url: "https://transport.rajasthan.gov.in/content/dam/transport/transport-dept/pdf/officeorders/OfficeOrder2026/office%20order%2005-2026.pdf" }, { name: "West Bengal: SOP for VLTD fitment", url: "https://wbxpress.com/sops-vehicle-location-tracking-system-device-fitment/" }],
   },
   {
     // Why this page: renewal and Vahan problems are fixed by the original maker, but an
@@ -629,9 +695,9 @@ const EN: Guide[] = [
     slug: "rajasthan-vltd-rules",
     lang: "en",
     title: "VLTD in Rajasthan (2026): rules, the VLTS portal, mining and fitness",
-    searchTitle: "Rajasthan VLTD Rules 2026: VLTS Portal, Mining, Fitness",
+    searchTitle: "VLTD Rajasthan 2026: New Order, VLTS Portal, Rules",
     metaDescription:
-      "Who needs a VLTD in Rajasthan, how the state VLTS portal and enlisted device makers work, the mining rule that stops rawanna without a tracker, what happened with the July 2026 strike, and how to get fitness done.",
+      "Rajasthan VLTD rules after Order 05/2026: who needs one, when Vahan checks it, which makers you can choose, price and refund rules, and the VLTS portal.",
     keywords: [
       "VLTD Rajasthan",
       "Rajasthan VLTD rules",
@@ -646,8 +712,8 @@ const EN: Guide[] = [
     ],
     eyebrow: "Rajasthan",
     answer:
-      "In Rajasthan, buses, school vehicles, taxis, cabs and national-permit goods vehicles need an AIS 140 VLTD with an emergency button, active on Vahan, before fitness, permit or registration. Rajasthan runs its own backend at vlts.rajasthan.gov.in, and only devices from makers enlisted there can be activated for Rajasthan vehicles. Mineral transport also needs one: under the rules amended on 3 January 2025, no rawanna is issued for a vehicle without a tracking device.",
-    points: ["Use a maker enlisted on vlts.rajasthan.gov.in", "Mining: no tracker, no rawanna", "Book early if fitness is due"],
+      "In Rajasthan, buses, school vehicles, taxis, cabs and national-permit goods vehicles need an AIS 140 VLTD with an emergency button, active on Vahan. Since 13 July 2026 Vahan checks for it at registration, ownership transfer and national permit; the automatic check at fitness will start on a date the central ministry sets. Only a model its maker has onboarded on vlts.rajasthan.gov.in can be fitted. Mineral transport also needs one: under the rules amended on 3 January 2025, no rawanna is issued for a vehicle without a tracking device.",
+    points: ["Use a model onboarded on vlts.rajasthan.gov.in", "Mining: no tracker, no rawanna", "Checked at registration, transfer and national permit"],
     sections: [
       {
         h2: "Who needs a VLTD in Rajasthan",
@@ -655,14 +721,37 @@ const EN: Guide[] = [
           "Public service vehicles: buses, school buses and vans, taxis and cabs (CMVR Rule 125H)",
           "National-permit goods vehicles",
           "Vehicles carrying minerals, under the Rajasthan mineral rules",
+          "All goods vehicles in Dholpur district, since 15 June 2026",
+          "N2 and N3 goods vehicles (over 3.5 tonnes) carrying dangerous or hazardous goods",
           "Private (white plate) cars and two-wheelers do not need one",
+        ],
+      },
+      {
+        h2: "When the VLTD is checked: Order 05/2026",
+        paras: ["The Transport Department's order of 13 July 2026 sets out three stages. It covers vehicles registered before the order too."],
+        steps: [
+          { title: "Registration: now", text: "Vahan checks for a VLTD at new registration, registration renewal and ownership transfer." },
+          { title: "National permit: now", text: "Vahan checks before a permit under Rule 90 (national permit) is issued." },
+          { title: "Fitness and PUC: date to come", text: "The Vahan check starts on a date the central ministry will set. For mining vehicles in Dholpur it has applied since 15 June 2026. Buses and taxis should not wait: the Supreme Court's order of 13 May 2026 already ties their fitness to a working VLTD." },
+        ],
+      },
+      {
+        h2: "Your rights as a buyer",
+        list: [
+          "Choose any maker listed on the central VLTD maker portal, if the model is onboarded in Rajasthan",
+          "Keep a factory-fitted AIS 140 device, as long as it is onboarded on the state portal",
+          "Get a GST invoice and at least one year of active SIM plan",
+          "Pay no more for the SIM plan than the telecom company charges",
+          "Get a refund within 7 days if you were overcharged",
+          "No physical inspection of the vehicle for activation: approval is done online in Vahan",
+          "Ask the department for help: transport.vlts@rajasthan.gov.in or 0141-2850646",
         ],
       },
       {
         h2: "The Rajasthan VLTS portal and enlisted makers",
         paras: [
           "Rajasthan's Transport Department runs the VLT & EAS portal at vlts.rajasthan.gov.in. A device maker first gets a company UID, uploads a valid type approval certificate (TAC) and passes a one-time test that checks its device works with the state backend. Only then can its devices be activated for Rajasthan vehicles.",
-          "For you this means one question before paying anyone: which enlisted maker's device are you fitting? A device that is AIS 140 approved but not enlisted in Rajasthan will not activate, and fitness stays blocked.",
+          "About 178 companies approved by the central ministry may apply, up from the 17 that were fitting in July 2026. The portal showed 15 registered makers on 15 December 2026. So ask before paying: which maker's device is this, and is that model on the Rajasthan portal? If it is not, it cannot be activated.",
         ],
       },
       {
@@ -672,9 +761,9 @@ const EN: Guide[] = [
         ],
       },
       {
-        h2: "The July 2026 strike and device supply",
+        h2: "The July 2026 strike",
         paras: [
-          "On 13 July 2026 transporters across Rajasthan began an indefinite strike over the VLTD requirement, permit issues and e-challans. Their main complaint was that approved devices were hard to get in the market, so fitness and permits were held up (ETV Bharat). If your fitness or permit is due, book fitment early rather than in the last week.",
+          "Transporters struck from 13 July 2026 over the VLTD requirement, permits and e-challans, saying approved devices were hard to get. They ended the strike on 15 July after the state issued the new order and accepted some demands.",
         ],
       },
       {
@@ -694,26 +783,29 @@ const EN: Guide[] = [
       },
     ],
     faqs: [
+      { q: "Is VLTD checked at fitness in Rajasthan?", a: "The automatic Vahan check at fitness and PUC waits for a date from the central ministry, except for mining vehicles in Dholpur, where it already applies. Buses and taxis need a working VLTD for fitness under the Supreme Court's order of 13 May 2026." },
       { q: "What is the Rajasthan VLTD portal?", a: "vlts.rajasthan.gov.in, the Rajasthan Transport Department's VLT & EAS portal. Device makers enlist there; vehicle owners deal with an authorised dealer of an enlisted maker." },
       { q: "Is NViQ approved in Rajasthan?", a: "Yes. NViQ is an approved vendor on the Rajasthan VLTS portal, so devices we fit activate on the Rajasthan backend and show on Vahan." },
-      { q: "Is VLTD mandatory for trucks in Rajasthan?", a: "For national-permit goods vehicles and for vehicles carrying minerals, yes. Other goods vehicles depend on their permit; check with the free AIS 140 checker or ask us." },
-      { q: "Can I use a VLTD bought in another state?", a: "Only if its maker is enlisted on the Rajasthan backend. Otherwise it cannot be activated for a Rajasthan vehicle." },
+      { q: "Is VLTD mandatory for trucks in Rajasthan?", a: "Yes for national-permit trucks, mineral vehicles, vehicles over 3.5 tonnes carrying hazardous goods, and all goods vehicles in Dholpur. One line of the order also mentions all goods vehicles without giving details, so if you have only a Rajasthan permit, confirm with your RTO." },
+      { q: "Can I use a VLTD bought in another state?", a: "Only if that model is onboarded on the Rajasthan portal. Otherwise it cannot be activated for a Rajasthan vehicle." },
       { q: "Why is a rawanna not being issued for my truck?", a: "Under the January 2025 amendment, no rawanna is issued for a vehicle without a vehicle location tracking device. Get an approved device fitted and registered first." },
     ],
     leadTopic: "Rajasthan VLTD (rules / VLTS / mining)",
-    related: ["vltd-portal-login", "vltd-for-permit", "mining-vltd-rawanna", "which-vehicles-need-vltd", "vltd-not-showing-in-vahan"],
-    reviewed: "2026-12-02",
+    related: ["vltd-status-check", "vltd-renewal", "vltd-portal-login", "vltd-for-permit", "mining-vltd-rawanna", "which-vehicles-need-vltd", "vltd-not-showing-in-vahan"],
+    reviewed: "2026-12-15",
     sources: [
       { name: "Rajasthan VLT & EAS portal (Transport Department)", url: "https://vlts.rajasthan.gov.in/" },
       { name: "Rajasthan Gazette: mineral rules amendment, 3 January 2025", url: "https://mines.rajasthan.gov.in/dmgcms/link_to_external_file/%20RMMCR%202025%20dated%2003-01-2025.pdf" },
-      { name: "ETV Bharat: Rajasthan transporters begin indefinite strike against VLTD (13 July 2026)", url: "https://www.etvbharat.com/en/state/rajasthan-transporters-begin-indefinite-strike-against-vehicle-tracking-devices-permit-issues-enn26071304137" },
+      { name: "Rajasthan Transport Department: Office Order 05/2026 on VLTD, 13 July 2026 (Hindi)", url: "https://transport.rajasthan.gov.in/content/dam/transport/transport-dept/pdf/officeorders/OfficeOrder2026/office%20order%2005-2026.pdf" },
+      { name: "ETV Bharat: 178 companies to be allowed, up from 17, 14 July 2026 (Hindi)", url: "https://www.etvbharat.com/hi/state/transporters-strike-in-state-continues-for-third-day-demand-time-for-vltd-implementation-rjs26071403935" },
+      { name: "Patrika: Rajasthan transporters end their strike, 15 July 2026 (Hindi)", url: "https://www.patrika.com/udaipur-news/rajasthan-transporters-end-strike-after-govt-accepts-key-demands-assures-action-on-rest-20750692" },
     ],
   },
   {
     slug: "mining-vltd-rawanna",
     lang: "en",
     title: "Mining vehicle VLTD: e-Rawanna, DMG and the tracker your dumper needs",
-    searchTitle: "Mining Vehicle VLTD: e-Rawanna & DMG VLTD tracking Rules",
+    searchTitle: "Mining Vehicle VLTD: e-Rawanna and Mines Dept Rules",
     metaDescription:
       "Rawanna not issued or truck flagged on the mining portal? Why mineral-transport vehicles need an AIS 140 tracker in Rajasthan, how it links to e-Rawanna, and how other north-India states handle mining passes.",
     keywords: ["e rawanna gps", "mining truck VLTD", "DMG Rajasthan GPS", "dumper GPS Rajasthan", "tipper VLTD", "rawanna not issued GPS", "e ravana haryana gps", "mining vehicle GPS tracking system Rajasthan", "dump truck RTO passing and VLTD certificate"],
@@ -738,7 +830,7 @@ const EN: Guide[] = [
       {
         h2: "Other north-India states",
         paras: [
-          "Haryana issues e-Ravana passes for mineral transport, and police register cases for invalid passes. Madhya Pradesh and Gujarat also monitor mineral vehicles, but we found no published rule there like the Rajasthan one: see our guide on MP and Gujarat.",
+          "Uttar Pradesh requires vehicles carrying gravel, moram or sand to have a 4G AIS 140 VLTD linked to its mines department portal, and to be registered there. Haryana issues e-Ravana passes for mineral transport, and police register cases for invalid passes. Madhya Pradesh and Gujarat also monitor mineral vehicles, but we found no published rule there like the Rajasthan one: see our guide on MP and Gujarat.",
         ],
       },
       {
@@ -754,9 +846,10 @@ const EN: Guide[] = [
       { q: "Can you fit trackers on 20 dumpers in one visit?", a: "Yes. Fleets are fitted in one visit at the site and tagged in a batch." },
     ],
     leadTopic: "Mining vehicle VLTD (e-Rawanna / DMG)",
-    related: ["mining-vltd-madhya-pradesh-gujarat", "rajasthan-vltd-rules", "vltd-for-fleets", "vltd-not-showing-in-vahan"],
+    related: ["mining-vltd-madhya-pradesh-gujarat", "rajasthan-vltd-rules", "vltd-for-fleets", "vltd-status-check"],
     reviewed: "2026-12-15",
     sources: [
+      { name: "UP Directorate of Geology and Mining: vehicle tracking system", url: "https://vtsdgm.up.in/en/check-vehicle-status" },
       { name: "Rajasthan Gazette: mineral rules amendment, 3 January 2025", url: "https://mines.rajasthan.gov.in/dmgcms/link_to_external_file/%20RMMCR%202025%20dated%2003-01-2025.pdf" },
       { name: "The Tribune: invalid e-Ravana passes in Haryana, cases registered", url: "https://www.tribuneindia.com/news/haryana/invalid-e-ravana-passes-five-cases-registered-in-10-days-for-illegally-ferrying-mining-material-572662" },
     ],
@@ -865,6 +958,13 @@ const EN: Guide[] = [
         ],
       },
       {
+        h2: "Panic button for a taxi or cab",
+        paras: [
+          "A taxi needs the panic button together with the VLTD. A button bought on its own has nothing to send the alert, so it will not clear a permit or fitness check. If your cab came with a factory-fitted AIS 140 device, ask the dealer whether it is active before you buy anything.",
+          "Already have a working VLTD and only the button is broken? Ask for a button and wiring, not a new device. Chhattisgarh's official price list puts an extra button with wiring at ₹350 to ₹380. That is a guide for comparing, not our price.",
+        ],
+      },
+      {
         h2: "How the button is tested",
         steps: [
           { title: "At fitting", text: "The technician wires the panic button and presses it while the dealer watches for the alert." },
@@ -894,8 +994,9 @@ const EN: Guide[] = [
     ],
     leadTopic: "VLTD panic button",
     related: ["vltd-inspection-checklist", "vltd-not-showing-in-vahan", "vltd-replacement"],
-    reviewed: "2026-12-02",
+    reviewed: "2026-12-15",
     sources: [
+      { name: "Chhattisgarh Transport: maximum prices of empanelled VLTDs", url: "https://cgtransport.gov.in/Notification/PriceListofEmpaneledVLTDeviceManufacturersInTransportDepartment.pdf" },
       { name: "Supreme Court order, S. Rajaseekaran v. Union of India, 13 May 2026", url: "https://indiankanoon.org/doc/74316463/" },
       { name: "Odisha: VLTD rules (state monitoring centre checks panic button before activation)", url: "https://odishatransport.gov.in/Application/uploadDocuments/Notification/Rules_1703258242.pdf" },
       { name: "The Statesman: Delhi mandates working GPS and panic buttons in buses (September 2026)", url: "https://www.thestatesman.com/cities/delhi/after-delhi-bus-rape-horror-govt-mandates-working-gps-panic-buttons-reiterates-curtain-ban-1503633680.html" },
@@ -1054,6 +1155,64 @@ const EN: Guide[] = [
 
 const HI: Guide[] = [
   {
+    slug: "vltd-status-check",
+    lang: "hi",
+    title: "VLTD स्टेटस कैसे चेक करें: गाड़ी नंबर या IMEI से",
+    searchTitle: "VLTD स्टेटस कैसे चेक करें? गाड़ी नंबर से तरीका",
+    metaDescription:
+      "गाड़ी नंबर या IMEI से VLTD का स्टेटस कैसे देखें: राजस्थान, उत्तर प्रदेश और बिहार का तरीका, बाकी राज्यों में क्या करें, और एक्टिव, टैग और ऑफलाइन का मतलब।",
+    keywords: [],
+    eyebrow: "अपना डिवाइस जांचें",
+    answer:
+      "हमें ऐसा कोई सरकारी पेज नहीं मिला जो पूरे भारत की किसी भी गाड़ी का VLTD स्टेटस दिखाए। तरीका राज्य पर निर्भर है। राजस्थान के पोर्टल पर अपनी गाड़ी ट्रैक करने के लिए Permit Holder ऐप है। उत्तर प्रदेश और बिहार में खनिज ढोने वाली गाड़ियों के लिए ऑनलाइन जांच है। बाकी राज्यों में गाड़ी नंबर और IMEI डिवाइस की कंपनी या डीलर को भेजें। Vahan की टैगिंग और लाइव डेटा, दोनों उन्हें दिखते हैं।",
+    points: ["RC और डिवाइस का IMEI तैयार रखें", "टैग, एक्टिव और ऑनलाइन अलग बातें हैं", "फिटनेस से दो हफ्ते पहले जांचें"],
+    sections: [
+      {
+        h2: "किस राज्य में कहां देखें",
+        steps: [
+          { title: "राजस्थान", text: "vlts.rajasthan.gov.in पर Permit Holder ऐप दिया गया है, जिससे परमिट होल्डर अपनी गाड़ी लाइव देख सकते हैं। ऐप में आज की लोकेशन दिखे तो डिवाइस डेटा भेज रहा है।" },
+          { title: "उत्तर प्रदेश: गिट्टी, मोरंग और बालू की गाड़ियां", text: "खनन विभाग की साइट पर Vehicle Status & VLTD Certificate पेज है। स्टेटस के लिए गाड़ी नंबर डालें। VLTD सर्टिफिकेट खोजने के लिए गाड़ी नंबर, पूरा इंजन नंबर, पूरा चेसिस नंबर और IMEI मांगा जाता है।" },
+          { title: "बिहार: खनिज वाली गाड़ियां", text: "खनन सॉफ्ट पोर्टल पर Vehicle IMEI Check on VLTD खोलें। गाड़ी, चेसिस और इंजन नंबर भरें। OTP उस मोबाइल पर आता है जो रजिस्ट्रेशन के समय दिया था।" },
+          { title: "हरियाणा, दिल्ली, महाराष्ट्र और बाकी राज्य", text: "15 दिसंबर 2026 को हमें गाड़ी नंबर से जांच का कोई सार्वजनिक पेज नहीं मिला। नीचे दिए तरीके अपनाएं।" },
+        ],
+      },
+      {
+        h2: "हर राज्य में चलने वाले तीन तरीके",
+        steps: [
+          { title: "कंपनी या डीलर से पूछें", text: "गाड़ी नंबर और IMEI भेजकर पूछें: क्या यह मेरे चेसिस नंबर से टैग है, क्या एक्टिवेट है, और आखिरी बार डेटा कब आया?" },
+          { title: "ट्रैकिंग ऐप देखें", text: "सही जगह और कुछ मिनट पहले का समय दिखे तो डिवाइस ऑनलाइन है। इससे यह साबित नहीं होता कि Vahan में एक्टिव है।" },
+          { title: "RTO में पूछें", text: "वहां दिख जाता है कि Vahan में आपकी गाड़ी का VLTD एक्टिव है या नहीं।" },
+        ],
+      },
+      {
+        h2: "स्टेटस का मतलब",
+        list: [
+          "टैग: डीलर ने IMEI को आपकी गाड़ी से जोड़ दिया है",
+          "एक्टिव: राज्य के बैकएंड ने डिवाइस मान लिया है और Vahan को बता दिया है। फिटनेस और परमिट इसी पर निर्भर हैं",
+          "ऑनलाइन: डिवाइस अभी लोकेशन भेज रहा है। SIM प्लान खत्म हो तो एक्टिव डिवाइस भी ऑफलाइन हो सकता है",
+          "Details not found: Vahan में आपकी गाड़ी से कोई डिवाइस नहीं जुड़ा है",
+        ],
+      },
+      {
+        h2: "गड़बड़ दिखे तो",
+        paras: ["गाड़ी नंबर और डिवाइस के लेबल की फोटो WhatsApp पर भेजें। NViQ बताएगा कि कमी कहां लगती है और उसे कौन ठीक करेगा: कंपनी, डीलर या RTO।"],
+      },
+    ],
+    faqs: [
+      { q: "क्या गाड़ी नंबर से VLTD का स्टेटस ऑनलाइन देख सकते हैं?", a: "कुछ मामलों में हां। उत्तर प्रदेश और बिहार में खनिज वाली गाड़ियों के लिए पेज हैं, और राजस्थान में Permit Holder ऐप है। पूरे भारत के लिए हमें कोई सार्वजनिक पेज नहीं मिला।" },
+      { q: "ऐप में गाड़ी दिख रही है, पर RTO कहता है VLTD नहीं है। क्यों?", a: "डिवाइस डेटा भेज रहा है, पर Vahan में आपकी गाड़ी से टैग या एक्टिवेट नहीं है। डीलर को टैगिंग पूरी या ठीक करनी होगी।" },
+      { q: "IMEI कहां लिखा होता है?", a: "डिवाइस के लेबल पर, 15 अंकों का नंबर। यही नंबर आपके VLTD फिटमेंट सर्टिफिकेट पर भी होना चाहिए।" },
+    ],
+    leadTopic: "VLTD स्टेटस चेक (हिंदी)",
+    related: ["vltd-not-showing-in-vahan", "vltd-renewal", "vltd-certificate"],
+    reviewed: "2026-12-15",
+    sources: [
+      { name: "Rajasthan VLT & EAS portal: mobile apps, including Permit Holder", url: "https://vlts.rajasthan.gov.in/mobile-app" },
+      { name: "UP mines department: Vehicle Status & VLTD Certificate", url: "https://vtsdgm.up.in/en/check-vehicle-status" },
+      { name: "Bihar Khanan Soft: Vehicle IMEI Check on VLTD", url: "https://khanansoft.bihar.gov.in/Vehicle/VehicleOwnerVerification.aspx" },
+    ],
+  },
+  {
     slug: "vltd-not-showing-in-vahan",
     lang: "hi",
     title: "फिटनेस पर VLTD Vahan में नहीं दिख रहा? कारण और हल",
@@ -1064,8 +1223,16 @@ const HI: Guide[] = [
     eyebrow: "फिटनेस रुकी है? यहां से शुरू करें",
     answer:
       "VLTD Vahan में तभी दिखता है जब तीन काम पूरे हों: डिवाइस निर्माता ने उसे Vahan पर रजिस्टर किया हो, डीलर ने उसे आपकी गाड़ी के रजिस्ट्रेशन या चेसिस नंबर से टैग किया हो, और राज्य का बैकएंड उसका एक्टिवेशन Vahan को भेज दे। इनमें से कोई एक भी अधूरा हो तो RTO को VLTD नहीं दिखता और फिटनेस आगे नहीं बढ़ती। ज़्यादातर मामले डीलर ठीक कर देता है, या सही तरह टैग किया हुआ अप्रूव्ड डिवाइस लगाकर हल हो जाते हैं।",
-    points: ["नीचे दिए 7 कारण क्रम से जांचें", "ज़्यादातर हल कुछ घंटों में", "RC और डिवाइस का IMEI तैयार रखें"],
+    points: ["नीचे दिए 7 कारण क्रम से जांचें", "ज़्यादातर मामले डीलर या कंपनी ठीक करती है", "RC और डिवाइस का IMEI तैयार रखें"],
     sections: [
+      {
+        h2: "मैसेज का मतलब",
+        steps: [
+          { title: "\"VLTD details not found against this vehicle\"", text: "Vahan में आपकी गाड़ी से कोई डिवाइस नहीं जुड़ा है। या तो टैग नहीं हुआ, या गलत नंबर पर टैग हुआ। नीचे कारण 1 और 2 देखें।" },
+          { title: "\"VLTD device not installed on this vehicle\"", text: "डिवाइस गाड़ी में लगा हो, तब भी यह मैसेज आ सकता है। Vahan को वही पता है जो डीलर ने दर्ज किया है। डीलर से पूछें कि कौन सा IMEI टैग किया।" },
+          { title: "\"VLTD device not active on this vehicle\"", text: "डिवाइस जुड़ा है, पर एक्टिवेशन नहीं पहुंचा या डिवाइस डेटा नहीं भेज रहा। नीचे कारण 3 से 6 देखें।" },
+        ],
+      },
       {
         h2: "VLTD Vahan तक कैसे पहुंचता है",
         steps: [
@@ -1108,8 +1275,8 @@ const HI: Guide[] = [
       { q: "पिछले साल VLTD चल रहा था, अब फिटनेस क्यों रुकी?", a: "ज़्यादातर सालाना सब्सक्रिप्शन या SIM प्लान खत्म हो गया है, या डिवाइस डेटा नहीं भेज रहा। फिटनेस से पहले रिन्यू कराएं।" },
     ],
     leadTopic: "VLTD Vahan में नहीं दिख रहा (फिटनेस रुकी)",
-    related: ["vltd-certificate", "vltd-replacement"],
-    reviewed: REVIEWED,
+    related: ["vltd-status-check", "vltd-certificate", "vltd-replacement"],
+    reviewed: "2026-12-15",
   },
   {
     slug: "vltd-certificate",
@@ -1145,7 +1312,7 @@ const HI: Guide[] = [
     ],
     faqs: [
       { q: "क्या मालिक Vahan से VLTD सर्टिफिकेट डाउनलोड कर सकता है?", a: "ज़्यादातर राज्यों में Vahan पर सर्टिफिकेट निर्माता या अधिकृत डीलर डाउनलोड करता है। कुछ राज्य मालिक को राज्य के बैकएंड पोर्टल से डाउनलोड करने देते हैं।" },
-      { q: "VLTD सर्टिफिकेट कितनी जल्दी मिल सकता है?", a: "डिवाइस अप्रूव्ड और चालू हो तो उसी दिन।" },
+      { q: "VLTD सर्टिफिकेट कितनी जल्दी मिल सकता है?", a: "राज्य का बैकएंड डिवाइस एक्टिवेट कर दे, उसके बाद। इसमें लगने वाला समय हर राज्य में अलग है, इसलिए फिटनेस बुक करने से पहले डीलर से पूछ लें।" },
       { q: "क्या VLTD सर्टिफिकेट हमेशा के लिए वैध है?", a: "जब तक डिवाइस चालू है और सब्सक्रिप्शन एक्टिव है। कई राज्य हर साल फिटनेस से पहले सब्सक्रिप्शन रिन्यू करने को कहते हैं।" },
     ],
     leadTopic: "VLTD फिटमेंट सर्टिफिकेट",
@@ -1321,6 +1488,15 @@ const HI: Guide[] = [
         ],
       },
       {
+        h2: "सरकारी सूची से रेट मिलाएं",
+        paras: ["छत्तीसगढ़ परिवहन विभाग अधिकतम रेट की सूची जारी करता है (GST सहित)। ये NViQ के रेट नहीं हैं, और सूची पर तारीख नहीं है।"],
+        list: ["1 साल का e-SIM और 1 पैनिक बटन: ₹11,500 से ₹11,700", "2 साल का e-SIM और 1 पैनिक बटन: ₹13,500 से ₹13,700", "हर अतिरिक्त पैनिक बटन, वायरिंग सहित: ₹350 से ₹380"],
+      },
+      {
+        h2: "राजस्थान में ज़्यादा पैसे लिए हों तो",
+        paras: ["13 जुलाई 2026 के आदेश के अनुसार डिवाइस का रेट दूसरे राज्यों के बराबर होना चाहिए और GST बिल देना ज़रूरी है। डिवाइस, फिटिंग या SIM रिचार्ज के ज़्यादा पैसे लिए हों तो 7 दिन में रिफंड का नियम है।"],
+      },
+      {
         h2: "हर विक्रेता से ये पूछें",
         list: ["मॉडल ARAI / ICAT अप्रूव्ड सूची में है?", "Vahan टैगिंग और एक्टिवेशन शामिल है?", "सब्सक्रिप्शन कितने समय का है और रिन्यूअल कितने का?", "बंद होने पर सर्विस कौन करेगा?", "फ्लीट पर छूट मिलती है?"],
       },
@@ -1336,25 +1512,38 @@ const HI: Guide[] = [
     ],
     leadTopic: "VLTD का रेट (हिंदी)",
     related: ["which-vehicles-need-vltd", "vltd-renewal"],
-    reviewed: "2026-12-02",
+    reviewed: "2026-12-15",
+    sources: [{ name: "Chhattisgarh Transport: maximum prices of empanelled VLTDs", url: "https://cgtransport.gov.in/Notification/PriceListofEmpaneledVLTDeviceManufacturersInTransportDepartment.pdf" }, { name: "Rajasthan Transport Department: Office Order 05/2026 on VLTD, 13 July 2026 (Hindi)", url: "https://transport.rajasthan.gov.in/content/dam/transport/transport-dept/pdf/officeorders/OfficeOrder2026/office%20order%2005-2026.pdf" }],
   },
   {
     slug: "vltd-renewal",
     lang: "hi",
-    title: "VLTD रिन्यूअल कैसे करें: फिटनेस से पहले सालाना सब्सक्रिप्शन",
-    searchTitle: "VLTD रिन्यूअल कैसे करें? फिटनेस से पहले सब्सक्रिप्शन",
+    title: "VLTD रिचार्ज कैसे करें: ऑनलाइन तरीका, खर्च और रिन्यूअल",
+    searchTitle: "VLTD रिचार्ज कैसे करें? ऑनलाइन तरीका और खर्च",
     metaDescription:
-      "VLTD को चालू डेटा सब्सक्रिप्शन चाहिए। कई राज्य, जैसे पश्चिम बंगाल, हर साल फिटनेस से पहले रिन्यू करने और रिन्यूअल सर्टिफिकेट रखने को कहते हैं। रिन्यूअल कैसे होता है और चूकने पर क्या होता है।",
+      "राजस्थान में गाड़ी नंबर से VLTD का SIM ऑनलाइन रिचार्ज कैसे करें, बाकी राज्यों में रिन्यूअल कैसे होता है, और कंपनी बंद हो तो क्या करें।",
     keywords: ["vltd renewal kaise kare", "VLTD रिन्यूअल", "VLTD सब्सक्रिप्शन", "VLTD SIM रिचार्ज", "vltd recharge", "VLTD device recharge kaise kare"],
     eyebrow: "VLTD रिन्यूअल",
     answer:
-      "VLTD को राज्य बैकएंड तक लोकेशन भेजने के लिए चालू SIM और डेटा सब्सक्रिप्शन चाहिए। यह खत्म हो जाए तो डिवाइस रिपोर्ट करना बंद कर देता है, Vahan पर इनएक्टिव दिख सकता है और फिटनेस रुक जाती है। फिटनेस की तारीख से पहले डिवाइस की कंपनी या उसके अधिकृत डीलर से रिन्यू कराएं। उदाहरण के लिए पश्चिम बंगाल की SOP हर साल फिटनेस से पहले रिन्यू करने और रिन्यूअल सर्टिफिकेट रखने को कहती है।",
-    points: ["फिटनेस से पहले रिन्यू कराएं", "सिर्फ कंपनी या डीलर से", "रिन्यूअल सर्टिफिकेट रखें"],
+      "VLTD को राज्य बैकएंड तक लोकेशन भेजने के लिए चालू SIM और डेटा सब्सक्रिप्शन चाहिए। यह खत्म हो जाए तो डिवाइस रिपोर्ट करना बंद कर देता है, Vahan पर इनएक्टिव दिख सकता है और फिटनेस रुक जाती है। राजस्थान के सरकारी पोर्टल पर e-SIM रिचार्ज का पेज है, जिसमें गाड़ी नंबर या IMEI डालते हैं। बाकी राज्यों में डिवाइस की कंपनी या उसके अधिकृत डीलर से रिन्यू कराएं। यह काम फिटनेस की तारीख से पहले करें।",
+    points: ["फिटनेस से पहले रिन्यू कराएं", "राजस्थान: सरकारी पोर्टल पर रिचार्ज", "रिन्यूअल सर्टिफिकेट रखें"],
     sections: [
       {
-        h2: "रिन्यूअल कैसे होता है",
+        h2: "राजस्थान में VLTD ऑनलाइन रिचार्ज",
         steps: [
-          { title: "डिवाइस की कंपनी पता करें", text: "डिवाइस के लेबल और फिटमेंट सर्टिफिकेट पर लिखा होता है। रिन्यूअल सिर्फ उसी कंपनी के नेटवर्क से होता है।" },
+          { title: "रिचार्ज पेज खोलें", text: "vlts.rajasthan.gov.in पर जाएं और मेन्यू में SIM Recharge चुनें।" },
+          { title: "गाड़ी नंबर या IMEI डालें", text: "दोनों में से एक और कैप्चा भरें। IMEI डिवाइस पर छपा होता है।" },
+          { title: "डिवाइस न मिले तो", text: "कंपनी या डिवाइस लगाने वाले डीलर को फोन करें। प्लान और उसकी आखिरी तारीख उन्हें दिखती है।" },
+        ],
+      },
+      {
+        h2: "राजस्थान में रिचार्ज के नियम",
+        paras: ["राज्य के जुलाई 2026 के आदेश के अनुसार कंपनी SIM प्लान के लिए टेलीकॉम कंपनी के रेट से ज़्यादा नहीं ले सकती, और रिचार्ज या SIM पोर्ट करने से मना नहीं कर सकती। ज़्यादा पैसे लिए हों तो 7 दिन में रिफंड का नियम है।"],
+      },
+      {
+        h2: "बाकी राज्यों में रिन्यूअल कैसे होता है",
+        steps: [
+          { title: "डिवाइस की कंपनी पता करें", text: "डिवाइस के लेबल और फिटमेंट सर्टिफिकेट पर लिखा होता है। रिन्यूअल उसी कंपनी के नेटवर्क से होता है।" },
           { title: "रिन्यूअल का भुगतान करें", text: "कंपनी या डीलर अगली अवधि के लिए SIM / डेटा प्लान और बैकएंड सर्विस रिन्यू करता है।" },
           { title: "रिन्यूअल सर्टिफिकेट लें", text: "नई वैधता वाला सर्टिफिकेट मांगें और फिटनेस जांच पर साथ ले जाएं।" },
           { title: "डिवाइस रिपोर्ट कर रहा है, पक्का करें", text: "ऐप में लाइव लोकेशन देखें, या डीलर से बैकएंड पर ऑनलाइन होने की पुष्टि कराएं।" },
@@ -1371,35 +1560,49 @@ const HI: Guide[] = [
     ],
     faqs: [
       { q: "VLTD का रिन्यूअल कितनी बार होता है?", a: "आमतौर पर साल में एक बार, फिटनेस जांच से पहले। सही अवधि आपके राज्य और डिवाइस के प्लान पर निर्भर है।" },
-      { q: "क्या VLTD में अपना SIM डाल सकते हैं?", a: "नहीं। SIM डिवाइस के साथ Vahan और राज्य बैकएंड पर रजिस्टर होता है। रिन्यूअल कंपनी या उसके डीलर से ही होगा।" },
+      { q: "क्या VLTD में अपना SIM डाल सकते हैं?", a: "नहीं। SIM डिवाइस के साथ Vahan और राज्य बैकएंड पर रजिस्टर होता है। रिचार्ज राज्य के पोर्टल, कंपनी या उसके डीलर से कराएं।" },
       { q: "क्या हर साल नया डिवाइस चाहिए?", a: "नहीं। डिवाइस वही रहता है, सिर्फ सब्सक्रिप्शन रिन्यू होता है, जब तक डिवाइस चल रहा है और कंपनी आपके राज्य में चालू है।" },
     ],
     leadTopic: "VLTD रिन्यूअल (हिंदी)",
-    related: ["vltd-replacement", "vltd-not-showing-in-vahan"],
-    reviewed: "2026-12-02",
+    related: ["vltd-status-check", "vltd-replacement", "vltd-not-showing-in-vahan"],
+    reviewed: "2026-12-15",
+    sources: [{ name: "Rajasthan VLT & EAS portal: e-SIM recharge by vehicle number or IMEI", url: "https://vlts.rajasthan.gov.in/recharge-request" }, { name: "Rajasthan Transport Department: Office Order 05/2026 on VLTD, 13 July 2026 (Hindi)", url: "https://transport.rajasthan.gov.in/content/dam/transport/transport-dept/pdf/officeorders/OfficeOrder2026/office%20order%2005-2026.pdf" }],
   },
   {
     slug: "rajasthan-vltd-rules",
     lang: "hi",
     title: "राजस्थान में VLTD (2026): नियम, VLTS पोर्टल, खनन और फिटनेस",
-    searchTitle: "राजस्थान VLTD नियम 2026: VLTS पोर्टल, खनन, फिटनेस",
+    searchTitle: "VLTD राजस्थान 2026: नया आदेश, VLTS पोर्टल, नियम",
     metaDescription:
       "राजस्थान में किसे VLTD चाहिए, राज्य का VLTS पोर्टल और एनलिस्टेड कंपनियां, बिना ट्रैकर रवन्ना न मिलने का खनन नियम, जुलाई 2026 की हड़ताल, और फिटनेस कैसे कराएं।",
     keywords: ["वीएलटीडी राजस्थान", "राजस्थान VLTD नियम", "राजस्थान VLTS पोर्टल", "ई रवन्ना जीपीएस", "खनन वाहन जीपीएस राजस्थान"],
     eyebrow: "राजस्थान",
     answer:
-      "राजस्थान में बस, स्कूल वाहन, टैक्सी, कैब और नेशनल परमिट गुड्स व्हीकल में फिटनेस, परमिट या रजिस्ट्रेशन से पहले इमरजेंसी बटन वाला AIS 140 VLTD Vahan पर चालू होना चाहिए। राजस्थान का अपना बैकएंड vlts.rajasthan.gov.in है, और सिर्फ वहां एनलिस्टेड कंपनियों के डिवाइस राजस्थान की गाड़ियों पर एक्टिवेट होते हैं। खनिज ढुलाई में भी यह ज़रूरी है: 3 जनवरी 2025 के संशोधन के अनुसार बिना ट्रैकिंग डिवाइस वाली गाड़ी को रवन्ना नहीं मिलता।",
-    points: ["vlts.rajasthan.gov.in पर एनलिस्टेड कंपनी का डिवाइस लें", "खनन: ट्रैकर नहीं तो रवन्ना नहीं", "फिटनेस पास हो तो जल्दी बुक करें"],
+      "राजस्थान में बस, स्कूल वाहन, टैक्सी, कैब और नेशनल परमिट गुड्स व्हीकल में इमरजेंसी बटन वाला AIS 140 VLTD Vahan पर चालू होना चाहिए। 13 जुलाई 2026 से रजिस्ट्रेशन, स्वामित्व हस्तांतरण और नेशनल परमिट पर इसकी जांच Vahan में होती है; फिटनेस पर यह जांच केंद्रीय मंत्रालय की तय तारीख से शुरू होगी। राजस्थान का अपना बैकएंड vlts.rajasthan.gov.in है, और वही मॉडल लग सकता है जिसे कंपनी ने वहां ऑनबोर्ड किया हो। खनिज ढुलाई में भी यह ज़रूरी है: 3 जनवरी 2025 के संशोधन के अनुसार बिना ट्रैकिंग डिवाइस वाली गाड़ी को रवन्ना नहीं मिलता।",
+    points: ["vlts.rajasthan.gov.in पर एनलिस्टेड कंपनी का डिवाइस लें", "खनन: ट्रैकर नहीं तो रवन्ना नहीं", "रजिस्ट्रेशन, ट्रांसफर और नेशनल परमिट पर जांच"],
     sections: [
       {
         h2: "राजस्थान में किसे VLTD चाहिए",
         list: ["पब्लिक सर्विस वाहन: बस, स्कूल बस और वैन, टैक्सी और कैब (CMVR नियम 125H)", "नेशनल परमिट गुड्स व्हीकल", "राजस्थान के खनिज नियमों के तहत खनिज ढोने वाली गाड़ियां", "प्राइवेट (सफेद प्लेट) कार और दोपहिया को ज़रूरत नहीं"],
       },
       {
+        h2: "VLTD की जांच कब होती है: आदेश 05/2026",
+        paras: ["परिवहन विभाग का 13 जुलाई 2026 का आदेश पहले से रजिस्टर्ड गाड़ियों पर भी लागू है।"],
+        steps: [
+          { title: "रजिस्ट्रेशन: अभी लागू", text: "नए रजिस्ट्रेशन, उसके नवीनीकरण और स्वामित्व हस्तांतरण पर Vahan में VLTD की जांच होती है।" },
+          { title: "नेशनल परमिट: अभी लागू", text: "नियम 90 के परमिट से पहले Vahan में जांच होती है।" },
+          { title: "फिटनेस और PUC: तारीख आनी बाकी", text: "यह जांच केंद्रीय मंत्रालय की तय तारीख से शुरू होगी। धौलपुर की खनन गाड़ियों पर 15 जून 2026 से लागू है। बस और टैक्सी इंतज़ार न करें: सुप्रीम कोर्ट के 13 मई 2026 के आदेश से उनकी फिटनेस के लिए चालू VLTD ज़रूरी है।" },
+        ],
+      },
+      {
+        h2: "खरीदते समय आपके अधिकार",
+        list: ["GST बिल और कम से कम 1 साल का चालू SIM प्लान", "SIM प्लान का पैसा टेलीकॉम कंपनी के रेट से ज़्यादा नहीं", "ज़्यादा पैसे लिए हों तो 7 दिन में रिफंड", "एक्टिवेशन के लिए गाड़ी की फिजिकल जांच ज़रूरी नहीं"],
+      },
+      {
         h2: "VLTS पोर्टल और एनलिस्टेड कंपनियां",
         paras: [
           "राजस्थान परिवहन विभाग का VLT & EAS पोर्टल vlts.rajasthan.gov.in है। डिवाइस कंपनी पहले UID लेती है, वैध टाइप अप्रूवल सर्टिफिकेट (TAC) अपलोड करती है और एक बार टेस्ट पास करती है कि उसका डिवाइस राज्य बैकएंड पर चलता है। इसके बाद ही उसके डिवाइस राजस्थान की गाड़ियों पर एक्टिवेट होते हैं।",
-          "आपके लिए एक सवाल काफी है: कौन सी एनलिस्टेड कंपनी का डिवाइस लग रहा है? AIS 140 अप्रूव्ड पर राजस्थान में एनलिस्टेड न हो तो एक्टिवेट नहीं होगा और फिटनेस रुकी रहेगी।",
+          "15 दिसंबर 2026 को पोर्टल पर 15 रजिस्टर्ड कंपनियां दिख रही थीं। पैसे देने से पहले पूछें: यह किस कंपनी का डिवाइस है, और क्या यह मॉडल राजस्थान पोर्टल पर है? नहीं है तो एक्टिवेट नहीं होगा।",
         ],
       },
       {
@@ -1408,7 +1611,7 @@ const HI: Guide[] = [
       },
       {
         h2: "जुलाई 2026 की हड़ताल",
-        paras: ["13 जुलाई 2026 को राजस्थान के ट्रांसपोर्टरों ने VLTD नियम, परमिट और ई-चालान के खिलाफ अनिश्चितकालीन हड़ताल शुरू की। मुख्य शिकायत थी कि बाज़ार में अप्रूव्ड डिवाइस नहीं मिल रहे, इसलिए फिटनेस और परमिट अटके (ETV भारत)। फिटनेस या परमिट पास हो तो आखिरी हफ्ते का इंतज़ार न करें।"],
+        paras: ["VLTD नियम, परमिट और ई-चालान के खिलाफ ट्रांसपोर्टर 13 जुलाई 2026 से हड़ताल पर रहे। नया आदेश आने और कुछ मांगें माने जाने के बाद 15 जुलाई को हड़ताल खत्म हुई।"],
       },
       {
         h2: "पूरे राजस्थान में फिटमेंट",
@@ -1418,16 +1621,17 @@ const HI: Guide[] = [
     faqs: [
       { q: "क्या NViQ राजस्थान में अप्रूव्ड है?", a: "हां। NViQ राजस्थान VLTS पोर्टल पर अप्रूव्ड वेंडर है, इसलिए हमारे लगाए डिवाइस राजस्थान बैकएंड पर एक्टिवेट होकर Vahan पर दिखते हैं।" },
       { q: "राजस्थान का VLTD पोर्टल कौन सा है?", a: "vlts.rajasthan.gov.in, राजस्थान परिवहन विभाग का VLT & EAS पोर्टल। कंपनियां वहां एनलिस्ट होती हैं; वाहन मालिक एनलिस्टेड कंपनी के अधिकृत डीलर से काम कराते हैं।" },
-      { q: "क्या राजस्थान में ट्रक के लिए VLTD ज़रूरी है?", a: "नेशनल परमिट गुड्स व्हीकल और खनिज ढोने वाली गाड़ियों के लिए हां। बाकी गुड्स व्हीकल उनके परमिट पर निर्भर हैं; हमसे पूछें।" },
+      { q: "क्या राजस्थान में ट्रक के लिए VLTD ज़रूरी है?", a: "नेशनल परमिट गुड्स व्हीकल और खनिज ढोने वाली गाड़ियों के लिए हां। धौलपुर जिले की सभी मालवाहक गाड़ियों के लिए भी हां। सिर्फ राजस्थान परमिट वाली गाड़ी हो तो अपने RTO से पक्का करें।" },
       { q: "मेरे ट्रक का रवन्ना क्यों नहीं बन रहा?", a: "जनवरी 2025 के संशोधन के बाद बिना व्हीकल लोकेशन ट्रैकिंग डिवाइस वाली गाड़ी को रवन्ना नहीं मिलता। पहले अप्रूव्ड डिवाइस लगवाकर रजिस्टर कराएं।" },
     ],
     leadTopic: "राजस्थान VLTD (नियम / VLTS / खनन)",
-    related: ["which-vehicles-need-vltd", "vltd-not-showing-in-vahan"],
-    reviewed: "2026-12-02",
+    related: ["vltd-status-check", "vltd-renewal", "which-vehicles-need-vltd", "vltd-not-showing-in-vahan"],
+    reviewed: "2026-12-15",
     sources: [
       { name: "Rajasthan VLT & EAS portal (Transport Department)", url: "https://vlts.rajasthan.gov.in/" },
       { name: "Rajasthan Gazette: mineral rules amendment, 3 January 2025", url: "https://mines.rajasthan.gov.in/dmgcms/link_to_external_file/%20RMMCR%202025%20dated%2003-01-2025.pdf" },
-      { name: "ETV Bharat: Rajasthan transporters begin indefinite strike against VLTD (13 July 2026)", url: "https://www.etvbharat.com/en/state/rajasthan-transporters-begin-indefinite-strike-against-vehicle-tracking-devices-permit-issues-enn26071304137" },
+      { name: "Rajasthan Transport Department: Office Order 05/2026 on VLTD, 13 July 2026 (Hindi)", url: "https://transport.rajasthan.gov.in/content/dam/transport/transport-dept/pdf/officeorders/OfficeOrder2026/office%20order%2005-2026.pdf" },
+      { name: "Patrika: Rajasthan transporters end their strike, 15 July 2026 (Hindi)", url: "https://www.patrika.com/udaipur-news/rajasthan-transporters-end-strike-after-govt-accepts-key-demands-assures-action-on-rest-20750692" },
     ],
   },
   {

@@ -26,6 +26,8 @@ const NP_ONLINE = {
   name: "National Government Services Portal: avail national permit for vehicles online",
   url: "https://services.india.gov.in/service/detail/avail-national-permit-for-vehicles-online",
 };
+const RJ_ORDER = { name: "Rajasthan Transport Department: Office Order 05/2026 on VLTD, 13 July 2026 (Hindi)", url: "https://transport.rajasthan.gov.in/content/dam/transport/transport-dept/pdf/officeorders/OfficeOrder2026/office%20order%2005-2026.pdf" };
+const RJ_APPS = { name: "Rajasthan VLT & EAS portal: mobile apps, including Permit Holder", url: "https://vlts.rajasthan.gov.in/mobile-app" };
 const UK_ENLIST = { name: "Uttarakhand VLT: how to apply for enlistment (Vahan VLTD maker portal)", url: "https://vlt.uk.gov.in/HowToApply.aspx" };
 const GOA_ENLIST = { name: "Goa VLTS: how to apply for enlistment (status by IMEI and mobile)", url: "https://gavlts.goa.gov.in/AIS140/how-to-apply" };
 
@@ -72,6 +74,10 @@ export const SEARCH_GUIDES_EN: Guide[] = [
         ],
       },
       {
+        h2: "National permit in Rajasthan",
+        paras: ["Rajasthan's order of 13 July 2026 applies the Vahan check for a VLTD to national permits from that date. You may choose any maker on the central list whose model is onboarded on the Rajasthan portal. Activation needs no physical inspection of the truck."],
+      },
+      {
         h2: "The right order: VLTD first, permit second",
         steps: [
           { title: "Check the vehicle on Vahan", text: "Fitness, insurance, tax and PUC must be valid. A permit or renewal also fails if any of these are pending." },
@@ -107,9 +113,9 @@ export const SEARCH_GUIDES_EN: Guide[] = [
       { q: "Can I apply for the permit first and fit the VLTD later?", a: "Not for public service vehicles any more. The permit check looks for the VLTD on Vahan, so fit and activate it first." },
     ],
     leadTopic: "VLTD for permit (national / tourist / taxi / bus)",
-    related: ["vltd-vahan-tagging", "vltd-not-showing-in-vahan", "which-vehicles-need-vltd", "vltd-panic-buttons"],
-    reviewed: REVIEWED,
-    sources: [SC_ORDER, AITP_RULES, UK_AITP, NP_ONLINE],
+    related: ["vltd-status-check", "vltd-vahan-tagging", "vltd-not-showing-in-vahan", "which-vehicles-need-vltd", "vltd-panic-buttons"],
+    reviewed: "2026-12-15",
+    sources: [SC_ORDER, AITP_RULES, UK_AITP, NP_ONLINE, RJ_ORDER],
   },
   {
     slug: "vltd-vahan-tagging",
@@ -194,8 +200,8 @@ export const SEARCH_GUIDES_EN: Guide[] = [
     ],
     eyebrow: "Portals explained",
     answer:
-      "VLTD portals are for device makers, their dealers and transport officials, not vehicle owners. The Vahan VLTD maker portal (vahan.parivahan.gov.in/vltdmaker) gives login credentials to a manufacturer after it uploads its AIS 140 type approval certificate; the maker then creates logins for its authorised dealers. State backends such as vlts.rajasthan.gov.in (Rajasthan), vlt.uk.gov.in (Uttarakhand) and gavlts.goa.gov.in (Goa) enlist makers and activate devices. A vehicle owner needs no login: the dealer tags the device and the owner confirms by OTP.",
-    points: ["Owners need no portal login", "Dealer logins come from the maker", "Locked out? Go through the maker"],
+      "VLTD portals are mainly for device makers, their dealers and transport officials. The Vahan VLTD maker portal (vahan.parivahan.gov.in/vltdmaker) gives login credentials to a manufacturer after it uploads its AIS 140 type approval certificate; the maker then creates logins for its authorised dealers. State backends such as vlts.rajasthan.gov.in (Rajasthan), vlt.uk.gov.in (Uttarakhand) and gavlts.goa.gov.in (Goa) enlist makers and activate devices. An owner needs no login to get a device activated: the dealer tags it and the owner confirms by OTP. To watch the vehicle afterwards, Rajasthan lists a Permit Holder app on its portal.",
+    points: ["No owner login needed for activation", "Dealer logins come from the maker", "Locked out? Go through the maker"],
     sections: [
       {
         h2: "Which portal is for whom",
@@ -203,7 +209,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
           { title: "Vahan VLTD maker portal (NIC)", text: "For manufacturers: credentials are issued after the type approval certificate of the AIS 140 model is uploaded. Used to register devices and, through authorised agencies, tag and activate them." },
           { title: "State VLTS backend", text: "For makers, dealers and the transport department: makers apply for enlistment and testing, devices send their live data here, and activation is sent to Vahan. Rajasthan runs vlts.rajasthan.gov.in, Uttarakhand vlt.uk.gov.in, Goa gavlts.goa.gov.in." },
           { title: "Dealer login", text: "In West Bengal's SOP, the dealer gets its state backend login from the manufacturer, as approved by the department. Other states follow a similar maker-to-dealer chain." },
-          { title: "Vehicle owner", text: "No login needed. You get an OTP during tagging and the fitment certificate after activation." },
+          { title: "Vehicle owner", text: "No login needed for activation. You get an OTP during tagging and the fitment certificate afterwards. Rajasthan also has a Permit Holder app for tracking your vehicles, and a SIM recharge page that takes the vehicle number or IMEI." },
         ],
       },
       {
@@ -223,14 +229,14 @@ export const SEARCH_GUIDES_EN: Guide[] = [
       },
     ],
     faqs: [
-      { q: "Can a vehicle owner log in to the VLTS Rajasthan portal?", a: "The portal is for makers, dealers and the department. As an owner you do not need it: the dealer tags and activates your device and you confirm by OTP." },
+      { q: "Can a vehicle owner log in to the VLTS Rajasthan portal?", a: "You do not need to log in to get a device activated. For tracking, the portal lists a Permit Holder app, described as letting permit holders follow their vehicles in real time. The July 2026 order also says owners are to be able to see whether their device is working." },
       { q: "How do I reset the VLTD maker portal password?", a: "Maker credentials come from the Vahan VLTD maker portal run by NIC, so a maker raises it with Vahan support. Dealers get access from their manufacturer and should ask the maker." },
       { q: "How do I check a VLTD's IMEI or enlistment status?", a: "The maker or dealer checks it on the state backend. In Goa a vendor can check enlistment status with the IMEI and mobile number. An owner can ask the dealer, or see at the RTO whether Vahan shows the device as active." },
     ],
     leadTopic: "VLTD portal / login problem",
-    related: ["vltd-vahan-tagging", "check-approved-vltd", "rajasthan-vltd-rules", "vltd-not-showing-in-vahan"],
-    reviewed: REVIEWED,
-    sources: [UK_ENLIST, GOA_ENLIST],
+    related: ["vltd-status-check", "vltd-vahan-tagging", "check-approved-vltd", "rajasthan-vltd-rules", "vltd-not-showing-in-vahan"],
+    reviewed: "2026-12-15",
+    sources: [RJ_APPS, RJ_ORDER, UK_ENLIST, GOA_ENLIST],
   },
   {
     slug: "vltd-device-offline",
@@ -259,7 +265,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
         steps: [
           { title: "No data at all", text: "Usually power: a cut wire, blown fuse or a master switch that cuts the device. A technician checks the supply and the device's power LED." },
           { title: "Data stops and starts", text: "Weak network or GPS: a damaged antenna, or the device fitted under metal. Refitting in a better position usually fixes it." },
-          { title: "Stopped after a year", text: "The subscription or data plan expired. The SIM in an AIS 140 device is supplied with the device; you renew it through the maker or dealer, not like a phone recharge." },
+          { title: "Stopped after a year", text: "The subscription or data plan expired. The SIM in an AIS 140 device is supplied with the device; you renew it through the maker or dealer, or in Rajasthan on the state portal's SIM Recharge page." },
           { title: "Panic button error", text: "A disconnected, stuck or broken emergency button. The backend tests the button before activation, so it must be repaired or replaced." },
           { title: "Never activated", text: "Data may be flowing but the tagging is wrong or the maker is not enlisted in your state. See the Vahan tagging guide." },
         ],
@@ -281,8 +287,8 @@ export const SEARCH_GUIDES_EN: Guide[] = [
       { q: "Can I fix a panic button error myself?", a: "Check that the button is not stuck or visibly broken, but wiring and the backend test need the dealer, because the button must pass the state's test before activation." },
     ],
     leadTopic: "VLTD offline / not sending data",
-    related: ["vltd-not-showing-in-vahan", "vltd-renewal", "vltd-replacement", "vltd-panic-buttons"],
-    reviewed: REVIEWED,
+    related: ["vltd-status-check", "vltd-not-showing-in-vahan", "vltd-renewal", "vltd-replacement", "vltd-panic-buttons"],
+    reviewed: "2026-12-15",
   },
   {
     slug: "vltd-goods-and-small-vehicles",

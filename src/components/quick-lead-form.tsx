@@ -26,6 +26,8 @@ interface QuickLeadFormProps {
    * Sent with the inquiry and in the WhatsApp message, so sales does not ask again.
    */
   context?: Record<string, string>;
+  /** "check": the visitor has a device with a problem and wants it looked up, not a price. */
+  intent?: "price" | "check";
 }
 
 const LABELS = {
@@ -63,6 +65,23 @@ const LABELS = {
   },
 } as const;
 
+const CHECK_LABELS = {
+  en: {
+    heading: "Send us your vehicle number",
+    sub: "We tell you what to fix and who can fix it. Monday to Saturday, 9 am to 7 pm.",
+    vno: "Vehicle number",
+    submit: "Check my vehicle on WhatsApp",
+    done: "✓ Request received. WhatsApp is opening: send the message and add a photo of the device label.",
+  },
+  hi: {
+    heading: "अपना गाड़ी नंबर भेजें",
+    sub: "हम बताएंगे कि क्या ठीक करना है और कौन करेगा। सोमवार से शनिवार, सुबह 9 से शाम 7 बजे।",
+    vno: "गाड़ी नंबर",
+    submit: "WhatsApp पर गाड़ी चेक कराएं",
+    done: "✓ रिक्वेस्ट मिल गई। WhatsApp खुल रहा है: मैसेज भेजें और डिवाइस के लेबल की फोटो जोड़ें।",
+  },
+} as const;
+
 const FLEET_OPTIONS = ["1", "2–5", "6–10", "11–50", "50+"];
 
 export default function QuickLeadForm({
@@ -74,6 +93,7 @@ export default function QuickLeadForm({
   lang = "en",
   variant = "card",
   context,
+  intent = "price",
 }: QuickLeadFormProps) {
   const contextLine = context
     ? Object.entries(context)
@@ -81,7 +101,7 @@ export default function QuickLeadForm({
         .map(([k, v]) => `${k}: ${v}`)
         .join(", ")
     : "";
-  const L = LABELS[lang];
+  const L = { ...LABELS[lang], ...(intent === "check" ? CHECK_LABELS[lang] : {}) };
   const K = variant === "kit";
   const field = K
     ? "mt-1.5 h-12 w-full border border-slate-300 bg-white px-3 text-base focus:border-[#1D5BD8] focus:outline-none focus:ring-2 focus:ring-[#1D5BD8]/30"
@@ -109,7 +129,7 @@ export default function QuickLeadForm({
     trackLead("whatsapp_click", `${source}_form`);
     window.open(
       whatsappHref(
-        `Hi NViQ, please send today's price for ${topic}.${name.trim() ? `\nName: ${name.trim()}` : ""}\nVehicles: ${fleet}${vehicleNo ? `\nVehicle no: ${vehicleNo}` : ""}${contextLine ? `\nDetails: ${contextLine}` : ""}\nMy number: ${digits}\n(Ref: ${getRefCode()})`
+        `${intent === "check" ? `Hi NViQ, please check my vehicle: ${topic}.` : `Hi NViQ, please send today's price for ${topic}.`}${name.trim() ? `\nName: ${name.trim()}` : ""}\nVehicles: ${fleet}${vehicleNo ? `\nVehicle no: ${vehicleNo}` : ""}${contextLine ? `\nDetails: ${contextLine}` : ""}\nMy number: ${digits}\n(Ref: ${getRefCode()})`
       ),
       "_blank"
     );
