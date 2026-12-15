@@ -43,3 +43,8 @@ next-env.d.ts
 
 #Ignore cursor AI rules
 .cursor/rules/codacy.mdc
+
+# Private business files: keep on this computer, the repo is public
+/reports/
+/research_notes/
+/docs/RECONSIDERATION_REQUEST.md
