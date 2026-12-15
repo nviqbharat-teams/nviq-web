@@ -62,7 +62,6 @@ export function vltdRtoTitle(city: CityData, rto: RtoOffice): string {
           `VLTD Dealer in ${town} (${rto.code}): AIS 140 VLTD Tracking`,
         ]
       : []),
-    `VLTD Dealer in ${city.name} (${rto.code}): AIS 140 VLTD Tracking, Same-Day Vahan`,
     `VLTD Dealer in ${city.name} (${rto.code}): AIS 140 VLTD Fitment`,
     `VLTD in ${city.name} (${rto.code}): AIS 140 VLTD Fitment`,
     `VLTD in ${city.name} (${rto.code}): AIS 140 VLTD Tracking`,
@@ -71,7 +70,7 @@ export function vltdRtoTitle(city: CityData, rto: RtoOffice): string {
 
 export function vltdRtoTitleHi(city: CityData, rto: RtoOffice): string {
   return fitTitle(
-    `${city.name} (${rto.code}) में VLTD डीलर: AIS 140 VLTD ट्रैकिंग, उसी दिन Vahan`,
+    `${city.name} (${rto.code}) में VLTD डीलर: AIS 140 VLTD ट्रैकिंग`,
     `${city.name} (${rto.code}) में VLTD डीलर: AIS 140 VLTD फिटमेंट`,
     `${city.name} (${rto.code}) में VLTD: AIS 140 VLTD फिटमेंट`,
   );

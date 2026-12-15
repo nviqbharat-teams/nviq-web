@@ -15,8 +15,8 @@ import {
 } from "@/components/landing/kit";
 
 export const metadata: Metadata = {
-  title: "Become a VLTD Dealer or Distributor: AIS 140 Partner",
-  description: "Become an NViQ AIS 140 VLTD dealer or RTO partner with no minimum order. How it works, what you need, and the application form.",
+  title: "VLTD Dealership: Become a VLTD Dealer with No Minimum",
+  description: "Start a VLTD dealership with NViQ: no minimum order, fitting help and renewal reminders. How dealer authorisation works, what you need, and how to apply.",
   keywords: null,
   openGraph: {
     title: "RTO Partner Program | AIS 140 VLTD for RTO Consultants & Agents",
@@ -223,9 +223,9 @@ export default function RtoPartnerPage() {
         }
         crumbs={[{ name: "Home", href: "/" }, { name: "RTO Consultant Partnership" }]}
         eyebrow="Approved vendor on vlts.rajasthan.gov.in"
-        title="AIS 140 VLTD partner programme for RTO agents & consultants"
-        highlight="for RTO agents & consultants"
-        intro="You bring the vehicles that need a VLTD. We supply the device at dealer rates, and fit it at your client's yard if you need a technician."
+        title="Become a VLTD dealer with NViQ"
+        highlight="VLTD dealer"
+        intro="For RTO agents, consultants and dealers. You bring the vehicles that need a VLTD. We supply the device at dealer rates, and fit it at your client's yard if you need a technician."
         points={["Dealer rates", "No minimum order", "Fitting at your client's yard", "Partner app"]}
         formId="apply"
       >

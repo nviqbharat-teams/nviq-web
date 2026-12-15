@@ -7,10 +7,82 @@ const REVIEWED = "2026-12-15";
 
 export const LOCAL_GUIDES_EN: Guide[] = [
   {
+    slug: "vltd-status-check",
+    lang: "en",
+    title: "VLTD status check: how to see if your device is active, by vehicle number",
+    searchTitle: "VLTD Status Check by Vehicle Number: State by State",
+    metaDescription:
+      "How to check VLTD status online by vehicle number or IMEI in Rajasthan, Uttar Pradesh and Bihar, what to do in states with no public page, and what active, tagged and offline mean.",
+    keywords: [],
+    eyebrow: "Check your device",
+    answer:
+      "We found no single public page that shows the VLTD status of any vehicle in India. It depends on your state. Rajasthan lists a Permit Holder app for tracking your own vehicles. Uttar Pradesh and Bihar have online checks for mineral vehicles. Everywhere else, the quickest way is to send your vehicle number and the device IMEI to the maker or dealer, who can see both the Vahan tagging and the live data.",
+    points: ["Keep the RC and the device IMEI ready", "Tagged, active and online are three things", "Check at least two weeks before fitness"],
+    sections: [
+      {
+        h2: "Where to check, state by state",
+        steps: [
+          { title: "Rajasthan", text: "The state portal, vlts.rajasthan.gov.in, lists a Permit Holder app for tracking your vehicles in real time. If the app shows today's position, the device is sending data. The July 2026 order also says owners are to be able to see whether their device is working." },
+          { title: "Uttar Pradesh: gravel, moram and sand vehicles", text: "The mines department has a page called Vehicle Status & VLTD Certificate. The status check asks for the registration number. The VLTD certificate search asks for the vehicle number, full engine number, full chassis number and IMEI." },
+          { title: "Bihar: mineral vehicles", text: "The Khanan Soft portal has \"Vehicle IMEI Check on VLTD\". Enter the registration, chassis and engine numbers. An OTP goes to the mobile number given when the vehicle was registered." },
+          { title: "Haryana, Delhi, Maharashtra, West Bengal and other states", text: "We found no public page for checking by vehicle number when we looked on 15 December 2026. Use one of the three ways below." },
+        ],
+      },
+      {
+        h2: "Three ways that work in any state",
+        steps: [
+          { title: "Ask the maker or dealer", text: "Send the vehicle number and IMEI. Ask three questions: is it tagged to my chassis number, is it activated, and when did it last send data?" },
+          { title: "Open your tracking app", text: "If the app shows the right place and a time from the last few minutes, the device is online. This does not prove that it is activated in Vahan." },
+          { title: "Ask at the RTO", text: "The office can see whether Vahan shows an active VLTD for your vehicle." },
+        ],
+      },
+      {
+        h2: "What the status means",
+        list: [
+          "Tagged: the dealer has linked the device IMEI to your vehicle",
+          "Activated: the state backend has accepted the device and told Vahan. This is what fitness and permit work depends on",
+          "Online: the device is sending its location now. A device can be activated but offline, for example when the SIM plan has ended",
+          "Details not found: no device is linked to your vehicle in Vahan",
+        ],
+      },
+      {
+        h2: "How to check a serial number or IMEI",
+        list: [
+          "Find the IMEI on the device label. It has 15 digits",
+          "Compare it with the IMEI on your VLTD fitment certificate. They must match",
+          "Compare the chassis number on the certificate with your RC",
+          "If any number is different, ask the dealer to correct the tagging before you book fitness",
+        ],
+      },
+      {
+        h2: "Status not right? We can check it for you",
+        paras: [
+          "The national VLTD maker portal shows a Vehicle Tracking menu, but the site was not responding when we tried it on 15 December 2026, so we cannot tell you what it shows.",
+          "Send your vehicle number and a photo of the device label on WhatsApp. NViQ tells you what seems to be missing and who has to fix it: the maker, the dealer or the RTO.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Can I check VLTD status online by vehicle number?", a: "In some cases. Uttar Pradesh and Bihar have pages for mineral vehicles. Rajasthan lists a Permit Holder app. We found no public page that covers every vehicle in India." },
+      { q: "How do I know if my VLTD is active?", a: "Ask the dealer whether the state backend has activated it, and check that your tracking app shows a recent location. You need both: activation for the RTO, live data to keep it active." },
+      { q: "My app shows the vehicle, but the RTO says no VLTD. Why?", a: "The device is sending data but is not tagged or activated in Vahan for your vehicle. The dealer has to complete or correct the tagging." },
+      { q: "Is there a charge for checking the status?", a: "We saw no fee on the government pages listed here. Do not share an OTP with anyone who calls you about your VLTD status." },
+    ],
+    leadTopic: "VLTD status check",
+    related: ["vltd-not-showing-in-vahan", "vltd-renewal", "vltd-certificate", "vltd-device-offline"],
+    reviewed: REVIEWED,
+    sources: [
+      { name: "Rajasthan VLT & EAS portal: mobile apps, including Permit Holder", url: "https://vlts.rajasthan.gov.in/mobile-app" },
+      { name: "Rajasthan Transport Department: Office Order 05/2026 on VLTD, 13 July 2026 (Hindi)", url: "https://transport.rajasthan.gov.in/content/dam/transport/transport-dept/pdf/officeorders/OfficeOrder2026/office%20order%2005-2026.pdf" },
+      { name: "UP mines department: Vehicle Status & VLTD Certificate", url: "https://vtsdgm.up.in/en/check-vehicle-status" },
+      { name: "Bihar Khanan Soft: Vehicle IMEI Check on VLTD", url: "https://khanansoft.bihar.gov.in/Vehicle/VehicleOwnerVerification.aspx" },
+    ],
+  },
+  {
     slug: "vltd-fitment-centre-near-me",
     lang: "en",
-    title: "VLTD fitment centre near me: how to find one that can tag your vehicle",
-    searchTitle: "VLTD Fitment Centre Near Me: How to Find & Check One",
+    title: "VLTD installation near me: how to find a fitment centre that can tag your vehicle",
+    searchTitle: "VLTD Installation Near Me: Find a Fitment Centre",
     metaDescription:
       "Any electrician can wire a tracker, but only the device maker or its authorised dealer can tag it on Vahan. How to find a VLTD fitment centre near you and five checks before you pay.",
     keywords: [],
@@ -22,7 +94,7 @@ export const LOCAL_GUIDES_EN: Guide[] = [
       {
         h2: "Where to look",
         steps: [
-          { title: "Your state's VLTD portal", text: "Some states run their own portal and enlist makers on it. Rajasthan uses vlts.rajasthan.gov.in. A maker that is not enlisted there cannot activate a device for a Rajasthan vehicle." },
+          { title: "Your state's VLTD portal", text: "Some states run their own portal and enlist makers on it. Odisha publishes a list of fitment centres on vltd.odishatransport.gov.in. Rajasthan's portal counted 1,037 registered centres on 15 December 2026, but its home page does not list them, so ask the maker for the one in your district." },
           { title: "The maker's dealer list", text: "Pick a model from the ARAI or ICAT list linked below, then ask that maker for its dealer in your district." },
           { title: "Your RTO", text: "The office can tell you which makers are working in the state. It does not sell devices." },
         ],
@@ -63,6 +135,7 @@ export const LOCAL_GUIDES_EN: Guide[] = [
     related: ["check-approved-vltd", "vltd-vahan-tagging", "vltd-certificate", "vltd-price"],
     reviewed: REVIEWED,
     sources: [
+      { name: "Odisha VLTD portal: fitment centres", url: "https://vltd.odishatransport.gov.in/rfclists" },
       { name: "Rajasthan VLT & EAS portal (Transport Department)", url: "https://vlts.rajasthan.gov.in/" },
       { name: "Himachal Pradesh: VLTD notification (retro-fitment centres)", url: "https://himachal.nic.in/WriteReadData/l892s/3_l892s/1563282047.pdf" },
       { name: "West Bengal: SOP for VLTD fitment", url: "https://wbxpress.com/sops-vehicle-location-tracking-system-device-fitment/" },

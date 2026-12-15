@@ -188,6 +188,20 @@ export default function VltdIndexPage() {
       <Section tone="grey" labelledBy="steps-title">
         <SectionHead id="steps-title" title="How fitment works" sub="You don't have to visit the RTO for the tracker." />
         <Steps steps={STEPS} />
+        <p className="mt-10 text-slate-600">
+          Already have a device?{" "}
+          <Link href="/guides/vltd-status-check" className={textLink}>
+            Check its status
+          </Link>
+          {" · "}
+          <Link href="/guides/vltd-renewal" className={textLink}>
+            Recharge or renew it
+          </Link>
+          {" · "}
+          <Link href="/guides/vltd-not-showing-in-vahan" className={textLink}>
+            Fix &ldquo;details not found&rdquo; in Vahan
+          </Link>
+        </p>
       </Section>
 
       <VltdPriceSection tone="white" />
