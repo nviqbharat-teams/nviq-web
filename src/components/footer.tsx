@@ -4,11 +4,11 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Globe, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import logoImg from "@/app/logo.jpeg";
 import { subscribeNewsletter, trackEvent } from "@/lib/api";
 import { useIsApp } from "@/context/is-app-context";
-import { SALES_PHONES_DISPLAY, SUPPORT_PHONE_DISPLAY } from "@/lib/contact";
+import { SALES_PHONES_DISPLAY, SITE_DISPLAY, SUPPORT_PHONE_DISPLAY } from "@/lib/contact";
 import { PhoneText } from "@/components/phone-text";
 import { isInquiryOnlyPath, pageWhatsappHref } from "@/lib/nav-context";
 import GooglePlayBadge from "@/components/app/google-play-badge";
@@ -163,6 +163,12 @@ export default function Footer() {
                 <span className="inline-flex items-center gap-2.5">
                   <Phone className="h-4 w-4 text-[#60A5FA]" aria-hidden="true" />
                   Support: <PhoneText number={SUPPORT_PHONE_DISPLAY} />
+                </span>
+              </li>
+              <li>
+                <span className="inline-flex items-center gap-2.5">
+                  <Globe className="h-4 w-4 text-[#60A5FA]" aria-hidden="true" />
+                  {SITE_DISPLAY}
                 </span>
               </li>
               <li>

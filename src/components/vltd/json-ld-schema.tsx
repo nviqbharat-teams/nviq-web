@@ -1,5 +1,5 @@
 import React from "react";
-import { BUSINESS_ADDRESS, SALES_PHONE_E164 } from "@/lib/contact";
+import { ORGANIZATION_LD } from "@/lib/contact";
 
 interface JsonLdSchemaProps {
   pageTitle: string;
@@ -46,17 +46,7 @@ export default function JsonLdSchema({
       "@type": "AdministrativeArea",
       name: locationName,
     },
-    provider: {
-      "@type": "LocalBusiness",
-      "@id": "https://www.naviqbharat.com/#organization",
-      name: "NVIQ BHARAT TECHNOLOGY PRIVATE LIMITED",
-      alternateName: "NViQ",
-      url: "https://www.naviqbharat.com",
-      logo: "https://www.naviqbharat.com/logo.jpeg",
-      telephone: SALES_PHONE_E164,
-      image: "https://www.naviqbharat.com/logo.jpeg",
-      address: BUSINESS_ADDRESS,
-    },
+    provider: ORGANIZATION_LD,
   };
 
   // FAQPage Schema

@@ -2325,9 +2325,6 @@ html.is-app [data-app-hide="true"] {
   -webkit-touch-callout: none;
   pointer-events: none;
 }
-.phone-text::before {
-  content: attr(data-phone);
-}
 
 /* App download band: gentle bob for the floating notification cards */
 @keyframes float {

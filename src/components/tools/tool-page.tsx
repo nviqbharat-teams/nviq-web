@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getAllStates, hasMiningIntegration } from "@/data/vltd-india";
 import { BASE_URL, Breadcrumbs, FaqJsonLd, FaqList } from "@/components/landing/landing-shared";
+import { ContactLine } from "@/components/contact-line";
 import type { ToolState } from "./vltd-tools";
 
 /** All states, priority order (RJ first), trimmed to what the client tools need. */
@@ -62,6 +63,7 @@ export default function ToolPage({
           {children}
         </div>
         <FaqList faqs={faqs} />
+        <ContactLine className="mt-6 text-gray-700" />
         <section className="mt-12">
           <h2 className="text-lg font-black mb-3">More free tools</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

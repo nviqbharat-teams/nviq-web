@@ -3,9 +3,12 @@
 // Opens every URL in every sitemap and fails unless it is HTTP 200 without a redirect,
 // indexable, self-canonical, has a unique <title> and one unique <h1>, at most one lead
 // form, JSON-LD that parses, FAQPage only when its questions are visible on the page, and
-// none of the claims we cannot prove. Then checks that page types removed from Google for
+// none of the claims we cannot prove, and the sales number and website as real text (AI
+// assistants cannot read digits drawn by CSS; VLTD and guide pages need them in the body too). Then checks that page types removed from Google for
 // the December 2026 "scaled content" manual action are still noindex or redirected.
 //   BASE=http://localhost:3000 npx tsx scripts/check-seo.ts
+import { SALES_PHONE_DISPLAY, SITE_DISPLAY } from "../src/lib/contact";
+
 const BASE = (process.env.BASE || "http://localhost:3000").replace(/\/$/, "");
 const SITE = "https://www.naviqbharat.com";
 const errors: string[] = [];
@@ -87,6 +90,11 @@ async function main() {
     const claim = CLAIMS.exec(visible) ?? CLAIMS.exec(/<meta name="description" content="([^"]*)"/.exec(text)?.[1] ?? "");
     if (claim) err(`claim "${claim[0]}"`);
 
+    // <footer> is stripped by many readers, so product and guide pages must carry the line themselves.
+    const needsBody = /^\/(hi)?$|^(\/hi)?\/(vltd|guides|trucks|truck-passing|tools|faq)(\/|$)/.test(p) && p !== "/tools";
+    const contactText = needsBody ? decode(text.replace(/<script[\s\S]*?<\/script>|<footer[\s\S]*?<\/footer>/g, " ")) : visible;
+    for (const s of [SALES_PHONE_DISPLAY, SITE_DISPLAY]) if (!contactText.includes(s)) err(`"${s}" not in the ${needsBody ? "page body" : "page"} text`);
+
     for (const m of text.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
       try {
         for (const root of [JSON.parse(m[1])].flat()) {
@@ -102,6 +110,16 @@ async function main() {
         err("JSON-LD does not parse");
       }
     }
+  }
+
+  for (const p of ["/llms.txt", "/llms-full.txt"]) {
+    const r = await get(p);
+    if (r.status !== 200) errors.push(`${p}: HTTP ${r.status}`);
+    for (const s of [SALES_PHONE_DISPLAY, SITE_DISPLAY]) if (!r.text.includes(s)) errors.push(`${p}: no "${s}"`);
+    const claim = CLAIMS.exec(r.text);
+    if (claim) errors.push(`${p}: claim "${claim[0]}"`);
+    for (const [, path] of r.text.matchAll(/\]\(https:\/\/www\.naviqbharat\.com(\/[^)]*)\)/g))
+      if (!listed.has(path) && path !== "/" && !/\.(txt|xml)$/.test(path)) errors.push(`${p}: links to ${path}, which is not in a sitemap`);
   }
 
   for (const { path, status } of REMOVED) {

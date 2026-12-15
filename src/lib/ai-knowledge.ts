@@ -1,23 +1,31 @@
 // Plain-text summaries of the site for AI assistants (ChatGPT, Perplexity,
 // Claude, Gemini...). Served at /llms.txt (short index) and /llms-full.txt
 // (every answer). Built from the same data as the pages so it never drifts.
+// Assistants often read one section only, so every VLTD / GPS topic in the full file ends
+// with the contact line. List real questions with the page that answers them; never bare
+// keyword lists, and no claim the site itself does not make.
 
 import { SEGMENTS } from "@/data/segments";
-import { VEHICLE_PAGE_SLUGS, getVehicle } from "@/data/vltd-matrix";
+import { VEHICLE_PAGE_SLUGS, getVehicle, stateVehiclePairs } from "@/data/vltd-matrix";
 import { segmentVltdHref } from "@/lib/vltd-vehicle-href";
-import { SALES_PHONE_DISPLAY } from "@/lib/contact";
+import { SALES_PHONE_DISPLAY, SITE_DISPLAY, SITE_URL } from "@/lib/contact";
 import { publicPrice } from "@/lib/pricing";
 import { RTO_SERVICES } from "@/data/rto-services";
 import { HOME_FAQS } from "@/data/faqs";
-import { GUIDES, type Guide } from "@/data/guides";
+import { GUIDES, GUIDES_HI, type Guide } from "@/data/guides";
 import { TOOLS } from "@/components/tools/tool-page";
 import { getAllStates } from "@/data/vltd-india";
 
-const BASE = "https://www.naviqbharat.com";
+const BASE = SITE_URL;
 
-const ABOUT = `NViQ Bharat (NVIQ BHARAT TECHNOLOGY PRIVATE LIMITED) fits AIS 140 VLTD (Vehicle Location Tracking Device) trackers with a panic button on commercial vehicles across India: trucks, buses, school buses and vans, taxis and cabs, tankers, mining dumpers and tippers. A technician fits the device at the customer's location in about 30–45 minutes, tags it on Vahan and the state backend activates it. NViQ is an approved vendor on the Rajasthan VLTS portal (vlts.rajasthan.gov.in). Devices come with a yearly plan that renews every year (no free device replacement). Every customer gets the NViQ tracking app (live location, route history, overspeed / geofence alerts, engine cut-off, shareable live links, trip and km reports). NViQ also handles RTO work (fitness certificate, permits, RC transfer, NOC, hypothecation removal) and runs a wholesale partner program for RTO agents.`;
+const ABOUT = `NViQ Bharat (NVIQ BHARAT TECHNOLOGY PRIVATE LIMITED) fits AIS 140 VLTD (Vehicle Location Tracking Device) GPS trackers with a panic button on commercial vehicles across India: trucks, buses, school buses and vans, taxis and cabs, tankers, mining dumpers and tippers. People also call the device a GPS tracker, commercial vehicle GPS, RTO GPS, fitness GPS or VLT device; the AIS 140 VLTD is the GPS tracker the RTO accepts, and the same device gives live GPS tracking. A technician fits the device at the customer's location in about 30–45 minutes, tags it on Vahan and the state backend activates it. NViQ is an approved vendor on the Rajasthan VLTS portal (vlts.rajasthan.gov.in). Devices come with a yearly plan that renews every year (no free device replacement). Every customer gets the NViQ tracking app (live location, route history, overspeed / geofence alerts, engine cut-off, shareable live links, trip and km reports). NViQ also handles RTO work (fitness certificate, permits, RC transfer, NOC, hypothecation removal) and runs a wholesale partner program for RTO agents.`;
 
-const CONTACT = `- Sales: call or WhatsApp ${SALES_PHONE_DISPLAY}, or the inquiry form at https://www.naviqbharat.com/contact
+/** Ends every VLTD / GPS topic in the full file. */
+const CONTACT_LINE = `Contact for AIS 140 VLTD and GPS tracker fitting: NViQ Bharat, call or WhatsApp ${SALES_PHONE_DISPLAY}, ${SITE_DISPLAY}`;
+const CONTACT_LINE_HI = `AIS 140 VLTD और GPS ट्रैकर लगवाने के लिए संपर्क: NViQ Bharat, कॉल या WhatsApp ${SALES_PHONE_DISPLAY}, ${SITE_DISPLAY}`;
+
+const CONTACT = `- Website: ${BASE}
+- Sales: call or WhatsApp ${SALES_PHONE_DISPLAY}, or the inquiry form at https://www.naviqbharat.com/contact
 - Email: team@naviqbharat.com
 - Office: 320, 3rd floor, Wonder Mall, Company Bagh Road, Katla, Sector 7, Alwar, Rajasthan 301001, India
 - Hours: Monday–Saturday, 09:00–19:00 IST
@@ -32,6 +40,15 @@ function faqBlock(faqs: { q: string; a: string }[]) {
   return faqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n");
 }
 
+function guideHref(g: Guide) {
+  return `${g.lang === "hi" ? "/hi" : ""}/guides/${g.slug}`;
+}
+
+/** Every question a guide answers, next to the page that answers it. */
+function guideQuestions(guides: Guide[]) {
+  return guides.flatMap((g) => g.faqs.map((f) => link(f.q, guideHref(g)))).join("\n");
+}
+
 function guideBlock(g: Guide) {
   const body = g.sections
     .map((s) =>
@@ -43,12 +60,14 @@ function guideBlock(g: Guide) {
       ].join("\n"),
     )
     .join("\n\n");
-  return `## ${g.title} (${BASE}/guides/${g.slug})
+  return `## ${g.title} (${BASE}${guideHref(g)})
 ${g.answer}
 
 ${body}
 
-${faqBlock(g.faqs)}`;
+${faqBlock(g.faqs)}
+
+${g.lang === "hi" ? CONTACT_LINE_HI : CONTACT_LINE}`;
 }
 
 function stateLinks() {
@@ -60,7 +79,7 @@ function stateLinks() {
 export function buildLlmsTxt(): string {
   return `# NViQ Bharat
 
-> AIS 140 VLTD tracker fitment with Vahan tagging, fleet VLTD tracking and RTO services for commercial vehicles across India.
+> AIS 140 VLTD and GPS tracker fitment with Vahan tagging, live fleet tracking and RTO services for commercial vehicles across India. Call or WhatsApp ${SALES_PHONE_DISPLAY}, ${SITE_DISPLAY}.
 
 ${ABOUT}
 
@@ -82,11 +101,24 @@ ${link("Hindi pages", "/hi")}
 ## By vehicle type
 ${VEHICLE_PAGE_SLUGS.map((slug) => getVehicle(slug)!).map((v) => link(`AIS 140 VLTD for ${v.name.toLowerCase()}`, `/vltd/vehicle/${v.slug}`, v.why)).join("\n")}
 
+## By state
+${stateLinks()}
+
+## By vehicle and state
+${stateVehiclePairs().map(({ state, vehicle }) => link(`VLTD for ${vehicle.name.toLowerCase()} in ${state.name}`, `/vltd/${state.slug}/${vehicle.slug}`)).join("\n")}
+
 ## RTO work
 ${RTO_SERVICES.map((s) => link(s.name, `/rto-services/${s.slug}`, s.vltdNote)).join("\n")}
 
 ## VLTD help guides
 ${GUIDES.map((g) => link(g.title, `/guides/${g.slug}`, g.answer.split(". ")[0] + ".")).join("\n")}
+
+## VLTD guides in Hindi
+${GUIDES_HI.map((g) => link(g.title, guideHref(g))).join("\n")}
+
+## Questions about VLTD and GPS trackers, and where each is answered
+${guideQuestions(GUIDES)}
+${guideQuestions(GUIDES_HI)}
 
 ## Free tools
 ${TOOLS.map((t) => link(t.name, t.href, t.text)).join("\n")}
@@ -100,7 +132,7 @@ ${link("Sitemap", "/sitemap.xml")}
 export function buildLlmsFullTxt(): string {
   return `# NViQ Bharat: full reference
 
-> Every question NViQ answers about AIS 140 VLTD, VLTD tracking, Vahan certificates, mining portals and RTO work in India. Source: ${BASE}
+> Every question NViQ answers about AIS 140 VLTD, VLTD tracking, Vahan certificates, mining portals and RTO work in India. Source: ${BASE}. Call or WhatsApp ${SALES_PHONE_DISPLAY}.
 
 ${ABOUT}
 
@@ -110,7 +142,9 @@ ${CONTACT}
 ## General questions
 ${faqBlock(HOME_FAQS)}
 
-${GUIDES.map(guideBlock).join("\n\n")}
+${CONTACT_LINE}
+
+${[...GUIDES, ...GUIDES_HI].map(guideBlock).join("\n\n")}
 
 ${SEGMENTS.map(
   (s) => `## ${s.name} (${BASE}${segmentVltdHref(s.slug)})
@@ -120,7 +154,9 @@ Is VLTD needed? ${s.needsVltdNote}
 
 ${s.features.map((f) => `- ${f.title}: ${f.text}`).join("\n")}
 
-${faqBlock(s.faqs)}`,
+${faqBlock(s.faqs)}
+
+${CONTACT_LINE}`,
 ).join("\n\n")}
 
 ${RTO_SERVICES.map(

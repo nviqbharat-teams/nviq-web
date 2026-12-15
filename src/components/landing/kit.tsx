@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Barlow_Semi_Condensed } from "next/font/google";
 import { Check, ChevronRight, MessageCircle, Phone } from "lucide-react";
 import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, whatsappHref } from "@/lib/contact";
+import { ContactLine } from "@/components/contact-line";
 import { HeroEyebrow, HeroHeadline, HeroIntro, HeroPoints } from "@/components/hero/hero-text";
 
 export const display = Barlow_Semi_Condensed({
@@ -100,8 +101,8 @@ export function PageHero({
   notice,
   contact,
 }: {
-  /** Tap-to-call and WhatsApp buttons right under the intro, above the fold on a phone. */
-  contact?: { message: string; track: string };
+  /** Tap-to-call and WhatsApp buttons right under the intro, with the contact line below them. */
+  contact?: { message: string; track: string; lang?: "en" | "hi" };
   /** Optional strip above the breadcrumbs, e.g. "Looking for X instead?" */
   notice?: React.ReactNode;
   crumbs?: Crumb[];
@@ -144,6 +145,7 @@ export function PageHero({
                 <WhatsAppButton message={contact.message} label="WhatsApp" track={`${contact.track}_whatsapp`} />
               </div>
             )}
+            {contact && <ContactLine lang={contact.lang} className="mt-4 text-sm text-slate-300" />}
             {points && points.length > 0 && <HeroPoints points={points} className="mt-6 sm:mt-8" />}
             {actions && <div className="mt-6 sm:mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">{actions}</div>}
           </div>

@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { BASE_URL, Breadcrumbs, FaqJsonLd, FaqList } from "@/components/landing/landing-shared";
+import { ContactLine } from "@/components/contact-line";
 import { HOME_FAQS } from "@/data/faqs";
 import { SEGMENTS } from "@/data/segments";
 import { segmentVltdHref } from "@/lib/vltd-vehicle-href";
@@ -63,6 +64,7 @@ export default function FaqPage() {
           </Link>
           .
         </p>
+        <ContactLine className="mt-3 text-gray-700" />
 
         <nav aria-label="Topics" className="mt-6 flex flex-wrap gap-2">
           {groups.map((g) => (
