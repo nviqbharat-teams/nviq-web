@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import QuickLeadForm from "@/components/quick-lead-form";
 import { BASE_URL } from "@/components/landing/landing-shared";
+import { ORGANIZATION_LD } from "@/lib/contact";
 import { KitPage, PageHero, Section, SectionHead, Steps, FaqSection, FinalCta, textLink } from "@/components/landing/kit";
 import { GUIDE_AUTHOR, GUIDE_SOURCES, getGuide, hasHindiGuide, type Guide } from "@/data/guides";
 
@@ -72,14 +73,7 @@ export default function GuideView({ guide }: { guide: Guide }) {
         mainEntityOfPage: url,
         dateModified: guide.reviewed,
         author: GUIDE_AUTHOR ? { "@type": "Person", name: GUIDE_AUTHOR.name, jobTitle: GUIDE_AUTHOR.role } : { "@id": `${BASE_URL}/#organization` },
-        publisher: {
-          "@type": "Organization",
-          "@id": `${BASE_URL}/#organization`,
-          name: "NVIQ BHARAT TECHNOLOGY PRIVATE LIMITED",
-          alternateName: "NViQ",
-          url: BASE_URL,
-          logo: `${BASE_URL}/logo.jpeg`,
-        },
+        publisher: ORGANIZATION_LD,
         about: ["AIS 140", "Vehicle Location Tracking Device", "Vahan"],
         citation: [...(guide.sources ?? []), ...GUIDE_SOURCES].map((s) => s.url),
       },
@@ -104,7 +98,7 @@ export default function GuideView({ guide }: { guide: Guide }) {
         title={guide.title}
         intro={guide.answer}
         points={guide.points}
-        contact={{ message: waMessage, track: `guide_${guide.slug}_hero` }}
+        contact={{ message: waMessage, track: `guide_${guide.slug}_hero`, lang: guide.lang }}
       >
         <QuickLeadForm variant="kit" lang={guide.lang} topic={guide.leadTopic} source={`guide_${guide.lang}_${guide.slug}`} intent={CHECK_GUIDES.has(guide.slug) ? "check" : "price"} />
       </PageHero>

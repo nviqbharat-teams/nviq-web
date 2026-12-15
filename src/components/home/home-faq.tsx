@@ -1,5 +1,6 @@
 // Home section 7: the six objections that stop people from booking. The same six
 // questions are marked up as FAQPage in the home schema (home-schema.ts).
+import { ContactLine } from "@/components/contact-line";
 import SectionHead from "@/components/home/section-head";
 import { HOME_COPY, type Lang } from "@/components/home/home-copy";
 
@@ -20,6 +21,7 @@ export default function HomeFaq({ lang = "en", faqs, waHref }: { lang?: Lang; fa
             </a>
             {t.hours}
           </p>
+          <ContactLine lang={lang} className="mt-4 text-slate-600" />
         </div>
         <div className="border-t border-[#C9D0DB]">
           {faqs.map((f) => (

@@ -25,6 +25,7 @@ export default function GuidesHub() {
         eyebrow="Free help · English & हिंदी"
         title="VLTD help guides for fitness, Vahan and renewal"
         intro="Stuck at fitness, waiting for a VLTD certificate, or not sure which device to buy? Start with the guide that matches your problem."
+        contact={{ message: "Hi NViQ, I need help with my VLTD. My vehicle number: ", track: "guides_hub_hero" }}
       >
         <QuickLeadForm variant="kit" topic="VLTD help (guides hub)" source="guides_hub" />
       </PageHero>

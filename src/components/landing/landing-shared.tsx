@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { rtoLabel } from "@/lib/rto-label";
 import { ChevronRight, MessageCircle } from "lucide-react";
-import { whatsappHref } from "@/lib/contact";
+import { ORGANIZATION_LD, whatsappHref } from "@/lib/contact";
 import {
   getAllStates,
   getStateCode,
@@ -184,6 +184,7 @@ export function FaqJsonLd({
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
+      publisher: ORGANIZATION_LD,
       mainEntity: faqs.map((f) => ({
         "@type": "Question",
         name: f.q,
