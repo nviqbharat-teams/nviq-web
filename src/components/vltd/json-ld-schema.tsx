@@ -1,5 +1,5 @@
 import React from "react";
-import { SALES_PHONE_E164 } from "@/lib/contact";
+import { BUSINESS_ADDRESS, SALES_PHONE_E164 } from "@/lib/contact";
 
 interface JsonLdSchemaProps {
   pageTitle: string;
@@ -32,8 +32,8 @@ export default function JsonLdSchema({
 
   // Service schema. Deliberately no Product + aggregateRating (a fixed rating repeated
   // on every page is "spammy structured data" to Google and can demote the whole site)
-  // and no LocalBusiness/AutoRepair (there is no office at each RTO; claiming one
-  // invites a doorway-page penalty). Ratings belong on the real Google Business Profile.
+  // and no LocalBusiness at the page's own city: the provider is the one real office in
+  // Alwar, and areaServed says where we fit. `faqs` must be the FAQs shown on the page. Ratings belong on the real Google Business Profile.
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -47,13 +47,15 @@ export default function JsonLdSchema({
       name: locationName,
     },
     provider: {
-      "@type": "Organization",
+      "@type": "LocalBusiness",
       "@id": "https://www.naviqbharat.com/#organization",
       name: "NVIQ BHARAT TECHNOLOGY PRIVATE LIMITED",
       alternateName: "NViQ",
       url: "https://www.naviqbharat.com",
       logo: "https://www.naviqbharat.com/logo.jpeg",
       telephone: SALES_PHONE_E164,
+      image: "https://www.naviqbharat.com/logo.jpeg",
+      address: BUSINESS_ADDRESS,
     },
   };
 

@@ -161,14 +161,14 @@ export function hiRtoCopy(state: StateData, city: CityData, rto: RtoOffice) {
     mining,
     stName,
     title: vltdRtoTitleHi(city, rto),
-    description: `${rto.name} (${rto.code}), ${stName} में फिटनेस, परमिट और रजिस्ट्रेशन के लिए पैनिक बटन वाला AIS 140 VLTD। लगभग 1 घंटे में Vahan सर्टिफिकेट${mining ? ` और ${state.miningPortal.name} व्हाइटलिस्ट` : ""}। आज का रेट WhatsApp पर पाएं।`,
+    description: `${rto.name} (${rto.code}), ${stName} में फिटनेस, परमिट और रजिस्ट्रेशन के लिए पैनिक बटन वाला AIS 140 VLTD। Vahan पर टैगिंग।`,
     h1: `${city.name} (${rto.code}) में VLTD डीलर और फिटमेंट`,
-    intro: `${stateApproval(state.slug) ? `${stateApproval(state.slug)!.hi} ` : ""}${rto.name} में फिटनेस, परमिट या रजिस्ट्रेशन का काम है? पैनिक बटन वाला AIS 140 VLTD लगवाएं और लगभग 1 घंटे में फिटमेंट सर्टिफिकेट Vahan पर अपडेट पाएं${mining ? `, साथ में ${state.miningPortal.name} पर ट्रांजिट पास के लिए व्हाइटलिस्ट` : ""}।`,
+    intro: `${stateApproval(state.slug) ? `${stateApproval(state.slug)!.hi} ` : ""}${rto.name} में फिटनेस, परमिट या रजिस्ट्रेशन का काम है? पैनिक बटन वाला AIS 140 VLTD लगवाएं। हम उसे Vahan पर टैग करते हैं।`,
     faqs: [
-      { q: `${rto.code} में VLTD सर्टिफिकेट कितनी जल्दी मिलता है?`, a: "सर्टिफाइड टेक्नीशियन द्वारा डिवाइस और पैनिक बटन टेस्ट करने के बाद लगभग 60 मिनट में फिटमेंट सर्टिफिकेट Vahan पर अपडेट हो जाता है, ताकि आपकी जांच तुरंत हो सके।" },
+      { q: `${rto.code} में VLTD सर्टिफिकेट कितनी जल्दी मिलता है?`, a: "यह राज्य बैकएंड पर निर्भर है: एक्टिवेशन के बाद ही डिवाइस Vahan पर दिखता है। फिटनेस से कुछ दिन पहले लगवाएं।" },
       { q: `${rto.code} में किन गाड़ियों को AIS 140 VLTD चाहिए?`, a: `पब्लिक सर्विस व्हीकल (बस, स्कूल बस, टैक्सी, कैब) और नेशनल परमिट गुड्स व्हीकल में CMVR नियम 125H के तहत पैनिक बटन वाला AIS 140 VLTD ज़रूरी है। ${rto.name} में फिटनेस, परमिट या रजिस्ट्रेशन से पहले यह Vahan पर चालू होना चाहिए।` },
-      { q: `${rto.code} में VLTD फिटमेंट का रेट क्या है?`, a: "यह एक ऑल-इन्क्लूसिव पैकेज है: डिवाइस, 1 पैनिक बटन, फिटिंग, 1 साल का SIM और Vahan सर्टिफिकेट। रेट गाड़ियों की संख्या पर निर्भर है; फ्लीट और RTO एजेंट को कम स्लैब मिलता है। अपना नंबर दें, कुछ मिनट में सही रेट WhatsApp पर भेजेंगे।" },
-      { q: `${rto.code} के RTO एजेंट होलसेल रेट कैसे पाएं?`, a: "RTO एजेंट हमारे RTO पार्टनर प्रोग्राम में रजिस्टर करके होलसेल रेट, हर क्लाइंट पर मार्जिन और मोबाइल ऐप से सर्टिफिकेट बना सकते हैं।" },
+      { q: `${rto.code} में VLTD फिटमेंट का रेट क्या है?`, a: "यह एक ऑल-इन्क्लूसिव पैकेज है: डिवाइस, 1 पैनिक बटन, फिटिंग, 1 साल का SIM और Vahan सर्टिफिकेट। रेट गाड़ियों की संख्या पर निर्भर है; फ्लीट और RTO एजेंट को कम स्लैब मिलता है। अपना नंबर दें, हम रेट WhatsApp पर भेजेंगे।" },
+      { q: `${rto.code} के RTO एजेंट होलसेल रेट कैसे पाएं?`, a: "RTO एजेंट हमारे RTO पार्टनर प्रोग्राम में रजिस्टर करके डीलर रेट पा सकते हैं।" },
     ],
   };
 }
@@ -202,11 +202,6 @@ export function HiRtoView({ state, city, rto }: { state: StateData; city: CityDa
             <h2 className="text-xl font-black">{rto.name}</h2>
           </div>
           <p className="mt-2 text-sm text-gray-700">{rto.officeAddress}</p>
-        </div>
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-5 rounded-2xl border border-blue-100 bg-blue-50/40"><div className="text-2xl font-black text-blue-700">60 मिनट</div><div className="text-xs font-bold mt-1">Vahan 4.0 सिंक</div></div>
-          <div className="p-5 rounded-2xl border border-emerald-100 bg-emerald-50/40"><div className="text-2xl font-black text-emerald-700">1 पैनिक बटन</div><div className="text-xs font-bold mt-1">AIS 140 सर्टिफाइड</div></div>
-          <div className="p-5 rounded-2xl border border-blue-100 bg-blue-50/40"><div className="text-2xl font-black text-blue-800">रेट लॉक्ड</div><div className="text-xs font-bold mt-1">WhatsApp पर 30 सेकंड में पाएं</div></div>
         </div>
         <Link href="/tools/ais-140-checker" className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-5 py-4 text-sm hover:border-emerald-400">
           <span><strong className="text-emerald-900">पक्का नहीं कि VLTD चाहिए?</strong> <span className="text-gray-700">फ्री चेकर: 10 सेकंड में जवाब।</span></span>
@@ -262,12 +257,12 @@ export function hiStateCopy(state: StateData) {
   return {
     stName,
     title: `${stName} में VLTD डीलर: AIS 140 VLTD फिटमेंट, सभी ${n} RTO`,
-    description: `${stName} के सभी ${n} RTO में पैनिक बटन वाला AIS 140 VLTD, आपकी जगह पर फिटिंग और लगभग 1 घंटे में Vahan सर्टिफिकेट। ${stName} के VLTD नियम, स्रोत के साथ। आज का रेट WhatsApp पर पाएं।`,
+    description: `${stName} के सभी ${n} RTO में पैनिक बटन वाला AIS 140 VLTD, आपकी जगह पर फिटिंग और Vahan पर टैगिंग। ${stName} के VLTD नियम, स्रोत के साथ।`,
     faqs: [
       { q: `${stName} में किन गाड़ियों को VLTD चाहिए?`, a: "बस, स्कूल वाहन, टैक्सी, कैब जैसे पब्लिक सर्विस व्हीकल और नेशनल परमिट गुड्स व्हीकल में CMVR नियम 125H के तहत पैनिक बटन वाला AIS 140 VLTD ज़रूरी है। फिटनेस, परमिट या रजिस्ट्रेशन से पहले यह Vahan पर चालू होना चाहिए।" },
-      { q: `${stName} में VLTD लगवाने में कितना समय लगता है?`, a: "फिटिंग में लगभग 30 से 45 मिनट लगते हैं और सर्टिफिकेट लगभग 1 घंटे में Vahan पर अपडेट हो जाता है। टेक्नीशियन आपके घर, यार्ड या ट्रांसपोर्ट नगर में आता है।" },
-      { q: "VLTD का रेट क्या है?", a: "डिवाइस, 1 पैनिक बटन, फिटिंग, SIM और Vahan सर्टिफिकेट एक ही पैकेज में। रेट गाड़ियों की संख्या पर निर्भर है; फ्लीट और RTO एजेंट को कम रेट मिलता है। गाड़ी नंबर WhatsApp करें, कुछ मिनट में रेट भेजेंगे।" },
-      { q: "पुराना VLTD बंद है या कंपनी बंद हो गई, क्या करें?", a: "अगर कंपनी आपके राज्य में सर्विस नहीं दे रही तो नया अप्रूव्ड डिवाइस लगवाना सबसे जल्दी हल है। हम उसी दिन लगाकर Vahan पर अपडेट करते हैं।" },
+      { q: `${stName} में VLTD लगवाने में कितना समय लगता है?`, a: "फिटिंग में लगभग 30 से 45 मिनट लगते हैं। Vahan पर एक्टिवेशन का समय राज्य पर निर्भर है। टेक्नीशियन आपके घर, यार्ड या ट्रांसपोर्ट नगर में आता है।" },
+      { q: "VLTD का रेट क्या है?", a: "डिवाइस, 1 पैनिक बटन, फिटिंग, SIM और Vahan सर्टिफिकेट एक ही पैकेज में। रेट गाड़ियों की संख्या पर निर्भर है; फ्लीट और RTO एजेंट को कम रेट मिलता है। गाड़ी नंबर WhatsApp करें, हम रेट भेजेंगे।" },
+      { q: "पुराना VLTD बंद है या कंपनी बंद हो गई, क्या करें?", a: "अगर कंपनी आपके राज्य में सर्विस नहीं दे रही तो नया अप्रूव्ड डिवाइस लगवाना सबसे जल्दी हल है। हम नया डिवाइस लगाकर Vahan पर टैग करते हैं।" },
     ],
   };
 }
@@ -302,7 +297,7 @@ export function HiStateView({ state }: { state: StateData }) {
       <LandingHero
         badge={`${c.stName} के सभी ${rtoCount(state)} RTO`}
         title={`${c.stName} में VLTD डीलर और फिटमेंट`}
-        intro={`फिटनेस, परमिट या रजिस्ट्रेशन के लिए पैनिक बटन वाला ARAI / ICAT अप्रूव्ड AIS 140 VLTD, आपकी जगह पर फिटिंग, और लगभग 1 घंटे में Vahan पर सर्टिफिकेट।`}
+        intro={`फिटनेस, परमिट या रजिस्ट्रेशन के लिए पैनिक बटन वाला AIS 140 VLTD, आपकी जगह पर फिटिंग और Vahan पर टैगिंग।`}
         whatsappMessage={`नमस्ते NViQ, मुझे ${c.stName} में AIS 140 VLTD फिटमेंट चाहिए। आज का रेट भेजें।`}
         {...HERO_LABELS}
       >

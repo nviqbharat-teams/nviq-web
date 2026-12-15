@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { ALL_INDIA_STATES, ALL_INDIA_RTOS } from "@/data/india-rto-master";
 import Link from "next/link";
-import { KitPage, PageHero, Section } from "@/components/landing/kit";
+import { KitPage, PageHero, Section, SectionHead } from "@/components/landing/kit";
 import { rtoStateHref, rtosInState, spokenCode } from "@/lib/rto-code";
 
 const BASE = "https://www.naviqbharat.com";
@@ -57,6 +57,14 @@ export default function RtoCodeIndexPage() {
             );
           })}
         </ul>
+      </Section>
+      <Section tone="grey" labelledBy="read-title">
+        <SectionHead id="read-title" title="How to read a number plate" />
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-700">
+          In RJ 14 AB 1234, &ldquo;RJ&rdquo; is Rajasthan and &ldquo;14&rdquo; is the RTO office where the vehicle was first registered. The letters
+          after it are the series and the last four digits are the vehicle&rsquo;s own number. A vehicle keeps its code when it moves within the
+          state; it gets a new one only if it is re-registered in another state.
+        </p>
       </Section>
     </KitPage>
   );

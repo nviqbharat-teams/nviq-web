@@ -1,11 +1,10 @@
 import { Metadata } from "next";
+import { localRobots } from "@/lib/seo-scope";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTruckAreaBySlug } from "@/data/rajasthan-trucks-master";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
-import { truckRtoCanonical } from "@/lib/vltd-canonical";
 import { KitPage, Section, SectionHead, LinkRows, FaqSection, FinalCta, DirectoryBand } from "@/components/landing/kit";
-import { VltdPartnerSection } from "@/components/vltd/vltd-kit-sections";
 import { TruckPageHero, TruckComplianceSection, TruckCategoryRows } from "@/components/trucks/truck-kit";
 
 type Props = {
@@ -38,20 +37,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const { city, area } = match;
   const title = `${area.name} (${area.rtoCode}) Truck Passing & AIS 140 Fitment Center`;
-  const description = `Doorstep AIS 140 VLTD fitment at ${area.name}, ${city.name} (${area.rtoCode}). Technicians at ${area.truckYards.join(", ")}. 1-hour Vahan 4.0 certificate upload for ${area.rtoName} fitness passing.`;
+  const description = `Doorstep AIS 140 VLTD fitment at ${area.name}, ${city.name} (${area.rtoCode}). Technicians at ${area.truckYards.join(", ")}. For fitness at ${area.rtoName}.`;
 
   return {
     title,
     description,
-    keywords: [
-      `${area.name.toLowerCase()} truck passing gps`,
-      `${area.name.toLowerCase()} ais 140 fitment`,
-      `${area.rtoCode.toLowerCase()} truck fitness passing certificate`,
-      `${area.rtoCode.toLowerCase()} rto gps center`,
-      `doorstep truck gps ${city.name.toLowerCase()}`,
-      `mining e-ravanna tracker ${area.name.toLowerCase()}`,
-      `rto agent wholesale gps ${area.rtoCode.toLowerCase()}`,
-    ],
+    keywords: null,
     openGraph: {
       title,
       description,
@@ -60,8 +51,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "en_IN",
       type: "website",
     },
+    // Template filled with a place name: noindex since the Dec 2026 manual action.
+    robots: localRobots(false),
     alternates: {
-      canonical: truckRtoCanonical(resolved.state, resolved.city, area.rtoCode, `/truck-passing/${resolved.state}/${resolved.city}/${resolved.area}`),
+      canonical: `https://www.naviqbharat.com/truck-passing/${resolved.state}/${resolved.city}/${resolved.area}`,
     },
   };
 }
@@ -85,11 +78,11 @@ export default async function TruckPassingAreaPage({ params }: Props) {
   const areaFaqs = [
     {
       q: `How fast can a technician reach my vehicle in ${area.name}?`,
-      a: `Our certified field engineers operate directly out of ${area.name} and reach your parking yard, workshop, or dhaba within ${area.doorstepFitmentTime}.`,
+      a: `Yes. Send your vehicle number and location and we agree a time.`,
     },
     {
       q: `Which RTO office oversees fitness passing for ${area.name}?`,
-      a: `Commercial vehicles operating out of ${area.name} fall under ${area.rtoName} (${area.rtoCode}). Our fitment certificate is pushed to Vahan 4.0 within 60 minutes for immediate fitness inspection.`,
+      a: `Commercial vehicles operating out of ${area.name} fall under ${area.rtoName} (${area.rtoCode}).`,
     },
     {
       q: `Can I get bulk fleet fitment done at ${area.name} parking yards?`,
@@ -120,8 +113,8 @@ export default async function TruckPassingAreaPage({ params }: Props) {
         eyebrow={`${area.rtoCode} · ${area.name}`}
         title={`${area.name} truck passing & VLTD fitment`}
         highlight={area.name}
-        intro={`Doorstep AIS 140 VLTD fitment at ${area.name}, ${city.name}. Vahan 4.0 certificate in about an hour and Rajasthan DMG Khanij e-Ravanna whitelisted.`}
-        points={[`Technician in ${area.doorstepFitmentTime}`, `Synced to ${area.rtoCode} records`, "1 emergency panic button", "Zero battery drain"]}
+        intro={`Doorstep AIS 140 VLTD fitment at ${area.name}, ${city.name}. Tagged to your vehicle on Vahan.`}
+        points={["Technician comes to you", "Tagged on Vahan", "1 emergency panic button"]}
         waMessage={waMessage}
         topic={`Truck AIS 140 fitment (${area.name}, ${city.name})`}
         source={`truck_passing_${city.slug}_${area.slug}`}
@@ -166,8 +159,8 @@ export default async function TruckPassingAreaPage({ params }: Props) {
           </div>
           <div className="border-b border-[#D9DEE6] py-6">
             <dt className="text-sm font-semibold text-slate-500">Fitment and passing turnaround</dt>
-            <dd className="mt-3 font-display text-3xl font-bold text-[#0F8A4B]">{area.doorstepFitmentTime}</dd>
-            <dd className="mt-2 text-sm leading-relaxed text-slate-600">{area.passingDetails}</dd>
+            <dd className="mt-3 font-display text-3xl font-bold text-[#0F8A4B]">At your yard</dd>
+            <dd className="mt-2 text-sm leading-relaxed text-slate-600">Send your location and we agree a time.</dd>
           </div>
         </dl>
       </Section>
@@ -176,7 +169,6 @@ export default async function TruckPassingAreaPage({ params }: Props) {
 
       <TruckCategoryRows />
 
-      <VltdPartnerSection locationName={area.name} />
 
       <FaqSection faqs={areaFaqs} title={`${area.name} questions`} track="truck_passing_area_faq_call" />
 

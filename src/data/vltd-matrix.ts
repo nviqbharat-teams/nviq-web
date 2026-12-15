@@ -633,6 +633,7 @@ export const SKIP_STATE_VEHICLE: readonly string[] = [
   "MP:private-bus",
   "MP:tourist-bus",
   "RJ:maxi-cab",
+  "MP:pre-2019-psv",
   "RJ:private-bus",
   "RJ:taxi",
   "RJ:tourist-bus",

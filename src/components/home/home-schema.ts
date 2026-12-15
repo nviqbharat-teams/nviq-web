@@ -2,7 +2,7 @@
 // (same address as the footer, Contact page and Google Business Profile: keep all four
 // identical), the VLTD Product (with an Offer once a public starting price is set in
 // src/lib/pricing.ts), the fitment Service, and FAQPage for the questions on the page.
-import { SALES_PHONE_DISPLAY, SAME_AS } from "@/lib/contact";
+import { BUSINESS_ADDRESS, SALES_PHONE_DISPLAY, SAME_AS } from "@/lib/contact";
 import { STARTING_PRICE_INR } from "@/lib/pricing";
 
 const SITE = "https://www.naviqbharat.com";
@@ -34,14 +34,7 @@ export function homeJsonLd(faqs: { q: string; a: string }[], lang: "en" | "hi" =
         logo: `${SITE}/logo.jpeg`,
         image: `${SITE}/logo.jpeg`,
         telephone: SALES_PHONE_DISPLAY,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "320, 3rd floor, Wonder Mall, Company Bagh Road, Katla, Sector 7",
-          addressLocality: "Alwar",
-          addressRegion: "Rajasthan",
-          postalCode: "301001",
-          addressCountry: "IN",
-        },
+        address: BUSINESS_ADDRESS,
         // Hours as stated on the site (FAQ, footer): Monday to Saturday, 9 am to 7 pm.
         openingHoursSpecification: [
           {
@@ -74,7 +67,7 @@ export function homeJsonLd(faqs: { q: string; a: string }[], lang: "en" | "hi" =
               name: "NViQ AIS 140 VLTD & Mines VLTD Tracker",
               image: `${SITE}/logo.jpeg`,
               description:
-                "Government-approved AIS 140 VLTD tracker for commercial vehicles, mining tippers, and dumpers with an emergency panic button and Vahan 4.0 sync.",
+                "AIS 140 VLTD tracker for commercial vehicles, mining tippers, and dumpers with an emergency panic button and Vahan 4.0 sync.",
               brand: { "@type": "Brand", name: "NViQ" },
               offers: {
                 "@type": "Offer",
@@ -91,12 +84,12 @@ export function homeJsonLd(faqs: { q: string; a: string }[], lang: "en" | "hi" =
       {
         "@type": "Service",
         "@id": `${SITE}/#vltd-service`,
-        name: "AIS 140 VLTD Fitment & Mining Portal Whitelist Certification",
-        serviceType: "Automotive VLTD Tracking & Compliance Certification",
+        name: "AIS 140 VLTD fitment",
+        serviceType: "VLTD fitment and Vahan tagging",
         provider: { "@id": `${SITE}/#organization` },
         areaServed: { "@type": "Country", name: "India" },
         description:
-          "Doorstep installation of ARAI/ICAT certified AIS 140 devices with certificate upload to Vahan 4.0 and state mining portals (Rajasthan DMG, MP Khanij, Gujarat i-Khanij, Haryana e-Ravanna) in about 1 hour.",
+          "Installation of AIS 140 devices at the customer's yard, with tagging on Vahan.",
       },
       {
         "@type": "FAQPage",

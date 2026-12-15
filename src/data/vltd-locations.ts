@@ -12,7 +12,6 @@ export interface CityData {
   slug: string;
   rtos: RtoOffice[];
   majorIndustries: string[];
-  installationTurnaround: string; // e.g. "2 to 4 Hours"
 }
 
 export interface StateData {
@@ -32,49 +31,6 @@ export interface StateData {
   stateFaqs: { q: string; a: string }[];
 }
 
-export const VLTD_PRICING_SLABS = [
-  {
-    min: 1,
-    max: 1,
-    label: "Single Vehicle",
-    pricePerUnit: 3799,
-    originalPrice: 5499,
-    turnaroundTime: "Same Day (2-4 Hrs)",
-    certificateTime: "Within 1 Hour",
-    badge: "Most Popular for Passing",
-  },
-  {
-    min: 2,
-    max: 5,
-    label: "Small Fleet (2-5)",
-    pricePerUnit: 3399,
-    originalPrice: 5199,
-    turnaroundTime: "Same Day",
-    certificateTime: "Instant Batch Upload",
-    badge: "Save 38%",
-  },
-  {
-    min: 6,
-    max: 10,
-    label: "Medium Fleet (6-10)",
-    pricePerUnit: 3099,
-    originalPrice: 4899,
-    turnaroundTime: "Dedicated Technician",
-    certificateTime: "Priority Mining Upload",
-    badge: "Volume Saver",
-  },
-  {
-    min: 11,
-    max: 100,
-    label: "Bulk & RTO Partner (10+)",
-    pricePerUnit: 2699,
-    originalPrice: 4499,
-    turnaroundTime: "On-Site Fleet Camp",
-    certificateTime: "Instant Portal Self-Issue",
-    badge: "RTO Consultant Wholesale",
-  },
-];
-
 export const VLTD_LOCATIONS: StateData[] = [
   {
     name: "Rajasthan",
@@ -89,26 +45,12 @@ export const VLTD_LOCATIONS: StateData[] = [
     transportDepartment: "Rajasthan Transport Department (Parivahan)",
     vahanIntegrated: true,
     commonVehicleTypes: ["Dumpers & Tippers", "Bajri Trucks", "Granite & Marble Carriers", "Commercial Buses", "School Buses", "Oil Tankers"],
-    stateFaqs: [
-      {
-        q: "Is NViQ VLTD approved by Rajasthan Department of Mines & Geology (DMG)?",
-        a: "Yes. NViQ AIS 140 VLTD devices are fully whitelisted and certified for integration with the Rajasthan DMG Khanij Online Portal. You receive an instant verification receipt for transit pass (e-Ravanna) generation.",
-      },
-      {
-        q: "How fast can I get the VLTD certificate for RTO fitness in Rajasthan?",
-        a: "Our fitment certificates are generated and synchronized with Vahan 4.0 within 60 minutes of installation, allowing your vehicle passing or fitness inspection to proceed without delay.",
-      },
-      {
-        q: "How can RTO consultants in Rajasthan partner with NViQ?",
-        a: "RTO agents across Jaipur, Bhilwara, Jodhpur, and other hubs can register for our Partner Portal to access wholesale dealer pricing, instant certificate generation, and dedicated portal support.",
-      },
-    ],
+    stateFaqs: [],
     cities: [
       {
         name: "Jaipur",
         slug: "jaipur",
         majorIndustries: ["Marble & Stone Cutting", "Transport Nagar Logistics", "Automotive Ancillary", "Gem & Jewelry Transport"],
-        installationTurnaround: "Within 2 to 4 Hours",
         rtos: [
           {
             code: "RJ-14",
@@ -132,7 +74,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Bhilwara",
         slug: "bhilwara",
         majorIndustries: ["Textile Transport", "Sand & Mineral Mining", "Iron Ore Transport"],
-        installationTurnaround: "Same-Day Doorstep Fitment",
         rtos: [
           {
             code: "RJ-06",
@@ -148,7 +89,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Jodhpur",
         slug: "jodhpur",
         majorIndustries: ["Sandstone & Granite Mining", "Handicrafts Export Fleet", "Limestone Transport"],
-        installationTurnaround: "Same-Day Fitment",
         rtos: [
           {
             code: "RJ-19",
@@ -164,7 +104,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Alwar",
         slug: "alwar",
         majorIndustries: ["Bhiwadi NCR Logistics", "Mineral Crusher Zone", "Automobile Carriers"],
-        installationTurnaround: "Within 3 Hours",
         rtos: [
           {
             code: "RJ-02",
@@ -180,7 +119,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Udaipur",
         slug: "udaipur",
         majorIndustries: ["Marble & Zinc Mining", "Mineral Slurry Transport", "Tourism Coaches"],
-        installationTurnaround: "Same-Day Doorstep",
         rtos: [
           {
             code: "RJ-27",
@@ -196,7 +134,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Kishangarh",
         slug: "kishangarh",
         majorIndustries: ["Asia Largest Marble Mandi", "Granite Processing", "Heavy Stone Logistics"],
-        installationTurnaround: "Within 1 to 2 Hours",
         rtos: [
           {
             code: "RJ-42",
@@ -212,7 +149,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Chittorgarh",
         slug: "chittorgarh",
         majorIndustries: ["Mega Cement Plants", "Limestone Mining", "Fly-Ash Transport"],
-        installationTurnaround: "Within 2 Hours",
         rtos: [
           {
             code: "RJ-09",
@@ -228,7 +164,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Rajsamand",
         slug: "rajsamand",
         majorIndustries: ["White Marble Quarries", "Granite Gangsaw Units", "Zinc Slurry Haulage"],
-        installationTurnaround: "Same-Day Doorstep Fitment",
         rtos: [
           {
             code: "RJ-30",
@@ -244,7 +179,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Nagaur",
         slug: "nagaur",
         majorIndustries: ["Makrana White Marble", "Didwana Salt Production", "Gypsum Mining"],
-        installationTurnaround: "Within 2 to 3 Hours",
         rtos: [
           {
             code: "RJ-21",
@@ -260,7 +194,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Bikaner",
         slug: "bikaner",
         majorIndustries: ["Plaster of Paris (POP) Bulkers", "Ceramic Clay Transport", "Desert Wool Logistics"],
-        installationTurnaround: "Same-Day Fitment",
         rtos: [
           {
             code: "RJ-07",
@@ -276,7 +209,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Barmer",
         slug: "barmer",
         majorIndustries: ["Crude Oil Fields", "HPCL Pachpadra Refinery", "Bentonite Mining"],
-        installationTurnaround: "Same-Day Doorstep Fitment",
         rtos: [
           {
             code: "RJ-04",
@@ -292,7 +224,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Kota",
         slug: "kota",
         majorIndustries: ["Kota Stone Mining", "Fertilizer & Chemical Fleet", "Student Transit Fleet"],
-        installationTurnaround: "Same-Day Fitment",
         rtos: [
           {
             code: "RJ-20",
@@ -319,26 +250,12 @@ export const VLTD_LOCATIONS: StateData[] = [
     transportDepartment: "Madhya Pradesh Transport Department (Parivahan)",
     vahanIntegrated: true,
     commonVehicleTypes: ["Sand Dumper (Ret)", "Coal Tippers", "Stone Crushers", "Agricultural Tractors/Trailers", "Commercial Buses", "Liquid Chemical Tankers"],
-    stateFaqs: [
-      {
-        q: "Is NViQ VLTD tracking compliant with MP Khanij Online tracking rules?",
-        a: "Yes. NViQ is certified and registered with MP Khanij Nigam. The device automatically syncs telemetry with the government tracking servers for e-TP (e-Transit Pass) generation.",
-      },
-      {
-        q: "Can I do vehicle passing in Indore or Bhopal without visiting the RTO office for VLTD tracking testing?",
-        a: "Our certified technicians conduct the on-site fitment and instant panic-button testing upload. Your test report is synced directly to Vahan 4.0 so your RTO consultant can complete fitness passing smoothly.",
-      },
-      {
-        q: "Do you offer wholesale bulk discounts for MP sand & mining truck syndicates?",
-        a: "Yes. We offer special fleet packages for dumper unions, quarry contractors, and RTO consultant associations with wholesale pricing and free installation camps.",
-      },
-    ],
+    stateFaqs: [],
     cities: [
       {
         name: "Indore",
         slug: "indore",
         majorIndustries: ["Commercial Transport Hub", "Pharmaceutical Logistics", "Sand & Aggregate Supply", "Food Processing Fleet"],
-        installationTurnaround: "Within 2 Hours",
         rtos: [
           {
             code: "MP-09",
@@ -354,7 +271,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Bhopal",
         slug: "bhopal",
         majorIndustries: ["Heavy Machinery Transit", "Sand Transport (Narmada basin)", "Inter-state Logistics"],
-        installationTurnaround: "Within 2 to 4 Hours",
         rtos: [
           {
             code: "MP-04",
@@ -370,7 +286,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Singrauli",
         slug: "singrauli",
         majorIndustries: ["Coal Mining Heavy Haul", "Power Plant Coal Tippers", "Heavy Earthmoving Equipment"],
-        installationTurnaround: "Same-Day Mine-site Fitment",
         rtos: [
           {
             code: "MP-53",
@@ -386,7 +301,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Jabalpur",
         slug: "jabalpur",
         majorIndustries: ["Mineral & Sand Logistics", "Defense Vehicle Assembly", "Agricultural Haulage"],
-        installationTurnaround: "Same-Day Fitment",
         rtos: [
           {
             code: "MP-20",
@@ -402,7 +316,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Gwalior",
         slug: "gwalior",
         majorIndustries: ["Sand & Stone Mining", "Textile Transit", "Heavy Commercial Haulage"],
-        installationTurnaround: "Within 3 Hours",
         rtos: [
           {
             code: "MP-07",
@@ -422,33 +335,19 @@ export const VLTD_LOCATIONS: StateData[] = [
     capital: "Gandhinagar",
     miningPortal: {
       name: "Gujarat i-Khanij Portal (Industries & Mines)",
-      description: "Mandatory ARAI/ICAT certified AIS 140 tracking with dual SIM roaming for bauxite, lignite, limestone, and chemical tankers.",
+      description: "AIS 140 tracking for bauxite, lignite, limestone, and chemical tankers.",
       integrated: true,
       portalUrlName: "ikhanij.gujarat.gov.in",
     },
     transportDepartment: "Gujarat Ports and Transport Department",
     vahanIntegrated: true,
     commonVehicleTypes: ["Hazardous Chemical Tankers", "Port Container Trailers", "Lignite & Bauxite Dumpers", "Ceramic Transport Trucks", "School & Staff Buses"],
-    stateFaqs: [
-      {
-        q: "Is NViQ VLTD certified for hazardous chemical tankers in Gujarat?",
-        a: "Yes. Our devices come with PESO and IP67 certified flame-retardant wiring harnesses, panic button, and SOS alarms as mandated by Gujarat RTOs for petroleum and hazardous chemical carriers.",
-      },
-      {
-        q: "Can ceramic and tile transporters in Morbi get same-day bulk installation?",
-        a: "Yes. We have dedicated technician squads stationed in Morbi and Rajkot providing doorstep fitment at ceramic factory yards within 2 to 4 hours.",
-      },
-      {
-        q: "How does the RTO consultant referral payout work in Gujarat?",
-        a: "RTO agents receive instant digital wallet credits or direct bank transfers for every fitment certificate generated through their consultant code.",
-      },
-    ],
+    stateFaqs: [],
     cities: [
       {
         name: "Ahmedabad",
         slug: "ahmedabad",
         majorIndustries: ["Textile & Chemical Logistics", "Port Rail Transit", "Commercial Goods Distribution"],
-        installationTurnaround: "Within 2 Hours",
         rtos: [
           {
             code: "GJ-01",
@@ -472,7 +371,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Surat",
         slug: "surat",
         majorIndustries: ["Textile & Diamond Courier", "Hazira Industrial Port Fleet", "Chemical Transport"],
-        installationTurnaround: "Within 2 to 4 Hours",
         rtos: [
           {
             code: "GJ-05",
@@ -488,7 +386,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Morbi",
         slug: "morbi",
         majorIndustries: ["Ceramic Tiles & Sanitaryware Export", "Clay & Mineral Haulage", "Heavy Multiaxle Trailers"],
-        installationTurnaround: "Same-Day Factory Fitment",
         rtos: [
           {
             code: "GJ-36",
@@ -504,7 +401,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Gandhidham / Kutch",
         slug: "kutch-gandhidham",
         majorIndustries: ["Kandla & Mundra Port Container Fleet", "Salt Transport", "Timber & Mineral Logistics"],
-        installationTurnaround: "Within 3 Hours",
         rtos: [
           {
             code: "GJ-12",
@@ -520,7 +416,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Vadodara",
         slug: "vadodara",
         majorIndustries: ["Chemical & Petrochemical Fleet", "Engineering Goods", "Fertilizer Logistics"],
-        installationTurnaround: "Within 2 Hours",
         rtos: [
           {
             code: "GJ-06",
@@ -547,26 +442,12 @@ export const VLTD_LOCATIONS: StateData[] = [
     transportDepartment: "Haryana Transport Department (State Transport Authority)",
     vahanIntegrated: true,
     commonVehicleTypes: ["NCR Commercial Cabs", "Mining Tippers & Dumpers", "E-Commerce Delivery Trucks", "Automobile Carriers", "School Buses"],
-    stateFaqs: [
-      {
-        q: "Is NViQ AIS 140 VLTD accepted for NCR fitness passing in Gurugram and Faridabad?",
-        a: "Yes. Our devices fulfill all Delhi-NCR STA and Haryana Transport Department guidelines including CAQM (Commission for Air Quality Management) fitness compliance requirements.",
-      },
-      {
-        q: "Can Yamunanagar stone and sand mining trucks get instant e-Ravanna activation?",
-        a: "Yes. NViQ is connected to Haryana e-Ravanna systems. Once installed, your vehicle telemetry is whitelisted immediately for transit pass approval.",
-      },
-      {
-        q: "What is the warranty and support for RTO consultants in Haryana?",
-        a: "Every device comes with a yearly plan that renews every year, dual SIM connectivity, and priority support on WhatsApp for certificate clearances. Device replacement is not free.",
-      },
-    ],
+    stateFaqs: [],
     cities: [
       {
         name: "Gurugram",
         slug: "gurugram",
         majorIndustries: ["Auto Logistics (Maruti / Honda belt)", "Corporate Cab Fleet", "NCR Goods Transit"],
-        installationTurnaround: "Within 2 Hours",
         rtos: [
           {
             code: "HR-26",
@@ -590,7 +471,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Faridabad",
         slug: "faridabad",
         majorIndustries: ["Engineering & Metal Fabrication", "NCR Construction Tippers", "Interstate Freight"],
-        installationTurnaround: "Within 2 to 4 Hours",
         rtos: [
           {
             code: "HR-51",
@@ -606,7 +486,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Yamunanagar",
         slug: "yamunanagar",
         majorIndustries: ["Sand & Gravel Mining (Yamuna Basin)", "Plywood & Timber Transit", "Heavy Machinery Haulage"],
-        installationTurnaround: "Same-Day Doorstep Fitment",
         rtos: [
           {
             code: "HR-58",
@@ -622,7 +501,6 @@ export const VLTD_LOCATIONS: StateData[] = [
         name: "Panipat",
         slug: "panipat",
         majorIndustries: ["Textile Machinery & Blanket Transit", "IOCL Refinery Chemical Tankers", "Heavy Logistics"],
-        installationTurnaround: "Within 3 Hours",
         rtos: [
           {
             code: "HR-06",

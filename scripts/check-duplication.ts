@@ -6,10 +6,11 @@
 // Fails when a pair in an enforced group is above the limit; prints the worst 20 pairs.
 //
 //   BASE=http://localhost:3000 npx tsx scripts/check-duplication.ts
-//   BASE=https://www.naviqbharat.com npx tsx scripts/check-duplication.ts --groups=rj_local   (before numbers)
-//   --strict also enforces the report-only groups (existing Rajasthan district/RTO pages).
+//   BASE=https://www.naviqbharat.com npx tsx scripts/check-duplication.ts --groups=state_all   (before numbers)
+//   --strict also enforces the report-only groups .
 import { MATRIX_STATES, VEHICLE_PAGE_SLUGS, stateVehiclePairs, getMatrixState } from "../src/data/vltd-matrix";
-import { getStateBySlug } from "../src/data/vltd-india";
+import { getAllStates } from "../src/data/vltd-india";
+import { RTO_SERVICES, VLTD_PERMIT_SERVICES } from "../src/data/rto-services";
 
 const BASE = (process.env.BASE || "http://localhost:3000").replace(/\/$/, "");
 const LIMIT = Number(process.env.LIMIT || 0.5);
@@ -49,16 +50,17 @@ function suggestSkips(pages: Map<string, Set<string>>): string[] {
 }
 const only = args.find((a) => a.startsWith("--groups="))?.split("=")[1]?.split(",");
 
-const rj = getStateBySlug("rajasthan")!;
+const states = getAllStates().map((s) => s.slug);
+const services = RTO_SERVICES.map((s) => s.slug).filter((s) => !VLTD_PERMIT_SERVICES[s]);
 const GROUPS: { name: string; enforce: boolean; urls: string[] }[] = [
   { name: "state_vehicle", enforce: true, urls: stateVehiclePairs().map(({ state, vehicle }) => `/vltd/${state.slug}/${vehicle.slug}`) },
   { name: "vehicle", enforce: true, urls: VEHICLE_PAGE_SLUGS.map((s) => `/vltd/vehicle/${s}`) },
   { name: "state_hub", enforce: true, urls: MATRIX_STATES.map((s) => `/vltd/${s.slug}`) },
-  {
-    name: "rj_local",
-    enforce: false,
-    urls: rj.cities.flatMap((c) => [...(c.rtos.length > 1 ? [`/vltd/rajasthan/${c.slug}`] : []), ...c.rtos.map((r) => `/vltd/rajasthan/${c.slug}/${r.slug}`)]),
-  },
+  { name: "state_all", enforce: false, urls: states.map((s) => `/vltd/${s}`) },
+  { name: "rto_code", enforce: false, urls: states.map((s) => `/rto-code/${s}`) },
+  { name: "rto_service", enforce: false, urls: services.map((s) => `/rto-services/${s}`) },
+  // One service across states: the templated family that is still indexed.
+  { name: "rto_service_state", enforce: false, urls: ["rajasthan", "uttar-pradesh", "haryana", "delhi", "gujarat", "bihar"].map((s) => `/rto-services/${services[0]}/${s}`) },
 ].filter((g) => !only || only.includes(g.name));
 
 /**
@@ -125,7 +127,7 @@ async function fetchAll(urls: string[], conc = 4): Promise<Map<string, Set<strin
         for (let attempt = 1; ; attempt++) {
           try {
             const res = await fetch(BASE + u, { redirect: "follow" });
-            if (!res.ok) throw new Error(`${u}: HTTP ${res.status}`);
+            if (!res.ok || res.redirected) throw new Error(`${u}: HTTP ${res.status}`);
             html = await res.text();
             break;
           } catch (e) {

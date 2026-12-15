@@ -1,9 +1,9 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isIndexedRtoPage, localRobots } from "@/lib/seo-scope";
+import { localRobots } from "@/lib/seo-scope";
 import { HiRtoView, hiRtoCopy } from "@/components/hi/hi-views";
 import { getRtoByCode } from "@/data/vltd-india";
-import { hasHindiState, hiAlternates } from "@/lib/hreflang";
+import { hasHindiState, hiTemplateAlternates } from "@/lib/hreflang";
 
 type Props = { params: Promise<{ state: string; city: string; "rto-code": string }> };
 
@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: c.title,
     description: c.description,
-    alternates: hiAlternates(path),
-    robots: localRobots(isIndexedRtoPage(m.state.slug, m.city.rtos.length)),
+    alternates: hiTemplateAlternates(path),
+    robots: localRobots(false),
     openGraph: { title: c.title, description: c.description, url: `https://www.naviqbharat.com/hi${path}`, siteName: "NViQ", locale: "hi_IN", type: "website" },
   };
 }

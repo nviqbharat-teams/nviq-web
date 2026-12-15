@@ -1,9 +1,9 @@
 import { Metadata } from "next";
+import { localRobots } from "@/lib/seo-scope";
 import { notFound } from "next/navigation";
 import { getTruckCategoryBySlug, RAJASTHAN_TRUCK_CITIES, TRUCK_CATEGORIES } from "@/data/rajasthan-trucks-master";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
 import { KitPage, Section, SectionHead, LinkRows, FaqSection, FinalCta, DirectoryBand } from "@/components/landing/kit";
-import { VltdPartnerSection } from "@/components/vltd/vltd-kit-sections";
 import { TruckPageHero, TruckComplianceSection } from "@/components/trucks/truck-kit";
 
 type Props = {
@@ -35,23 +35,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!cat) {
     return {
       title: "Rajasthan Truck AIS 140 VLTD",
-      description: "Govt-approved AIS 140 VLTD fitment across Rajasthan.",
+      description: "AIS 140 VLTD fitment across Rajasthan.",
     };
   }
 
-  const title = `Rajasthan ${cat.title} AIS 140 VLTD | DMG Khanij e-Ravanna Approved`;
-  const description = `Govt-certified AIS 140 VLTD installation for ${cat.title} across Rajasthan. 1-hour Vahan 4.0 certificate, Rajasthan DMG Khanij portal whitelist for e-Ravanna, and doorstep fitment at major Transport Nagars.`;
+  const title = `Rajasthan ${cat.title} AIS 140 VLTD in Rajasthan`;
+  const description = `AIS 140 VLTD installation for ${cat.title} across Rajasthan. Fitted at major transport nagars.`;
 
   return {
     title,
     description,
-    keywords: [
-      `rajasthan ${cat.slug} gps passing`,
-      `rajasthan ${cat.slug} ais 140 fitment`,
-      `${cat.slug} dmg khanij tracker`,
-      `e-ravanna ${cat.slug} rajasthan`,
-      ...cat.keywords.map((k) => `${k} rajasthan`),
-    ],
+    keywords: null,
     openGraph: {
       title,
       description,
@@ -60,6 +54,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "en_IN",
       type: "website",
     },
+    // Template filled with a place name: noindex since the Dec 2026 manual action.
+    robots: localRobots(false),
     alternates: {
       canonical: `https://www.naviqbharat.com/trucks/${resolved.category}/${resolved.state}`,
     },
@@ -90,16 +86,8 @@ export default async function StateTruckCategoryPage({ params }: Props) {
 
   const stateCatFaqs = [
     {
-      q: `Why is AIS 140 mandatory for ${cat.title} in Rajasthan?`,
-      a: `Under Rajasthan Department of Mines & Geology (DMG) and MoRTH orders, all ${cat.title} vehicles must have ARAI-approved AIS 140 devices with a panic button to generate e-Ravanna transit passes and pass annual RTO fitness.`,
-    },
-    {
       q: `Can I get doorstep fitment for ${cat.title} at mining pits or sawmills?`,
-      a: `Yes. Our mobile technicians visit marble sawmills, sand river basins, quarry weighbridges, and transport yards across Rajasthan within 1 to 2 hours.`,
-    },
-    {
-      q: `How do I avoid illegal mining fines for my ${cat.title}?`,
-      a: `Installing an NViQ certified device guarantees immediate integration with the Rajasthan Khanij Online Portal (mines.rajasthan.gov.in), protecting you from ₹25,000+ fines.`,
+      a: `Yes. Our mobile technicians visit marble sawmills, sand river basins, quarry weighbridges, and transport yards across Rajasthan.`,
     },
   ];
 
@@ -109,7 +97,7 @@ export default async function StateTruckCategoryPage({ params }: Props) {
     <KitPage>
       <JsonLdSchema
         pageTitle={`Rajasthan ${cat.title} AIS 140 VLTD Fitment`}
-        description={`Govt-approved AIS 140 VLTD fitment for ${cat.title} across Rajasthan.`}
+        description={`AIS 140 VLTD fitment for ${cat.title} across Rajasthan.`}
         url={`https://www.naviqbharat.com/trucks/${resolved.category}/${resolved.state}`}
         locationName="Rajasthan"
         faqs={stateCatFaqs}
@@ -126,8 +114,8 @@ export default async function StateTruckCategoryPage({ params }: Props) {
         eyebrow="Rajasthan fleet passing"
         title={`Rajasthan ${cat.title} VLTD fitment`}
         highlight={cat.title}
-        intro={`Doorstep AIS 140 VLTD fitment for ${cat.title} across Rajasthan. Pre-whitelisted for DMG Khanij e-Ravanna, with the Vahan 4.0 certificate in about an hour.`}
-        points={["DMG Khanij e-Ravanna ready", "1 emergency panic button", "Certificate in ~60 minutes", "Technician comes to you"]}
+        intro={`Doorstep AIS 140 VLTD fitment for ${cat.title} across Rajasthan. Tagged to your vehicle on Vahan.`}
+        points={["1 emergency panic button", "Tagged on Vahan", "Technician comes to you"]}
         waMessage={waMessage}
         topic={`AIS 140 VLTD fitment for ${cat.title} (Rajasthan)`}
         source={`trucks_${cat.slug}_rajasthan`}
@@ -154,7 +142,6 @@ export default async function StateTruckCategoryPage({ params }: Props) {
         </div>
       </Section>
 
-      <VltdPartnerSection locationName="Rajasthan" />
 
       <FaqSection faqs={stateCatFaqs} title={`Rajasthan ${cat.title} questions`} track="trucks_state_faq_call" />
 

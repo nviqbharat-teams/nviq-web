@@ -4,7 +4,8 @@ import { permitServiceTarget } from "@/lib/vltd-canonical";
 import { HiServiceView } from "@/components/hi/hi-views";
 import { RTO_SERVICES, VLTD_PERMIT_SERVICES, getRtoService } from "@/data/rto-services";
 import { RTO_SERVICES_HI } from "@/data/hi/rto-services-hi";
-import { hiAlternates } from "@/lib/hreflang";
+import { localRobots } from "@/lib/seo-scope";
+import { hiTemplateAlternates } from "@/lib/hreflang";
 
 type Props = { params: Promise<{ service: string }> };
 export const dynamicParams = false;
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const svc = getRtoService((await params).service);
   if (!svc) return {};
   const t = RTO_SERVICES_HI[svc.slug];
-  return { title: t.title, description: t.meta, alternates: hiAlternates(`/rto-services/${svc.slug}`), openGraph: { title: t.title, description: t.meta, locale: "hi_IN", type: "website" } };
+  return { title: t.title, description: t.meta, robots: localRobots(false), alternates: hiTemplateAlternates(`/rto-services/${svc.slug}`), openGraph: { title: t.title, description: t.meta, locale: "hi_IN", type: "website" } };
 }
 
 export default async function Page({ params }: Props) {

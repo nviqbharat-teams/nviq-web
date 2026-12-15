@@ -1,12 +1,20 @@
-// Public starting price for the yearly AIS 140 VLTD plan (device + 1-year SIM/data +
-// doorstep fitting + Vahan / mining portal activation + app), per vehicle, in rupees.
+// Public price of the yearly AIS 140 VLTD plan (device, panic button, fitting, 1-year SIM
+// and data, Vahan activation), per vehicle, in rupees, GST included.
 //
-// While this is null the site shows no figure: the hero says "one all-inclusive yearly
-// price" and the price goes out on WhatsApp, as before. Once set, the home hero shows
-// "From ₹X / vehicle / year" and the home Product schema gets an Offer.
-// TODO(owner): set the real lowest price you are willing to show publicly (GST-inclusive), e.g. 7500.
+// This is the only place a price is set. While STARTING_PRICE_INR is null no page shows a
+// figure, a blurred figure or "unlock price": pages say what the price covers and that we
+// quote on call or WhatsApp. Once set, the VLTD pages, the home hero, the price tool, the
+// price guide and the Offer schema all show it.
+// TODO(owner): set the real lowest price, and the highest one if you want a range.
 export const STARTING_PRICE_INR: number | null = null;
+export const MAX_PRICE_INR: number | null = null;
 
 export function formatInr(n: number): string {
   return `₹${n.toLocaleString("en-IN")}`;
+}
+
+/** "₹5,000 to ₹7,500" / "From ₹5,000", or null while no price is set. */
+export function publicPrice(): string | null {
+  if (!STARTING_PRICE_INR) return null;
+  return MAX_PRICE_INR ? `${formatInr(STARTING_PRICE_INR)} to ${formatInr(MAX_PRICE_INR)}` : `From ${formatInr(STARTING_PRICE_INR)}`;
 }

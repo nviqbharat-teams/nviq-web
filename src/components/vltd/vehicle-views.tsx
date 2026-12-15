@@ -208,7 +208,8 @@ export function VehicleView({ v }: { v: Vehicle }) {
         eyebrow={`Who needs VLTD · Updated ${formatFactDate(RULES_AS_OF)}`}
         title={`VLTD for ${v.name.toLowerCase()}`}
         intro={`${v.examples}. ${answer}`}
-        points={[`Required in ${required.length} of ${MATRIX_STATES.length} states`, "Fitted at your yard", "Vahan update in ~1 hour"]}
+        points={[`Required in ${required.length} of ${MATRIX_STATES.length} states`, "Fitted at your yard", "Tagged on Vahan"]}
+        contact={{ message: `Hi NViQ, I need an AIS 140 VLTD for my ${v.short.toLowerCase()}. Please send the price.`, track: "vltd_vehicle_hero" }}
       >
         <QuickLeadForm variant="kit" topic={`AIS 140 VLTD for ${v.name}`} source={`vltd_vehicle_${v.slug}`} productOfInterest="ais_140_vltd" />
       </PageHero>
@@ -277,7 +278,7 @@ export function VehicleView({ v }: { v: Vehicle }) {
 
       <FinalCta
         title={`Need a VLTD for your ${v.short.toLowerCase()}?`}
-        sub="Approved AIS 140 device with a panic button, fitted at your place, updated on Vahan the same day."
+        sub="AIS 140 device with a panic button, fitted at your place and tagged on Vahan."
         whatsappMessage={`Hi NViQ, I need an AIS 140 VLTD for my ${v.short.toLowerCase()}. Please share today's price.`}
         track="vltd_vehicle_final"
       />
@@ -352,7 +353,8 @@ export function StateVehicleView({ s, v }: { s: StateMatrixData; v: Vehicle }) {
         eyebrow={`${s.name} · ${STATUS_TEXT[st].label}`}
         title={`VLTD for ${v.short.toLowerCase()} in ${s.name}`}
         intro={`${v.examples}. ${STATUS_TEXT[st].meaning}`}
-        points={[STATUS_TEXT[st].label, `Fitted across ${s.name}`, "Vahan update in ~1 hour"]}
+        points={[STATUS_TEXT[st].label, "Fitted at your yard", "Tagged on Vahan"]}
+        contact={{ message: `Hi NViQ, I need an AIS 140 VLTD for my ${v.short.toLowerCase()} in ${s.name}. Please send the price.`, track: "vltd_state_vehicle_hero" }}
       >
         <QuickLeadForm variant="kit" topic={`AIS 140 VLTD for ${v.name} (${s.name})`} source={`vltd_${s.code.toLowerCase()}_${v.slug}`} productOfInterest="ais_140_vltd" />
       </PageHero>
@@ -414,7 +416,7 @@ export function StateVehicleView({ s, v }: { s: StateMatrixData; v: Vehicle }) {
 
       <FinalCta
         title={`${v.short} in ${s.name}? Get the VLTD fitted this week.`}
-        sub="Approved AIS 140 device with a panic button, fitted at your place, updated on Vahan the same day."
+        sub="AIS 140 device with a panic button, fitted at your place and tagged on Vahan."
         whatsappMessage={`Hi NViQ, I need an AIS 140 VLTD for my ${v.short.toLowerCase()} in ${s.name}. Please share today's price.`}
         track="vltd_state_vehicle_final"
       />

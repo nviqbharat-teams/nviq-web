@@ -67,9 +67,9 @@ export default function ContactClient() {
             {/* Left Column: Blue Gradient Card */}
             <div className="order-2 lg:order-1 w-full bg-gradient-to-b from-blue-700 via-blue-600 to-blue-500 border border-blue-700 p-8 md:p-10 flex flex-col justify-between min-h-[580px] rounded-none shadow-[6px_6px_0px_0px_rgba(37,99,235,0.15)] text-white">
               <div>
-                <h2 className="text-3xl font-extrabold tracking-tight mb-8">
+                <h1 className="text-3xl font-extrabold tracking-tight mb-8">
                   Get in touch
-                </h2>
+                </h1>
 
                 <div className="flex flex-col gap-8">
                   {/* Item 1: Visit us */}

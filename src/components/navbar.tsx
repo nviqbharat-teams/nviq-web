@@ -32,7 +32,7 @@ const MORE_EN: NavLink[] = [
 ];
 
 const PRIMARY_HI: NavLink[] = [
-  { href: "/hi/vltd/rajasthan", match: "/hi/vltd", label: "VLTD फिटमेंट", hint: "AIS 140 + 1 घंटे में Vahan सर्टिफिकेट" },
+  { href: "/hi/vltd/rajasthan", match: "/hi/vltd", label: "VLTD फिटमेंट", hint: "AIS 140 डिवाइस और Vahan टैगिंग" },
   { href: "/hi#rto-services", match: "/hi/rto-services", label: "RTO सेवाएं", hint: "फिटनेस, परमिट, पासिंग" },
   { href: "/rto-partner", label: "RTO पार्टनर", hint: "RTO एजेंट के लिए होलसेल रेट", badge: "कमाएं" },
   { href: "/tools", label: "फ्री टूल्स", hint: "VLTD चेकर, रेट कैलकुलेटर" },
@@ -82,8 +82,8 @@ export default function Navbar({ fixed = true }: NavbarProps) {
   const waHref = pageWhatsappHref(pathname, isHindi);
   const inquiryOnly = isInquiryOnlyPath(pathname);
   const t = isHindi
-    ? { more: "और", wa: "WhatsApp", app: "ऐप", appMenu: "लाइव ट्रैकिंग ऐप: अपनी गाड़ी फ़ोन पर देखें", lang: "English", tagline: "AIS 140 सर्टिफाइड · 1 घंटे में Vahan", trust: ["ARAI/ICAT सर्टिफाइड AIS 140 डिवाइस", "लगभग 1 घंटे में Vahan सर्टिफिकेट", "घर/यार्ड पर फिटमेंट"] }
-    : { more: "More", wa: "WhatsApp", app: "Get App", appMenu: "Live tracking app: watch your vehicle on your phone", lang: "हिंदी", tagline: "AIS 140 certified · Vahan in 1 hr", trust: ["ARAI/ICAT certified AIS 140 devices", "Vahan certificate in about 1 hour", "Doorstep fitment at your yard"] };
+    ? { more: "और", wa: "WhatsApp", app: "ऐप", appMenu: "लाइव ट्रैकिंग ऐप: अपनी गाड़ी फ़ोन पर देखें", lang: "English", tagline: "AIS 140 VLTD फिटमेंट", trust: ["राजस्थान VLTS पोर्टल पर अप्रूव्ड वेंडर", "Vahan पर टैगिंग", "घर/यार्ड पर फिटमेंट"] }
+    : { more: "More", wa: "WhatsApp", app: "Get App", appMenu: "Live tracking app: watch your vehicle on your phone", lang: "हिंदी", tagline: "AIS 140 VLTD fitment", trust: ["Approved vendor on the Rajasthan VLTS portal", "Tagged on Vahan", "Doorstep fitment at your yard"] };
 
   const ctaClass = "items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-lg transition-all duration-200";
   const renderCta = (className: string, onDone?: () => void) =>

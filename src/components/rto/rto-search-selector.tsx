@@ -19,8 +19,6 @@ import {
   TrendingUp,
   Truck,
   MapPin,
-  Shield,
-  Clock,
 } from "lucide-react";
 
 const POPULAR_BREAKOUT_QUERIES = [
@@ -298,7 +296,7 @@ export default function RtoSearchSelector() {
                             {area.name}
                           </span>
                           <span className="text-[10px] text-gray-500">
-                            {area.rtoCode} • {area.doorstepFitmentTime}
+                            {area.rtoCode}
                           </span>
                         </div>
                         <ArrowRight className="w-3.5 h-3.5 text-gray-400 group-hover:text-blue-700 transition-transform group-hover:translate-x-0.5" />

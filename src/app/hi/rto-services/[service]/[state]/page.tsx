@@ -6,7 +6,8 @@ import { getRtoService } from "@/data/rto-services";
 import { RTO_SERVICES_HI } from "@/data/hi/rto-services-hi";
 import { stateHi } from "@/data/hi/places-hi";
 import { getStateBySlug } from "@/data/vltd-india";
-import { hasHindiState, hiAlternates } from "@/lib/hreflang";
+import { localRobots } from "@/lib/seo-scope";
+import { hasHindiState, hiTemplateAlternates } from "@/lib/hreflang";
 
 type Props = { params: Promise<{ service: string; state: string }> };
 export const dynamicParams = true;
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const st = stateHi(state.slug, state.name);
   const title = `${st} में ${t.name}${svc.vltdNeeded ? " | VLTD के साथ" : ""}`;
   const description = `${st} में कमर्शियल गाड़ियों के लिए ${t.short}: ज़रूरी कागज़, प्रक्रिया${svc.vltdNeeded ? ", AIS 140 VLTD फिटिंग" : ""} और ${st} के सभी RTO में मदद। सही खर्च के लिए पूछताछ भेजें।`;
-  return { title, description, alternates: hiAlternates(`/rto-services/${svc.slug}/${state.slug}`), openGraph: { title, description, locale: "hi_IN", type: "website" } };
+  return { title, description, robots: localRobots(false), alternates: hiTemplateAlternates(`/rto-services/${svc.slug}/${state.slug}`), openGraph: { title, description, locale: "hi_IN", type: "website" } };
 }
 
 export default async function Page({ params }: Props) {

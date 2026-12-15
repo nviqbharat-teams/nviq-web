@@ -5,29 +5,30 @@
 // text, data or layout changes, never on a plain redeploy. Single pages with their
 // own date (RTO_LOCAL `updated`, RTO_OFFICE_DETAILS `checked`) use the later one.
 //
-// Dates as of 2026-12-02, taken from the git history of each template and its data.
+// Dates as of 2026-12-15, taken from the git history of each template and its data.
 export const UPDATED = {
-  home: "2026-12-10",
+  home: "2026-12-15",
   about: "2026-11-30",
-  contact: "2026-11-30",
-  faq: "2026-11-24",
+  contact: "2026-12-15",
+  faq: "2026-12-15",
   legal: "2026-11-30",
-  services: "2026-11-24",
-  tools: "2026-11-24",
+  services: "2026-12-15",
+  tools: "2026-12-15",
   caseStudies: "2026-11-24",
   rtoServices: "2026-11-30",
-  partner: "2026-11-30",
-  vltdHub: "2026-11-30",
-  vltdState: "2026-12-02",
-  vltdLocal: "2026-12-02",
-  rtoCodeHub: "2026-12-11",
-  rtoCode: "2026-12-11",
-  rtoAgentHub: "2026-11-24",
-  rtoAgentCity: "2026-11-30",
-  guides: "2026-12-02",
-  hiHome: "2026-12-10",
+  partner: "2026-12-15",
+  vltdHub: "2026-12-15",
+  vltdState: "2026-12-15",
+  vltdVehicle: "2026-12-15",
+  vltdLocal: "2026-12-15",
+  rtoCodeHub: "2026-12-15",
+  rtoCode: "2026-12-15",
+  rtoAgentHub: "2026-12-15",
+  rtoAgentCity: "2026-12-15",
+  guides: "2026-12-15",
+  hiHome: "2026-12-15",
   hi: "2026-12-02",
-  trucks: "2026-12-02",
+  trucks: "2026-12-15",
 } as const;
 
 /** The later of a family date and an optional per-page date (both YYYY-MM-DD). */

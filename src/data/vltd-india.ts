@@ -40,8 +40,7 @@ export function getPriorityTier(stateCode: string): PriorityTier {
 
 // Generated copy shared by every non-rich location. Keep it factual: no state mining
 // portal claims, no street addresses we have not verified.
-export const DEFAULT_TURNAROUND = "Same / Next Day";
-
+export 
 const GENERIC_VEHICLE_TYPES = [
   "Goods Trucks & Trailers",
   "Commercial & Tourist Buses",
@@ -67,20 +66,8 @@ function genericState(m: MasterState): StateData {
     transportDepartment,
     vahanIntegrated: true,
     commonVehicleTypes: GENERIC_VEHICLE_TYPES,
-    stateFaqs: [
-      {
-        q: `Which vehicles need AIS 140 VLTD in ${m.name}?`,
-        a: `Public service vehicles (buses, school buses, taxis, cabs) and national-permit goods vehicles registered in ${m.name} need an AIS 140 VLTD with an emergency panic button, as per CMVR Rule 125H. The device must be active before fitness, permit or registration work at the RTO.`,
-      },
-      {
-        q: `How fast do I get the VLTD fitment certificate in ${m.name}?`,
-        a: `After installation and panic-button testing, the fitment certificate is generated and updated on Vahan 4.0, usually within 60 minutes, so your fitness or permit work at any ${m.name} RTO can continue.`,
-      },
-      {
-        q: `Can RTO agents in ${m.name} partner with NViQ?`,
-        a: `Yes. RTO consultants and agents across ${m.name} can join the NViQ RTO Partner Program for wholesale pricing and certificate generation from the partner app.`,
-      },
-    ],
+    // No template FAQs: the same three questions on 27 state pages were boilerplate.
+    stateFaqs: [],
     cities: [],
   };
 }
@@ -90,7 +77,6 @@ function genericCity(c: MasterCity, stateName: string): CityData {
     name: c.name,
     slug: c.slug,
     majorIndustries: [`${c.name} transport hubs`, "fleet depots", "bus & truck yards"],
-    installationTurnaround: DEFAULT_TURNAROUND,
     rtos: c.rtos.map((r) => ({
       code: r.code,
       slug: r.slug,

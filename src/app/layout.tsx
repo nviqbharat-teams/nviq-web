@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     template: "%s | NViQ",
   },
   description:
-    "Government-approved AIS 140 VLTD devices and Mines VLTD tracking platform in India. Whitelisted for Vahan 4.0, Rajasthan DMG, MP Khanij, Gujarat i-Khanij & Haryana e-Ravanna. Guaranteed 1-hour passing certificate, doorstep fitment, and wholesale RTO consultant partner network.",
+    "AIS 140 VLTD and mines VLTD for commercial vehicles in India: fitted at your yard, tagged on Vahan, with a live tracking app.",
   keywords: [
     "AIS 140 VLTD GPS",
     "Mines VLTD GPS tracker",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "NViQ | AIS 140 VLTD & Mines VLTD Tracker Platform India",
     description:
-      "Govt-approved AIS 140 VLTD trackers with a panic button. Instant 1-hour Vahan 4.0 & State Mining Portal certificate upload. Doorstep fitment across Rajasthan, MP, Gujarat, Haryana & Pan-India.",
+      "AIS 140 VLTD with a panic button, fitted at your yard and tagged on Vahan.",
     url: "https://www.naviqbharat.com",
     siteName: "NViQ Bharat",
     images: [
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "NViQ | AIS 140 VLTD & Mines VLTD Tracker Platform India",
     description:
-      "Govt-approved AIS 140 VLTD trackers with a panic button. 1-hour certificate sync on Vahan 4.0 and State Mining Portals.",
+      "AIS 140 VLTD with a panic button, fitted at your yard and tagged on Vahan.",
     images: ["/logo.jpeg"],
   },
   alternates: {

@@ -1,12 +1,13 @@
 import { Metadata } from "next";
 import ToolPage from "@/components/tools/tool-page";
-import VltdPricingCalculator from "@/components/vltd/vltd-pricing-calculator";
+import QuickLeadForm from "@/components/quick-lead-form";
+import { publicPrice } from "@/lib/pricing";
 import { BASE_URL } from "@/components/landing/landing-shared";
 
 const path = "/tools/vltd-price";
-const title = "AIS 140 VLTD Price for Your Fleet | Unlock Today's Price";
-const description =
-  "Choose how many vehicles need AIS 140 VLTD and unlock today's all-inclusive price on WhatsApp: device, 1 panic button, installation, 1-year SIM and Vahan certificate. Fleet and RTO agent slabs.";
+const price = publicPrice();
+const title = "AIS 140 VLTD Price: What It Covers and How to Get a Quote";
+const description = `${price ? `${price} per vehicle for the first year. ` : ""}What an AIS 140 VLTD price covers: device, panic button, fitting, 1-year SIM and Vahan activation. Get a quote for your vehicle count.`;
 
 export const metadata: Metadata = {
   title,
@@ -19,11 +20,11 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "What is included in the VLTD price?",
-    a: "One all-inclusive package: AIS 140 device, 1 emergency panic button, installation, 1-year SIM and data, and the fitment certificate updated on Vahan.",
+    a: "The AIS 140 device, 1 emergency panic button, installation, 1-year SIM and data, and tagging and activation on Vahan.",
   },
   {
-    q: "Why is the price not shown directly?",
-    a: "The price depends on how many vehicles you fit, your location and whether you are a fleet owner or an RTO agent. Choose your vehicle count and we send your exact price on WhatsApp within minutes.",
+    q: "What changes the price?",
+    a: "How many vehicles you fit and where they are. Share both and we send a written quote.",
   },
 ];
 
@@ -33,10 +34,10 @@ export default function Page() {
       path={path}
       name="VLTD Price"
       h1="AIS 140 VLTD price for your fleet"
-      intro="Pick how many vehicles you need to fit and who you are. Your exact all-inclusive price is sent on WhatsApp."
+      intro={`${price ? `${price} per vehicle for the first year, GST included. ` : ""}Tell us how many vehicles you have and we send a written quote.`}
       faqs={faqs}
     >
-      <VltdPricingCalculator locationName="India" stateSlug="india" miningPortalName="Vahan 4.0" />
+      <QuickLeadForm topic="AIS 140 VLTD price" source="tool_vltd_price" />
     </ToolPage>
   );
 }

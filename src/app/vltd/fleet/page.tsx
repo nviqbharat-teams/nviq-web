@@ -6,7 +6,7 @@ import { KitPage, PageHero, Section, SectionHead, Steps, TickList, ChipLinks, Fa
 import { MATRIX_STATES, VEHICLES } from "@/data/vltd-matrix";
 import { vehicleHref } from "@/components/vltd/matrix-sections";
 
-// Bulk VLTD for 10+ vehicles. No prices on the page (site rule): fleet price on request.
+// Bulk VLTD for 10+ vehicles. Fleet price on request.
 const URL = "https://www.naviqbharat.com/vltd/fleet";
 const TITLE = "Fleet VLTD: AIS 140 Fitment for 10+ Vehicles";
 const DESCRIPTION =
@@ -47,6 +47,7 @@ export default function FleetPage() {
         title="VLTD for your whole fleet, in one visit"
         intro="Send your vehicle list. Our team fits every vehicle at your yard or depot, tags them on Vahan in a batch, and sends one invoice. Fleet price per vehicle on request."
         points={["One visit, one invoice", "Batch tagging on Vahan", "Fleet price on request"]}
+        contact={{ message: "Hi NViQ, I need AIS 140 VLTD for my fleet. Number of vehicles: ", track: "vltd_fleet_hero" }}
       >
         <FleetLeadForm />
       </PageHero>
@@ -90,7 +91,7 @@ export default function FleetPage() {
             cols={1}
             items={[
               { title: "Fitment at your showroom", text: "A technician at your showroom or stockyard on call." },
-              { title: "Fast Vahan update", text: "Certificate updated in about 1 hour, so registration is not held up." },
+              { title: "Tagged by chassis number", text: "We tag each device on Vahan before registration." },
               { title: "One account, monthly billing", text: "One statement for all fitments across your customers." },
             ]}
           />

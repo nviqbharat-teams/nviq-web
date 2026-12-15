@@ -1,9 +1,9 @@
 import { Metadata } from "next";
+import { localRobots } from "@/lib/seo-scope";
 import { notFound } from "next/navigation";
 import { getTruckCategoryBySlug, getAllTruckCategoryParams, RAJASTHAN_TRUCK_CITIES, TRUCK_CATEGORIES } from "@/data/rajasthan-trucks-master";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
 import { KitPage, Section, SectionHead, LinkRows, FaqSection, FinalCta, DirectoryBand } from "@/components/landing/kit";
-import { VltdPartnerSection } from "@/components/vltd/vltd-kit-sections";
 import { TruckPageHero, TruckComplianceSection } from "@/components/trucks/truck-kit";
 
 type Props = {
@@ -23,17 +23,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!cat) {
     return {
       title: "Commercial Truck AIS 140 VLTD",
-      description: "Government-approved AIS 140 VLTD fitment for commercial vehicles.",
+      description: "AIS 140 VLTD fitment for commercial vehicles.",
     };
   }
 
-  const title = `${cat.title} AIS 140 VLTD Fitment | 1-Hour Passing Certificate`;
-  const description = `${cat.shortDesc} Guaranteed 1-hour Vahan 4.0 certificate, 1 panic button, and state mining e-Ravanna authorization.`;
+  const title = `${cat.title} AIS 140 VLTD: Fitment and Specs`;
+  const description = `${cat.shortDesc} Fitted at your yard with 1 panic button and tagged on Vahan.`;
 
   return {
     title,
     description,
-    keywords: cat.keywords,
     openGraph: {
       title,
       description,
@@ -42,6 +41,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "en_IN",
       type: "website",
     },
+    // One template for eight truck types: noindex since the Dec 2026 manual action.
+    robots: localRobots(false),
     alternates: {
       canonical: `https://www.naviqbharat.com/trucks/${resolved.category}`,
     },
@@ -65,15 +66,7 @@ export default async function TruckCategoryDetailPage({ params }: Props) {
   const catFaqs = [
     {
       q: `Is AIS 140 VLTD compulsory for ${cat.title}?`,
-      a: `Yes. Under MoRTH guidelines and state transport rules, every ${cat.title} must have an active AIS 140 tracker with an emergency panic button installed to renew annual fitness and operate on national highways.`,
-    },
-    {
-      q: `Can ${cat.title} owners get fitment certificates uploaded to Vahan on the same day?`,
-      a: `Yes. NViQ certified technicians carry pre-configured ARAI-approved devices. Once wiring and panic tests are verified, the certificate is pushed to Vahan 4.0 within 60 minutes.`,
-    },
-    {
-      q: `Are NViQ devices whitelisted for mining e-Ravanna on ${cat.title}?`,
-      a: `Yes. All our units are fully pre-integrated with Rajasthan DMG Khanij Online, MP Khanij Nigam, and Haryana e-Ravanna for uninterrupted transit pass generation.`,
+      a: `Public service vehicles and goods vehicles with a national permit need an AIS 140 VLTD under CMVR Rule 125H. Some states ask more vehicles for one. Send your vehicle number and we check.`,
     },
   ];
 
@@ -105,7 +98,7 @@ export default async function TruckCategoryDetailPage({ params }: Props) {
         title={`${cat.title} VLTD fitment & passing`}
         highlight={cat.title}
         intro={cat.shortDesc}
-        points={cat.compliancePoints.slice(0, 4)}
+        points={["1 panic button", "Tagged on Vahan", "Technician comes to you"]}
         waMessage={waMessage}
         topic={`AIS 140 VLTD fitment for ${cat.title}`}
         source={`trucks_category_${cat.slug}`}
@@ -119,7 +112,7 @@ export default async function TruckCategoryDetailPage({ params }: Props) {
         <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
             <h3 className="font-display text-xl font-semibold">Supported models and chassis</h3>
-            <p className="mt-2 text-slate-600">Pre-tested wiring harness with a zero battery drain guarantee for major commercial brands.</p>
+            <p className="mt-2 text-slate-600">Wiring for the major commercial brands.</p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {cat.commonBrands.map((brand) => (
                 <li key={brand} className="border border-[#C9D0DB] bg-white px-3.5 py-1.5 text-sm font-semibold">
@@ -130,7 +123,7 @@ export default async function TruckCategoryDetailPage({ params }: Props) {
           </div>
           <div>
             <h3 className="font-display text-xl font-semibold">Typical freight routes</h3>
-            <p className="mt-2 text-slate-600">Continuous 4G dual-SIM tracking coverage across key inter-state highways.</p>
+            <p className="mt-2 text-slate-600">Where these vehicles usually run.</p>
             <ul className="mt-5 border-t border-[#D9DEE6]">
               {cat.typicalRoutes.map((route) => (
                 <li key={route} className="border-b border-[#D9DEE6] py-3 font-medium">
@@ -162,7 +155,6 @@ export default async function TruckCategoryDetailPage({ params }: Props) {
         </Section>
       )}
 
-      <VltdPartnerSection locationName="Rajasthan" />
 
       <FaqSection faqs={catFaqs} title={`${cat.title} questions`} track="trucks_category_faq_call" />
 

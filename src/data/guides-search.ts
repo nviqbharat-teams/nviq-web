@@ -58,7 +58,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
     eyebrow: "Permit due? Fit the VLTD first",
     answer:
       "For buses, taxis, maxi cabs, school vehicles and other public service vehicles, the permit now comes after the VLTD. On 13 May 2026 the Supreme Court directed that no public service vehicle be granted a permit (Section 66, Motor Vehicles Act) or a fitness certificate unless its VLTD and emergency button are verified and show in the Vahan database. So before you apply for or renew an All India Tourist Permit, a taxi, contract carriage or stage carriage permit, get an approved AIS 140 VLTD fitted, tagged and activated on Vahan. For national-permit trucks, several states, Rajasthan among them, check the VLTD before issuing or renewing the national permit.",
-    points: ["Permit and fitness both check Vahan", "Fit and activate before you apply", "Most fitments go live on Vahan in about 1 hour"],
+    points: ["Permit and fitness both check Vahan", "Fit and activate before you apply", "Do not leave it for the last day"],
     sections: [
       {
         h2: "Which permits need a VLTD",
@@ -95,14 +95,14 @@ export const SEARCH_GUIDES_EN: Guide[] = [
         h2: "Fees and forms",
         paras: [
           "Permit and authorisation fees differ by state, permit type and vehicle, and the portal shows the exact amount when you apply. We do not quote fees here because a wrong figure costs you a rejected payment.",
-          "NViQ does the VLTD part: an approved device fitted at your yard, tagged and activated on Vahan, usually in about an hour, so the permit can go ahead the same day. Send your vehicle number on WhatsApp and we check what is pending first.",
+          "NViQ does the VLTD part: an approved device fitted at your yard, tagged and activated on Vahan. Send your vehicle number on WhatsApp and we check what is pending first.",
         ],
       },
     ],
     faqs: [
       { q: "Is VLTD mandatory for national permit renewal?", a: "Rule 125H requires a VLTD on national-permit goods vehicles. Whether your RTO checks it at renewal depends on the state: Rajasthan does, Maharashtra has eased it. Fitting it before renewal avoids a rejected application." },
       { q: "Is AIS 140 GPS mandatory for the All India Tourist Permit?", a: "Yes. Tourist vehicles are public service vehicles, and the Supreme Court order of 13 May 2026 bars a permit for any public service vehicle without a verified VLTD and emergency button on Vahan." },
-      { q: "My permit renewal is stuck because of VLTD. What do I do?", a: "Check whether Vahan shows an active VLTD for your chassis number. If not, the device is untagged, not activated or offline. The dealer who fitted it can fix tagging and activation; if they cannot, an approved device can be refitted and activated, usually the same day." },
+      { q: "My permit renewal is stuck because of VLTD. What do I do?", a: "Check whether Vahan shows an active VLTD for your chassis number. If not, the device is untagged, not activated or offline. The dealer who fitted it can fix tagging and activation; if they cannot, an approved device can be refitted and activated." },
       { q: "Is the panic button needed for a commercial permit?", a: "For public service vehicles, yes. The order requires both the VLTD and emergency button to be verified, and the state backend tests the panic button before activation." },
       { q: "Can I apply for the permit first and fit the VLTD later?", a: "Not for public service vehicles any more. The permit check looks for the VLTD on Vahan, so fit and activate it first." },
     ],
@@ -157,7 +157,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
         h2: "If tagging or activation fails",
         paras: [
           "A wrong chassis number, a device from a maker not enlisted in your state, or a device that is not sending data are the usual causes. The dealer or maker corrects tagging; a device that never sends data has to be repaired or replaced.",
-          "NViQ fits approved AIS 140 devices and completes tagging and activation on Vahan, usually in about an hour. Send your vehicle number on WhatsApp.",
+          "NViQ fits approved AIS 140 devices and completes tagging and activation on Vahan. Send your vehicle number on WhatsApp.",
         ],
       },
     ],
@@ -218,7 +218,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
       {
         h2: "You just need the VLTD working",
         paras: [
-          "If your dealer is stuck on a portal and fitness or permit is due, an approved device can be fitted and activated by another authorised dealer. NViQ fits, tags and activates on Vahan, usually in about an hour; NViQ is an approved vendor on the Rajasthan VLTS portal.",
+          "If your dealer is stuck on a portal and fitness or permit is due, an approved device can be fitted and activated by another authorised dealer. NViQ fits, tags and activates on Vahan; NViQ is an approved vendor on the Rajasthan VLTS portal.",
         ],
       },
     ],
@@ -271,7 +271,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
       {
         h2: "Fitness or permit due this week?",
         paras: [
-          "If the original dealer cannot get the device live, fitting a new approved device is often faster than a repair. NViQ fits, tags and activates on Vahan, usually within an hour. Send your vehicle number on WhatsApp.",
+          "If the original dealer cannot get the device live, fitting a new approved device is often faster than a repair. NViQ fits, tags and activates on Vahan. Send your vehicle number on WhatsApp.",
         ],
       },
     ],
@@ -385,7 +385,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
       {
         h2: "Fitness appointment blocked?",
         paras: [
-          "Send your vehicle number on WhatsApp. NViQ checks what Vahan shows, and where the old maker cannot fix it in time, fits and activates an approved device, usually in about an hour.",
+          "Send your vehicle number on WhatsApp. NViQ checks what Vahan shows, and where the old maker cannot fix it in time, fits and activates an approved device.",
         ],
       },
     ],
@@ -421,7 +421,7 @@ export const SEARCH_GUIDES_HI: Guide[] = [
     eyebrow: "परमिट से पहले VLTD",
     answer:
       "बस, टैक्सी, मैक्सी कैब, स्कूल वाहन जैसी पब्लिक सर्विस गाड़ियों में अब पहले VLTD, फिर परमिट। सुप्रीम कोर्ट ने 13 मई 2026 को आदेश दिया कि VLTD और इमरजेंसी बटन Vahan पर वेरिफाइड न हों तो ऐसी किसी गाड़ी को परमिट या फिटनेस सर्टिफिकेट नहीं मिलेगा। इसलिए टूरिस्ट, टैक्सी या बस परमिट के लिए आवेदन या रिन्यूअल से पहले अप्रूव्ड AIS 140 VLTD लगवाकर Vahan पर एक्टिवेट कराएं। नेशनल परमिट ट्रक के लिए राजस्थान समेत कई राज्य परमिट देने या रिन्यू करने से पहले VLTD जांचते हैं।",
-    points: ["परमिट और फिटनेस दोनों Vahan देखते हैं", "पहले VLTD एक्टिवेट, फिर आवेदन", "ज़्यादातर फिटिंग लगभग 1 घंटे में Vahan पर"],
+    points: ["परमिट और फिटनेस दोनों Vahan देखते हैं", "पहले VLTD एक्टिवेट, फिर आवेदन", "आखिरी दिन का इंतज़ार न करें"],
     sections: [
       {
         h2: "सही क्रम",
@@ -444,7 +444,7 @@ export const SEARCH_GUIDES_HI: Guide[] = [
       {
         h2: "फीस",
         paras: [
-          "परमिट फीस राज्य, परमिट और गाड़ी के हिसाब से अलग है; आवेदन करते समय पोर्टल पर सही रकम दिखती है। NViQ VLTD का काम करता है: आपकी जगह पर फिटिंग और Vahan पर एक्टिवेशन, ताकि परमिट उसी दिन आगे बढ़े। गाड़ी नंबर WhatsApp करें।",
+          "परमिट फीस राज्य, परमिट और गाड़ी के हिसाब से अलग है; आवेदन करते समय पोर्टल पर सही रकम दिखती है। NViQ VLTD का काम करता है: आपकी जगह पर फिटिंग और Vahan पर एक्टिवेशन। गाड़ी नंबर WhatsApp करें।",
         ],
       },
     ],
@@ -488,7 +488,7 @@ export const SEARCH_GUIDES_HI: Guide[] = [
     ],
     faqs: [
       { q: "क्या मैं खुद Vahan में VLTD की जानकारी डाल सकता हूं?", a: "नहीं। मालिक के लिए इसका कोई लॉगिन नहीं है। टैगिंग कंपनी या अधिकृत डीलर करता है, आप सिर्फ OTP से पुष्टि करते हैं।" },
-      { q: "गाड़ी का VLTD ट्रैकिंग सर्टिफिकेट कैसे निकालें?", a: "एक्टिवेशन Vahan पर आने के बाद डिवाइस की कंपनी या डीलर फिटमेंट सर्टिफिकेट डाउनलोड करके देता है। NViQ यह लगभग 1 घंटे में कर देता है।" },
+      { q: "गाड़ी का VLTD ट्रैकिंग सर्टिफिकेट कैसे निकालें?", a: "एक्टिवेशन Vahan पर आने के बाद डिवाइस की कंपनी या डीलर फिटमेंट सर्टिफिकेट डाउनलोड करके देता है।" },
     ],
     leadTopic: "Vahan में VLTD टैगिंग (हिंदी)",
     related: ["vltd-certificate", "vltd-not-showing-in-vahan", "vltd-for-permit"],

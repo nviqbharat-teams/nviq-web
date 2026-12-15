@@ -5,7 +5,7 @@ import ContactClient from "./contact-client";
 export const metadata: Metadata = {
   title: "Contact Us | NViQ AIS 140 VLTD & Mines VLTD Support India",
   description:
-    "Get in touch with NViQ Technologies for AIS 140 VLTD fitment, Mines portal whitelisting, RTO consultant partnerships, or commercial fleet tracking support across India.",
+    "Get in touch with NViQ Technologies for AIS 140 VLTD fitment, RTO consultant partnerships, or commercial fleet tracking support across India.",
   keywords: [
     "contact nviq",
     "ais 140 vltd customer support",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact Us | NViQ AIS 140 VLTD & Mines VLTD Support India",
     description:
-      "Get in touch with NViQ Technologies for AIS 140 VLTD fitment, Mines portal whitelisting, or dealer inquiries.",
+      "Get in touch with NViQ Technologies for AIS 140 VLTD fitment, or dealer inquiries.",
     url: "https://www.naviqbharat.com/contact",
     siteName: "NViQ Bharat",
     locale: "en_IN",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact Us | NViQ AIS 140 VLTD & Mines VLTD Support India",
     description:
-      "Get in touch with NViQ Technologies for AIS 140 VLTD fitment, Mines portal whitelisting, or dealer inquiries.",
+      "Get in touch with NViQ Technologies for AIS 140 VLTD fitment, or dealer inquiries.",
     images: ["/logo.jpeg"],
   },
   alternates: {

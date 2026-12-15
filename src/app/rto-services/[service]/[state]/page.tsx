@@ -1,5 +1,6 @@
 import { Metadata } from "next";
-import { enAlternates, hasHindiState } from "@/lib/hreflang";
+import { localRobots } from "@/lib/seo-scope";
+import { enAlternates } from "@/lib/hreflang";
 import { notFound, permanentRedirect } from "next/navigation";
 import { permitServiceTarget } from "@/lib/vltd-canonical";
 import RtoServiceView, { serviceUrl } from "@/components/landing/rto-service-view";
@@ -30,7 +31,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     keywords: [`${svc.short} ${state.name}`, `${svc.short} online ${state.name}`, `${state.name} RTO ${svc.short}`],
-    alternates: enAlternates(serviceUrl(svc.slug, state.slug), hasHindiState(state.slug)),
+    // The same service text on every state (about 65% shared): noindex since Dec 2026.
+    robots: localRobots(false),
+    alternates: enAlternates(serviceUrl(svc.slug, state.slug), false),
     openGraph: { title, description, url, siteName: "NViQ", locale: "en_IN", type: "website" },
   };
 }

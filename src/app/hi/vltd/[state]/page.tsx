@@ -1,9 +1,9 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isServedState, localRobots } from "@/lib/seo-scope";
+import { localRobots } from "@/lib/seo-scope";
 import { HiStateView, hiStateCopy } from "@/components/hi/hi-views";
 import { getAllStates, getStateBySlug } from "@/data/vltd-india";
-import { hasHindiState, hiAlternates } from "@/lib/hreflang";
+import { hasHindiState, hiTemplateAlternates } from "@/lib/hreflang";
 
 // Hindi VLTD hub per state, for the states with Hindi pages (main + focus + north belt).
 type Props = { params: Promise<{ state: string }> };
@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: c.title,
     description: c.description,
-    alternates: hiAlternates(`/vltd/${state.slug}`),
-    robots: localRobots(isServedState(state.slug)),
+    alternates: hiTemplateAlternates(`/vltd/${state.slug}`),
+    robots: localRobots(false),
     openGraph: { title: c.title, description: c.description, url: `https://www.naviqbharat.com/hi/vltd/${state.slug}`, siteName: "NViQ", locale: "hi_IN", type: "website" },
   };
 }
