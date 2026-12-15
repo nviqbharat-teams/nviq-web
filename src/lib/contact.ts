@@ -31,3 +31,13 @@ export const PROFILES: { googleBusiness: string | null; indiamart: string | null
 };
 
 export const SAME_AS: string[] = Object.values(PROFILES).filter((u): u is string => Boolean(u));
+
+/** The registered office, as on the Google Business Profile. Use it in every schema. */
+export const BUSINESS_ADDRESS = {
+  "@type": "PostalAddress",
+  streetAddress: "320, 3rd floor, Wonder Mall, Company Bagh Road, Katla, Sector 7",
+  addressLocality: "Alwar",
+  addressRegion: "Rajasthan",
+  postalCode: "301001",
+  addressCountry: "IN",
+} as const;

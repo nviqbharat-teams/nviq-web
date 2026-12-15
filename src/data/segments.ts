@@ -30,7 +30,7 @@ export const SEGMENTS: Segment[] = [
     h1: "AIS 140 VLTD Tracker for Taxis and Cabs",
     searchTitle: "Taxi & Cab VLTD Tracker | AIS 140 VLTD for Permit & Fitness",
     metaDescription:
-      "AIS 140 VLTD with panic button for taxis, cabs and tourist vehicles. Needed for permit, fitness and registration. Fleet app for travel agencies. Fitment + Vahan certificate in about 1 hour.",
+      "AIS 140 VLTD with panic button for taxis, cabs and tourist vehicles. Needed for permit, fitness and registration. Fleet app for travel agencies.",
     intro:
       "Every taxi, cab and tourist vehicle on a permit needs an AIS 140 VLTD with a panic button before fitness, permit or registration work at the RTO. NViQ fits it, updates Vahan, and gives you a live fleet app to track every car.",
     needsVltd: "mandatory",
@@ -43,7 +43,7 @@ export const SEGMENTS: Segment[] = [
       "No proof of trip time and km for corporate billing",
     ],
     features: [
-      { title: "Permit-ready VLTD", text: "AIS 140 device with 1 panic button, certificate updated on Vahan in about 1 hour." },
+      { title: "Permit-ready VLTD", text: "AIS 140 device with 1 panic button, tagged on Vahan." },
       { title: "Live VLTD tracking app", text: "See every cab live, trip history, overspeed and idle alerts on your phone." },
       { title: "Trip & km reports", text: "Daily km and trip reports for corporate and travel-agency billing." },
       { title: "Bulk fleet pricing", text: "Owners with 5+ cabs and travel agencies get fleet slab rates." },
@@ -59,7 +59,7 @@ export const SEGMENTS: Segment[] = [
       },
       {
         q: "How long does taxi VLTD fitment take?",
-        a: "Installation takes about 30–45 minutes and the fitment certificate is updated on Vahan in about 1 hour, so your RTO work can continue the same day.",
+        a: "Installation takes about 30–45 minutes and the device is then tagged on Vahan.",
       },
     ],
   },
@@ -182,7 +182,7 @@ export const SEGMENTS: Segment[] = [
     h1: "AIS 140 VLTD Tracker for Trucks and Transporters",
     searchTitle: "Truck AIS 140 VLTD Tracker | National Permit Ready",
     metaDescription:
-      "AIS 140 VLTD for national-permit trucks, trailers and tippers. Certificate on Vahan in about 1 hour for fitness and permit. Live truck tracking, fuel and trip reports for transporters.",
+      "AIS 140 VLTD for national-permit trucks, trailers and tippers. Live truck tracking, fuel and trip reports for transporters.",
     intro:
       "National-permit goods vehicles need an AIS 140 VLTD for permit and fitness. NViQ fits it fast at your yard or transport nagar and gives you live tracking, trip and halt reports for every truck.",
     needsVltd: "depends",
@@ -218,9 +218,9 @@ export const SEGMENTS: Segment[] = [
     h1: "Bulk AIS 140 VLTD Fitment for Vehicle Dealers",
     searchTitle: "VLTD for Vehicle Dealers | Bulk AIS 140 Fitment Before Registration",
     metaDescription:
-      "Bulk AIS 140 VLTD fitment for commercial vehicle, bus and taxi dealerships. Fit before registration, certificate on Vahan in about 1 hour, dealer margins and monthly billing.",
+      "Bulk AIS 140 VLTD fitment for commercial vehicle, bus and taxi dealerships. Fit before registration and tag on Vahan.",
     intro:
-      "New buses, taxis and national-permit trucks need a VLTD before registration. NViQ works with dealerships to fit devices at your showroom or stockyard, update Vahan fast, and keep deliveries on time, with dealer margins on every unit.",
+      "New buses, taxis and national-permit trucks need a VLTD before registration. NViQ works with dealerships to fit devices at your showroom or stockyard, and tag them on Vahan.",
     needsVltd: "mandatory",
     needsVltdNote:
       "New public service vehicles and national-permit goods vehicles need AIS 140 VLTD before registration, so the dealer usually arranges the fitment.",
@@ -228,12 +228,11 @@ export const SEGMENTS: Segment[] = [
     pains: [
       "Vehicle delivery delayed because the VLTD certificate is not on Vahan",
       "Different VLTD vendors for different customers and states",
-      "No margin on the VLTD your customers have to buy anyway",
     ],
     features: [
       { title: "Fitment at your showroom", text: "Technician at your showroom or stockyard on call." },
-      { title: "Fast Vahan update", text: "Certificate updated in about 1 hour so registration is not held up." },
-      { title: "Dealer margins", text: "Wholesale rates and margin on every unit you sell." },
+      { title: "Fast Vahan update", text: "Tagged by chassis number before registration." },
+      { title: "Dealer rates", text: "Rates by volume, shared on WhatsApp." },
       { title: "Monthly billing", text: "One account, monthly statement for all fitments." },
     ],
     faqs: [
@@ -364,7 +363,7 @@ export const SEGMENTS: Segment[] = [
     ],
     features: [
       { title: "Mining portal integrated", text: "Accepted on Rajasthan DMG, MP, Gujarat and Haryana mining systems." },
-      { title: "Transit-pass ready", text: "Device data flows so e-Ravanna / transit passes are not blocked." },
+      { title: "Transit-pass ready", text: "In Rajasthan no rawanna is issued without a tracking device on the vehicle." },
       { title: "Vahan certificate", text: "Fitment certificate updated for fitness passing." },
       { title: "Quarry-site fitment", text: "Technician comes to your mine or quarry." },
     ],

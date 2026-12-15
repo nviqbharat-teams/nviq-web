@@ -1,10 +1,9 @@
 import { Metadata } from "next";
+import { localRobots } from "@/lib/seo-scope";
 import { notFound } from "next/navigation";
 import { getTruckCityBySlug, getTruckCategoryBySlug, TRUCK_CATEGORIES } from "@/data/rajasthan-trucks-master";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
-import { truckCityCanonical } from "@/lib/vltd-canonical";
 import { KitPage, Section, SectionHead, LinkRows, FaqSection, FinalCta, DirectoryBand } from "@/components/landing/kit";
-import { VltdPartnerSection } from "@/components/vltd/vltd-kit-sections";
 import { TruckPageHero, TruckComplianceSection, rajasthanCityItems } from "@/components/trucks/truck-kit";
 
 type Props = {
@@ -38,19 +37,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const rtoCodesStr = Array.from(new Set(city.areas.map((a) => a.rtoCode))).join(", ");
   const title = `${city.name} ${cat.title} AIS 140 VLTD Fitment (${rtoCodesStr})`;
-  const description = `Govt-approved AIS 140 VLTD fitment for ${cat.title} in ${city.name} (${rtoCodesStr}). Doorstep installation across ${city.areas.map((a) => a.name).join(", ")}. 1-hour Vahan & Rajasthan DMG Khanij e-Ravanna certificate.`;
+  const description = `AIS 140 VLTD fitment for ${cat.title} in ${city.name} (${rtoCodesStr}). Doorstep installation across ${city.areas.map((a) => a.name).join(", ")}.`;
 
   return {
     title,
     description,
-    keywords: [
-      `${city.name.toLowerCase()} ${cat.slug} gps`,
-      `${city.name.toLowerCase()} ${cat.slug} ais 140`,
-      `${cat.slug} fitness passing ${city.name.toLowerCase()}`,
-      ...city.areas.map((a) => `${a.rtoCode.toLowerCase()} ${cat.slug} passing`),
-      `e-ravanna ${cat.slug} ${city.name.toLowerCase()}`,
-      `doorstep fitment ${cat.slug} ${city.name.toLowerCase()}`,
-    ],
+    keywords: null,
     openGraph: {
       title,
       description,
@@ -59,8 +51,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "en_IN",
       type: "website",
     },
+    // Template filled with a place name: noindex since the Dec 2026 manual action.
+    robots: localRobots(false),
     alternates: {
-      canonical: truckCityCanonical(resolved.state, resolved.city, `/trucks/${resolved.category}/${resolved.state}/${resolved.city}`),
+      canonical: `https://www.naviqbharat.com/trucks/${resolved.category}/${resolved.state}/${resolved.city}`,
     },
   };
 }
@@ -86,15 +80,7 @@ export default async function CityTruckCategoryPage({ params }: Props) {
   const cityCatFaqs = [
     {
       q: `Where in ${city.name} can I get my ${cat.title} fitted with AIS 140 VLTD?`,
-      a: `NViQ provides doorstep technician fitment across ${city.name} including ${city.areas.map((a) => a.name).join(", ")}. Technicians reach your parking yard within 1 to 2 hours.`,
-    },
-    {
-      q: `Does NViQ guarantee DMG Khanij e-Ravanna whitelist for ${cat.title} in ${city.name}?`,
-      a: `Yes. All NViQ devices are pre-configured with 1 emergency panic button and whitelisted on the Rajasthan DMG Khanij Online Portal, allowing immediate e-Ravanna generation without fines.`,
-    },
-    {
-      q: `How does fitness passing work at ${city.name} RTO offices (${rtoCodesStr})?`,
-      a: `Our technician performs on-site panic button testing and uploads the digital certificate directly to Vahan 4.0 within 60 minutes. Your RTO consultant or inspector can verify the active status instantly.`,
+      a: `NViQ provides doorstep technician fitment across ${city.name} including ${city.areas.map((a) => a.name).join(", ")}. Send your location and we agree a time.`,
     },
   ];
 
@@ -123,8 +109,8 @@ export default async function CityTruckCategoryPage({ params }: Props) {
         eyebrow={`Serving ${rtoCodesStr}`}
         title={`${city.name} ${cat.title} VLTD fitment`}
         highlight={city.name}
-        intro={`Doorstep AIS 140 VLTD fitment for ${cat.title} in ${city.name}. Vahan 4.0 certificate in about an hour and Rajasthan DMG Khanij e-Ravanna whitelisted.`}
-        points={[`Fitment at ${city.name} yards`, "Certificate in ~60 minutes", "DMG Khanij e-Ravanna ready", "1 emergency panic button"]}
+        intro={`Doorstep AIS 140 VLTD fitment for ${cat.title} in ${city.name}. Tagged to your vehicle on Vahan.`}
+        points={[`Fitment at ${city.name} yards`, "Tagged on Vahan", "1 emergency panic button"]}
         waMessage={waMessage}
         topic={`AIS 140 VLTD fitment for ${cat.title} (${city.name})`}
         source={`trucks_${cat.slug}_${city.slug}`}
@@ -145,7 +131,7 @@ export default async function CityTruckCategoryPage({ params }: Props) {
             items={city.areas.map((area) => ({
               href: `/truck-passing/${resolved.state}/${resolved.city}/${area.slug}`,
               name: area.name,
-              tag: `${area.rtoCode} · ${area.doorstepFitmentTime}`,
+              tag: area.rtoCode,
               strong: true,
               text: `${area.landmark}. Yards: ${area.truckYards.slice(0, 2).join(", ")}`,
             }))}
@@ -165,12 +151,11 @@ export default async function CityTruckCategoryPage({ params }: Props) {
         </Section>
       )}
 
-      <VltdPartnerSection locationName={city.name} />
 
       <FaqSection faqs={cityCatFaqs} title={`${city.name} ${cat.title} questions`} track="trucks_city_faq_call" />
 
       <FinalCta
-        title={`Need same-day fitment in ${city.name}?`}
+        title={`Need a VLTD fitted in ${city.name}?`}
         sub="Send your vehicle number on WhatsApp and we confirm the slot and price right away."
         whatsappMessage={waMessage}
         track="trucks_city_final"

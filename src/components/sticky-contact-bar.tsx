@@ -1,13 +1,14 @@
 "use client";
 
-// Sticky bottom bar on mobile/tablet (below the desktop-nav breakpoint): two actions only,
-// Get Instant Price | WhatsApp Us. The app download is kept out of it on purpose (cold
+// Sticky bottom bar on mobile/tablet (below the desktop-nav breakpoint):
+// Call | WhatsApp | Get price. The app download is kept out of it on purpose (cold
 // traffic should not be pulled away from the quote); it lives in the home plan section
 // and the footer. Hidden inside the mobile app (html.is-app) and on the live-share page.
 // Clicks are tracked by instrumentation-client (cta_click + whatsapp_click).
 import { usePathname } from "next/navigation";
-import { MessageCircle, Tag, Handshake, Send } from "lucide-react";
+import { MessageCircle, Phone, Tag, Handshake, Send } from "lucide-react";
 import { isHindiPath, isInquiryOnlyPath, pageWhatsappHref } from "@/lib/nav-context";
+import { SALES_TEL_HREF } from "@/lib/contact";
 import { useLeadModal } from "@/context/lead-modal-context";
 
 export default function StickyContactBar() {
@@ -20,12 +21,12 @@ export default function StickyContactBar() {
   const isPartner = pathname.startsWith("/rto-partner");
   const inquiryOnly = isInquiryOnlyPath(pathname);
   const t = hindi
-    ? { wa: "WhatsApp करें", price: "तुरंत रेट पाएं", inquiry: "पूछताछ भेजें", apply: "पार्टनर फॉर्म भरें" }
-    : { wa: "WhatsApp Us", price: "Get Instant Price", inquiry: "Send RTO inquiry", apply: "Apply as RTO partner" };
+    ? { call: "कॉल करें", wa: "WhatsApp", price: "रेट पाएं", inquiry: "पूछताछ भेजें", apply: "पार्टनर फॉर्म भरें" }
+    : { call: "Call", wa: "WhatsApp", price: "Get price", inquiry: "Send RTO inquiry", apply: "Apply as RTO partner" };
 
   const onPrice = () => {
     // Prefer the page's own form (it captures the lead with vehicle count / partner details).
-    const ids = isPartner ? ["apply"] : ["quick-lead", "calculator-section"];
+    const ids = isPartner ? ["apply"] : ["quick-lead"];
     const form = ids.map((id) => document.getElementById(id)).find(Boolean);
     if (form) {
       form.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -65,18 +66,17 @@ export default function StickyContactBar() {
       <div className="h-16 xl:hidden sticky-contact-spacer" aria-hidden="true" />
       <nav
         aria-label="Quick contact"
-        className="sticky-contact-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1.25fr_1fr] gap-2 border-t border-gray-200 bg-white/95 p-2 backdrop-blur shadow-[0_-4px_16px_rgba(0,0,0,0.06)] xl:hidden"
+        className="sticky-contact-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-2 border-t border-gray-200 bg-white/95 p-2 backdrop-blur shadow-[0_-4px_16px_rgba(0,0,0,0.06)] xl:hidden"
         style={{ paddingBottom: "calc(0.5rem + env(safe-area-inset-bottom))" }}
       >
-        <button
-          type="button"
-          data-track="sticky_get_price"
-          onClick={onPrice}
-          className="flex min-h-12 items-center justify-center gap-2 bg-[#0F8A4B] text-sm font-bold text-white active:bg-[#0B7440]"
+        <a
+          href={SALES_TEL_HREF}
+          data-track="sticky_call"
+          className="flex min-h-12 items-center justify-center gap-2 bg-[#18202E] text-sm font-bold text-white active:bg-black"
         >
-          <Tag className="h-5 w-5" aria-hidden="true" />
-          {t.price}
-        </button>
+          <Phone className="h-5 w-5" aria-hidden="true" />
+          {t.call}
+        </a>
         <a
           href={wa}
           target="_blank"
@@ -87,6 +87,15 @@ export default function StickyContactBar() {
           <MessageCircle className="h-5 w-5" aria-hidden="true" />
           {t.wa}
         </a>
+        <button
+          type="button"
+          data-track="sticky_get_price"
+          onClick={onPrice}
+          className="flex min-h-12 items-center justify-center gap-2 bg-[#0F8A4B] text-sm font-bold text-white active:bg-[#0B7440]"
+        >
+          <Tag className="h-5 w-5" aria-hidden="true" />
+          {t.price}
+        </button>
       </nav>
     </>
   );

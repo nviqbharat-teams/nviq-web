@@ -11,7 +11,7 @@ export function toolStates(): ToolState[] {
 export const TOOLS = [
   { href: "/tools/ais-140-checker", name: "Does my vehicle need AIS 140 VLTD?", text: "Pick vehicle, state and permit. Get a clear yes / no / depends with the reason." },
   { href: "/tools/fitness-checklist", name: "Fitness document checklist", text: "Every document and fitting your vehicle needs before the fitness inspection." },
-  { href: "/tools/vltd-price", name: "VLTD price for your fleet", text: "Choose how many vehicles and unlock today's all-inclusive price on WhatsApp." },
+  { href: "/tools/vltd-price", name: "VLTD price for your fleet", text: "What the price covers, and a quote for your vehicle count." },
 ];
 
 export default function ToolPage({

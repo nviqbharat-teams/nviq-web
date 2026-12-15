@@ -4,8 +4,8 @@
 // for the final call to action. Server components only.
 import Link from "next/link";
 import { Barlow_Semi_Condensed } from "next/font/google";
-import { Check, ChevronRight, MessageCircle } from "lucide-react";
-import { whatsappHref } from "@/lib/contact";
+import { Check, ChevronRight, MessageCircle, Phone } from "lucide-react";
+import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, whatsappHref } from "@/lib/contact";
 import { HeroEyebrow, HeroHeadline, HeroIntro, HeroPoints } from "@/components/hero/hero-text";
 
 export const display = Barlow_Semi_Condensed({
@@ -98,7 +98,10 @@ export function PageHero({
   children,
   formId = "quick-lead",
   notice,
+  contact,
 }: {
+  /** Tap-to-call and WhatsApp buttons right under the intro, above the fold on a phone. */
+  contact?: { message: string; track: string };
   /** Optional strip above the breadcrumbs, e.g. "Looking for X instead?" */
   notice?: React.ReactNode;
   crumbs?: Crumb[];
@@ -126,6 +129,21 @@ export function PageHero({
               className="mt-4 font-display text-[32px] font-bold leading-[1.06] sm:text-5xl sm:leading-[1.04] lg:text-[58px]"
             />
             <HeroIntro className="mt-4 sm:mt-5">{intro}</HeroIntro>
+            {contact && (
+              <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-7 sm:flex sm:gap-3">
+                <a
+                  href={SALES_TEL_HREF}
+                  data-track={`${contact.track}_call`}
+                  aria-label={`Call NViQ on ${SALES_PHONE_DISPLAY}`}
+                  className="flex h-14 items-center justify-center gap-2 bg-white px-3 text-base font-bold text-[#18202E] hover:bg-slate-100 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-7"
+                >
+                  <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <span className="sm:hidden">Call now</span>
+                  <span className="hidden sm:inline">{SALES_PHONE_DISPLAY}</span>
+                </a>
+                <WhatsAppButton message={contact.message} label="WhatsApp" track={`${contact.track}_whatsapp`} />
+              </div>
+            )}
             {points && points.length > 0 && <HeroPoints points={points} className="mt-6 sm:mt-8" />}
             {actions && <div className="mt-6 sm:mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">{actions}</div>}
           </div>

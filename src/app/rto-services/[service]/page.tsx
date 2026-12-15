@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { enAlternates, hasHindiState } from "@/lib/hreflang";
+import { enAlternates } from "@/lib/hreflang";
 import { notFound, permanentRedirect } from "next/navigation";
 import { permitServiceTarget } from "@/lib/vltd-canonical";
 import RtoServiceView, { serviceUrl } from "@/components/landing/rto-service-view";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: svc.searchTitle,
     description: svc.metaDescription,
     keywords: [svc.short, `${svc.short} online`, `${svc.short} for commercial vehicle`, `${svc.short} RTO`],
-    alternates: enAlternates(serviceUrl(svc.slug)),
+    alternates: enAlternates(serviceUrl(svc.slug), false),
     openGraph: { title: svc.searchTitle, description: svc.metaDescription, url, siteName: "NViQ", locale: "en_IN", type: "website" },
   };
 }

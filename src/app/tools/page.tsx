@@ -5,7 +5,7 @@ import { TOOLS } from "@/components/tools/tool-page";
 import { BASE_URL, Breadcrumbs } from "@/components/landing/landing-shared";
 
 const title = "Free VLTD & RTO Tools for Vehicle Owners";
-const description = "Free tools: check if your vehicle needs AIS 140 VLTD, get a fitness document checklist, and unlock the VLTD price for your fleet.";
+const description = "Free tools: check if your vehicle needs AIS 140 VLTD, get a fitness document checklist, and get a VLTD quote for your fleet.";
 
 export const metadata: Metadata = {
   title,

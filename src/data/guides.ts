@@ -11,15 +11,24 @@
 //   Where states differ, say so. Never invent a deadline, penalty or price.
 // - Answer first: the first paragraph must answer the search on its own (Google
 //   snippets and AI assistants quote it).
-// - No prices (site rule): prices are shared on WhatsApp / phone.
+// - Our own price comes only from src/lib/pricing.ts.
 
 import { SEARCH_GUIDES_EN, SEARCH_GUIDES_HI } from "@/data/guides-search";
+import { LOCAL_GUIDES_EN } from "@/data/guides-local";
+
+/**
+ * The person who writes and checks the guides. While null, the company is the author.
+ * TODO(owner): a real name and job, e.g. { name: "…", role: "VLTD fitment lead" }.
+ */
+export const GUIDE_AUTHOR: { name: string; role: string } | null = null as { name: string; role: string } | null;
 
 export type GuideSection = {
   h2: string;
   paras?: string[];
   list?: string[];
   steps?: { title: string; text: string }[];
+  /** Real screenshots or photos only, in /public/guides/, with customer details hidden. */
+  images?: { src: string; alt: string; width: number; height: number }[];
 };
 
 export type Guide = {
@@ -62,14 +71,14 @@ const EN: Guide[] = [
   {
     slug: "vltd-not-showing-in-vahan",
     lang: "en",
-    title: "VLTD not showing in Vahan at fitness? Causes and the same-day fix",
+    title: "VLTD not showing in Vahan at fitness? Causes and fixes",
     searchTitle: "VLTD Not Showing in Vahan? Fix It Before Fitness",
     metaDescription:
-      "Fitness stuck because your VLTD is not showing in Vahan? The 7 common causes (device not tagged, activation not received, SIM or subscription expired, panic button fault) and how to fix each one today.",
+      "Fitness stuck because your VLTD is not showing in Vahan? The 7 common causes (device not tagged, activation not received, SIM or subscription expired, panic button fault) and how to fix each one.",
     keywords: ["VLTD not showing in Vahan", "VLTD details not updated in Vahan", "fitness pending VLTD", "VLTD activation pending", "AIS 140 not showing Vahan", "RTO fitness appointment blocked due to VLTD", "VLTD data not reflecting on Vahan 4.0"],
     eyebrow: "Fitness stuck? Start here",
     answer:
-      "A VLTD shows in Vahan only after three things happen: the device is registered on Vahan by its manufacturer, it is tagged to your vehicle's registration or chassis number, and the state backend sends its activation to Vahan. If any of the three is missing, the RTO sees no VLTD and fitness cannot go ahead. Most cases are fixed the same day by the dealer who fitted the device, or by refitting an approved device that is properly tagged.",
+      "A VLTD shows in Vahan only after three things happen: the device is registered on Vahan by its manufacturer, it is tagged to your vehicle's registration or chassis number, and the state backend sends its activation to Vahan. If any of the three is missing, the RTO sees no VLTD and fitness cannot go ahead. Most cases are fixed by the dealer who fitted the device, or by refitting an approved device that is properly tagged.",
     points: ["Check the 7 causes below in order", "Most fixes take hours, not days", "Have your RC and device IMEI ready"],
     sections: [
       {
@@ -111,7 +120,7 @@ const EN: Guide[] = [
         h2: "Dealer not answering? You still have options",
         paras: [
           "The device belongs to you, but the tagging and activation can only be done by an authorised dealer of that device's manufacturer. If the original dealer is unreachable, contact the manufacturer directly or have an approved device fitted by another authorised dealer.",
-          "NViQ fits ARAI / ICAT certified AIS 140 devices at your location and updates the fitment certificate on Vahan in about 1 hour, so fitness can continue the same day. Send your vehicle number on WhatsApp and we check what is missing first.",
+          "NViQ fits AIS 140 devices at your location and tags them on Vahan. Send your vehicle number on WhatsApp and we check what is missing first.",
         ],
       },
     ],
@@ -124,7 +133,7 @@ const EN: Guide[] = [
     ],
     leadTopic: "VLTD not showing in Vahan (fitness stuck)",
     related: ["vltd-vahan-tagging", "vltd-device-offline", "vltd-certificate", "vltd-renewal", "vltd-replacement"],
-    reviewed: REVIEWED,
+    reviewed: "2026-12-15",
   },
   {
     slug: "vltd-certificate",
@@ -151,6 +160,19 @@ const EN: Guide[] = [
         ],
       },
       {
+        h2: "How to get your copy of the certificate",
+        steps: [
+          { title: "Find the dealer or maker", text: "The name is on your bill and on the device label. Any authorised dealer of the same maker can help if yours has closed." },
+          { title: "Send the registration number and IMEI", text: "Use the last five characters of the chassis number too if they ask for it." },
+          { title: "Ask for the PDF from Vahan", text: "A photo of a printed form is not the same thing. The PDF carries the vehicle number and the device details." },
+          { title: "Compare it with the device and RC", text: "Registration number, chassis number and IMEI must all match. Get a mistake corrected before the fitness date." },
+        ],
+      },
+      {
+        h2: "Lost an old certificate?",
+        paras: ["Ask the same maker or dealer to download it again: the record stays linked to your vehicle. If the device was replaced since then, you need the certificate of the new device, not the old one."],
+      },
+      {
         h2: "Documents you need",
         list: ["RC (registration certificate)", "Owner ID / KYC", "Mobile number of the owner or permit holder (for OTP)", "Permit details, for permit vehicles"],
       },
@@ -160,13 +182,13 @@ const EN: Guide[] = [
           "Fitness certificate (CF) for buses, taxis, school buses and national-permit goods vehicles",
           "New permit or permit renewal",
           "Registration of a new public service vehicle",
-          "Mineral transit passes in states with mining portal rules (for example Rajasthan DMG, MP Khanij, Gujarat i-Khanij, Haryana e-Ravanna)",
+          "Rawanna for a mineral vehicle in Rajasthan (a tracking device is required)",
         ],
       },
       {
         h2: "If the certificate is delayed",
         paras: [
-          "A delay almost always means activation has not reached Vahan. See the 7 causes in our guide on VLTD not showing in Vahan. NViQ fits approved devices at your location and updates the certificate on Vahan in about 1 hour.",
+          "A delay almost always means activation has not reached Vahan. See the 7 causes in our guide on VLTD not showing in Vahan. NViQ fits approved devices at your location and tags them on Vahan.",
         ],
       },
     ],
@@ -174,11 +196,11 @@ const EN: Guide[] = [
       { q: "Can the owner download the VLTD certificate from Vahan?", a: "In most states the certificate on Vahan is downloaded by the manufacturer or its authorised dealer. Some states, such as Odisha, also let the owner download a fitment certificate from the state backend portal." },
       { q: "Is the VLTD certificate the same as the device's ARAI certificate?", a: "No. The ARAI / ICAT certificate approves the device model. The VLTD fitment certificate proves that an approved device is fitted, tagged and active on your specific vehicle." },
       { q: "Is the VLTD certificate valid forever?", a: "The fitment stays valid while the device works and its subscription is active. Many states expect the subscription to be renewed every year before the fitness test." },
-      { q: "How fast can I get the VLTD certificate?", a: "When the device is approved and working, the certificate can be ready the same day. NViQ updates it on Vahan in about 1 hour after fitment." },
+      { q: "How fast can I get the VLTD certificate?", a: "When the device is approved and working, it is ready once the state backend activates the device. That can be the same day or take longer." },
     ],
     leadTopic: "VLTD fitment certificate",
     related: ["vltd-not-showing-in-vahan", "which-vehicles-need-vltd", "vltd-renewal"],
-    reviewed: REVIEWED,
+    reviewed: "2026-12-15",
   },
   {
     slug: "what-is-vltd",
@@ -214,7 +236,7 @@ const EN: Guide[] = [
           "Buses (stage, contract, tourist), school and college buses",
           "Taxis and cabs (yellow plate), tourist taxis, tempo travellers",
           "National-permit trucks, tankers and trailers",
-          "Mining dumpers and tippers in states with mining portal rules",
+          "Mining dumpers and tippers in Rajasthan; in other states ask the mining office",
           "Not required: two-wheelers, three-wheelers, e-rickshaws and vehicles that need no permit",
         ],
       },
@@ -231,7 +253,7 @@ const EN: Guide[] = [
     ],
     leadTopic: "AIS 140 VLTD (general enquiry)",
     related: ["which-vehicles-need-vltd", "check-approved-vltd", "vltd-price"],
-    reviewed: REVIEWED,
+    reviewed: "2026-12-15",
   },
   {
     slug: "which-vehicles-need-vltd",
@@ -243,7 +265,7 @@ const EN: Guide[] = [
     keywords: ["VLTD mandatory vehicles", "rule 125H CMVR", "VLTD mandatory for goods vehicle", "is VLTD compulsory", "VLTD for truck", "VLTD device mandatory for which vehicles", "commercial vehicle GPS mandatory rules India", "commercial vehicle emergency button rules", "RTO passing ke liye kaun sa GPS chahiye"],
     eyebrow: "Is it mandatory for me?",
     answer:
-      "Under CMVR Rule 125H, an AIS 140 VLTD with an emergency button is mandatory for public service vehicles (buses, school buses, taxis and cabs) and for national-permit goods vehicles. Two-wheelers, three-wheelers, e-rickshaws and vehicles that do not need a permit are exempt. Mining states such as Rajasthan, MP, Gujarat and Haryana also require it on vehicles carrying minerals.",
+      "Under CMVR Rule 125H, an AIS 140 VLTD with an emergency button is mandatory for public service vehicles (buses, school buses, taxis and cabs) and for national-permit goods vehicles. Two-wheelers, three-wheelers, e-rickshaws and vehicles that do not need a permit are exempt. Rajasthan also requires a tracking device on vehicles carrying minerals.",
     points: ["Buses, taxis, school buses: yes", "National-permit trucks: yes", "Two/three-wheelers, e-rickshaws: no"],
     sections: [
       {
@@ -254,7 +276,7 @@ const EN: Guide[] = [
           "Taxi / cab / tourist taxi: required",
           "Truck, tanker, trailer with national permit: required",
           "Goods vehicle with state permit: depends on your state's notification",
-          "Mining dumper / tipper: required in states with mining portal rules",
+          "Mining dumper / tipper: required in Rajasthan; in other states ask the mining office",
           "Ambulance: check your state's notification",
           "Private car, two-wheeler, three-wheeler, e-rickshaw: not required",
         ],
@@ -275,7 +297,7 @@ const EN: Guide[] = [
     ],
     leadTopic: "Is VLTD mandatory for my vehicle",
     related: ["what-is-vltd", "vltd-vs-gps-tracker", "rajasthan-vltd-rules"],
-    reviewed: REVIEWED,
+    reviewed: "2026-12-15",
   },
   {
     slug: "vltd-renewal",
@@ -300,12 +322,20 @@ const EN: Guide[] = [
         ],
       },
       {
+        h2: "When to start",
+        paras: ["Start two to three weeks before the fitness date. That leaves time for the payment, for the device to report again and for a repair if it does not."],
+      },
+      {
+        h2: "Ask before you pay for a renewal",
+        list: ["From which date to which date is the new plan valid?", "Does it cover the SIM, the data and the state backend, or only the SIM?", "Will I get a renewal certificate or a bill with the IMEI on it?", "If the device is dead, will you tell me before taking the money?"],
+      },
+      {
         h2: "If you miss the renewal",
         list: ["The device stops sending data", "Vahan or the state backend may show it inactive", "Fitness and permit work can be blocked until it is renewed and reporting again"],
       },
       {
         h2: "Manufacturer closed or not answering?",
-        paras: ["If your device's manufacturer is no longer active in your state, fitting a new approved device is often quicker than chasing a renewal. NViQ fits approved devices and updates the certificate on Vahan in about 1 hour."],
+        paras: ["If your device's manufacturer is no longer active in your state, fitting a new approved device is often quicker than chasing a renewal. NViQ fits approved devices and tags them on Vahan."],
       },
     ],
     faqs: [
@@ -315,7 +345,7 @@ const EN: Guide[] = [
     ],
     leadTopic: "VLTD renewal / subscription",
     related: ["vltd-not-showing-in-vahan", "vltd-certificate", "vltd-replacement"],
-    reviewed: REVIEWED,
+    reviewed: "2026-12-15",
   },
   {
     slug: "check-approved-vltd",
@@ -349,7 +379,7 @@ const EN: Guide[] = [
       },
       {
         h2: "Approved devices, fitted and activated",
-        paras: ["NViQ fits ARAI / ICAT certified AIS 140 devices that are whitelisted on Vahan 4.0, and on the Rajasthan DMG, MP Khanij, Gujarat i-Khanij and Haryana e-Ravanna mining portals."],
+        paras: ["NViQ fits AIS 140 devices and is an approved vendor on the Rajasthan VLTS portal. Ask us for the type approval certificate of the model before you pay, as you should with any seller."],
       },
     ],
     faqs: [
@@ -359,7 +389,7 @@ const EN: Guide[] = [
     ],
     leadTopic: "Approved AIS 140 VLTD",
     related: ["what-is-vltd", "vltd-price", "vltd-certificate"],
-    reviewed: REVIEWED,
+    reviewed: "2026-12-15",
   },
   {
     slug: "vltd-inspection-checklist",
@@ -437,6 +467,18 @@ const EN: Guide[] = [
         ],
       },
       {
+        h2: "Is there a fixed government price?",
+        paras: [
+          "We found no national price list and no state price cap. West Bengal's procedure says the price is settled between the vehicle owner and the dealer. So two dealers in one town can quote different amounts for the same model.",
+        ],
+      },
+      {
+        h2: "VLTD price in your state",
+        paras: [
+          "What can change the price from state to state: which makers are enlisted, how far the technician travels and whether a physical inspection is needed. Each of our state pages says what our price covers there.",
+        ],
+      },
+      {
         h2: "Questions to ask every seller",
         list: [
           "Is the model on the ARAI / ICAT approved list?",
@@ -447,8 +489,8 @@ const EN: Guide[] = [
         ],
       },
       {
-        h2: "Get today's price",
-        paras: ["Price depends on the number of vehicles and the vehicle type. Share your vehicle number and count on WhatsApp and NViQ sends the all-inclusive price within minutes."],
+        h2: "Get a quote",
+        paras: ["Price depends on the number of vehicles and the vehicle type. Share your vehicle number and count on WhatsApp and NViQ sends a quote that lists what it covers."],
       },
     ],
     faqs: [
@@ -458,7 +500,8 @@ const EN: Guide[] = [
     ],
     leadTopic: "VLTD price",
     related: ["check-approved-vltd", "vltd-replacement", "what-is-vltd"],
-    reviewed: REVIEWED,
+    reviewed: "2026-12-15",
+    sources: [{ name: "West Bengal: SOP for VLTD fitment", url: "https://wbxpress.com/sops-vehicle-location-tracking-system-device-fitment/" }],
   },
   {
     // Why this page: renewal and Vahan problems are fixed by the original maker, but an
@@ -549,9 +592,9 @@ const EN: Guide[] = [
         ],
       },
       {
-        h2: "Replace it at your place, the same day",
+        h2: "Replacement at your place",
         paras: [
-          "NViQ fits ARAI / ICAT certified AIS 140 devices at your home, yard or transport nagar, and updates the fitment on Vahan in about 1 hour. Send your vehicle number on WhatsApp, tell us which device is fitted now, and we check what Vahan shows before we come.",
+          "NViQ fits AIS 140 devices at your home, yard or transport nagar, and tags them on Vahan. Send your vehicle number on WhatsApp, tell us which device is fitted now, and we check what Vahan shows before we come.",
         ],
       },
     ],
@@ -570,7 +613,7 @@ const EN: Guide[] = [
       },
       {
         q: "How long does a VLTD replacement take?",
-        a: "Fitting takes about 30 to 45 minutes. When the device is approved in your state and reporting correctly, tagging and activation usually reach Vahan the same day.",
+        a: "Fitting takes about 30 to 45 minutes. When the device is approved in your state and reporting correctly, tagging and activation follow. The time depends on the state backend.",
       },
       {
         q: "Should I remove the old device?",
@@ -646,7 +689,7 @@ const EN: Guide[] = [
       {
         h2: "Fitment anywhere in Rajasthan",
         paras: [
-          "NViQ is an approved vendor on the Rajasthan VLTS portal, so the devices we fit activate on the Rajasthan backend. We fit ARAI / ICAT certified AIS 140 devices at your yard, depot or mine across all Rajasthan RTOs, and update the certificate on Vahan in about 1 hour. Send your vehicle number on WhatsApp for today's price.",
+          "NViQ is an approved vendor on the Rajasthan VLTS portal, so the devices we fit activate on the Rajasthan backend. We fit AIS 140 devices at your yard, depot or mine across all Rajasthan RTOs, and tag them on Vahan. Send your vehicle number on WhatsApp for the price.",
         ],
       },
     ],
@@ -695,13 +738,13 @@ const EN: Guide[] = [
       {
         h2: "Other north-India states",
         paras: [
-          "Haryana issues e-Ravana passes for mineral transport, and police register cases for invalid passes. Madhya Pradesh and Gujarat run their own mining portals. In every state the safe rule is the same: an approved device, registered to the vehicle, reporting every trip.",
+          "Haryana issues e-Ravana passes for mineral transport, and police register cases for invalid passes. Madhya Pradesh and Gujarat also monitor mineral vehicles, but we found no published rule there like the Rajasthan one: see our guide on MP and Gujarat.",
         ],
       },
       {
         h2: "Fitted at the mine or crusher",
         paras: [
-          "NViQ is an approved vendor on the Rajasthan VLTS portal. We fit AIS 140 devices at your mine pit, crusher or yard, with the panic button and covered wiring, and update Vahan in about 1 hour. Send the vehicle numbers on WhatsApp and we quote for the whole fleet.",
+          "NViQ is an approved vendor on the Rajasthan VLTS portal. We fit AIS 140 devices at your mine pit, crusher or yard, with the panic button and covered wiring, and tag them on Vahan. Send the vehicle numbers on WhatsApp and we quote for the whole fleet.",
         ],
       },
     ],
@@ -711,8 +754,8 @@ const EN: Guide[] = [
       { q: "Can you fit trackers on 20 dumpers in one visit?", a: "Yes. Fleets are fitted in one visit at the site and tagged in a batch." },
     ],
     leadTopic: "Mining vehicle VLTD (e-Rawanna / DMG)",
-    related: ["rajasthan-vltd-rules", "vltd-for-fleets", "vltd-not-showing-in-vahan"],
-    reviewed: "2026-12-02",
+    related: ["mining-vltd-madhya-pradesh-gujarat", "rajasthan-vltd-rules", "vltd-for-fleets", "vltd-not-showing-in-vahan"],
+    reviewed: "2026-12-15",
     sources: [
       { name: "Rajasthan Gazette: mineral rules amendment, 3 January 2025", url: "https://mines.rajasthan.gov.in/dmgcms/link_to_external_file/%20RMMCR%202025%20dated%2003-01-2025.pdf" },
       { name: "The Tribune: invalid e-Ravana passes in Haryana, cases registered", url: "https://www.tribuneindia.com/news/haryana/invalid-e-ravana-passes-five-cases-registered-in-10-days-for-illegally-ferrying-mining-material-572662" },
@@ -991,7 +1034,7 @@ const EN: Guide[] = [
         steps: [
           { title: "Send your vehicle number", text: "We check what Vahan shows and confirm the device for your state." },
           { title: "Fitting at your place", text: "Device and panic button fitted in about 30–45 minutes." },
-          { title: "Tagged and activated", text: "Certificate updated on Vahan in about an hour, ready for fitness." },
+          { title: "Tagged and activated", text: "The device is tagged on Vahan and the state backend activates it." },
         ],
       },
     ],
@@ -1013,14 +1056,14 @@ const HI: Guide[] = [
   {
     slug: "vltd-not-showing-in-vahan",
     lang: "hi",
-    title: "फिटनेस पर VLTD Vahan में नहीं दिख रहा? कारण और उसी दिन का हल",
+    title: "फिटनेस पर VLTD Vahan में नहीं दिख रहा? कारण और हल",
     searchTitle: "VLTD Vahan में नहीं दिख रहा? फिटनेस से पहले ठीक करें",
     metaDescription:
       "VLTD Vahan में नहीं दिखने से फिटनेस रुकी है? 7 आम कारण (डिवाइस टैग नहीं हुआ, एक्टिवेशन नहीं पहुंचा, SIM या सब्सक्रिप्शन खत्म, पैनिक बटन खराब) और हर एक का हल।",
     keywords: ["VLTD Vahan में नहीं दिख रहा", "VLTD फिटनेस समस्या", "VLTD एक्टिवेशन", "VLTD not showing in Vahan", "VLTD online complaint kaise kare"],
     eyebrow: "फिटनेस रुकी है? यहां से शुरू करें",
     answer:
-      "VLTD Vahan में तभी दिखता है जब तीन काम पूरे हों: डिवाइस निर्माता ने उसे Vahan पर रजिस्टर किया हो, डीलर ने उसे आपकी गाड़ी के रजिस्ट्रेशन या चेसिस नंबर से टैग किया हो, और राज्य का बैकएंड उसका एक्टिवेशन Vahan को भेज दे। इनमें से कोई एक भी अधूरा हो तो RTO को VLTD नहीं दिखता और फिटनेस आगे नहीं बढ़ती। ज़्यादातर मामले उसी दिन डीलर ठीक कर देता है, या सही तरह टैग किया हुआ अप्रूव्ड डिवाइस लगाकर हल हो जाते हैं।",
+      "VLTD Vahan में तभी दिखता है जब तीन काम पूरे हों: डिवाइस निर्माता ने उसे Vahan पर रजिस्टर किया हो, डीलर ने उसे आपकी गाड़ी के रजिस्ट्रेशन या चेसिस नंबर से टैग किया हो, और राज्य का बैकएंड उसका एक्टिवेशन Vahan को भेज दे। इनमें से कोई एक भी अधूरा हो तो RTO को VLTD नहीं दिखता और फिटनेस आगे नहीं बढ़ती। ज़्यादातर मामले डीलर ठीक कर देता है, या सही तरह टैग किया हुआ अप्रूव्ड डिवाइस लगाकर हल हो जाते हैं।",
     points: ["नीचे दिए 7 कारण क्रम से जांचें", "ज़्यादातर हल कुछ घंटों में", "RC और डिवाइस का IMEI तैयार रखें"],
     sections: [
       {
@@ -1053,7 +1096,7 @@ const HI: Guide[] = [
         h2: "डीलर फोन नहीं उठा रहा?",
         paras: [
           "टैगिंग और एक्टिवेशन सिर्फ उसी निर्माता का अधिकृत डीलर कर सकता है। पुराना डीलर न मिले तो निर्माता से सीधे बात करें, या दूसरे अधिकृत डीलर से अप्रूव्ड डिवाइस लगवाएं।",
-          "NViQ आपकी जगह पर ARAI / ICAT सर्टिफाइड AIS 140 डिवाइस लगाता है और लगभग 1 घंटे में Vahan पर सर्टिफिकेट अपडेट करता है, ताकि फिटनेस उसी दिन हो सके। WhatsApp पर गाड़ी नंबर भेजें, पहले हम देखते हैं कि कमी कहां है।",
+          "NViQ आपकी जगह पर AIS 140 डिवाइस लगाता है और Vahan पर टैग करता है। WhatsApp पर गाड़ी नंबर भेजें, पहले हम देखते हैं कि कमी कहां है।",
         ],
       },
     ],
@@ -1097,12 +1140,12 @@ const HI: Guide[] = [
       },
       {
         h2: "सर्टिफिकेट में देरी हो तो",
-        paras: ["देरी का मतलब लगभग हमेशा यह है कि एक्टिवेशन Vahan तक नहीं पहुंचा। NViQ अप्रूव्ड डिवाइस आपकी जगह पर लगाकर लगभग 1 घंटे में Vahan पर सर्टिफिकेट अपडेट करता है।"],
+        paras: ["देरी का मतलब लगभग हमेशा यह है कि एक्टिवेशन Vahan तक नहीं पहुंचा। NViQ अप्रूव्ड डिवाइस आपकी जगह पर लगाकर Vahan पर टैग करता है।"],
       },
     ],
     faqs: [
       { q: "क्या मालिक Vahan से VLTD सर्टिफिकेट डाउनलोड कर सकता है?", a: "ज़्यादातर राज्यों में Vahan पर सर्टिफिकेट निर्माता या अधिकृत डीलर डाउनलोड करता है। कुछ राज्य मालिक को राज्य के बैकएंड पोर्टल से डाउनलोड करने देते हैं।" },
-      { q: "VLTD सर्टिफिकेट कितनी जल्दी मिल सकता है?", a: "डिवाइस अप्रूव्ड और चालू हो तो उसी दिन। NViQ फिटमेंट के बाद लगभग 1 घंटे में Vahan पर अपडेट करता है।" },
+      { q: "VLTD सर्टिफिकेट कितनी जल्दी मिल सकता है?", a: "डिवाइस अप्रूव्ड और चालू हो तो उसी दिन।" },
       { q: "क्या VLTD सर्टिफिकेट हमेशा के लिए वैध है?", a: "जब तक डिवाइस चालू है और सब्सक्रिप्शन एक्टिव है। कई राज्य हर साल फिटनेस से पहले सब्सक्रिप्शन रिन्यू करने को कहते हैं।" },
     ],
     leadTopic: "VLTD फिटमेंट सर्टिफिकेट",
@@ -1193,16 +1236,16 @@ const HI: Guide[] = [
         ],
       },
       {
-        h2: "आपकी जगह पर, उसी दिन",
+        h2: "आपकी जगह पर",
         paras: [
-          "NViQ आपके घर, यार्ड या ट्रांसपोर्ट नगर में ARAI / ICAT सर्टिफाइड AIS 140 डिवाइस लगाता है और लगभग 1 घंटे में Vahan पर फिटमेंट अपडेट करता है। WhatsApp पर गाड़ी नंबर और अभी लगे डिवाइस की कंपनी भेजें, आने से पहले हम Vahan पर स्थिति देख लेते हैं।",
+          "NViQ आपके घर, यार्ड या ट्रांसपोर्ट नगर में AIS 140 डिवाइस लगाता है और Vahan पर टैग करता है। WhatsApp पर गाड़ी नंबर और अभी लगे डिवाइस की कंपनी भेजें, आने से पहले हम Vahan पर स्थिति देख लेते हैं।",
         ],
       },
     ],
     faqs: [
       { q: "मेरी VLTD कंपनी बंद हो गई। क्या कोई और पुराना डिवाइस रिन्यू कर सकता है?", a: "आमतौर पर नहीं। रिन्यूअल और टैगिंग सिर्फ उसी कंपनी और उसके अधिकृत डीलर करते हैं। कंपनी आपके राज्य में चालू न हो तो नया अप्रूव्ड डिवाइस ही व्यावहारिक हल है।" },
       { q: "क्या मैं VLTD की कंपनी बदल सकता हूं?", a: "हां। दूसरी कंपनी का नया अप्रूव्ड AIS 140 डिवाइस लगवाकर Vahan पर टैग कराया जा सकता है। नए डीलर को पहले बता दें कि पुराना डिवाइस टैग है।" },
-      { q: "VLTD बदलने में कितना समय लगता है?", a: "फिटिंग में लगभग 30 से 45 मिनट। डिवाइस आपके राज्य में मान्य हो और डेटा भेज रहा हो तो टैगिंग और एक्टिवेशन आमतौर पर उसी दिन Vahan पहुंच जाते हैं।" },
+      { q: "VLTD बदलने में कितना समय लगता है?", a: "फिटिंग में लगभग 30 से 45 मिनट। डिवाइस आपके राज्य में मान्य हो और डेटा भेज रहा हो तो टैगिंग और एक्टिवेशन इसके बाद होते हैं; समय राज्य बैकएंड पर निर्भर है।" },
       { q: "क्या पुराना डिवाइस निकालना चाहिए?", a: "टेक्नीशियन से पुराना डिवाइस और उसके बटन निकालने या डिस्कनेक्ट करने को कहें, ताकि जांच में दबाए जाने वाले पैनिक बटन नए डिवाइस से जुड़े हों।" },
     ],
     leadTopic: "पुराना / खराब VLTD बदलना (कंपनी बंद)",
@@ -1283,7 +1326,7 @@ const HI: Guide[] = [
       },
       {
         h2: "आज का रेट पाएं",
-        paras: ["रेट गाड़ियों की संख्या और प्रकार पर निर्भर है। गाड़ी नंबर और संख्या WhatsApp करें, NViQ कुछ मिनट में पूरा रेट भेजता है।"],
+        paras: ["रेट गाड़ियों की संख्या और प्रकार पर निर्भर है। गाड़ी नंबर और संख्या WhatsApp करें, NViQ रेट भेजता है।"],
       },
     ],
     faqs: [
@@ -1323,7 +1366,7 @@ const HI: Guide[] = [
       },
       {
         h2: "कंपनी बंद है या जवाब नहीं दे रही?",
-        paras: ["अगर डिवाइस की कंपनी आपके राज्य में चालू नहीं है, तो रिन्यूअल के पीछे भागने से जल्दी नया अप्रूव्ड डिवाइस लगवाना है। NViQ अप्रूव्ड डिवाइस लगाकर लगभग 1 घंटे में Vahan पर सर्टिफिकेट अपडेट करता है।"],
+        paras: ["अगर डिवाइस की कंपनी आपके राज्य में चालू नहीं है, तो रिन्यूअल के पीछे भागने से जल्दी नया अप्रूव्ड डिवाइस लगवाना है। NViQ अप्रूव्ड डिवाइस लगाकर Vahan पर टैग करता है।"],
       },
     ],
     faqs: [
@@ -1369,7 +1412,7 @@ const HI: Guide[] = [
       },
       {
         h2: "पूरे राजस्थान में फिटमेंट",
-        paras: ["NViQ राजस्थान VLTS पोर्टल पर अप्रूव्ड वेंडर है, इसलिए हमारे लगाए डिवाइस राजस्थान बैकएंड पर एक्टिवेट होते हैं। हम राजस्थान के सभी RTO क्षेत्रों में आपके यार्ड, डिपो या खदान पर ARAI / ICAT सर्टिफाइड AIS 140 डिवाइस लगाते हैं और लगभग 1 घंटे में Vahan पर सर्टिफिकेट अपडेट करते हैं। आज के रेट के लिए गाड़ी नंबर WhatsApp करें।"],
+        paras: ["NViQ राजस्थान VLTS पोर्टल पर अप्रूव्ड वेंडर है, इसलिए हमारे लगाए डिवाइस राजस्थान बैकएंड पर एक्टिवेट होते हैं। हम राजस्थान के सभी RTO क्षेत्रों में आपके यार्ड, डिपो या खदान पर AIS 140 डिवाइस लगाते हैं और Vahan पर टैग करते हैं। रेट के लिए गाड़ी नंबर WhatsApp करें।"],
       },
     ],
     faqs: [
@@ -1397,7 +1440,7 @@ const HI: Guide[] = [
     keywords: ["vltd kaise lagwaye", "VLTD कैसे लगवाएं", "VLTD लगवाना", "gps lagwana fitness ke liye", "वीएलटीडी फिटमेंट"],
     eyebrow: "VLTD लगवाना",
     answer:
-      "VLTD लगवाने के पांच कदम हैं: पहले पक्का करें कि आपकी गाड़ी को VLTD चाहिए, फिर ARAI / ICAT अप्रूव्ड डिवाइस चुनें जिसकी कंपनी आपके राज्य में एनलिस्टेड हो, टेक्नीशियन आपकी जगह पर डिवाइस और पैनिक बटन लगाता है, डीलर Vahan पर टैग करता है और राज्य बैकएंड एक्टिवेट करता है, और फिर फिटनेस या परमिट का काम होता है। आमतौर पर यह सब एक दिन में हो जाता है।",
+      "VLTD लगवाने के पांच कदम हैं: पहले पक्का करें कि आपकी गाड़ी को VLTD चाहिए, फिर ARAI / ICAT अप्रूव्ड डिवाइस चुनें जिसकी कंपनी आपके राज्य में एनलिस्टेड हो, टेक्नीशियन आपकी जगह पर डिवाइस और पैनिक बटन लगाता है, डीलर Vahan पर टैग करता है और राज्य बैकएंड एक्टिवेट करता है, और फिर फिटनेस या परमिट का काम होता है।",
     points: ["पहले ज़रूरत जांचें", "राज्य में एनलिस्टेड कंपनी का डिवाइस", "Vahan पर एक्टिव होने के बाद फिटनेस"],
     sections: [
       {
@@ -1416,11 +1459,11 @@ const HI: Guide[] = [
       },
       {
         h2: "NViQ से लगवाएं",
-        paras: ["NViQ आपके घर, यार्ड या ट्रांसपोर्ट नगर में ARAI / ICAT सर्टिफाइड AIS 140 डिवाइस लगाता है और लगभग 1 घंटे में Vahan पर सर्टिफिकेट अपडेट करता है। गाड़ी नंबर WhatsApp करें, आज का रेट भेजेंगे।"],
+        paras: ["NViQ आपके घर, यार्ड या ट्रांसपोर्ट नगर में AIS 140 डिवाइस लगाता है और Vahan पर टैग करता है। गाड़ी नंबर WhatsApp करें, रेट भेजेंगे।"],
       },
     ],
     faqs: [
-      { q: "VLTD लगवाने में कितना समय लगता है?", a: "फिटिंग में लगभग 30–45 मिनट, और सर्टिफिकेट आमतौर पर लगभग 1 घंटे में Vahan पर अपडेट हो जाता है।" },
+      { q: "VLTD लगवाने में कितना समय लगता है?", a: "फिटिंग में लगभग 30–45 मिनट। इसके बाद राज्य बैकएंड एक्टिवेट करता है, जिसका समय राज्य पर निर्भर है।" },
       { q: "क्या RTO जाना पड़ता है?", a: "डिवाइस लगवाने के लिए नहीं। टेक्नीशियन आपकी जगह आता है; RTO सिर्फ फिटनेस या परमिट के लिए जाना होता है।" },
     ],
     leadTopic: "VLTD कैसे लगवाएं (हिंदी)",
@@ -1429,7 +1472,7 @@ const HI: Guide[] = [
   },
 ];
 
-export const GUIDES: Guide[] = [...EN, ...SEARCH_GUIDES_EN];
+export const GUIDES: Guide[] = [...EN, ...LOCAL_GUIDES_EN, ...SEARCH_GUIDES_EN];
 export const GUIDES_HI: Guide[] = [...HI, ...SEARCH_GUIDES_HI];
 
 export function getGuide(slug: string, lang: "en" | "hi" = "en"): Guide | undefined {

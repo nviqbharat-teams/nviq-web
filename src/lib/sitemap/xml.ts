@@ -25,6 +25,7 @@ export function familySitemap(family: SitemapFamily): Response {
 /** Response for /sitemap.xml: an index of the family sitemaps, each dated by its newest page. */
 export function sitemapIndex(): Response {
   const items = (Object.keys(SITEMAP_FAMILIES) as SitemapFamily[])
+    .filter((family) => SITEMAP_FAMILIES[family]().length > 0)
     .map((family) => {
       const lastmod = latest(...SITEMAP_FAMILIES[family]().map((e) => e.lastmod));
       return `<sitemap><loc>${sitemapUrl(family)}</loc><lastmod>${lastmod}</lastmod></sitemap>`;

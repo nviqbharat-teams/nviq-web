@@ -32,7 +32,7 @@ import { HeroEyebrow } from "@/components/hero/hero-text";
 
 const title = "All NViQ Services: AIS 140 & Mines VLTD, Live Tracking, RTO Work & Partner Program";
 const description =
-  "Everything NViQ does in one place: AIS 140 and mines VLTD fitment with Vahan certificate in about 1 hour, live tracking on the same device, fitness, permit and RC work, and wholesale rates for RTO agents. WhatsApp us for today's price.";
+  "Everything NViQ does in one place: AIS 140 and mines VLTD fitment with Vahan tagging, live tracking on the same device, fitness, permit and RC work, and a partner programme for RTO agents.";
 
 export const metadata: Metadata = {
   title,
@@ -42,10 +42,10 @@ export const metadata: Metadata = {
 };
 
 const TRUST = [
-  { icon: ShieldCheck, label: "ARAI / ICAT certified", sub: "AIS 140 devices" },
-  { icon: Clock, label: "About 1 hour", sub: "to your Vahan certificate" },
+  { icon: ShieldCheck, label: "Approved vendor", sub: "Rajasthan VLTS portal" },
+  { icon: Clock, label: "Mon to Sat", sub: "9 am to 7 pm" },
   { icon: Wrench, label: "Doorstep fitment", sub: "at your home, yard or school" },
-  { icon: BadgeCheck, label: "10,000+ vehicles", sub: "already on NViQ" },
+  { icon: BadgeCheck, label: "Yearly plan", sub: "SIM and data included" },
 ];
 
 // The navbar headings, each explained in plain words.
@@ -55,9 +55,9 @@ const SERVICES = [
     icon: ShieldCheck,
     tag: "Most asked",
     name: "VLTD Fitment (AIS 140)",
-    oneLine: "The government-approved tracker your RTO asks for, fitted and linked to Vahan the same day.",
+    oneLine: "The AIS 140 tracker your RTO asks for, fitted and linked to Vahan.",
     plain:
-      "If your vehicle carries passengers or goods on a permit, the RTO will not pass fitness or issue a permit without an AIS 140 tracker and panic button. We bring the device, fit it at your place, and push it to Vahan. You get the certificate in about an hour, not in days.",
+      "If your vehicle carries passengers or goods on a permit, the RTO will not pass fitness or issue a permit without an AIS 140 tracker and panic button. We bring the device, fit it at your place and tag it on Vahan.",
     who: ["Trucks & national-permit goods vehicles", "Mining dumpers & tippers", "Buses, school vans & tourist coaches", "Taxis & cabs"],
     gets: ["Certified AIS 140 device + panic button", "Fitting at your doorstep", "Vahan activation & certificate", "Yearly plan with renewal reminders"],
     href: "/vltd",
@@ -99,7 +99,7 @@ const SERVICES = [
     name: "RTO Partner Program",
     oneLine: "For RTO agents and consultants: wholesale rates, fast fitment, and more profit on every vehicle.",
     plain:
-      "Your customers already ask you for VLTD. Send them to us at wholesale price, keep your margin, and let our technician do the fitting while you keep the customer. No stock to hold and no rejections to fight.",
+      "Your customers already ask you for VLTD. Send them to us at dealer rates and let our technician do the fitting while you keep the customer. No stock to hold.",
     who: ["RTO agents & consultants", "Vehicle dealers", "Insurance & finance agents", "Fleet service shops"],
     gets: ["Wholesale dealer rates", "Certificates issued from the mobile app", "Technician support near your RTO", "Your own partner badge for your shop"],
     href: "/rto-partner",
@@ -124,9 +124,9 @@ const SERVICES = [
 
 const STEPS = [
   { n: "1", title: "Tell us your vehicle", text: "Share your number and vehicle count. Takes 20 seconds." },
-  { n: "2", title: "Get your price on WhatsApp", text: "Your exact all-inclusive price within minutes. No hidden charges." },
+  { n: "2", title: "Get your price on WhatsApp", text: "A written price that lists what it covers." },
   { n: "3", title: "We come to you", text: "Our technician fits the device at your place, at your time." },
-  { n: "4", title: "Certificate in about 1 hour", text: "Vahan updated. Your vehicle is legal and back on the road." },
+  { n: "4", title: "Activation on Vahan", text: "Once the state backend activates the device, fitness or permit work can go ahead." },
 ];
 
 // Why customers stay after the first fitment.
@@ -145,7 +145,7 @@ const FAQS = [
   },
   {
     q: "How fast will I get the Vahan certificate?",
-    a: "In most cases about 1 hour after fitting, because we activate the device on Vahan right away. You do not need to visit the RTO for this.",
+    a: "It depends on the state backend, which has to activate the device before it shows on Vahan. Fit it some days before your fitness date.",
   },
   {
     q: "Do I have to bring my vehicle to you?",
@@ -153,7 +153,7 @@ const FAQS = [
   },
   {
     q: "Why don't you show the price on the website?",
-    a: "The price depends on how many vehicles you have and which plan you choose. Share your number and we send your exact all-inclusive price on WhatsApp within minutes, with no obligation.",
+    a: "The price depends on how many vehicles you have and which plan you choose. Share your number and we send the price on WhatsApp.",
   },
   {
     q: "What if the device stops working later?",
@@ -161,7 +161,7 @@ const FAQS = [
   },
   {
     q: "I am an RTO agent. How do I earn with NViQ?",
-    a: "Join the RTO Partner Program. You get wholesale rates, our technicians do the fitting, and you keep your margin and your customer.",
+    a: "Join the RTO Partner Program. You get dealer rates, our technicians do the fitting, and the customer stays yours.",
   },
 ];
 
@@ -187,7 +187,7 @@ export default function ServicesPage() {
               <span className="text-blue-600">We handle the rest.</span>
             </h1>
             <p className="mt-3 sm:mt-5 line-clamp-3 sm:line-clamp-none text-[15px] sm:text-lg text-gray-700 leading-relaxed">
-              AIS 140 VLTD fitted at your doorstep with the Vahan certificate in about 1 hour. VLTD tracking that saves
+              AIS 140 VLTD fitted at your doorstep and tagged on Vahan. VLTD tracking that saves
               fuel and stops theft. RTO work done without the queues. One team for all of it.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -370,19 +370,11 @@ export default function ServicesPage() {
 
         <FaqList faqs={FAQS} title="Questions people ask before they book" />
 
-        {/* Final CTA with a second form for visitors who scrolled to the end */}
-        <section className="my-14 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center rounded-3xl bg-gray-900 p-6 sm:p-10 text-white">
-          <div className="lg:col-span-3">
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight">
-              Fitness due? Permit stuck? New vehicle?
-            </h2>
-            <p className="mt-3 text-gray-300 leading-relaxed">
-              Send your number now. You get your exact price on WhatsApp in minutes, and we fix a fitment time that suits you.
-            </p>
-          </div>
-          <div className="lg:col-span-2 text-gray-900">
-            <QuickLeadForm topic="All services (services hub, bottom)" source="services_hub_bottom" productOfInterest="general" />
-          </div>
+        <section className="my-14 rounded-3xl bg-gray-900 p-6 text-white sm:p-10">
+          <h2 className="text-2xl font-black tracking-tight sm:text-4xl">Fitness due? Permit stuck? New vehicle?</h2>
+          <a href="#quick-lead" className="mt-6 inline-flex h-12 items-center rounded-xl bg-emerald-600 px-6 font-bold hover:bg-emerald-700">
+            Go to the form
+          </a>
         </section>
       </div>
     </main>

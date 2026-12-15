@@ -1,43 +1,62 @@
 // Which local pages Google should index.
 //
-// NViQ serves every state and UT (decided 2026-12-01), so all district and RTO pages
-// are indexed. To pull a state out of Google again, add its code to NOT_SERVED: its
-// pages stay live for visitors but carry "noindex, follow" and leave the sitemaps.
+// After the Dec 2026 manual action ("scaled content abuse") the rule is: a page about a
+// place is indexed only when it holds something first-hand about that place. Templates
+// filled with a city or RTO name stay live for visitors with "noindex, follow" and are
+// left out of the sitemaps (src/lib/sitemap/families.ts uses the same functions).
+//
+// Nothing here is a switch to flip for more indexed pages: to index a city, add its real
+// content to src/data/rto-local.ts (VLTD) or src/data/rto-agents.ts (RTO agent).
 import type { Metadata } from "next";
-import { ALL_INDIA_STATES } from "@/data/india-rto-master";
-import { getStateCode, PUSH_STATE_CODES } from "@/data/vltd-india";
+import { getCityBySlug, type CityData } from "@/data/vltd-india";
+import { getRtoLocal } from "@/data/rto-local";
+import { getRtoAgent } from "@/data/rto-agents";
 
-const NOT_SERVED: readonly string[] = [];
-
-export const SERVED_STATE_CODES: readonly string[] = ALL_INDIA_STATES.map((s) => s.code.toUpperCase()).filter(
-  (code) => !NOT_SERVED.includes(code),
-);
-
-export function isServedStateCode(code: string): boolean {
-  return SERVED_STATE_CODES.includes(code.toUpperCase());
-}
-
-export function isServedState(stateSlug: string): boolean {
-  return isServedStateCode(getStateCode(stateSlug));
-}
-
-/** `robots` metadata for a local page: indexed when served, otherwise noindex, follow. */
-export function localRobots(served: boolean): Metadata["robots"] {
-  return served ? { index: true, follow: true } : { index: false, follow: true };
+/** `robots` metadata for a page that may or may not be indexed. */
+export function localRobots(indexed: boolean): Metadata["robots"] {
+  return indexed ? { index: true, follow: true } : { index: false, follow: true };
 }
 
 /**
- * RTO-level VLTD pages (English and Hindi). They are near-identical across districts,
- * so Google only gets them where we push hardest (main + focus + north-belt states).
- * Elsewhere the state and district hubs carry the search; a single-RTO district's RTO
- * page is its district page, so it stays indexed everywhere we serve.
+ * The only cities that may have an indexed VLTD page (about 30, never all of India).
+ * Being listed is not enough: the city also needs the local content checked below.
  */
-// The states whose RTO-level VLTD pages Google may index: the focus list (RJ, UP, DL, HR,
-// BR, MP, MH, PB, GJ) plus the north belt (CH, UK, HP, JK, LA). One-line toggle: set this
-// to null to index RTO pages in every served state again.
-const RTO_INDEX_STATE_CODES: readonly string[] | null = [...PUSH_STATE_CODES, "MH"];
+export const VLTD_TOP_CITIES: Record<string, readonly string[]> = {
+  rajasthan: ["alwar", "jaipur", "jodhpur", "udaipur", "kota", "ajmer", "bikaner", "kishangarh", "bhilwara"],
+  delhi: ["new-delhi"],
+  haryana: ["gurugram", "faridabad", "rewari"],
+  "uttar-pradesh": ["lucknow", "ghaziabad", "noida", "agra", "kanpur-nagar", "varanasi"],
+  gujarat: ["ahmedabad", "surat", "vadodara"],
+  "madhya-pradesh": ["indore", "bhopal", "gwalior"],
+  punjab: ["ludhiana", "amritsar"],
+  bihar: ["patna"],
+  maharashtra: ["mumbai", "pune"],
+};
 
-export function isIndexedRtoPage(stateSlug: string, cityRtoCount: number): boolean {
-  if (!isServedState(stateSlug)) return false;
-  return RTO_INDEX_STATE_CODES === null || RTO_INDEX_STATE_CODES.includes(getStateCode(stateSlug)) || cityRtoCount === 1;
+/**
+ * Real local content: a named technician, proof of work (a photo or a customer review)
+ * and at least two questions local customers asked. RTO office data alone is not enough.
+ */
+export function hasRealLocalContent(city: CityData): boolean {
+  const locals = city.rtos.map((r) => getRtoLocal(r.code)).filter((l) => l !== undefined);
+  return (
+    locals.some((l) => l.technician) &&
+    locals.some((l) => l.photos?.length || l.reviews?.length) &&
+    locals.reduce((n, l) => n + (l.localFaqs?.length ?? 0), 0) >= 2
+  );
+}
+
+/**
+ * Is this city's one VLTD page indexed? The page is the city hub, or the RTO page when
+ * the city has a single RTO. RTO pages inside multi-RTO cities are never indexed.
+ */
+export function isIndexedVltdCity(stateSlug: string, citySlug: string): boolean {
+  if (!VLTD_TOP_CITIES[stateSlug]?.includes(citySlug)) return false;
+  const match = getCityBySlug(stateSlug, citySlug);
+  return Boolean(match && hasRealLocalContent(match.city));
+}
+
+/** "RTO agent in <city>" is indexed only where a real agent with a phone number works. */
+export function isIndexedAgentCity(stateSlug: string, citySlug: string): boolean {
+  return Boolean(getRtoAgent(stateSlug, citySlug));
 }

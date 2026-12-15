@@ -60,6 +60,9 @@ const COLUMNS = [
   },
 ];
 
+/** Pages without a lead form of their own: the newsletter form would compete with it elsewhere. */
+const NEWSLETTER_PATHS = new Set(["/about", "/faq", "/case-studies"]);
+
 const LEGAL_LINKS = [
   { href: "/privacy-policy", label: "Privacy policy" },
   { href: "/terms", label: "Terms of service" },
@@ -133,7 +136,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-sm leading-relaxed text-slate-300">
-              Government-approved AIS 140 trackers fitted at your door, Vahan updated in about an hour, and an app to watch every vehicle live.
+              AIS 140 trackers fitted at your door, tagged on Vahan, and an app to watch every vehicle live.
             </p>
 
             {!isInquiryOnlyPath(pathname) && (
@@ -176,6 +179,8 @@ export default function Footer() {
               </li>
             </ul>
 
+            {/* Pages with a lead form show that form only. */}
+            {NEWSLETTER_PATHS.has(pathname) && (
             <div className="mt-8 border-t border-white/10 pt-6">
               <p id="footer-newsletter" className="font-semibold">Rule changes and fitness tips, once a month</p>
               {submitted ? (
@@ -212,6 +217,7 @@ export default function Footer() {
                 </form>
               )}
             </div>
+            )}
           </div>
 
           {/* Link columns */}

@@ -57,7 +57,7 @@ const ALL_RTO_SERVICES: RtoService[] = [
       },
       {
         q: "How fast can you get my vehicle fitness-ready?",
-        a: "If the only problem is the VLTD, we fit it and update Vahan in about 1 hour. Document issues depend on the case; share your vehicle number and we tell you exactly what is pending.",
+        a: "If the only problem is the VLTD, we fit it and tag it on Vahan. Document issues depend on the case; share your vehicle number and we tell you exactly what is pending.",
       },
     ],
     relatedSegments: ["truck-transporter", "bus-operator", "taxi-cab", "school-bus"],

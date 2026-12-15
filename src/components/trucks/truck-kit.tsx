@@ -9,7 +9,6 @@ import {
   TickList,
   Callout,
   LinkRows,
-  WhatsAppButton,
   type Crumb,
 } from "@/components/landing/kit";
 
@@ -44,7 +43,7 @@ export function TruckPageHero({
       highlight={highlight}
       intro={intro}
       points={points}
-      actions={<WhatsAppButton message={waMessage} track={`${track}_hero_whatsapp`} />}
+      contact={{ message: waMessage, track: `${track}_hero` }}
     >
       <QuickLeadForm variant="kit" topic={topic} source={source} productOfInterest="ais_140_vltd" />
     </PageHero>
@@ -68,12 +67,12 @@ export function TruckComplianceSection({
           <SectionHead
             id="compliance-title"
             title="What your truck needs to pass"
-            sub={`Mandatory for ${name}${rtoCode ? ` (${rtoCode})` : ""} fitness passing. NViQ covers all three in one visit.`}
+            sub={`What the RTO and the mines department look for: ${name}${rtoCode ? ` (${rtoCode})` : ""}.`}
           />
           <div className="mt-8">
             <Callout title="Is it mandatory?">
-              Yes. AIS 140 VLTD fitment is required for commercial vehicle fitness renewals under Section 192A of the Motor
-              Vehicles Act.
+              Goods vehicles with a national permit, and buses, taxis and other public service vehicles, need one under CMVR
+              Rule 125H. States can ask more vehicles for it.
             </Callout>
           </div>
         </div>
@@ -81,16 +80,16 @@ export function TruckComplianceSection({
           cols={1}
           items={[
             {
-              title: "DMG Khanij e-Ravanna",
-              text: "Whitelisted on the Rajasthan Mines portal. Instant e-transit pass (ई-रवाना) generation with zero penalty risk.",
+              title: "Rawanna for mineral vehicles",
+              text: "In Rajasthan no rawanna is issued for a mineral vehicle without a tracking device.",
             },
             {
-              title: "60-minute Vahan 4.0 sync",
-              text: "Digital fitment certificate uploaded to Parivahan Sewa within an hour, ready for the fitness lane.",
+              title: "Tagged on Vahan",
+              text: "The device is linked to your vehicle number, which is what the RTO looks up.",
             },
             {
               title: "SOS panic button",
-              text: "ARAI/ICAT certified, with 1 cabin panic button, internal battery backup and police command push.",
+              text: "AIS 140 device with 1 cabin panic button, and an internal backup battery.",
             },
           ]}
         />
@@ -168,7 +167,7 @@ export function AreaRows({ city, tone = "grey" }: { city: TruckingCity; tone?: "
       <SectionHead
         id="areas-title"
         title={`Transport nagars and yards in ${city.name}`}
-        sub={`Doorstep fitment and mechanic clusters across ${city.name}. Pick your area.`}
+        sub={`Pick your area.`}
       />
       <div className="mt-10">
         <LinkRows
@@ -176,7 +175,7 @@ export function AreaRows({ city, tone = "grey" }: { city: TruckingCity; tone?: "
           items={city.areas.map((area) => ({
             href: `/truck-passing/${city.stateSlug}/${city.slug}/${area.slug}`,
             name: area.name,
-            tag: `${area.rtoCode} · ${area.doorstepFitmentTime}`,
+            tag: area.rtoCode,
             strong: true,
             text: `${area.landmark}. Fleets: ${area.dominantFleets.join(", ")}`,
           }))}

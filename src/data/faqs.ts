@@ -11,11 +11,11 @@ export const HOME_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How soon will the certificate show on Vahan?",
-    a: "In about 1 hour after fitting, so your RTO work can usually continue the same day.",
+    a: "It depends on the state backend, which has to activate the device before it shows on Vahan. Fit it some days before your fitness date.",
   },
   {
     q: "Is NViQ approved for state mining portals?",
-    a: "Yes. NViQ devices are whitelisted on Vahan 4.0 and on Rajasthan DMG, MP Khanij, Gujarat i-Khanij and Haryana e-Ravanna.",
+    a: "NViQ is an approved vendor on the Rajasthan VLTS portal. For other states, send us your vehicle number and we confirm before fitting.",
   },
   {
     q: "What happens when there is no mobile signal?",
@@ -26,8 +26,8 @@ export const HOME_FAQS: { q: string; a: string }[] = [
     a: "WhatsApp us with your vehicle number. We check it remotely and help get it back online. Device replacement is not free; if a new device is needed, we quote it upfront and update Vahan after fitting.",
   },
   {
-    q: "Why is the price not on the website?",
-    a: "The price depends on how many vehicles you have and where they are. Send your number and we reply with your exact all-inclusive price, usually within minutes.",
+    q: "How much does a VLTD cost?",
+    a: "The price depends on how many vehicles you have and where they are. Send your number and we reply with the price.",
   },
 ];
 

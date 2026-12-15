@@ -191,8 +191,8 @@ export function VltdChecker({ states, defaultState }: { states: ToolState[]; def
           topic={`AIS 140 VLTD for ${vehicleLabel} in ${i.st.name}`}
           source={`tool_checker_${i.vehicle}`}
           context={{ ...toolContext(i), verdict: result.verdict }}
-          heading="Get it fitted: unlock today's price"
-          subheading="Share your number. We confirm on Vahan and send your exact price on WhatsApp within minutes."
+          heading="Get it fitted: ask for the price"
+          subheading="Share your number. We confirm on Vahan and reply with the price on WhatsApp."
         />
       )}
       {result && result.verdict === "not_required" && (

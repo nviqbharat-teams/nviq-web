@@ -24,7 +24,7 @@ export default function GuidesHub() {
         crumbs={[{ name: "Home", href: "/" }, { name: "VLTD Guides" }]}
         eyebrow="Free help · English & हिंदी"
         title="VLTD help guides for fitness, Vahan and renewal"
-        intro="Stuck at fitness, waiting for a VLTD certificate, or not sure which device to buy? Start with the guide that matches your problem. Each one ends with a same-day fix."
+        intro="Stuck at fitness, waiting for a VLTD certificate, or not sure which device to buy? Start with the guide that matches your problem."
       >
         <QuickLeadForm variant="kit" topic="VLTD help (guides hub)" source="guides_hub" />
       </PageHero>

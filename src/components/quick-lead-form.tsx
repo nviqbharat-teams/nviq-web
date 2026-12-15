@@ -30,8 +30,8 @@ interface QuickLeadFormProps {
 
 const LABELS = {
   en: {
-    heading: "Get today's price on WhatsApp",
-    sub: "Price depends on vehicle count. Share your number and we send your exact price within minutes.",
+    heading: "Get the price on WhatsApp",
+    sub: "We reply on WhatsApp, Monday to Saturday, 9 am to 7 pm.",
     name: "Your name",
     namePh: "Your name",
     phone: "Mobile / WhatsApp number *",
@@ -40,14 +40,14 @@ const LABELS = {
     one: "vehicle",
     many: "vehicles",
     vno: "Vehicle number (optional)",
-    submit: "Unlock My Price on WhatsApp",
+    submit: "Get my price on WhatsApp",
     sending: "Sending…",
-    done: "✓ Request received. WhatsApp is opening: your price is on the way.",
+    done: "✓ Request received. WhatsApp is opening: send the message and we reply with the price.",
     invalid: "Please enter a valid 10-digit mobile number",
   },
   hi: {
     heading: "आज का रेट WhatsApp पर पाएं",
-    sub: "रेट गाड़ियों की संख्या पर निर्भर है। अपना नंबर दें, कुछ ही मिनट में आपका सही रेट भेजेंगे।",
+    sub: "हम WhatsApp पर जवाब देते हैं, सोमवार से शनिवार, सुबह 9 से शाम 7 बजे।",
     name: "आपका नाम",
     namePh: "आपका नाम",
     phone: "मोबाइल / WhatsApp नंबर *",
@@ -58,7 +58,7 @@ const LABELS = {
     vno: "गाड़ी नंबर (वैकल्पिक)",
     submit: "WhatsApp पर मेरा रेट पाएं",
     sending: "भेज रहे हैं…",
-    done: "✓ रिक्वेस्ट मिल गई। WhatsApp खुल रहा है: आपका रेट आ रहा है।",
+    done: "✓ रिक्वेस्ट मिल गई। WhatsApp खुल रहा है: मैसेज भेजें, हम रेट भेजेंगे।",
     invalid: "कृपया सही 10 अंकों का मोबाइल नंबर डालें",
   },
 } as const;

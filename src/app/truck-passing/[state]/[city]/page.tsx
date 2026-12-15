@@ -1,10 +1,9 @@
 import { Metadata } from "next";
+import { localRobots } from "@/lib/seo-scope";
 import { notFound } from "next/navigation";
 import { getTruckCityBySlug, TRUCK_CATEGORIES } from "@/data/rajasthan-trucks-master";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
-import { truckCityCanonical } from "@/lib/vltd-canonical";
-import { KitPage, Section, SectionHead, LinkRows, FaqSection, FinalCta, DirectoryBand } from "@/components/landing/kit";
-import { VltdPartnerSection } from "@/components/vltd/vltd-kit-sections";
+import { KitPage, Section, SectionHead, LinkRows, FinalCta, DirectoryBand } from "@/components/landing/kit";
 import { TruckPageHero, TruckComplianceSection, AreaRows, rajasthanCityItems } from "@/components/trucks/truck-kit";
 
 type Props = {
@@ -36,19 +35,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const rtoCodesStr = Array.from(new Set(city.areas.map((a) => a.rtoCode))).join(", ");
   const title = `${city.name} (${rtoCodesStr}) Truck Passing & AIS 140 VLTD Fitment`;
-  const description = `Govt-approved AIS 140 VLTD installation across ${city.name} (${rtoCodesStr}). Doorstep fitment across ${city.areas.map((a) => a.name).join(", ")}. Instant 1-hour Vahan & DMG Khanij e-Ravanna certificate.`;
+  const description = `AIS 140 VLTD installation across ${city.name} (${rtoCodesStr}). Doorstep fitment across ${city.areas.map((a) => a.name).join(", ")}.`;
 
   return {
     title,
     description,
-    keywords: [
-      `${city.name.toLowerCase()} truck passing gps`,
-      `${city.name.toLowerCase()} ais 140 fitment center`,
-      ...city.areas.map((a) => `${a.name.toLowerCase()} gps fitment`),
-      ...city.areas.map((a) => `${a.rtoCode.toLowerCase()} fitness passing certificate`),
-      `e-ravanna mining tracker ${city.name.toLowerCase()}`,
-      `rto consultant wholesale gps ${city.name.toLowerCase()}`,
-    ],
+    keywords: null,
     openGraph: {
       title,
       description,
@@ -57,8 +49,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "en_IN",
       type: "website",
     },
+    // Template filled with a place name: noindex since the Dec 2026 manual action.
+    robots: localRobots(false),
     alternates: {
-      canonical: truckCityCanonical(resolved.state, resolved.city, `/truck-passing/${resolved.state}/${resolved.city}`),
+      canonical: `https://www.naviqbharat.com/truck-passing/${resolved.state}/${resolved.city}`,
     },
   };
 }
@@ -89,7 +83,7 @@ export default async function TruckPassingCityPage({ params }: Props) {
         description={`Doorstep AIS 140 fitment across ${city.name} (${rtoCodesStr}) for commercial trucks, trailers, and dumpers.`}
         url={`https://www.naviqbharat.com/truck-passing/${resolved.state}/${resolved.city}`}
         locationName={`${city.name}, Rajasthan`}
-        faqs={city.cityFaqs}
+        faqs={[]}
         breadcrumbs={breadcrumbs}
       />
 
@@ -102,8 +96,8 @@ export default async function TruckPassingCityPage({ params }: Props) {
         eyebrow={`Serving ${rtoCodesStr}`}
         title={`${city.name} truck passing & VLTD fitment`}
         highlight={city.name}
-        intro={city.citySummary}
-        points={[`${city.areas.length} transport yards covered`, "Certificate in ~60 minutes", "DMG Khanij e-Ravanna ready", "1 emergency panic button"]}
+        intro={`AIS 140 VLTD with a panic button, fitted at your yard in ${city.name} and tagged on Vahan.`}
+        points={[`${city.areas.length} transport yards covered`, "Tagged on Vahan", "1 emergency panic button"]}
         waMessage={waMessage}
         topic={`Truck passing & AIS 140 fitment (${city.name})`}
         source={`truck_passing_${city.slug}`}
@@ -135,12 +129,10 @@ export default async function TruckPassingCityPage({ params }: Props) {
         </Section>
       )}
 
-      <VltdPartnerSection locationName={city.name} />
 
-      <FaqSection faqs={city.cityFaqs} title={`${city.name} truck passing questions`} track="truck_passing_city_faq_call" />
 
       <FinalCta
-        title={`Need same-day fitment in ${city.name}?`}
+        title={`Need a VLTD fitted in ${city.name}?`}
         sub="Send your vehicle number on WhatsApp and we confirm the slot and price right away."
         whatsappMessage={waMessage}
         track="truck_passing_city_final"
