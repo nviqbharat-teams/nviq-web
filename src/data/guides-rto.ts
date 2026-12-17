@@ -12,6 +12,13 @@ export const mvAct = (section: number, what: string) => ({ name: `Motor Vehicles
 export const RJ_ORDER_05 = { name: "Rajasthan Transport Department: Office Order 05/2026 on VLTD, 13 July 2026 (Hindi)", url: "https://transport.rajasthan.gov.in/content/dam/transport/transport-dept/pdf/officeorders/OfficeOrder2026/office%20order%2005-2026.pdf" };
 export const VAHAN_SOP = { name: "MoRTH: procedure for VLT registration and activation in Vahan, February 2021 (ACMA copy)", url: "https://www.acma.in/uploads/docmanager/SOP-VLT%20Registration%20and%20Activation%20in%20Vahan.pdf" };
 export const SC_2026 = { name: "Supreme Court, S. Rajaseekaran v. Union of India, order of 13 May 2026 (Indian Kanoon)", url: "https://indiankanoon.org/doc/74316463/" };
+// Official help desks and permit pages, read on 17 December 2026.
+export const VAHAN_HELP = { name: "Parivahan Sewa: official help desk contacts", url: "https://parivahan.gov.in/en/content/contact-us" };
+export const NP_PORTAL = { name: "National Permit portal: status, receipt and authorisation print", url: "https://vahan.parivahan.gov.in/npermit/" };
+export const UK_PERMIT = { name: "Uttarakhand Transport: permit services, including temporary permit steps", url: "https://transport.uk.gov.in/?p=6126" };
+export const OD_TEMP = { name: "Odisha Transport: temporary goods carriage permit", url: "https://odishatransport.gov.in/content/Temporary-Goods-Carriage/1" };
+export const OD_FITNESS = { name: "Odisha Transport: apply for fitness renewal", url: "https://odishatransport.gov.in/content/Apply-for-Fitness-Renewal/1" };
+export const PY_SURRENDER = { name: "Puducherry Transport: surrender of permit", url: "https://transport.py.gov.in/node/317" };
 const AITP_2023 = { name: "Gazette of India: All India Tourist Vehicles (Permit) Rules, 2023, GSR 302(E)", url: "https://thc.nic.in/Central%20Governmental%20Rules/All%20India%20Tourist%20Vehicles%20(Permit)%20Rules,%202023.pdf" };
 const AITP_2026 = { name: "MoRTH: All India Tourist Vehicles (Permit) Amendment Rules, 2026, GSR 131(E)", url: "https://morth.gov.in/backend/documents/uploaded/1772008626_aewUDvm82j.pdf" };
 const AITP_DRAFT = { name: "Draft Second Amendment Rules, 2026, GSR 729(E), August 2026 (PolicyIndex copy)", url: "https://policyindex.ai/in/gazette/publication-of-amendment-to-all-india-tourist-vehicles-rules-2023-b0lqbq" };
@@ -103,6 +110,15 @@ export const RTO_GUIDES_EN: Guide[] = [
         ],
       },
       {
+        h2: "Check, download or renew an AITP online",
+        steps: [
+          { title: "Open the official portal", text: "Go to vahan.parivahan.gov.in/aitp and select the state where the vehicle is registered. Do not pay on any other site." },
+          { title: "Log in and find your permit", text: "The permit is issued online in Form 2, so look for it under your own application. The User Manual link at the top of the portal shows the current screens." },
+          { title: "Renew before it ends", text: "Check fitness, insurance, PUC, tax and the VLTD first. A problem with any of them can hold up the new permit." },
+          { title: "Stuck on the portal?", text: "The Vahan help desk is helpdesk-vahan@gov.in or 0120-4925505, 6 am to midnight. They handle the portal, not the device." },
+        ],
+      },
+      {
         h2: "AITP, taxi permit or national permit?",
         table: {
           head: ["Permit", "For", "Where it works"],
@@ -130,7 +146,7 @@ export const RTO_GUIDES_EN: Guide[] = [
     leadTopic: "VLTD for All India Tourist Permit (AITP)",
     related: ["vltd-for-permit", "ais-140-compliance", "vltd-certificate", "vltd-panic-buttons", "vltd-renewal"],
     reviewed: "2026-12-17",
-    sources: [AITP_2026, AITP_2023, AITP_DRAFT, SC_2026],
+    sources: [AITP_2026, AITP_2023, AITP_DRAFT, SC_2026, VAHAN_HELP],
   },
 ];
 

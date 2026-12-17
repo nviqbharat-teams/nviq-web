@@ -16,7 +16,7 @@
 import { SEARCH_GUIDES_EN, SEARCH_GUIDES_HI } from "@/data/guides-search";
 import { LOCAL_GUIDES_EN } from "@/data/guides-local";
 import { COMPLIANCE_GUIDES_EN } from "@/data/guides-compliance";
-import { FITNESS_2026, RTO_GUIDES_EN, RTO_GUIDES_HI } from "@/data/guides-rto";
+import { FITNESS_2026, SC_2026, RTO_GUIDES_EN, RTO_GUIDES_HI, VAHAN_HELP } from "@/data/guides-rto";
 
 /**
  * The person who writes and checks the guides. While null, the company is the author.
@@ -71,6 +71,13 @@ export const GUIDE_SOURCES = [
 
 const REVIEWED = "2026-11-30";
 
+// Panic button prices and fines, read on 17 December 2026. The Act's fines can rise yearly and states set their own spot amounts.
+const KA_PRICE = { name: "The News Minute: Karnataka's set prices for the VLTD, panic button and yearly fee", url: "https://www.thenewsminute.com/karnataka/costly-but-useless-panic-buttons-on-bengaluru-cabs-and-buses-offer-little-safety" };
+const CG_PRICE = { name: "Chhattisgarh Transport: maximum prices of empanelled VLTDs", url: "https://cgtransport.gov.in/Notification/PriceListofEmpaneledVLTDeviceManufacturersInTransportDepartment.pdf" };
+const RJ_VLTS = { name: "Rajasthan VLT & EAS portal: contact details", url: "https://vlts.rajasthan.gov.in/" };
+const OD_VLTD = { name: "Odisha VLTD portal: support number", url: "https://vltd.odishatransport.gov.in/" };
+const MV_ACT_2019 = { name: "Gazette of India: Motor Vehicles (Amendment) Act, 2019 (sections 177 and 190)", url: "https://egazette.gov.in/WriteReadData/2019/210413.pdf" };
+
 const EN: Guide[] = [
   {
     slug: "vltd-not-showing-in-vahan",
@@ -79,7 +86,7 @@ const EN: Guide[] = [
     searchTitle: "VLTD Details Not Found in Vahan? Causes and Fixes",
     metaDescription:
       "\"VLTD details not found against this vehicle\", \"not installed\" or \"not active\"? What each message usually means, the 7 common causes and who fixes each one.",
-    keywords: ["VLTD not showing in Vahan", "VLTD details not updated in Vahan", "fitness pending VLTD", "VLTD activation pending", "AIS 140 not showing Vahan", "RTO fitness appointment blocked due to VLTD", "VLTD data not reflecting on Vahan 4.0"],
+    keywords: ["VLTD not showing in Vahan", "VLTD details not updated in Vahan", "fitness pending VLTD", "VLTD activation pending", "AIS 140 not showing Vahan", "RTO fitness appointment blocked due to VLTD", "VLTD data not reflecting on Vahan 4.0", "cannot issue NP authorization as VLTD device not installed on this vehicle", "AITP authorization VLTD device not installed", "VLTD device validity date is missing"],
     eyebrow: "Fitness stuck? Start here",
     answer:
       "A VLTD shows in Vahan only after three things happen: the device is registered on Vahan by its manufacturer, it is tagged to your vehicle's registration or chassis number, and the state backend sends its activation to Vahan. If any of the three is missing, the RTO sees no VLTD and fitness cannot go ahead. Most cases are fixed by the dealer who fitted the device, or by refitting an approved device that is properly tagged.",
@@ -93,6 +100,9 @@ const EN: Guide[] = [
           { title: "\"VLTD device not active on this vehicle\"", text: "A device is linked, but Vahan has no activation for it, or it has stopped sending data. Go to causes 3 to 6." },
           { title: "\"Transaction not allowed as this vehicle does not have a VLT device installed/activated as per CMVR 125H\"", text: "Vahan is holding your fitness, permit or other work because it sees no activated device for a vehicle it expects to have one. Find out first whether a device is tagged at all (causes 1 and 2) or tagged but not activated (causes 3 to 6)." },
           { title: "\"VLT device validity has expired\"", text: "A device is linked, but the validity recorded for it has passed. This usually means the yearly plan was not renewed, or was renewed and not updated. Go to cause 5 and ask the maker or dealer for the new validity date." },
+          { title: "\"Cannot issue NP authorization as VLTD device not installed on this vehicle\"", text: "NP means national permit. Vahan is stopping the yearly authorisation because it sees no VLTD linked to the truck. Paying the fee again will not clear it. Get the device tagged and activated first, then apply again." },
+          { title: "\"AITP authorization: VLTD device not installed on this vehicle\"", text: "The same block, on an All India Tourist Permit for a taxi or bus. Since 1 April 2026 a VLTD and emergency button are a condition of this permit. Fix the device record first, then go back to the permit." },
+          { title: "\"VLTD device validity date is missing\"", text: "We found no official note on this message. Going by its words, a device is linked but its validity date is blank. Ask the maker or dealer who tagged it to enter the plan's end date, then check again." },
         ],
       },
       {
@@ -140,6 +150,7 @@ const EN: Guide[] = [
     ],
     faqs: [
       { q: "Why does the RTO say VLTD is not available for my vehicle?", a: "Vahan has no activated VLTD tagged to your registration or chassis number. Either the device was never tagged, was tagged to a wrong number, or its activation has not reached Vahan from the state backend." },
+      { q: "Why can't I get national permit authorisation because of the VLTD?", a: "Vahan sees no VLTD linked to your truck, even if one is fitted. The dealer or maker has to tag its IMEI to your vehicle and the state has to activate it. After that, apply for the authorisation again." },
       { q: "How long does it take for a VLTD to show in Vahan?", a: "When the device is working and tagged correctly, activation usually reaches Vahan within hours. Delays of days usually mean the device is not sending data or the tagging has an error." },
       { q: "Can I fix the Vahan VLTD problem myself?", a: "No. Tagging and activation are done only by the manufacturer or its authorised dealer. You can speed it up by giving them your RC details, the device IMEI and your OTP mobile number." },
       { q: "My VLTD worked last year. Why is fitness blocked now?", a: "The yearly subscription or SIM plan has most likely expired, or the device has stopped sending data. Renew through the manufacturer or dealer and get a renewal certificate before the fitness test." },
@@ -702,6 +713,8 @@ const EN: Guide[] = [
       "replace AIS 140 device",
       "VLTD dealer not responding",
       "new VLTD for fitness",
+      "VLTD customer care number",
+      "VLTD helpline number",
     ],
     eyebrow: "Device dead? Maker gone?",
     answer:
@@ -727,6 +740,28 @@ const EN: Guide[] = [
             title: "Fitness date is close and nobody is responding",
             text: "Do not wait on the old dealer. A new device can be fitted, tagged and activated in a day, so the fitness slot is not lost.",
           },
+        ],
+      },
+      {
+        h2: "VLTD customer care: who to call for what",
+        paras: ["There is no single VLTD helpline for all of India. The right number depends on the problem."],
+        table: {
+          head: ["Problem", "Who can fix it"],
+          rows: [
+            ["Recharge, SIM, app or a faulty device", "The company that made the device. Its name is on the device label and the fitment certificate"],
+            ["Not tagged, or a wrong chassis number", "The dealer who fitted it, or the maker"],
+            ["Vahan website, payment or permit application", "Vahan help desk: 0120-4925505, 6 am to midnight, helpdesk-vahan@gov.in"],
+            ["Rajasthan state portal", "VLTS office, Jaipur: 0141-2740326, transport.vlts@rajasthan.gov.in"],
+            ["Odisha state portal", "Odisha VLTD support: 1800-345-1073"],
+            ["Maker closed or not answering", "A dealer of another approved maker, such as NViQ, for a replacement"],
+          ],
+        },
+      },
+      {
+        h2: "Looking for another brand's customer care?",
+        paras: [
+          "NViQ is not the customer care of Nippon, Rosmerta, BlackBuck, WheelsEye or any other brand, and cannot recharge their devices. Take the number from your device label, your bill or the brand's own website. Do not share an OTP or pay a caller you did not contact first.",
+          "If that company does not answer and your fitness or permit is due, send us your vehicle number. We tell you whether a replacement makes sense.",
         ],
       },
       {
@@ -783,6 +818,10 @@ const EN: Guide[] = [
         a: "Usually no. Renewal and tagging are done only through that device's manufacturer and its authorised dealers. If the manufacturer is not active in your state, a new approved device is the practical fix.",
       },
       {
+        q: "What is the VLTD customer care number?",
+        a: "There is no single number for all of India. For a recharge or a faulty device, call the maker named on the device label. For the Vahan website or a permit application, the Vahan help desk is 0120-4925505. Odisha's VLTD support is 1800-345-1073, and Rajasthan's VLTS office is 0141-2740326.",
+      },
+      {
         q: "Can I change my VLTD company?",
         a: "Yes. You can have a new approved AIS 140 device from another manufacturer fitted and tagged to your vehicle on Vahan. Tell the new dealer an old device is tagged so they handle the replacement correctly for your state.",
       },
@@ -801,7 +840,8 @@ const EN: Guide[] = [
     ],
     leadTopic: "Replace old / dead VLTD (company closed)",
     related: ["vltd-not-showing-in-vahan", "vltd-renewal", "check-approved-vltd"],
-    reviewed: REVIEWED,
+    reviewed: "2026-12-17",
+    sources: [VAHAN_HELP, RJ_VLTS, OD_VLTD],
   },
   {
     // North-belt push (2026-12-02): Rajasthan searches were answered by competitor blogs.
@@ -1053,11 +1093,11 @@ const EN: Guide[] = [
   {
     slug: "vltd-panic-buttons",
     lang: "en",
-    title: "VLTD panic button: what it does and how it is tested at fitness",
-    searchTitle: "VLTD Panic Button: How It Works & How It's Tested",
+    title: "Panic button for taxis, buses and trucks: price, certificate, recharge and fitness test",
+    searchTitle: "Panic Button for Taxi & Bus: Price, Certificate, Recharge",
     metaDescription:
-      "Every AIS-140 VLTD comes with an emergency (panic) button. How the state backend and inspector test it before activation and fitness, and what fails the check.",
-    keywords: ["VLTD panic button", "panic button in bus", "how many panic buttons", "panic button test fitness", "AIS 140 emergency button", "panic button not working", "AIS 140 VLTD device with panic button", "panic button wiring and installation for commercial vehicle", "panic button mandatory for commercial permit"],
+      "What a vehicle panic button costs on official price lists, where its certificate comes from, whether it needs a recharge, the fine, and how it is tested at fitness.",
+    keywords: ["VLTD panic button", "panic button in bus", "how many panic buttons", "panic button test fitness", "AIS 140 emergency button", "panic button not working", "AIS 140 VLTD device with panic button", "panic button wiring and installation for commercial vehicle", "panic button mandatory for commercial permit", "panic button for taxi price", "panic button for yellow board car price", "panic button certificate download", "panic button recharge online", "panic button challan"],
     eyebrow: "Panic button",
     answer:
       "An AIS-140 VLTD works with an emergency (panic) button that sends an alert to the state backend. How many you need depends on the seats: 1 for a truck, at least 2 for a car taxi, and at least 5 for a bus with 24 seats or more under the table Odisha and Kerala publish. The state backend tests the button before it activates the device, and since the Supreme Court order of 13 May 2026 no public service vehicle gets fitness or a permit unless the VLTD and emergency button are verified on Vahan.",
@@ -1091,7 +1131,42 @@ const EN: Guide[] = [
         h2: "Panic button for a taxi or cab",
         paras: [
           "A taxi needs the panic button together with the VLTD. A button bought on its own has nothing to send the alert, so it will not clear a permit or fitness check. If your cab came with a factory-fitted AIS 140 device, ask the dealer whether it is active before you buy anything.",
-          "Already have a working VLTD and only the button is broken? Ask for a button and wiring, not a new device. Chhattisgarh's official price list puts an extra button with wiring at ₹350 to ₹380. That is a guide for comparing, not our price.",
+          "Already have a working VLTD and only the button is broken? Ask for a button and wiring, not a new device.",
+        ],
+      },
+      {
+        h2: "Panic button price: what the official lists say",
+        paras: [
+          "The button is the cheap part. Most of the bill is the VLTD it connects to, the SIM plan and the fitting. These two states have set prices you can compare a quote with. They are not NViQ's prices.",
+          "In Karnataka, drivers told reporters they paid ₹12,000 to ₹16,000 in all, well above the set price. Ask for a bill that shows the device, each button, the plan and the fitting on separate lines.",
+        ],
+        table: {
+          head: ["State", "VLTD", "Each panic button", "Yearly plan"],
+          rows: [
+            ["Karnataka", "₹5,424", "₹325", "₹1,800"],
+            ["Chhattisgarh (maximum, GST included)", "₹11,500 to ₹11,700 with 1 button and a 1-year e-SIM", "₹350 to ₹380 with wiring, for each extra one", "In the device price"],
+          ],
+        },
+      },
+      {
+        h2: "Panic button certificate: what to download",
+        paras: [
+          "We found no separate government certificate for the panic button. What the RTO works from is the VLTD fitment certificate, because the button is fitted and tested with the device.",
+          "The maker or dealer downloads it from Vahan after the state activates the device. Ask for the PDF, then match the vehicle number, chassis number and IMEI with your RC and device. The VLTD certificate guide on this site has the steps.",
+        ],
+      },
+      {
+        h2: "Does a panic button need a recharge?",
+        paras: [
+          "Not on its own. A wired button has no SIM: it sends its alert through the VLTD. So \"panic button recharge\" means renewing the VLTD's SIM and data plan with the device's maker, its dealer or your state portal.",
+          "If that plan ends, the button stops reaching the control room even though it looks fine. At fitness the e-SIM must be valid until your next fitness date, so check the plan's end date before you pay.",
+        ],
+      },
+      {
+        h2: "No panic button: what is the fine?",
+        paras: [
+          "The Motor Vehicles Act names no fine just for a panic button. Two general sections can apply: section 177, up to ₹500 for a first offence and ₹1,500 for a repeat, and section 190(2) on road safety standards, up to ₹10,000, up to 3 months in jail, or both. States set their own spot amounts, so the challan you get can differ.",
+          "For most owners the bigger loss is the stopped work: no fitness certificate and no permit until the device and button show on Vahan.",
         ],
       },
       {
@@ -1119,18 +1194,25 @@ const EN: Guide[] = [
     ],
     faqs: [
       { q: "Does every VLTD have a panic button?", a: "Yes. AIS-140 VLTDs work with an emergency button, and the Supreme Court order of 13 May 2026 requires both to be verified on Vahan for fitness and permits of public service vehicles." },
+      { q: "What is the price of a panic button for a taxi?", a: "Karnataka has set ₹325 for each button, and Chhattisgarh's maximum is ₹350 to ₹380 with wiring. The button needs a VLTD to work, so the full cost includes the device, its SIM plan and fitting. NViQ quotes on call or WhatsApp." },
+      { q: "How do I download a panic button certificate by vehicle number?", a: "We found no separate panic button certificate. Ask the dealer or maker who fitted the device for the VLTD fitment certificate from Vahan and give them your vehicle number." },
+      { q: "How do I recharge a panic button?", a: "Renew the VLTD's SIM plan. The button has no SIM of its own. Go to the device's maker, its dealer, or the state portal if your state has a recharge page, as Rajasthan does." },
+      { q: "Is a panic button compulsory in a private car?", a: "No. The rule is for public service vehicles such as taxis and buses, and for national permit goods vehicles. A private car with a white number plate does not need one." },
       { q: "Can a faulty panic button stop fitness?", a: "Yes. If the button's alert does not reach the state backend, activation or the fitness check can fail." },
       { q: "Do trucks need a panic button too?", a: "Yes. A national-permit truck needs 1 emergency panic button, for the driver." },
       { q: "How many panic buttons does a vehicle need?", a: "It depends on the seats. Under the table Odisha and Kerala publish, up to 7 seats need 2, 8 to 13 seats need 3, 14 to 23 seats need 4, and 24 or more need at least 5, counting the driver's button. A truck needs 1. Other states can differ, so check the panic button calculator and confirm with your RTO." },
     ],
     leadTopic: "VLTD panic button",
-    related: ["vltd-inspection-checklist", "vltd-not-showing-in-vahan", "vltd-replacement"],
+    related: ["vltd-certificate", "vltd-renewal", "vltd-price", "vltd-inspection-checklist", "vltd-not-showing-in-vahan"],
     reviewed: "2026-12-17",
     sources: [
+      KA_PRICE,
+      CG_PRICE,
+      MV_ACT_2019,
+      FITNESS_2026,
       { name: "Odisha: SOP for VLT devices (panic buttons by seating capacity)", url: "https://vltd.odishatransport.gov.in/SOP_VLTD_REGISTRATION.pdf" },
       { name: "Kerala Motor Vehicles Department: vehicle tracking guidelines, 2018", url: "http://surakshamitr.org/files/Guidelines_VTMS.pdf" },
       { name: "West Bengal Transport Department: SOP for VLTD fitment and tagging", url: "https://transport.wb.gov.in/wp-content/uploads/2022/12/VLTD_AIS_140_Standard_Operating_Procedure_VLTD.pdf" },
-      { name: "Chhattisgarh Transport: maximum prices of empanelled VLTDs", url: "https://cgtransport.gov.in/Notification/PriceListofEmpaneledVLTDeviceManufacturersInTransportDepartment.pdf" },
       { name: "Supreme Court order, S. Rajaseekaran v. Union of India, 13 May 2026", url: "https://indiankanoon.org/doc/74316463/" },
       { name: "Odisha: VLTD rules (state monitoring centre checks panic button before activation)", url: "https://odishatransport.gov.in/Application/uploadDocuments/Notification/Rules_1703258242.pdf" },
       { name: "The Statesman: Delhi mandates working GPS and panic buttons in buses (September 2026)", url: "https://www.thestatesman.com/cities/delhi/after-delhi-bus-rape-horror-govt-mandates-working-gps-panic-buttons-reiterates-curtain-ban-1503633680.html" },
@@ -1365,6 +1447,9 @@ const HI: Guide[] = [
           { title: "\"VLTD details not found against this vehicle\"", text: "Vahan में आपकी गाड़ी से कोई डिवाइस नहीं जुड़ा है। या तो टैग नहीं हुआ, या गलत नंबर पर टैग हुआ। नीचे कारण 1 और 2 देखें।" },
           { title: "\"VLTD device not installed on this vehicle\"", text: "डिवाइस गाड़ी में लगा हो, तब भी यह मैसेज आ सकता है। Vahan को वही पता है जो डीलर ने दर्ज किया है। डीलर से पूछें कि कौन सा IMEI टैग किया।" },
           { title: "\"VLTD device not active on this vehicle\"", text: "डिवाइस जुड़ा है, पर एक्टिवेशन नहीं पहुंचा या डिवाइस डेटा नहीं भेज रहा। नीचे कारण 3 से 6 देखें।" },
+          { title: "\"Cannot issue NP authorization as VLTD device not installed on this vehicle\"", text: "NP यानी नेशनल परमिट। Vahan को ट्रक से जुड़ा VLTD नहीं दिख रहा, इसलिए सालाना ऑथराइजेशन रुका है। दोबारा फीस भरने से यह ठीक नहीं होगा। पहले डिवाइस टैग और एक्टिवेट करवाएं, फिर आवेदन करें।" },
+          { title: "\"AITP authorization: VLTD device not installed on this vehicle\"", text: "यही रुकावट टैक्सी या बस के ऑल इंडिया टूरिस्ट परमिट पर। 1 अप्रैल 2026 से इस परमिट के लिए VLTD और इमरजेंसी बटन ज़रूरी है। पहले डिवाइस का रिकॉर्ड ठीक करवाएं।" },
+          { title: "\"VLTD device validity date is missing\"", text: "इस मैसेज पर हमें कोई सरकारी जानकारी नहीं मिली। शब्दों से लगता है कि डिवाइस जुड़ा है, पर वैधता की तारीख खाली है। जिसने टैग किया, उस डीलर या कंपनी से प्लान की आखिरी तारीख दर्ज करवाएं।" },
         ],
       },
       {
@@ -1409,8 +1494,8 @@ const HI: Guide[] = [
       { q: "पिछले साल VLTD चल रहा था, अब फिटनेस क्यों रुकी?", a: "ज़्यादातर सालाना सब्सक्रिप्शन या SIM प्लान खत्म हो गया है, या डिवाइस डेटा नहीं भेज रहा। फिटनेस से पहले रिन्यू कराएं।" },
     ],
     leadTopic: "VLTD Vahan में नहीं दिख रहा (फिटनेस रुकी)",
-    related: ["vltd-status-check", "vltd-certificate", "vltd-replacement"],
-    reviewed: "2026-12-15",
+    related: ["vltd-status-check", "vltd-certificate", "vltd-replacement", "vltd-panic-buttons"],
+    reviewed: "2026-12-17",
   },
   {
     slug: "vltd-certificate",
@@ -1527,6 +1612,25 @@ const HI: Guide[] = [
         ],
       },
       {
+        h2: "VLTD कस्टमर केयर: किस काम के लिए किसे फोन करें",
+        paras: ["पूरे भारत के लिए VLTD का कोई एक हेल्पलाइन नंबर नहीं है।"],
+        table: {
+          head: ["समस्या", "कौन ठीक करेगा"],
+          rows: [
+            ["रिचार्ज, SIM, ऐप या खराब डिवाइस", "डिवाइस बनाने वाली कंपनी। नाम डिवाइस के लेबल और फिटमेंट सर्टिफिकेट पर होता है"],
+            ["टैग नहीं हुआ या चेसिस नंबर गलत है", "फिट करने वाला डीलर या कंपनी"],
+            ["Vahan वेबसाइट, पेमेंट या परमिट आवेदन", "Vahan हेल्प डेस्क: 0120-4925505, सुबह 6 से रात 12 बजे"],
+            ["राजस्थान का राज्य पोर्टल", "VLTS कार्यालय, जयपुर: 0141-2740326"],
+            ["ओडिशा का राज्य पोर्टल", "ओडिशा VLTD सपोर्ट: 1800-345-1073"],
+            ["कंपनी बंद है या जवाब नहीं देती", "दूसरी अप्रूव्ड कंपनी का डीलर, जैसे NViQ, नया डिवाइस लगाने के लिए"],
+          ],
+        },
+      },
+      {
+        h2: "किसी दूसरी कंपनी का कस्टमर केयर ढूंढ रहे हैं?",
+        paras: ["NViQ निप्पॉन, रोज़मेर्टा, ब्लैकबक, व्हील्सआई या किसी और ब्रांड का कस्टमर केयर नहीं है और उनके डिवाइस रिचार्ज नहीं कर सकता। नंबर डिवाइस के लेबल, बिल या उस कंपनी की अपनी वेबसाइट से लें। किसी अनजान कॉलर को OTP या पैसे न दें।"],
+      },
+      {
         h2: "ये संकेत हों तो पुराना डिवाइस बदलना होगा",
         list: [
           "कंपनी का फोन, वेबसाइट या डीलर नेटवर्क अब काम नहीं करता",
@@ -1567,7 +1671,8 @@ const HI: Guide[] = [
     ],
     leadTopic: "पुराना / खराब VLTD बदलना (कंपनी बंद)",
     related: ["vltd-not-showing-in-vahan", "vltd-certificate"],
-    reviewed: REVIEWED,
+    reviewed: "2026-12-17",
+    sources: [VAHAN_HELP, RJ_VLTS, OD_VLTD],
   },
   {
     slug: "which-vehicles-need-vltd",
@@ -1823,6 +1928,97 @@ const HI: Guide[] = [
     leadTopic: "VLTD कैसे लगवाएं (हिंदी)",
     related: ["vltd-price", "which-vehicles-need-vltd"],
     reviewed: "2026-12-02",
+  },
+  {
+    slug: "vltd-panic-buttons",
+    lang: "hi",
+    title: "पैनिक बटन क्या है: गाड़ी में कीमत, सर्टिफिकेट, रिचार्ज और चालान",
+    searchTitle: "गाड़ी का पैनिक बटन: कीमत, सर्टिफिकेट, रिचार्ज, चालान",
+    metaDescription:
+      "टैक्सी, बस और ट्रक में पैनिक बटन क्या होता है, कितने का आता है, कितने बटन लगते हैं, सर्टिफिकेट कहां से मिलता है, रिचार्ज होता है या नहीं, और न लगाने पर क्या होता है।",
+    keywords: ["पैनिक बटन क्या है", "panic button kya hota hai", "panic button kitne ka hai", "taxi me panic button price", "bus me panic button kya hota hai", "panic button ka chalan", "panic button recharge"],
+    eyebrow: "पैनिक बटन",
+    answer:
+      "पैनिक बटन गाड़ी में लगा इमरजेंसी बटन है। दबाने पर यह VLTD डिवाइस के ज़रिए राज्य के कंट्रोल रूम को अलर्ट भेजता है। सरकारी कीमत सूचियों में एक बटन ₹325 से ₹380 का है, पर यह VLTD के बिना काम नहीं करता, इसलिए असली खर्च डिवाइस, SIM प्लान और फिटिंग का है। टैक्सी, बस और नेशनल परमिट ट्रक में यह ज़रूरी है।",
+    points: ["VLTD के साथ ही काम करता है", "अलग से रिचार्ज नहीं होता", "फिटनेस से पहले जांचा जाता है"],
+    sections: [
+      {
+        h2: "कितने पैनिक बटन लगते हैं",
+        paras: ["यह ओडिशा और केरल की तालिका है। RC में लिखी सीटें गिनें। दूसरे राज्यों में संख्या अलग हो सकती है, इसलिए अपने RTO से पक्का करें।"],
+        table: {
+          head: ["सीटें", "ड्राइवर", "सवारी", "कुल"],
+          rows: [
+            ["7 तक", "1", "1", "2"],
+            ["8 से 13", "1", "2", "3"],
+            ["14 से 23", "1", "3", "4"],
+            ["24 या ज़्यादा", "1", "4 या ज़्यादा", "5 या ज़्यादा"],
+            ["ट्रक", "1", "0", "1"],
+          ],
+        },
+      },
+      {
+        h2: "पैनिक बटन कितने का आता है",
+        paras: [
+          "इन दो राज्यों ने कीमत तय की है। इससे आप किसी भी कोटेशन की तुलना कर सकते हैं। ये NViQ के रेट नहीं हैं।",
+          "बिल में डिवाइस, हर बटन, SIM प्लान और फिटिंग की रकम अलग-अलग लिखवाएं।",
+        ],
+        table: {
+          head: ["राज्य", "VLTD", "एक पैनिक बटन", "सालाना प्लान"],
+          rows: [
+            ["कर्नाटक", "₹5,424", "₹325", "₹1,800"],
+            ["छत्तीसगढ़ (अधिकतम, GST सहित)", "₹11,500 से ₹11,700, 1 बटन और 1 साल की e-SIM के साथ", "हर अतिरिक्त बटन ₹350 से ₹380, वायरिंग सहित", "डिवाइस की कीमत में"],
+          ],
+        },
+      },
+      {
+        h2: "पैनिक बटन का सर्टिफिकेट",
+        paras: ["हमें पैनिक बटन का कोई अलग सरकारी सर्टिफिकेट नहीं मिला। RTO VLTD फिटमेंट सर्टिफिकेट देखता है, क्योंकि बटन डिवाइस के साथ ही लगता और जांचा जाता है। राज्य से एक्टिवेशन होने के बाद डीलर या कंपनी इसे Vahan से डाउनलोड करती है। उनसे PDF मांगें और गाड़ी नंबर, चेसिस नंबर और IMEI मिला लें।"],
+      },
+      {
+        h2: "क्या पैनिक बटन का रिचार्ज होता है?",
+        paras: [
+          "बटन में अपनी SIM नहीं होती, इसलिए उसका अलग रिचार्ज नहीं होता। रिचार्ज VLTD के SIM प्लान का होता है, जो डिवाइस की कंपनी, डीलर या राज्य के पोर्टल से होता है।",
+          "प्लान खत्म हो जाए तो बटन दबाने पर अलर्ट कंट्रोल रूम तक नहीं पहुंचता। फिटनेस के समय e-SIM अगली फिटनेस की तारीख तक वैध होनी चाहिए।",
+        ],
+      },
+      {
+        h2: "पैनिक बटन न हो तो चालान कितने का है?",
+        paras: [
+          "मोटर वाहन कानून में सिर्फ पैनिक बटन के नाम से कोई अलग जुर्माना नहीं है। दो आम धाराएं लग सकती हैं: धारा 177, पहली बार ₹500 तक और दोबारा ₹1,500 तक; और सड़क सुरक्षा मानकों की धारा 190(2), ₹10,000 तक जुर्माना, 3 महीने तक जेल, या दोनों। मौके पर लगने वाली रकम हर राज्य खुद तय करता है।",
+          "बड़ा नुकसान काम रुकने का है: Vahan पर डिवाइस और बटन दिखे बिना फिटनेस और परमिट नहीं मिलता।",
+        ],
+      },
+      {
+        h2: "बटन की जांच कैसे होती है",
+        steps: [
+          { title: "फिटिंग के समय", text: "टेक्नीशियन बटन दबाता है और डीलर देखता है कि अलर्ट आया या नहीं।" },
+          { title: "एक्टिवेशन से पहले", text: "राज्य का मॉनिटरिंग सेंटर पैनिक बटन का अलर्ट जांचता है।" },
+          { title: "फिटनेस और परमिट पर", text: "RTO देखता है कि VLTD और इमरजेंसी बटन Vahan पर सही दिख रहे हैं।" },
+        ],
+      },
+      {
+        h2: "बटन काम नहीं कर रहा?",
+        paras: ["WhatsApp पर गाड़ी नंबर भेजें। NViQ डिवाइस और बटन की जांच करके वायरिंग ठीक करता है। पुरानी कंपनी आपके राज्य में सेवा न दे रही हो तो डिवाइस बदलता है।"],
+      },
+    ],
+    faqs: [
+      { q: "गाड़ी में पैनिक बटन क्या होता है?", a: "यह इमरजेंसी बटन है। खतरे में दबाने पर गाड़ी की लोकेशन के साथ अलर्ट राज्य के कंट्रोल रूम को जाता है।" },
+      { q: "क्या प्राइवेट कार में पैनिक बटन ज़रूरी है?", a: "नहीं। नियम टैक्सी और बस जैसी सवारी गाड़ियों और नेशनल परमिट वाली माल गाड़ियों के लिए है।" },
+      { q: "क्या सिर्फ पैनिक बटन खरीदकर लगा सकते हैं?", a: "अगर VLTD पहले से चालू है और सिर्फ बटन खराब है, तो हां। VLTD न हो तो अकेला बटन अलर्ट नहीं भेज सकता और फिटनेस में काम नहीं आएगा।" },
+      { q: "टैक्सी में कितने पैनिक बटन चाहिए?", a: "ओडिशा और केरल की तालिका में 7 सीट तक कम से कम 2: एक ड्राइवर और एक सवारी के लिए। कुछ राज्य हर सीट कतार में बटन मांगते हैं।" },
+    ],
+    leadTopic: "पैनिक बटन और VLTD (हिंदी)",
+    related: ["vltd-price", "vltd-certificate", "vltd-renewal", "vltd-not-showing-in-vahan"],
+    reviewed: "2026-12-17",
+    sources: [
+      KA_PRICE,
+      CG_PRICE,
+      MV_ACT_2019,
+      FITNESS_2026,
+      SC_2026,
+      { name: "Odisha: SOP for VLT devices (panic buttons by seating capacity)", url: "https://vltd.odishatransport.gov.in/SOP_VLTD_REGISTRATION.pdf" },
+      { name: "Kerala Motor Vehicles Department: vehicle tracking guidelines, 2018", url: "http://surakshamitr.org/files/Guidelines_VTMS.pdf" },
+    ],
   },
 ];
 

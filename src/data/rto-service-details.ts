@@ -3,7 +3,7 @@
 // /[service]/[state] copies. Every rule was read in the linked source on 17 December 2026.
 // No fees: they differ by state and vehicle.
 import type { GuideSection } from "@/data/guides";
-import { CMVR_TEXT, FITNESS_2018, FITNESS_2026, RJ_ORDER_05, SC_2026, VAHAN_SOP, mvAct } from "@/data/guides-rto";
+import { CMVR_TEXT, FITNESS_2018, FITNESS_2026, OD_FITNESS, RJ_ORDER_05, SC_2026, VAHAN_HELP, VAHAN_SOP, mvAct } from "@/data/guides-rto";
 
 export type ServiceDetails = { sections: GuideSection[]; faqs: { q: string; a: string }[]; sources: { name: string; url: string }[] };
 
@@ -47,6 +47,15 @@ export const SERVICE_DETAILS: Record<string, ServiceDetails> = {
         ],
       },
       {
+        h2: "Check the expiry date and renew online",
+        steps: [
+          { title: "Check the date", text: "Open Know Vehicle / DL Details on parivahan.gov.in and look up your vehicle, and compare the fitness date with your paper certificate." },
+          { title: "Apply for renewal", text: "On parivahan.gov.in choose Vehicle Related Services and your state. Enter the vehicle number and the last 5 digits of the chassis number, then the OTP sent to your mobile." },
+          { title: "Pay and book the slot", text: "Pay online, wait about 2 minutes for the receipt, print the application and book an inspection slot. These are Odisha's published steps. Menus differ a little by state." },
+          { title: "Get the certificate", text: "It is issued after the vehicle passes. We found no official page that gives the certificate from the vehicle number alone. If the portal shows no print option, ask the RTO or testing station that passed the vehicle." },
+        ],
+      },
+      {
         h2: "If the vehicle fails",
         paras: ["Repair the fault and pay for a re-test. Do not leave it. A vehicle that is not declared fit within 180 days, counted from the first failed test or from the expiry of the certificate, whichever is later, is marked as an end-of-life vehicle on Vahan. The registering authority can extend this only in exceptional cases."],
       },
@@ -54,8 +63,9 @@ export const SERVICE_DETAILS: Record<string, ServiceDetails> = {
     faqs: [
       { q: "Is VLTD checked in the vehicle fitness test?", a: "Yes. Since the May 2026 amendment, vehicles that must carry a VLTD are tested for a fitted device, a working emergency button, active status on Vahan and an e-SIM valid until the next fitness date." },
       { q: "How many years is a commercial vehicle fitness certificate valid?", a: "Two years for vehicles up to 8 years old and one year for older vehicles. A new, fully built transport vehicle is treated as fit for 2 years from registration." },
+      { q: "How do I download a fitness certificate by vehicle number?", a: "We found no official page that gives it from the vehicle number alone. The Vahan services also ask for the last 5 digits of the chassis number and an OTP. If there is no print option for your state, ask the RTO or testing station that passed the vehicle." },
     ],
-    sources: [FITNESS_2026, FITNESS_2018, SC_2026],
+    sources: [FITNESS_2026, FITNESS_2018, SC_2026, OD_FITNESS, VAHAN_HELP],
   },
   "goods-permit": {
     sections: [
