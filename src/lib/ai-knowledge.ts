@@ -79,7 +79,7 @@ ${body}
 
 ${faqBlock(g.faqs)}
 
-${g.lang === "hi" ? CONTACT_LINE_HI : CONTACT_LINE}`;
+${g.topic ? `Last checked: ${g.reviewed}. Sources:\n${(g.sources ?? []).map((s) => `- ${s.name}: ${s.url}`).join("\n")}\n\n` : ""}${g.lang === "hi" ? CONTACT_LINE_HI : CONTACT_LINE}`;
 }
 
 function rtoCodeLinks() {
@@ -149,13 +149,13 @@ ${RTO_SERVICES.map((s) => link(s.name, `/rto-services/${s.slug}`, s.vltdNote)).j
 ${link("RTO codes of India: find the district of a number plate", "/rto-code")}
 ${rtoCodeLinks()}
 
-## VLTD help guides
+## Help guides: VLTD, permits and e-challans
 ${GUIDES.map((g) => link(g.title, `/guides/${g.slug}`, g.answer.split(". ")[0] + ".")).join("\n")}
 
-## VLTD guides in Hindi
+## Help guides in Hindi
 ${GUIDES_HI.map((g) => link(g.title, guideHref(g))).join("\n")}
 
-## Questions about VLTD and GPS trackers, and where each is answered
+## Questions about VLTD, GPS trackers, permits and e-challans, and where each is answered
 ${guideQuestions(GUIDES)}
 ${guideQuestions(GUIDES_HI)}
 
@@ -171,7 +171,7 @@ ${link("Sitemap", "/sitemap.xml")}
 export function buildLlmsFullTxt(): string {
   return `# NViQ Bharat: full reference
 
-> Every question NViQ answers about AIS 140 VLTD, VLTD tracking, Vahan certificates, mining portals and RTO work in India. Source: ${BASE}. Call or WhatsApp ${SALES_PHONE_DISPLAY}.
+> Every question NViQ answers about AIS 140 VLTD, VLTD tracking, Vahan certificates, mining portals, e-challans and RTO work in India. Source: ${BASE}. Call or WhatsApp ${SALES_PHONE_DISPLAY}.
 
 ${ABOUT}
 

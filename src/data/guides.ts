@@ -16,6 +16,7 @@
 import { SEARCH_GUIDES_EN, SEARCH_GUIDES_HI } from "@/data/guides-search";
 import { LOCAL_GUIDES_EN } from "@/data/guides-local";
 import { COMPLIANCE_GUIDES_EN } from "@/data/guides-compliance";
+import { CHALLAN_GUIDES_EN, CHALLAN_GUIDES_HI } from "@/data/guides-challan";
 import { FITNESS_2026, SC_2026, RTO_GUIDES_EN, RTO_GUIDES_HI, VAHAN_HELP } from "@/data/guides-rto";
 
 /**
@@ -29,6 +30,8 @@ export type GuideSection = {
   paras?: string[];
   list?: string[];
   steps?: { title: string; text: string }[];
+  /** The steps are a set of separate items, not a sequence: no numbers (guide-article.tsx only). */
+  unordered?: boolean;
   /** Each row has as many cells as `head`; the first cell names the row. */
   table?: { head: string[]; rows: string[][] };
   /** Real screenshots or photos only, in /public/guides/, with customer details hidden. */
@@ -58,6 +61,8 @@ export type Guide = {
   reviewed: string;
   /** Extra sources for this guide, listed before the shared GUIDE_SOURCES. */
   sources?: { name: string; url: string }[];
+  /** For a guide that is not about the VLTD: replaces the VLTD closing text, tool links and shared GUIDE_SOURCES, and moves the form to the end. */
+  topic?: { about: string[]; link: { href: string; label: string }; ctaTitle: string; ctaSub: string };
 };
 
 export const GUIDE_SOURCES = [
@@ -1087,7 +1092,7 @@ const EN: Guide[] = [
       { q: "Can you fit vehicles at night or on Sundays?", a: "Tell us when the vehicles are parked and we plan the fitting around it." },
     ],
     leadTopic: "Fleet VLTD (bulk)",
-    related: ["vltd-price", "mining-vltd-rawanna", "vltd-renewal"],
+    related: ["vltd-price", "mining-vltd-rawanna", "vltd-renewal", "e-challan-45-day-rule-trucks-buses"],
     reviewed: "2026-12-02",
   },
   {
@@ -2022,8 +2027,8 @@ const HI: Guide[] = [
   },
 ];
 
-export const GUIDES: Guide[] = [...COMPLIANCE_GUIDES_EN, ...EN, ...LOCAL_GUIDES_EN, ...SEARCH_GUIDES_EN, ...RTO_GUIDES_EN];
-export const GUIDES_HI: Guide[] = [...HI, ...SEARCH_GUIDES_HI, ...RTO_GUIDES_HI];
+export const GUIDES: Guide[] = [...COMPLIANCE_GUIDES_EN, ...EN, ...LOCAL_GUIDES_EN, ...SEARCH_GUIDES_EN, ...RTO_GUIDES_EN, ...CHALLAN_GUIDES_EN];
+export const GUIDES_HI: Guide[] = [...HI, ...SEARCH_GUIDES_HI, ...RTO_GUIDES_HI, ...CHALLAN_GUIDES_HI];
 
 export function getGuide(slug: string, lang: "en" | "hi" = "en"): Guide | undefined {
   return (lang === "hi" ? GUIDES_HI : GUIDES).find((g) => g.slug === slug);
