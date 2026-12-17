@@ -8,7 +8,7 @@ import { GUIDES, GUIDES_HI } from "@/data/guides";
 
 const title = "VLTD Help Guides: Vahan, Certificate, Renewal, Fitness";
 const description =
-  "Plain answers for vehicle owners and RTO agents: VLTD not showing in Vahan, how to get the VLTD certificate, renewal, approved devices, which vehicles need VLTD and what the RTO checks at fitness. English and Hindi.";
+  "Plain answers for vehicle owners and RTO agents: VLTD not showing in Vahan, how to get the VLTD certificate, renewal, approved devices, which vehicles need VLTD, what the RTO checks at fitness and how to pay or contest an e-challan. English and Hindi.";
 
 export const metadata: Metadata = {
   title,
@@ -24,7 +24,7 @@ export default function GuidesHub() {
         crumbs={[{ name: "Home", href: "/" }, { name: "VLTD Guides" }]}
         eyebrow="Free help · English & हिंदी"
         title="VLTD help guides for fitness, Vahan and renewal"
-        intro="Stuck at fitness, waiting for a VLTD certificate, or not sure which device to buy? Start with the guide that matches your problem."
+        intro="Stuck at fitness, waiting for a VLTD certificate, not sure which device to buy, or holding an e-challan? Start with the guide that matches your problem."
         contact={{ message: "Hi NViQ, I need help with my VLTD. My vehicle number: ", track: "guides_hub_hero" }}
       >
         <QuickLeadForm variant="kit" topic="VLTD help (guides hub)" source="guides_hub" />

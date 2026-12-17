@@ -107,7 +107,7 @@ export default function VehicleHelpView({ svc, lang }: { svc: VehicleHelp; lang:
             ))}
             {svc.related.map((r) => (
               <li key={r.href}>
-                <Link href={r.href} className={textLink}>
+                <Link href={(hi && r.hrefHi) || r.href} className={textLink}>
                   {hi ? r.hi : r.en}
                 </Link>
               </li>

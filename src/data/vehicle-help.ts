@@ -31,7 +31,7 @@ export type VehicleHelpLang = {
 export type VehicleHelp = {
   slug: string;
   updated: string; // last real content change (sitemap lastmod)
-  related: { href: string; en: string; hi: string }[];
+  related: { href: string; hrefHi?: string; en: string; hi: string }[];
   en: VehicleHelpLang;
   hi: VehicleHelpLang;
 };
@@ -148,11 +148,12 @@ export const VEHICLE_HELP: VehicleHelp[] = [
   },
   {
     slug: "challan-help",
-    updated: "2026-12-10",
+    updated: "2026-12-17",
     related: [
       { href: "/rto-services/fitness-certificate", en: "Fitness certificate", hi: "फिटनेस सर्टिफिकेट" },
       { href: "/rto-services/rc-transfer", en: "RC transfer", hi: "RC ट्रांसफर" },
       { href: "/rto-services/noc-other-state", en: "NOC for other state", hi: "दूसरे राज्य के लिए NOC" },
+      { href: "/guides/e-challan-45-day-rule-trucks-buses", hrefHi: "/hi/guides/e-challan-45-day-rule-trucks-buses", en: "e-Challan 45-day rule: pay or contest", hi: "ई-चालान का 45 दिन का नियम" },
     ],
     en: {
       short: "Challan help",

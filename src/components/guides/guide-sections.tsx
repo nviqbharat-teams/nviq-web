@@ -2,7 +2,7 @@ import Image from "next/image";
 import { SectionHead, Steps } from "@/components/landing/kit";
 import type { GuideSection } from "@/data/guides";
 
-/** Body sections of a guide. Also used for the long part of the RTO service pages. */
+/** The long part of the RTO service pages. Guides have their own layout in guide-article.tsx. */
 export function GuideSections({ sections }: { sections: GuideSection[] }) {
   return (
     <>

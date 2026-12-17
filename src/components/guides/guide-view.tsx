@@ -1,9 +1,6 @@
-import Link from "next/link";
-import QuickLeadForm from "@/components/quick-lead-form";
 import { BASE_URL } from "@/components/landing/landing-shared";
 import { ORGANIZATION_LD } from "@/lib/contact";
-import { KitPage, PageHero, Section, FaqSection, FinalCta, textLink } from "@/components/landing/kit";
-import { GuideSections } from "@/components/guides/guide-sections";
+import { GuideArticle } from "@/components/guides/guide-article";
 import { GUIDE_AUTHOR, GUIDE_SOURCES, getGuide, hasHindiGuide, type Guide } from "@/data/guides";
 
 // Readers of these guides already have a device that is not working: offer a check, not a price.
@@ -14,15 +11,12 @@ const T = {
     home: "Home",
     hub: "VLTD Guides",
     hubHref: "/guides",
-    by: "By",
-    reviewed: "Last checked",
     sources: "Official sources",
     sourcesNote: "Rules and steps can differ by state. Confirm with your RTO when in doubt.",
     related: "Related guides",
     tools: "Check your vehicle with the free AIS 140 checker",
     other: "यह गाइड हिंदी में पढ़ें",
     otherHref: (slug: string) => `/hi/guides/${slug}`,
-    faqTitle: "Questions people ask",
     ctaTitle: "Stuck at fitness over the VLTD?",
     ctaSub: "Send your vehicle number. We check what is missing on Vahan and tell you what to do.",
   },
@@ -30,15 +24,12 @@ const T = {
     home: "होम",
     hub: "VLTD गाइड",
     hubHref: "/guides",
-    by: "लेखक:",
-    reviewed: "आखिरी बार जांचा",
     sources: "आधिकारिक स्रोत",
     sourcesNote: "नियम और तरीका राज्य के हिसाब से अलग हो सकते हैं। शक हो तो अपने RTO से पुष्टि करें।",
     related: "और गाइड",
     tools: "मुफ्त AIS 140 चेकर से अपनी गाड़ी जांचें",
     other: "Read this guide in English",
     otherHref: (slug: string) => `/guides/${slug}`,
-    faqTitle: "लोग ये भी पूछते हैं",
     ctaTitle: "VLTD की वजह से फिटनेस रुकी है?",
     ctaSub: "अपना गाड़ी नंबर भेजें। हम Vahan पर देखकर बताते हैं कि क्या बाकी है।",
   },
@@ -55,6 +46,7 @@ export default function GuideView({ guide }: { guide: Guide }) {
   const twin = guide.lang === "en" ? hasHindiGuide(guide.slug) : true;
   const related = guide.related.map((s) => getGuide(s, guide.lang)).filter((g): g is Guide => Boolean(g));
   const crumbs = [{ name: t.home, href: guide.lang === "hi" ? "/hi" : "/" }, { name: t.hub, href: t.hubHref }, { name: guide.title }];
+  const sources = guide.topic ? (guide.sources ?? []) : [...(guide.sources ?? []), ...GUIDE_SOURCES];
   const waMessage =
     guide.lang === "hi"
       ? `नमस्ते NViQ, मुझे मदद चाहिए: ${guide.leadTopic}। मेरा गाड़ी नंबर: `
@@ -74,8 +66,8 @@ export default function GuideView({ guide }: { guide: Guide }) {
         dateModified: guide.reviewed,
         author: GUIDE_AUTHOR ? { "@type": "Person", name: GUIDE_AUTHOR.name, jobTitle: GUIDE_AUTHOR.role } : { "@id": `${BASE_URL}/#organization` },
         publisher: ORGANIZATION_LD,
-        about: ["AIS 140", "Vehicle Location Tracking Device", "Vahan"],
-        citation: [...(guide.sources ?? []), ...GUIDE_SOURCES].map((s) => s.url),
+        about: guide.topic?.about ?? ["AIS 140", "Vehicle Location Tracking Device", "Vahan"],
+        citation: sources.map((s) => s.url),
       },
       {
         "@type": "FAQPage",
@@ -89,85 +81,17 @@ export default function GuideView({ guide }: { guide: Guide }) {
     ],
   };
 
-  const body = (
-    <KitPage>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageHero
-        crumbs={crumbs}
-        eyebrow={guide.eyebrow}
-        title={guide.title}
-        intro={guide.answer}
-        points={guide.points}
-        contact={{ message: waMessage, track: `guide_${guide.slug}_hero`, lang: guide.lang }}
-      >
-        <QuickLeadForm variant="kit" lang={guide.lang} topic={guide.leadTopic} source={`guide_${guide.lang}_${guide.slug}`} intent={CHECK_GUIDES.has(guide.slug) ? "check" : "price"} />
-      </PageHero>
-
-      <Section>
-        <div className="max-w-3xl">
-          <p className="text-sm text-slate-500">
-            {t.by} {GUIDE_AUTHOR ? `${GUIDE_AUTHOR.name}, ${GUIDE_AUTHOR.role}, NViQ` : "NViQ"} · {t.reviewed}: <time dateTime={guide.reviewed}>{guide.reviewed}</time>
-            {twin && (
-              <>
-                {" · "}
-                <Link href={t.otherHref(guide.slug)} hrefLang={guide.lang === "en" ? "hi" : "en"} className={textLink}>
-                  {t.other}
-                </Link>
-              </>
-            )}
-          </p>
-
-          <GuideSections sections={guide.sections} />
-
-          <p className="mt-12">
-            <Link href="/tools/panic-button-calculator" className={textLink}>
-              {guide.lang === "hi" ? "सीटों के हिसाब से पैनिक बटन" : "Panic buttons by seats"}
-            </Link>
-            {" · "}
-            <Link href="/tools/ais-140-checker" className={textLink}>
-              {t.tools} →
-            </Link>
-          </p>
-        </div>
-      </Section>
-
-      <FaqSection faqs={guide.faqs} title={t.faqTitle} track={`guide_${guide.slug}_faq_call`} />
-
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-2">
-          {related.length > 0 && (
-            <div>
-              <h2 className="font-display text-2xl font-semibold">{t.related}</h2>
-              <ul className="mt-4 divide-y divide-[#D9DEE6] border-y border-[#D9DEE6]">
-                {related.map((r) => (
-                  <li key={r.slug}>
-                    <Link href={guidePath(r)} className="block py-4 font-semibold text-[#1D5BD8] hover:underline">
-                      {r.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <div>
-            <h2 className="font-display text-2xl font-semibold">{t.sources}</h2>
-            <p className="mt-2 text-sm text-slate-600">{t.sourcesNote}</p>
-            <ul className="mt-4 space-y-2 text-sm">
-              {[...(guide.sources ?? []), ...GUIDE_SOURCES].map((s) => (
-                <li key={s.url}>
-                  <a href={s.url} rel="noopener" target="_blank" className={textLink}>
-                    {s.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Section>
-
-      <FinalCta title={t.ctaTitle} sub={t.ctaSub} whatsappMessage={waMessage} track={`guide_${guide.slug}`} />
-    </KitPage>
+  return (
+    <GuideArticle
+      guide={guide}
+      crumbs={crumbs}
+      related={related.map((r) => ({ href: guidePath(r), title: r.title }))}
+      sources={sources}
+      twin={twin ? { href: t.otherHref(guide.slug), label: t.other } : null}
+      labels={t}
+      waMessage={waMessage}
+      jsonLd={jsonLd}
+      intent={guide.topic || CHECK_GUIDES.has(guide.slug) ? "check" : "price"}
+    />
   );
-
-  return guide.lang === "hi" ? <div lang="hi">{body}</div> : body;
 }
