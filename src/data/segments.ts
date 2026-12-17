@@ -43,7 +43,7 @@ export const SEGMENTS: Segment[] = [
       "No proof of trip time and km for corporate billing",
     ],
     features: [
-      { title: "Permit-ready VLTD", text: "AIS 140 device with 1 panic button, tagged on Vahan." },
+      { title: "Permit-ready VLTD", text: "AIS 140 device with panic buttons for the driver and passengers, tagged on Vahan." },
       { title: "Live VLTD tracking app", text: "See every cab live, trip history, overspeed and idle alerts on your phone." },
       { title: "Trip & km reports", text: "Daily km and trip reports for corporate and travel-agency billing." },
       { title: "Bulk fleet pricing", text: "Owners with 5+ cabs and travel agencies get fleet slab rates." },
@@ -84,7 +84,7 @@ export const SEGMENTS: Segment[] = [
     ],
     features: [
       { title: "Live bus location", text: "School office sees every bus live. Share a live link with parents on WhatsApp." },
-      { title: "Panic button", text: "1 certified emergency button per bus, as required for public service vehicles." },
+      { title: "Panic button", text: "One for the driver and more for the passenger seats. A bus with 24 seats or more needs at least 5 under the Odisha and Kerala table." },
       { title: "Overspeed alerts", text: "Instant alert when a driver crosses the speed limit you set." },
       { title: "One bill for all buses", text: "Schools and contractors get one bulk order, one invoice, one support desk." },
     ],

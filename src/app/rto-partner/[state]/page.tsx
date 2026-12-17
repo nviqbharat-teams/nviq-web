@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { canActivate } from "@/lib/approvals";
+import { notFound, redirect } from "next/navigation";
 import { getAllStateParams, getStateBySlug } from "@/data/india-rto-master";
 import RtoPartnerForm from "@/components/rto/rto-partner-form";
 import { KitPage, PageHero, Section, textLink } from "@/components/landing/kit";
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function StatePartnerPage({ params }: Props) {
   const state = getStateBySlug((await params).state);
   if (!state) notFound();
+  if (!canActivate(state.slug)) redirect("/rto-partner");
   return (
     <KitPage>
       <PageHero

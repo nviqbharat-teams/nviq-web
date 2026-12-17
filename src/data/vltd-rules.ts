@@ -169,7 +169,7 @@ export function fitnessChecklist(vehicle: string, permit: PermitType, stateName:
   ];
   if (v?.group !== "exempt") list.push({ item: "Valid permit", note: "Renew it in the same window if it is expiring" });
   if (vltd.verdict === "required") {
-    list.push({ item: "AIS 140 VLTD fitment certificate", note: "Device must be live and updated on Vahan, with 1 panic button" });
+    list.push({ item: "AIS 140 VLTD fitment certificate", note: "Device must be live and updated on Vahan, with working panic buttons for the driver and passengers" });
   } else if (vltd.verdict === "depends") {
     list.push({ item: "AIS 140 VLTD certificate (if applicable)", note: vltd.headline });
   }

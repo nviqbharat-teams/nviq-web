@@ -27,9 +27,9 @@ const ALL_RTO_SERVICES: RtoService[] = [
     slug: "fitness-certificate",
     name: "Commercial Vehicle Fitness Certificate",
     short: "Fitness Certificate",
-    searchTitle: "Commercial Vehicle Fitness Certificate & Renewal | VLTD Included",
+    searchTitle: "Commercial Vehicle Fitness Certificate: Validity, 2026 Test",
     metaDescription:
-      "Get your commercial vehicle fitness certificate or renewal done without delays. Document check, VLTD fitment and Vahan update in one visit for trucks, buses, taxis and school vans.",
+      "How long a commercial vehicle fitness certificate is valid, what the 2026 test checks on the VLTD and e-SIM, documents, and help with renewal for trucks, buses, taxis and school vans.",
     intro:
       "Fitness renewal is where most commercial vehicles get stuck: a missing VLTD certificate, an expired document or a wrong entry on Vahan. We check your papers, fit the AIS 140 VLTD if needed and get you ready for the inspection.",
     vltdNeeded: true,
@@ -218,13 +218,13 @@ const ALL_RTO_SERVICES: RtoService[] = [
     slug: "rc-transfer",
     name: "RC Transfer (Transfer of Ownership)",
     short: "RC Transfer",
-    searchTitle: "RC Transfer for Commercial Vehicles | Ownership Transfer Help",
+    searchTitle: "RC Transfer: Form 29 and 30, Time Limit, VLTD Check",
     metaDescription:
       "Transfer ownership of a truck, bus or taxi after sale. Form 29/30, NOC and hypothecation help, plus VLTD check so the new owner's permit and fitness are not blocked.",
     intro:
       "Bought or sold a commercial vehicle? The RC must move to the new owner, and the new owner will need a working VLTD for permit and fitness. We handle the transfer file and check the VLTD at the same time.",
     vltdNeeded: false,
-    vltdNote: "Not needed for the transfer itself, but buses, taxis and national-permit trucks need a working VLTD for the next permit or fitness.",
+    vltdNote: "In Rajasthan, Vahan checks the VLTD at ownership transfer. Elsewhere, buses, taxis and national-permit trucks need a working VLTD for the next permit or fitness.",
     whoNeeds: ["Buyers of used trucks, buses and taxis", "Sellers", "Used vehicle dealers"],
     documents: ["Form 29 and Form 30", "RC", "Insurance", "PUC", "Buyer and seller ID", "Bank NOC (if on loan)", "NOC from RTO (if moving state)"],
     steps: ["Share vehicle number and buyer/seller city", "We check tax, challans and hypothecation", "Transfer file prepared and submitted", "VLTD checked for the new owner's permit"],
@@ -240,7 +240,7 @@ const ALL_RTO_SERVICES: RtoService[] = [
     slug: "noc-other-state",
     name: "NOC for Other State (Form 28)",
     short: "NOC Other State",
-    searchTitle: "Vehicle NOC for Other State (Form 28) | Commercial Vehicles",
+    searchTitle: "Vehicle NOC for Other State: Form 28, 30-Day Rule, VLTD",
     metaDescription:
       "Get an RTO NOC (Form 28) to move your truck, bus or taxi to another state. Tax, challan and hypothecation check, plus VLTD status for re-registration.",
     intro:

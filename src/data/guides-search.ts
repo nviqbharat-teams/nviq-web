@@ -7,6 +7,7 @@
 // of 13 May 2026 bars a permit for any public service vehicle without a verified VLTD
 // on Vahan, so a permit search is a VLTD deal.
 import type { Guide } from "@/data/guides";
+import { NP_PORTAL, OD_TEMP, PY_SURRENDER, UK_PERMIT, VAHAN_HELP } from "@/data/guides-rto";
 
 const REVIEWED = "2026-12-02";
 
@@ -65,7 +66,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
       {
         h2: "Which permits need a VLTD",
         list: [
-          "All India Tourist Permit (AITP) for tourist taxis, tempo travellers and tourist buses: public service vehicles, so yes",
+          "All India Tourist Permit (AITP) for tourist taxis, tempo travellers and tourist buses: yes. Rule 4A makes the device and emergency button a condition of the permit since 1 April 2026",
           "Taxi / motor cab permit and maxi cab permit (contract carriage): yes",
           "Bus permits, stage carriage (route buses) and contract carriage (staff, charter, sleeper buses): yes",
           "School bus permits: yes, school buses are public service vehicles under Rule 125H",
@@ -98,6 +99,29 @@ export const SEARCH_GUIDES_EN: Guide[] = [
         ],
       },
       {
+        h2: "National permit: check status, print and renew",
+        steps: [
+          { title: "Check the status", text: "Open vahan.parivahan.gov.in/npermit and choose Check Transaction / Vehicle No / Bank Ref No Status." },
+          { title: "Print the authorisation", text: "Choose Print of National Permit Authorization. It asks for the registration number, the last 5 characters of the chassis number, the national permit number and a code shown on the page." },
+          { title: "Print a receipt", text: "Print Receipt is a separate option on the same page." },
+          { title: "Renew the yearly authorisation", text: "Choose Online Payment of National Permit. If an old payment is stuck, clear it first under Dispose Pending Transaction, so you do not pay twice." },
+          { title: "\"VLTD device not installed\" appears", text: "Stop and get the device record fixed. Our guide to VLTD details not found in Vahan explains each message." },
+        ],
+      },
+      {
+        h2: "Temporary permit",
+        paras: ["A temporary permit covers a short period. Odisha, for example, gives one to goods vehicles for up to 120 days. Insurance, tax and fitness must be valid on the day you apply."],
+        steps: [
+          { title: "Open Online Permit", text: "On the Vahan services page enter your vehicle number, then choose Online Permit. Give the last 5 digits of the chassis number and the OTP." },
+          { title: "Apply for Temporary Permit", text: "Fill in the period and the route: start, via and end. Then upload the documents it asks for and pay." },
+          { title: "Print it", text: "Print the permit after approval. These are Uttarakhand's published steps. Other states can differ." },
+        ],
+      },
+      {
+        h2: "Surrendering a permit",
+        paras: ["You can give a permit back to the authority that issued it, which then cancels it. Form and fee depend on the state. Puducherry, for example, asks for its own form, the permit's Part A and Part B and the RC. Ask your RTO for the cancellation in writing and keep it."],
+      },
+      {
         h2: "Fees and forms",
         paras: [
           "Permit and authorisation fees differ by state, permit type and vehicle, and the portal shows the exact amount when you apply. We do not quote fees here because a wrong figure costs you a rejected payment.",
@@ -110,12 +134,13 @@ export const SEARCH_GUIDES_EN: Guide[] = [
       { q: "Is AIS 140 GPS mandatory for the All India Tourist Permit?", a: "Yes. Tourist vehicles are public service vehicles, and the Supreme Court order of 13 May 2026 bars a permit for any public service vehicle without a verified VLTD and emergency button on Vahan." },
       { q: "My permit renewal is stuck because of VLTD. What do I do?", a: "Check whether Vahan shows an active VLTD for your chassis number. If not, the device is untagged, not activated or offline. The dealer who fitted it can fix tagging and activation; if they cannot, an approved device can be refitted and activated." },
       { q: "Is the panic button needed for a commercial permit?", a: "For public service vehicles, yes. The order requires both the VLTD and emergency button to be verified, and the state backend tests the panic button before activation." },
+      { q: "How do I download my national permit online?", a: "Open vahan.parivahan.gov.in/npermit and choose Print of National Permit Authorization. You need the registration number, the last 5 characters of the chassis number and the national permit number." },
       { q: "Can I apply for the permit first and fit the VLTD later?", a: "Not for public service vehicles any more. The permit check looks for the VLTD on Vahan, so fit and activate it first." },
     ],
     leadTopic: "VLTD for permit (national / tourist / taxi / bus)",
-    related: ["vltd-status-check", "vltd-vahan-tagging", "vltd-not-showing-in-vahan", "which-vehicles-need-vltd", "vltd-panic-buttons"],
-    reviewed: "2026-12-15",
-    sources: [SC_ORDER, AITP_RULES, UK_AITP, NP_ONLINE, RJ_ORDER],
+    related: ["aitp-permit", "vltd-status-check", "vltd-vahan-tagging", "vltd-not-showing-in-vahan", "which-vehicles-need-vltd", "vltd-panic-buttons"],
+    reviewed: "2026-12-17",
+    sources: [SC_ORDER, AITP_RULES, UK_AITP, NP_ONLINE, NP_PORTAL, UK_PERMIT, OD_TEMP, PY_SURRENDER, VAHAN_HELP, RJ_ORDER],
   },
   {
     slug: "vltd-vahan-tagging",
@@ -379,6 +404,8 @@ export const SEARCH_GUIDES_EN: Guide[] = [
           { title: "Wrong chassis number", text: "The device was tagged to a mistyped chassis or registration number. The maker or dealer corrects the tagging, and a fresh certificate is issued with the right number." },
           { title: "Device changed or replaced under warranty", text: "The old device is de-tagged, the new one is tagged to your chassis number and activated by the state backend. Until that is done Vahan still shows the old device." },
           { title: "Backend integration error", text: "The maker's server is not passing the device's data to your state backend, or the maker is not enlisted in your state. Only the maker can fix the first; the second needs an enlisted maker's device." },
+          { title: "Validity date missing or expired", text: "The device is linked but its plan has no end date on Vahan, or that date has passed. The maker or dealer renews the plan if needed and gets the date updated." },
+          { title: "NP or AITP authorisation refused", text: "\"VLTD device not installed on this vehicle\" at the permit stage means Vahan has no device linked to the vehicle. Get it tagged and activated, then apply for the authorisation again." },
           { title: "Old certificate lost", text: "The maker or dealer who fitted the device can download it again. If they are gone, a new approved device and certificate is the fastest route." },
         ],
       },
@@ -403,7 +430,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
     ],
     leadTopic: "VLTD error on Vahan",
     related: ["vltd-vahan-tagging", "vltd-device-offline", "vltd-replacement", "vltd-not-showing-in-vahan"],
-    reviewed: REVIEWED,
+    reviewed: "2026-12-17",
   },
 ];
 
@@ -448,6 +475,15 @@ export const SEARCH_GUIDES_HI: Guide[] = [
         ],
       },
       {
+        h2: "नेशनल परमिट कैसे चेक और डाउनलोड करें",
+        steps: [
+          { title: "स्टेटस देखें", text: "vahan.parivahan.gov.in/npermit खोलें और Check Transaction / Vehicle No / Bank Ref No Status चुनें।" },
+          { title: "ऑथराइज़ेशन प्रिंट करें", text: "Print of National Permit Authorization चुनें। गाड़ी नंबर, चेसिस नंबर के आखिरी 5 अक्षर, नेशनल परमिट नंबर और पेज पर दिख रहा कोड भरें।" },
+          { title: "रिन्यू करें", text: "Online Payment of National Permit चुनें। पुराना पेमेंट अटका हो तो पहले Dispose Pending Transaction से उसे साफ करें, ताकि दो बार पैसे न कटें।" },
+          { title: "\"VLTD device not installed\" दिखे", text: "पहले डिवाइस का रिकॉर्ड ठीक करवाएं, फिर आवेदन करें।" },
+        ],
+      },
+      {
         h2: "फीस",
         paras: [
           "परमिट फीस राज्य, परमिट और गाड़ी के हिसाब से अलग है; आवेदन करते समय पोर्टल पर सही रकम दिखती है। NViQ VLTD का काम करता है: आपकी जगह पर फिटिंग और Vahan पर एक्टिवेशन। गाड़ी नंबर WhatsApp करें।",
@@ -461,8 +497,8 @@ export const SEARCH_GUIDES_HI: Guide[] = [
     ],
     leadTopic: "परमिट के लिए VLTD (हिंदी)",
     related: ["vltd-vahan-tagging", "vltd-not-showing-in-vahan", "which-vehicles-need-vltd"],
-    reviewed: REVIEWED,
-    sources: [SC_ORDER, AITP_RULES, NP_ONLINE],
+    reviewed: "2026-12-17",
+    sources: [SC_ORDER, AITP_RULES, NP_ONLINE, NP_PORTAL],
   },
   {
     slug: "vltd-vahan-tagging",

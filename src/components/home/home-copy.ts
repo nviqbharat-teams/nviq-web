@@ -73,7 +73,7 @@ export const HOME_COPY = {
       title: "One price. Four things. Nothing extra to buy.",
       sub: "No separate bills for the device, the SIM, the fitting and the Vahan work.",
       pillars: [
-        { title: "Hardware + panic button", text: "AIS 140 device, 1 panic button in the cabin and an internal backup battery." },
+        { title: "Hardware + panic button", text: "AIS 140 device, a panic button and an internal backup battery. Buses and taxis need more buttons, by seat count." },
         { title: "1-year SIM & data", text: "Already inside the device. No SIM to buy, no recharge for a year." },
         { title: "Doorstep fitting + Vahan / mining activation", text: "Tamper-proof fitting at your place, device tagged on Vahan and linked to your state mining portal where needed." },
         { title: "NViQ Live app", text: "Live location every 5 seconds, route history, overspeed and geofence alerts, engine cut-off and live share link." },
@@ -184,7 +184,7 @@ export const HOME_COPY = {
       title: "एक रेट। चार चीज़ें। अलग से कुछ नहीं खरीदना।",
       sub: "डिवाइस, सिम, फिटिंग और Vahan के काम का अलग-अलग बिल नहीं।",
       pillars: [
-        { title: "डिवाइस + पैनिक बटन", text: "AIS 140 डिवाइस, केबिन में 1 पैनिक बटन और अंदर बैकअप बैटरी।" },
+        { title: "डिवाइस + पैनिक बटन", text: "AIS 140 डिवाइस, पैनिक बटन और अंदर बैकअप बैटरी। बस और टैक्सी में सीटों के हिसाब से ज़्यादा बटन लगते हैं।" },
         { title: "1 साल का सिम और डेटा", text: "डिवाइस में पहले से लगा है। साल भर न सिम खरीदना, न रिचार्ज।" },
         { title: "दरवाज़े पर फिटिंग + Vahan / माइनिंग एक्टिवेशन", text: "आपकी जगह पर छेड़छाड़-रोधी फिटिंग, Vahan पर डिवाइस टैग और ज़रूरत हो तो राज्य माइनिंग पोर्टल से लिंक।" },
         { title: "NViQ Live ऐप", text: "हर 5 सेकंड में लाइव लोकेशन, रूट हिस्ट्री, ओवरस्पीड और जियोफेंस अलर्ट, इंजन कट-ऑफ और लाइव शेयर लिंक।" },

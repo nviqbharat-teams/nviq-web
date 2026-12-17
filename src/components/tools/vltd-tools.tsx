@@ -9,10 +9,13 @@ import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } fro
 import Link from "next/link";
 import { CheckCircle2, XCircle, HelpCircle, Share2, ClipboardList } from "lucide-react";
 import QuickLeadForm from "@/components/quick-lead-form";
+import { NoActivationNotice } from "@/components/vltd/no-activation-notice";
+import { canActivate } from "@/lib/approvals";
 import { segmentVltdHref } from "@/lib/vltd-vehicle-href";
 import { trackLead } from "@/lib/lead-attribution";
 import { trackEvent } from "@/lib/track";
 import { Select } from "@/components/ui/select";
+import { BUTTON_VEHICLES } from "@/data/panic-buttons";
 import {
   VEHICLE_TYPES,
   checkVltd,
@@ -177,6 +180,11 @@ export function VltdChecker({ states, defaultState }: { states: ToolState[]; def
                     {vehicleLabel} VLTD in {i.st.name} →
                   </Link>
                 )}
+                {result.verdict !== "not_required" && BUTTON_VEHICLES.some((v) => v.id === i.vehicle) && (
+                  <Link href={`/tools/panic-button-calculator?vehicle=${i.vehicle}&state=${i.st.slug}`} className="font-bold text-blue-700 hover:underline">
+                    How many panic buttons →
+                  </Link>
+                )}
                 <Link href="/tools/fitness-checklist" className="font-bold text-blue-700 hover:underline">
                   Fitness document checklist →
                 </Link>
@@ -186,7 +194,8 @@ export function VltdChecker({ states, defaultState }: { states: ToolState[]; def
         </div>
       )}
 
-      {result && result.verdict !== "not_required" && (
+      {result && result.verdict !== "not_required" && !canActivate(i.st.slug) && <NoActivationNotice stateName={i.st.name} />}
+      {result && result.verdict !== "not_required" && canActivate(i.st.slug) && (
         <QuickLeadForm
           topic={`AIS 140 VLTD for ${vehicleLabel} in ${i.st.name}`}
           source={`tool_checker_${i.vehicle}`}
@@ -269,7 +278,8 @@ export function FitnessChecklistTool({ states, defaultState }: { states: ToolSta
         </div>
       )}
 
-      {items.length > 0 && (
+      {items.length > 0 && !canActivate(i.st.slug) && <NoActivationNotice stateName={i.st.name} />}
+      {items.length > 0 && canActivate(i.st.slug) && (
         <QuickLeadForm
           topic={`Fitness for ${vehicleLabel} in ${i.st.name}${missing.length ? ` (pending: ${missing.slice(0, 3).map((m) => m.item).join(", ")})` : ""}`}
           source={`tool_checklist_${i.vehicle}`}

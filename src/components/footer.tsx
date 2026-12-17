@@ -41,6 +41,7 @@ const COLUMNS = [
     title: "Free tools",
     links: [
       { href: "/tools/ais-140-checker", label: "Does my vehicle need VLTD?" },
+      { href: "/tools/panic-button-calculator", label: "Panic buttons by seats" },
       { href: "/tools/fitness-checklist", label: "Fitness checklist" },
       { href: "/tools/vltd-price", label: "Get today's price" },
     ],

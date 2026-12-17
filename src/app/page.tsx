@@ -133,7 +133,7 @@ export default function Home() {
             title="Find NViQ near your RTO"
             sub={
               <>
-                Fitment and RTO help across all 36 states and UTs.{" "}
+                Fitment and RTO help, state by state.{" "}
                 <Link href="/vltd#states" className={link}>
                   See every state
                 </Link>

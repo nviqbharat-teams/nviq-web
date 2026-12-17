@@ -1,5 +1,6 @@
 import { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
+import { canActivate } from "@/lib/approvals";
 import { isIndexedVltdCity, localRobots } from "@/lib/seo-scope";
 import { vltdCityTitle } from "@/lib/vltd-titles";
 import { StateVehicleView, stateVehicleMeta } from "@/components/vltd/vehicle-views";
@@ -92,6 +93,9 @@ export default async function CityDetailPage({ params }: Props) {
   }
 
   const { state, city } = match;
+
+  // No fitting pages where we cannot activate. Temporary redirect: this can change.
+  if (!canActivate(state.slug)) redirect(`/vltd/${state.slug}`);
 
   // A city with one RTO has one page: the RTO page.
   if (city.rtos.length === 1) permanentRedirect(`/vltd/${state.slug}/${city.slug}/${city.rtos[0].slug}`);

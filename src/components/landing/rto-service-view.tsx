@@ -1,12 +1,14 @@
 import { Check } from "lucide-react";
 import RtoServiceInquiryForm from "@/components/rto/rto-service-inquiry-form";
 import { RTO_SERVICES, type RtoService } from "@/data/rto-services";
+import { SERVICE_DETAILS } from "@/data/rto-service-details";
+import { GuideSections } from "@/components/guides/guide-sections";
 import { SEGMENTS } from "@/data/segments";
 import { segmentVltdHref } from "@/lib/vltd-vehicle-href";
 import { rtoWorkOptions } from "@/data/rto-works";
 import type { StateData } from "@/data/vltd-india";
 import { BASE_URL, FaqJsonLd, StateRtoLinks, getPriorityStates } from "./landing-shared";
-import { KitPage, PageHero, Section, SectionHead, Callout, Steps, ChipLinks, FaqSection, FinalCta, AnchorButton, wrap } from "./kit";
+import { KitPage, PageHero, Section, SectionHead, Callout, Steps, ChipLinks, textLink, FaqSection, FinalCta, AnchorButton, wrap } from "./kit";
 
 /** Service choices for the inquiry form, shortest labels first-class. */
 export const SERVICE_OPTIONS = rtoWorkOptions("en");
@@ -18,6 +20,7 @@ export function serviceUrl(service: string, state?: string) {
 export function serviceFaqs(svc: RtoService, state?: StateData) {
   const base = [
     ...svc.faqs,
+    ...(state ? [] : (SERVICE_DETAILS[svc.slug]?.faqs ?? [])),
     {
       q: `How do I start my ${svc.short.toLowerCase()} work with NViQ?`,
       a: `Fill the short inquiry form on this page with the work, your name and mobile number. You can add your vehicle number and documents now or later. Our RTO desk checks the vehicle on Vahan, tells you exactly which documents are pending and the total cost, and handles the work${svc.vltdNeeded ? " with VLTD fitment in the same visit" : ""}.`,
@@ -34,6 +37,7 @@ export function serviceFaqs(svc: RtoService, state?: StateData) {
 }
 
 export default function RtoServiceView({ svc, state }: { svc: RtoService; state?: StateData }) {
+  const details = state ? undefined : SERVICE_DETAILS[svc.slug];
   const where = state ? ` in ${state.name}` : "";
   const faqs = serviceFaqs(svc, state);
   const segments = SEGMENTS.filter((s) => svc.relatedSegments.includes(s.slug));
@@ -118,6 +122,24 @@ export default function RtoServiceView({ svc, state }: { svc: RtoService; state?
         <SectionHead id="steps-title" title="How it works" sub="You know the cost and the pending papers before anything is filed." />
         <Steps steps={steps} />
       </Section>
+
+      {details && (
+        <Section>
+          <div className="max-w-3xl [&>section:first-child]:mt-0">
+            <GuideSections sections={details.sections} />
+            <h2 className="mt-14 font-display text-xl font-semibold">Sources</h2>
+            <ul className="mt-3 space-y-2 text-sm">
+              {details.sources.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} target="_blank" rel="noopener" className={textLink}>
+                    {s.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Section>
+      )}
 
       {state && (
         <Section>

@@ -7,28 +7,28 @@
 //
 // Dates as of 2026-12-15, taken from the git history of each template and its data.
 export const UPDATED = {
-  home: "2026-12-15",
+  home: "2026-12-17",
   about: "2026-11-30",
   contact: "2026-12-15",
   faq: "2026-12-15",
   legal: "2026-11-30",
   services: "2026-12-15",
-  tools: "2026-12-15",
+  tools: "2026-12-17",
   caseStudies: "2026-11-24",
-  rtoServices: "2026-11-30",
+  rtoServices: "2026-12-17",
   partner: "2026-12-15",
-  vltdHub: "2026-12-15",
-  vltdState: "2026-12-15",
+  vltdHub: "2026-12-17",
+  vltdState: "2026-12-17",
   vltdVehicle: "2026-12-15",
   vltdLocal: "2026-12-15",
-  rtoCodeHub: "2026-12-15",
-  rtoCode: "2026-12-15",
+  rtoCodeHub: "2026-12-17",
+  rtoCode: "2026-12-17",
   rtoAgentHub: "2026-12-15",
   rtoAgentCity: "2026-12-15",
-  guides: "2026-12-15",
+  guides: "2026-12-17",
   hiHome: "2026-12-15",
   hi: "2026-12-02",
-  trucks: "2026-12-15",
+  trucks: "2026-12-17",
 } as const;
 
 /** The later of a family date and an optional per-page date (both YYYY-MM-DD). */

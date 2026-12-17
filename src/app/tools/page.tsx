@@ -5,7 +5,7 @@ import { TOOLS } from "@/components/tools/tool-page";
 import { BASE_URL, Breadcrumbs } from "@/components/landing/landing-shared";
 
 const title = "Free VLTD & RTO Tools for Vehicle Owners";
-const description = "Free tools: check if your vehicle needs AIS 140 VLTD, get a fitness document checklist, and get a VLTD quote for your fleet.";
+const description = "Free tools: check if your vehicle needs AIS 140 VLTD, count panic buttons by seats, get a fitness document checklist, and get a VLTD quote for your fleet.";
 
 export const metadata: Metadata = {
   title,
@@ -21,7 +21,7 @@ export default function ToolsHub() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10">
         <h1 className="text-3xl sm:text-4xl font-black tracking-tight">Free tools for vehicle owners & RTO agents</h1>
         <p className="mt-3 text-gray-700">No sign-up. Answers in seconds.</p>
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
           {TOOLS.map((t) => (
             <Link key={t.href} href={t.href} className="rounded-2xl border border-gray-200 p-6 hover:border-blue-400 hover:shadow-md transition-all">
               <h2 className="font-black text-gray-900">{t.name}</h2>
