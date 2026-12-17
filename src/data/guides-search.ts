@@ -65,7 +65,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
       {
         h2: "Which permits need a VLTD",
         list: [
-          "All India Tourist Permit (AITP) for tourist taxis, tempo travellers and tourist buses: public service vehicles, so yes",
+          "All India Tourist Permit (AITP) for tourist taxis, tempo travellers and tourist buses: yes. Rule 4A makes the device and emergency button a condition of the permit since 1 April 2026",
           "Taxi / motor cab permit and maxi cab permit (contract carriage): yes",
           "Bus permits, stage carriage (route buses) and contract carriage (staff, charter, sleeper buses): yes",
           "School bus permits: yes, school buses are public service vehicles under Rule 125H",
@@ -113,8 +113,8 @@ export const SEARCH_GUIDES_EN: Guide[] = [
       { q: "Can I apply for the permit first and fit the VLTD later?", a: "Not for public service vehicles any more. The permit check looks for the VLTD on Vahan, so fit and activate it first." },
     ],
     leadTopic: "VLTD for permit (national / tourist / taxi / bus)",
-    related: ["vltd-status-check", "vltd-vahan-tagging", "vltd-not-showing-in-vahan", "which-vehicles-need-vltd", "vltd-panic-buttons"],
-    reviewed: "2026-12-15",
+    related: ["aitp-permit", "vltd-status-check", "vltd-vahan-tagging", "vltd-not-showing-in-vahan", "which-vehicles-need-vltd", "vltd-panic-buttons"],
+    reviewed: "2026-12-17",
     sources: [SC_ORDER, AITP_RULES, UK_AITP, NP_ONLINE, RJ_ORDER],
   },
   {

@@ -2,7 +2,8 @@ import { Metadata } from "next";
 import { enAlternates } from "@/lib/hreflang";
 import { isIndexedVltdCity, localRobots } from "@/lib/seo-scope";
 import { vltdRtoTitle } from "@/lib/vltd-titles";
-import { notFound } from "next/navigation";
+import { canActivate } from "@/lib/approvals";
+import { notFound, redirect } from "next/navigation";
 import { getRtoByCode } from "@/data/vltd-india";
 import { VltdPlaceView } from "@/components/vltd/vltd-place-view";
 
@@ -62,6 +63,8 @@ export default async function RtoDetailPage({ params }: Props) {
   if (!match) {
     notFound();
   }
+
+  if (!canActivate(match.state.slug)) redirect(`/vltd/${match.state.slug}`);
 
   return <VltdPlaceView state={match.state} city={match.city} rto={match.rto} />;
 }

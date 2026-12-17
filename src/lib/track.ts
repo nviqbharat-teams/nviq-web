@@ -12,6 +12,7 @@ export type FunnelEvent =
   | "hero_form_submit"
   | "cta_click"
   | "vltd_checker_complete"
+  | "panic_button_check"
   | "segment_select"
   | "service_form_submit";
 

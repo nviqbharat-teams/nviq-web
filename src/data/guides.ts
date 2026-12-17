@@ -15,6 +15,8 @@
 
 import { SEARCH_GUIDES_EN, SEARCH_GUIDES_HI } from "@/data/guides-search";
 import { LOCAL_GUIDES_EN } from "@/data/guides-local";
+import { COMPLIANCE_GUIDES_EN } from "@/data/guides-compliance";
+import { FITNESS_2026, RTO_GUIDES_EN, RTO_GUIDES_HI } from "@/data/guides-rto";
 
 /**
  * The person who writes and checks the guides. While null, the company is the author.
@@ -27,6 +29,8 @@ export type GuideSection = {
   paras?: string[];
   list?: string[];
   steps?: { title: string; text: string }[];
+  /** Each row has as many cells as `head`; the first cell names the row. */
+  table?: { head: string[]; rows: string[][] };
   /** Real screenshots or photos only, in /public/guides/, with customer details hidden. */
   images?: { src: string; alt: string; width: number; height: number }[];
 };
@@ -87,6 +91,8 @@ const EN: Guide[] = [
           { title: "\"VLTD details not found against this vehicle\"", text: "Vahan has no device linked to your vehicle. It was never tagged, or it was tagged to a wrong number. Go to causes 1 and 2." },
           { title: "\"VLTD device not installed on this vehicle\"", text: "This is usually the same problem, even when you can see the device in the vehicle. Vahan knows only what the dealer has entered. Ask the dealer for the IMEI they tagged." },
           { title: "\"VLTD device not active on this vehicle\"", text: "A device is linked, but Vahan has no activation for it, or it has stopped sending data. Go to causes 3 to 6." },
+          { title: "\"Transaction not allowed as this vehicle does not have a VLT device installed/activated as per CMVR 125H\"", text: "Vahan is holding your fitness, permit or other work because it sees no activated device for a vehicle it expects to have one. Find out first whether a device is tagged at all (causes 1 and 2) or tagged but not activated (causes 3 to 6)." },
+          { title: "\"VLT device validity has expired\"", text: "A device is linked, but the validity recorded for it has passed. This usually means the yearly plan was not renewed, or was renewed and not updated. Go to cause 5 and ask the maker or dealer for the new validity date." },
         ],
       },
       {
@@ -141,21 +147,33 @@ const EN: Guide[] = [
     ],
     leadTopic: "VLTD not showing in Vahan (fitness stuck)",
     related: ["vltd-status-check", "vltd-vahan-tagging", "vltd-device-offline", "vltd-certificate", "vltd-renewal", "vltd-replacement"],
-    reviewed: "2026-12-15",
+    reviewed: "2026-12-17",
   },
   {
     slug: "vltd-certificate",
     lang: "en",
     title: "How to get the VLTD fitment certificate (Vahan), step by step",
-    searchTitle: "VLTD Certificate: How to Get & Download It (Vahan)",
+    searchTitle: "VLTD Certificate Download: Who Can Do It, by State",
     metaDescription:
-      "The VLTD fitment certificate is downloaded from Vahan by the device's manufacturer or authorised dealer after activation. Step-by-step process, documents, timelines and what to do if it is delayed.",
+      "VLTD fitment certificate download: in Odisha the owner can do it on the state portal, UP has a search for mineral vehicles, elsewhere the dealer downloads it from Vahan. What to ask for and what to check.",
     keywords: ["VLTD certificate", "VLTD certificate download", "VLTD fitment certificate Vahan", "AIS 140 certificate", "VLTD certificate for fitness", "VLTD fitment certificate download", "Vahan GPS certificate download", "VLTD certificate PDF download by chassis number", "GPS fitment certificate format", "AIS 140 GPS certificate verification", "VLTD installation certificate for RTO permit", "GPS tracker with RTO certificate near me", "how to download old VLTD installation certificate"],
     eyebrow: "VLTD certificate",
     answer:
-      "The VLTD fitment certificate comes from Vahan, but you do not download it yourself in most states. After your device is fitted, tagged to your vehicle and activated by the state backend, the device's manufacturer or authorised dealer downloads the certificate from Vahan and gives it to you. Some states also let the owner download it from the state VLTD backend portal.",
+      "The VLTD fitment certificate is the PDF that proves an approved tracking device is fitted and active on your vehicle. In most states you cannot download it yourself: the device's maker or authorised dealer downloads it from Vahan once the device is activated, and sends it to you. Two exceptions we found: Odisha's rules let the owner download it from the state VLTD portal, and Uttar Pradesh has an online certificate search for mineral vehicles.",
     points: ["Issued only after activation", "Downloaded by the manufacturer or dealer", "Needed for fitness, permit and new registration"],
     sections: [
+      {
+        h2: "VLTD certificate download, state by state",
+        steps: [
+          { title: "Odisha", text: "After the motor vehicle inspector approves the fitment, the owner may download the certificate from the state portal, vltd.odishatransport.gov.in. This is the last of 11 steps in the state's procedure for owners." },
+          { title: "Uttar Pradesh: gravel, moram and sand vehicles", text: "The mines department's page, Vehicle Status & VLTD Certificate, has a certificate search. It asks for the vehicle number, full engine number, full chassis number and device IMEI." },
+          { title: "Rajasthan, Haryana, Delhi, Bihar, Assam and other states", text: "We found no public download page for owners. Ask the maker or dealer for the PDF from Vahan. The steps are below." },
+        ],
+      },
+      {
+        h2: "Can you download it by vehicle number alone?",
+        paras: ["We found no official page that gives the certificate for a vehicle number alone. Even the Uttar Pradesh search asks for the engine number, chassis number and IMEI as well. Be careful with websites and callers that promise a certificate from just a number: the certificate exists only if a device is fitted, tagged and activated."],
+      },
       {
         h2: "Steps to get the certificate",
         steps: [
@@ -205,14 +223,20 @@ const EN: Guide[] = [
       },
     ],
     faqs: [
+      { q: "What is a VLTD fitment certificate?", a: "A document from Vahan showing that an approved AIS 140 tracking device is fitted and active on one specific vehicle. It carries the vehicle number and the device details, and the RTO work depends on it." },
+      { q: "How do I download a VLTD certificate by vehicle number?", a: "We found no official page that works with a vehicle number alone. Send the vehicle number and the device IMEI to the maker or dealer, who downloads the PDF from Vahan. Odisha owners can use the state VLTD portal." },
       { q: "Can the owner download the VLTD certificate from Vahan?", a: "In most states the certificate on Vahan is downloaded by the manufacturer or its authorised dealer. Some states, such as Odisha, also let the owner download a fitment certificate from the state backend portal." },
       { q: "Is the VLTD certificate the same as the device's ARAI certificate?", a: "No. The ARAI / ICAT certificate approves the device model. The VLTD fitment certificate proves that an approved device is fitted, tagged and active on your specific vehicle." },
       { q: "Is the VLTD certificate valid forever?", a: "The fitment stays valid while the device works and its subscription is active. Many states expect the subscription to be renewed every year before the fitness test." },
       { q: "How fast can I get the VLTD certificate?", a: "When the device is approved and working, it is ready once the state backend activates the device. The time differs by state, so ask the dealer before you book fitness." },
     ],
     leadTopic: "VLTD fitment certificate",
-    related: ["vltd-not-showing-in-vahan", "which-vehicles-need-vltd", "vltd-renewal"],
-    reviewed: "2026-12-15",
+    related: ["vltd-status-check", "vltd-not-showing-in-vahan", "which-vehicles-need-vltd", "vltd-renewal"],
+    reviewed: "2026-12-17",
+    sources: [
+      { name: "Odisha Transport: steps for vehicle owners, VLTD fitment to certificate", url: "https://odishatransport.gov.in/Application/uploadDocuments/Notification/Rules_1703258242.pdf" },
+      { name: "UP mines department: Vehicle Status & VLTD Certificate", url: "https://vtsdgm.up.in/en/check-vehicle-status" },
+    ],
   },
   {
     slug: "what-is-vltd",
@@ -230,16 +254,51 @@ const EN: Guide[] = [
       {
         h2: "What a VLTD does",
         list: [
-          "Sends live VLTD tracking location to the state monitoring centre and the owner's app",
-          "Emergency panic button send an alert with the location when pressed",
-          "Works on a SIM with a data plan, so it needs an active subscription",
-          "Is registered on Vahan and tagged to one vehicle",
+          "Sends the vehicle's live location to the state monitoring centre and, with an app, to the owner",
+          "Sends an alert with the location when someone presses the emergency (panic) button",
+          "Keeps running for a few hours on its own battery if the vehicle battery is cut off",
+          "Stores its position when there is no network and sends it later",
+          "Works on a built-in SIM with a data plan, so it needs an active subscription",
         ],
+      },
+      {
+        h2: "How it works, from the vehicle to the RTO",
+        steps: [
+          { title: "In the vehicle", text: "The device finds its position by satellite. It is wired to the battery and ignition, and the panic button is wired to the device." },
+          { title: "To the state", text: "It sends the position over the mobile network to the state's monitoring centre. This is why a device that works in your app can still be missing at the RTO: the two are separate connections." },
+          { title: "To Vahan", text: "When the centre has checked the data, the SIM and the panic button, it marks the device as active on Vahan, the national vehicle database." },
+          { title: "At the RTO", text: "The office opens your vehicle on Vahan for fitness, permit or registration work and sees whether an active device is linked to it." },
+        ],
+      },
+      {
+        h2: "VLTD, VLT, VLTS, AIS 140, GPS: what is the difference?",
+        table: {
+          head: ["Word", "What it means"],
+          rows: [
+            ["VLTD or VLT device", "The tracking device fitted in the vehicle"],
+            ["AIS 140", "The technical standard the device is tested against"],
+            ["Rule 125H", "The rule that makes certain vehicles carry one"],
+            ["VLTS", "The state's tracking system or portal, for example VLTS Rajasthan"],
+            ["RFC", "Retro fitment centre: a workshop that fits devices in vehicles already on the road"],
+            ["Fitment certificate", "The paper from Vahan that proves the device is active on your vehicle"],
+            ["GPS tracker", "Any device that shows location. Only an approved and activated VLTD counts for the RTO"],
+          ],
+        },
       },
       {
         h2: "VLTD vs a normal GPS tracker",
         paras: [
-          "Any GPS tracker shows location. A VLTD is a GPS tracker whose model has been tested and approved to AIS 140 by an agency such as ARAI or ICAT, has panic button, and is registered on Vahan. Only a VLTD counts for fitness and permits.",
+          "Any GPS tracker shows location. A VLTD is a GPS tracker whose model has been tested and approved to AIS 140 by an agency such as ARAI or ICAT, has a panic button, and is registered on Vahan. Only a VLTD counts for fitness and permits.",
+        ],
+      },
+      {
+        h2: "What to look for on the device",
+        list: [
+          "A label with the maker's name, the model and a 15-digit IMEI",
+          "An approval certificate number for that exact model",
+          "Wiring that is fixed and covered, with no loose plug",
+          "A panic button that can be reached without climbing over a seat",
+          "A bill that shows the IMEI and the end date of the data plan",
         ],
       },
       {
@@ -260,12 +319,13 @@ const EN: Guide[] = [
     faqs: [
       { q: "What is the full form of VLTD?", a: "Vehicle Location Tracking Device. It is fitted together with an emergency (panic) button, so you may also see 'VLT device with emergency button'." },
       { q: "What is AIS 140?", a: "AIS 140 is the Automotive Industry Standard for intelligent transport systems in public transport vehicles. It sets how VLTD tracking devices and their emergency button must work." },
+      { q: "What is the difference between VLTD and VLTS?", a: "The VLTD is the device in the vehicle. VLTS is the state's tracking system that receives its data, such as the VLTS portal in Rajasthan." },
       { q: "Is VLTD mandatory for private cars?", a: "No. Private (white plate) cars and vehicles that need no permit are exempt under Rule 125H." },
-      { q: "How many panic buttons does NViQ fit?", a: "One. Every NViQ VLTD comes with 1 emergency panic button, wired within reach and tested before activation." },
+      { q: "How many panic buttons does a vehicle need?", a: "It depends on the seats. Under the table Odisha and Kerala publish, up to 7 seats need 2, 8 to 13 seats need 3, 14 to 23 seats need 4, and 24 or more need at least 5, counting the driver's button. A truck needs 1. Other states can differ, so check the panic button calculator and confirm with your RTO." },
     ],
     leadTopic: "AIS 140 VLTD (general enquiry)",
-    related: ["which-vehicles-need-vltd", "check-approved-vltd", "vltd-price"],
-    reviewed: "2026-12-15",
+    related: ["ais-140-compliance", "which-vehicles-need-vltd", "check-approved-vltd", "vltd-price"],
+    reviewed: "2026-12-17",
   },
   {
     slug: "which-vehicles-need-vltd",
@@ -281,21 +341,48 @@ const EN: Guide[] = [
     points: ["Buses, taxis, school buses: yes", "National-permit trucks: yes", "Two/three-wheelers, e-rickshaws: no"],
     sections: [
       {
-        h2: "Quick table",
-        list: [
-          "School bus / van: required",
-          "Bus (stage, contract, tourist): required",
-          "Taxi / cab / tourist taxi: required",
-          "Truck, tanker, trailer with national permit: required",
-          "Goods vehicle with state permit: depends on your state's notification",
-          "Mining dumper / tipper: required in Rajasthan; in other states ask the mining office",
-          "Ambulance: check your state's notification",
-          "Private car, two-wheeler, three-wheeler, e-rickshaw: not required",
+        h2: "Vehicle by vehicle",
+        table: {
+          head: ["Vehicle", "VLTD", "What decides it"],
+          rows: [
+            ["School bus or van", "Required", "Public service vehicle"],
+            ["Bus: stage, contract or tourist", "Required", "Public service vehicle"],
+            ["Taxi, cab, tourist taxi, maxi cab", "Required", "Public service vehicle"],
+            ["Truck, tanker or trailer with a national permit", "Required", "Checked on Vahan for the permit"],
+            ["Goods vehicle above 3.5 tonnes carrying dangerous goods", "Required on newer vehicles", "Date of manufacture, see below"],
+            ["Goods vehicle with a state permit", "Depends", "Your state's notification"],
+            ["Mining dumper or tipper", "Depends", "The mines department. Required in Rajasthan and, for gravel, moram and sand, in Uttar Pradesh"],
+            ["Ambulance", "Depends", "Your state's notification"],
+            ["Private car, two-wheeler, three-wheeler, e-rickshaw", "Not required", "Exempt"],
+          ],
+        },
+      },
+      {
+        h2: "Does the registration date matter?",
+        steps: [
+          { title: "Registered from 1 January 2019", text: "A public service vehicle must have had the device from the start. If yours does not show one on Vahan, fix that before the next fitness or permit date." },
+          { title: "Registered up to 31 December 2018", text: "The rule first left the timing to each state. On 13 May 2026 the Supreme Court told all states to get these vehicles retrofitted. Ask your RTO for the date that applies." },
+        ],
+      },
+      {
+        h2: "Trucks: the permit and the load decide",
+        paras: [
+          "A national permit brings the truck under the check. The road ministry told the Supreme Court that Vahan checks the device for national permits in most states from 1 April 2026, and in 10 more from 1 May 2026.",
+          "The load can matter too. Under a 2022 central notification, vehicles above 3.5 tonnes (categories N2 and N3) that carry dangerous or hazardous goods must have an AIS 140 device if they were made from 1 September 2022 for new models, or from 1 January 2023 for existing models.",
+          "A truck with only a state permit and an ordinary load depends on the state. Ask the RTO that issued the permit.",
         ],
       },
       {
         h2: "When the RTO checks it",
         paras: ["The RTO checks for an activated VLTD on Vahan during fitness certificate renewal, permit issue or renewal, and registration of a new public service vehicle. Without it these applications do not move forward."],
+      },
+      {
+        h2: "Three cases that confuse owners",
+        steps: [
+          { title: "\"My car has a yellow plate but I use it for my own business\"", text: "The plate is not the test. If the vehicle is registered as a taxi and needs a permit, the rule applies to it." },
+          { title: "\"The company fitted a GPS when I bought the bus\"", text: "It may be an AIS 140 device, but it must also be active on Vahan. Ask the vehicle dealer for the fitment certificate." },
+          { title: "\"My truck is fitted, but I am changing to a national permit\"", text: "Check that the device shows as active on Vahan before you apply. An ordinary GPS tracker will not pass." },
+        ],
       },
       {
         h2: "Check your exact vehicle",
@@ -308,8 +395,12 @@ const EN: Guide[] = [
       { q: "Do new vehicles come with VLTD fitted?", a: "Many new public service vehicles come with a VLTD fitted by the vehicle maker. It still needs an active subscription and must show as activated on Vahan." },
     ],
     leadTopic: "Is VLTD mandatory for my vehicle",
-    related: ["what-is-vltd", "vltd-vs-gps-tracker", "rajasthan-vltd-rules"],
-    reviewed: "2026-12-15",
+    related: ["ais-140-compliance", "what-is-vltd", "vltd-vs-gps-tracker", "rajasthan-vltd-rules"],
+    reviewed: "2026-12-17",
+    sources: [
+      { name: "Supreme Court, S. Rajaseekaran v. Union of India, order of 13 May 2026 (Indian Kanoon)", url: "https://indiankanoon.org/doc/74316463/" },
+      { name: "Tripura Transport: notification of 20 February 2025, which also lists the central notifications", url: "https://transport.tripura.gov.in/pdf/CMVR125H.pdf" },
+    ],
   },
   {
     slug: "vltd-renewal",
@@ -353,6 +444,13 @@ const EN: Guide[] = [
         ],
       },
       {
+        h2: "How long must the plan run? The 2026 fitness rule",
+        paras: [
+          "Since the May 2026 change to the fitness test, the e-SIM must be valid until the date the next fitness test is due. A vehicle up to 8 years old gets a 2-year fitness certificate, so its plan must run for about 2 years from the test. An older vehicle gets 1 year.",
+          "So a plan that is still active today can be too short for the test. Compare its end date with your next fitness date, not with today's date.",
+        ],
+      },
+      {
         h2: "When to start",
         paras: ["Start two to three weeks before the fitness date. That leaves time for the payment, for the device to report again and for a repair if it does not."],
       },
@@ -371,14 +469,14 @@ const EN: Guide[] = [
     ],
     faqs: [
       { q: "How do I recharge a VLTD online?", a: "In Rajasthan, use the SIM Recharge page on vlts.rajasthan.gov.in with your vehicle number or IMEI. Elsewhere, ask the device's maker or its dealer: many have their own app or payment link." },
-      { q: "How often does a VLTD need renewal?", a: "Usually once a year, before the fitness test. The exact validity depends on your state and the plan sold with the device." },
+      { q: "How often does a VLTD need renewal?", a: "Plans are sold for one or two years. At the fitness test the e-SIM must be valid until the next fitness date: about 2 years ahead for a vehicle up to 8 years old, 1 year for an older one." },
       { q: "Can I put my own SIM in the VLTD?", a: "No. The SIM is registered with the device on Vahan and the state backend. Recharge it through the state portal, the maker or its dealer. In Rajasthan the order also gives you SIM portability." },
       { q: "Is a new device needed every year?", a: "No. The device stays; only the subscription is renewed, as long as the device works and its manufacturer is still active in your state." },
     ],
     leadTopic: "VLTD renewal / subscription",
     related: ["vltd-status-check", "vltd-not-showing-in-vahan", "vltd-certificate", "vltd-replacement"],
-    reviewed: "2026-12-15",
-    sources: [{ name: "Rajasthan VLT & EAS portal: e-SIM recharge by vehicle number or IMEI", url: "https://vlts.rajasthan.gov.in/recharge-request" }, { name: "Rajasthan Transport Department: Office Order 05/2026 on VLTD, 13 July 2026 (Hindi)", url: "https://transport.rajasthan.gov.in/content/dam/transport/transport-dept/pdf/officeorders/OfficeOrder2026/office%20order%2005-2026.pdf" }, { name: "Chhattisgarh Transport: maximum prices of empanelled VLTDs", url: "https://cgtransport.gov.in/Notification/PriceListofEmpaneledVLTDeviceManufacturersInTransportDepartment.pdf" }],
+    reviewed: "2026-12-17",
+    sources: [FITNESS_2026, { name: "Rajasthan VLT & EAS portal: e-SIM recharge by vehicle number or IMEI", url: "https://vlts.rajasthan.gov.in/recharge-request" }, { name: "Rajasthan Transport Department: Office Order 05/2026 on VLTD, 13 July 2026 (Hindi)", url: "https://transport.rajasthan.gov.in/content/dam/transport/transport-dept/pdf/officeorders/OfficeOrder2026/office%20order%2005-2026.pdf" }, { name: "Chhattisgarh Transport: maximum prices of empanelled VLTDs", url: "https://cgtransport.gov.in/Notification/PriceListofEmpaneledVLTDeviceManufacturersInTransportDepartment.pdf" }],
   },
   {
     slug: "check-approved-vltd",
@@ -457,6 +555,20 @@ const EN: Guide[] = [
     points: ["Vahan shows the VLTD activated", "Panic button raises an alert", "Wiring covered, IMEI visible"],
     sections: [
       {
+        h2: "What the central rule tests since May 2026",
+        paras: ["The fitness rules now name the tracking device as a test item for vehicles that must carry one. The test is the same in every state:"],
+        table: {
+          head: ["Test", "What must be true"],
+          rows: [
+            ["Seen on the vehicle", "The device is installed"],
+            ["Emergency button", "It works when pressed"],
+            ["Vahan", "The device is active as per AIS 140"],
+            ["e-SIM", "Valid until the date the next fitness test is due"],
+            ["Location, at automated stations", "The device reports the place where the vehicle is being tested"],
+          ],
+        },
+      },
+      {
         h2: "Physical checks",
         list: [
           "Device mounted as per AIS 140, out of passengers' reach",
@@ -480,7 +592,7 @@ const EN: Guide[] = [
         list: [
           "Check your app shows live location",
           "Press a panic button and confirm the alert with your dealer",
-          "Make sure the subscription is valid past the fitness date",
+          "Make sure the e-SIM plan runs until the next fitness date: about 2 years for a vehicle up to 8 years old, 1 year for an older one",
           "Carry the VLTD fitment certificate and, if renewed, the renewal certificate",
         ],
       },
@@ -492,7 +604,8 @@ const EN: Guide[] = [
     ],
     leadTopic: "VLTD for fitness inspection",
     related: ["vltd-not-showing-in-vahan", "which-vehicles-need-vltd", "vltd-renewal"],
-    reviewed: REVIEWED,
+    reviewed: "2026-12-17",
+    sources: [FITNESS_2026],
   },
   {
     slug: "vltd-price",
@@ -511,7 +624,7 @@ const EN: Guide[] = [
         h2: "What goes into the price",
         list: [
           "Device: an ARAI / ICAT approved AIS 140 model accepted by your state",
-          "Panic button: 1 per device, wired within reach",
+          "Panic buttons: 1 for the driver, and more for passengers by seating capacity",
           "SIM and backend subscription: how long it is valid matters",
           "Fitment: at your location or at a centre",
           "Tagging and activation on Vahan, and on the mining portal for mining vehicles",
@@ -947,13 +1060,30 @@ const EN: Guide[] = [
     keywords: ["VLTD panic button", "panic button in bus", "how many panic buttons", "panic button test fitness", "AIS 140 emergency button", "panic button not working", "AIS 140 VLTD device with panic button", "panic button wiring and installation for commercial vehicle", "panic button mandatory for commercial permit"],
     eyebrow: "Panic button",
     answer:
-      "An AIS-140 VLTD works with an emergency (panic) button that sends an alert to the state backend. NViQ fits 1 panic button with every device, within easy reach. The state backend tests the button before it activates the device, and since the Supreme Court order of 13 May 2026 no public service vehicle gets fitness or a permit unless the VLTD and emergency button are verified on Vahan.",
+      "An AIS-140 VLTD works with an emergency (panic) button that sends an alert to the state backend. How many you need depends on the seats: 1 for a truck, at least 2 for a car taxi, and at least 5 for a bus with 24 seats or more under the table Odisha and Kerala publish. The state backend tests the button before it activates the device, and since the Supreme Court order of 13 May 2026 no public service vehicle gets fitness or a permit unless the VLTD and emergency button are verified on Vahan.",
     points: ["Alert must reach the state backend", "Tested before activation", "Checked again at fitness"],
     sections: [
       {
-        h2: "One panic button, within reach",
+        h2: "How many panic buttons, by seating capacity",
         paras: [
-          "NViQ's VLTD comes with 1 emergency panic button, fitted where it can be reached quickly and tested on the spot.",
+          "Odisha and Kerala publish the same seat table. Count from the seating capacity on the RC. Rows reserved for women can need their own button on top.",
+          "West Bengal and Meghalaya go by row and length instead: at least one button on each passenger row of a car, and about every 2 metres on both sides of a bus. Many states publish no number we could find, so confirm with your RTO. The panic button calculator under Free tools on this site does the count for you.",
+        ],
+        table: {
+          head: ["Seats", "Driver", "Passengers", "Total"],
+          rows: [
+            ["Up to 7", "1", "1", "2"],
+            ["8 to 13", "1", "2", "3"],
+            ["14 to 23", "1", "3", "4"],
+            ["24 or more", "1", "4 or more", "5 or more"],
+            ["Truck (any)", "1", "0", "1"],
+          ],
+        },
+      },
+      {
+        h2: "Within reach of every passenger",
+        paras: [
+          "A button counts only if passengers can see it and reach it. On a bus, the usual place is the window pillars on both sides.",
           "Delhi's September 2026 order, for example, requires the panic button in buses to work at all times and be readily accessible to passengers.",
         ],
       },
@@ -990,12 +1120,16 @@ const EN: Guide[] = [
     faqs: [
       { q: "Does every VLTD have a panic button?", a: "Yes. AIS-140 VLTDs work with an emergency button, and the Supreme Court order of 13 May 2026 requires both to be verified on Vahan for fitness and permits of public service vehicles." },
       { q: "Can a faulty panic button stop fitness?", a: "Yes. If the button's alert does not reach the state backend, activation or the fitness check can fail." },
-      { q: "Do trucks need a panic button too?", a: "Yes. A national-permit truck's VLTD comes with 1 emergency panic button for the driver." },
+      { q: "Do trucks need a panic button too?", a: "Yes. A national-permit truck needs 1 emergency panic button, for the driver." },
+      { q: "How many panic buttons does a vehicle need?", a: "It depends on the seats. Under the table Odisha and Kerala publish, up to 7 seats need 2, 8 to 13 seats need 3, 14 to 23 seats need 4, and 24 or more need at least 5, counting the driver's button. A truck needs 1. Other states can differ, so check the panic button calculator and confirm with your RTO." },
     ],
     leadTopic: "VLTD panic button",
     related: ["vltd-inspection-checklist", "vltd-not-showing-in-vahan", "vltd-replacement"],
-    reviewed: "2026-12-15",
+    reviewed: "2026-12-17",
     sources: [
+      { name: "Odisha: SOP for VLT devices (panic buttons by seating capacity)", url: "https://vltd.odishatransport.gov.in/SOP_VLTD_REGISTRATION.pdf" },
+      { name: "Kerala Motor Vehicles Department: vehicle tracking guidelines, 2018", url: "http://surakshamitr.org/files/Guidelines_VTMS.pdf" },
+      { name: "West Bengal Transport Department: SOP for VLTD fitment and tagging", url: "https://transport.wb.gov.in/wp-content/uploads/2022/12/VLTD_AIS_140_Standard_Operating_Procedure_VLTD.pdf" },
       { name: "Chhattisgarh Transport: maximum prices of empanelled VLTDs", url: "https://cgtransport.gov.in/Notification/PriceListofEmpaneledVLTDeviceManufacturersInTransportDepartment.pdf" },
       { name: "Supreme Court order, S. Rajaseekaran v. Union of India, 13 May 2026", url: "https://indiankanoon.org/doc/74316463/" },
       { name: "Odisha: VLTD rules (state monitoring centre checks panic button before activation)", url: "https://odishatransport.gov.in/Application/uploadDocuments/Notification/Rules_1703258242.pdf" },
@@ -1282,15 +1416,27 @@ const HI: Guide[] = [
     slug: "vltd-certificate",
     lang: "hi",
     title: "VLTD फिटमेंट सर्टिफिकेट कैसे मिलता है (Vahan), पूरा तरीका",
-    searchTitle: "VLTD सर्टिफिकेट कैसे मिलता है? Vahan से डाउनलोड",
+    searchTitle: "VLTD सर्टिफिकेट डाउनलोड कैसे करें? राज्य के हिसाब से",
     metaDescription:
       "VLTD फिटमेंट सर्टिफिकेट एक्टिवेशन के बाद Vahan से डिवाइस निर्माता या अधिकृत डीलर डाउनलोड करता है। पूरा तरीका, ज़रूरी कागज़ और देरी हो तो क्या करें।",
     keywords: ["VLTD सर्टिफिकेट", "VLTD certificate", "VLTD सर्टिफिकेट डाउनलोड", "AIS 140 सर्टिफिकेट"],
     eyebrow: "VLTD सर्टिफिकेट",
     answer:
-      "VLTD फिटमेंट सर्टिफिकेट Vahan से आता है, लेकिन ज़्यादातर राज्यों में इसे आप खुद डाउनलोड नहीं करते। डिवाइस लगने, गाड़ी से टैग होने और राज्य बैकएंड से एक्टिवेट होने के बाद डिवाइस का निर्माता या अधिकृत डीलर Vahan से सर्टिफिकेट डाउनलोड करके आपको देता है। कुछ राज्यों में मालिक राज्य के VLTD पोर्टल से भी डाउनलोड कर सकता है।",
+      "VLTD फिटमेंट सर्टिफिकेट वह PDF है जो साबित करता है कि आपकी गाड़ी में अप्रूव्ड ट्रैकिंग डिवाइस लगा है और एक्टिव है। ज़्यादातर राज्यों में इसे आप खुद डाउनलोड नहीं कर सकते: डिवाइस एक्टिवेट होने के बाद उसकी कंपनी या अधिकृत डीलर Vahan से डाउनलोड करके आपको देता है। हमें दो अपवाद मिले: ओडिशा में मालिक राज्य के VLTD पोर्टल से डाउनलोड कर सकता है, और उत्तर प्रदेश में खनिज वाली गाड़ियों के लिए ऑनलाइन सर्टिफिकेट खोज है।",
     points: ["एक्टिवेशन के बाद ही मिलता है", "निर्माता या डीलर डाउनलोड करता है", "फिटनेस, परमिट और नए रजिस्ट्रेशन में ज़रूरी"],
     sections: [
+      {
+        h2: "VLTD सर्टिफिकेट क्या होता है?",
+        paras: ["यह Vahan से निकला दस्तावेज़ है जिसमें गाड़ी नंबर और डिवाइस की जानकारी होती है। ARAI / ICAT का सर्टिफिकेट डिवाइस के मॉडल का होता है, जबकि फिटमेंट सर्टिफिकेट आपकी अपनी गाड़ी का। RTO का काम फिटमेंट सर्टिफिकेट से होता है।"],
+      },
+      {
+        h2: "किस राज्य में कैसे डाउनलोड करें",
+        steps: [
+          { title: "ओडिशा", text: "मोटर वाहन इंस्पेक्टर की मंज़ूरी के बाद मालिक vltd.odishatransport.gov.in से सर्टिफिकेट डाउनलोड कर सकता है।" },
+          { title: "उत्तर प्रदेश: गिट्टी, मोरंग और बालू की गाड़ियां", text: "खनन विभाग के Vehicle Status & VLTD Certificate पेज पर गाड़ी नंबर, पूरा इंजन नंबर, पूरा चेसिस नंबर और IMEI डालकर खोजें।" },
+          { title: "राजस्थान, हरियाणा, दिल्ली, बिहार और बाकी राज्य", text: "हमें मालिकों के लिए कोई सार्वजनिक डाउनलोड पेज नहीं मिला। कंपनी या डीलर को गाड़ी नंबर और IMEI भेजकर Vahan वाली PDF मांगें।" },
+        ],
+      },
       {
         h2: "सर्टिफिकेट पाने के स्टेप",
         steps: [
@@ -1316,8 +1462,12 @@ const HI: Guide[] = [
       { q: "क्या VLTD सर्टिफिकेट हमेशा के लिए वैध है?", a: "जब तक डिवाइस चालू है और सब्सक्रिप्शन एक्टिव है। कई राज्य हर साल फिटनेस से पहले सब्सक्रिप्शन रिन्यू करने को कहते हैं।" },
     ],
     leadTopic: "VLTD फिटमेंट सर्टिफिकेट",
-    related: ["vltd-not-showing-in-vahan", "what-is-vltd"],
-    reviewed: REVIEWED,
+    related: ["vltd-status-check", "vltd-not-showing-in-vahan", "what-is-vltd"],
+    reviewed: "2026-12-17",
+    sources: [
+      { name: "Odisha Transport: steps for vehicle owners, VLTD fitment to certificate", url: "https://odishatransport.gov.in/Application/uploadDocuments/Notification/Rules_1703258242.pdf" },
+      { name: "UP mines department: Vehicle Status & VLTD Certificate", url: "https://vtsdgm.up.in/en/check-vehicle-status" },
+    ],
   },
   {
     slug: "what-is-vltd",
@@ -1676,8 +1826,8 @@ const HI: Guide[] = [
   },
 ];
 
-export const GUIDES: Guide[] = [...EN, ...LOCAL_GUIDES_EN, ...SEARCH_GUIDES_EN];
-export const GUIDES_HI: Guide[] = [...HI, ...SEARCH_GUIDES_HI];
+export const GUIDES: Guide[] = [...COMPLIANCE_GUIDES_EN, ...EN, ...LOCAL_GUIDES_EN, ...SEARCH_GUIDES_EN, ...RTO_GUIDES_EN];
+export const GUIDES_HI: Guide[] = [...HI, ...SEARCH_GUIDES_HI, ...RTO_GUIDES_HI];
 
 export function getGuide(slug: string, lang: "en" | "hi" = "en"): Guide | undefined {
   return (lang === "hi" ? GUIDES_HI : GUIDES).find((g) => g.slug === slug);

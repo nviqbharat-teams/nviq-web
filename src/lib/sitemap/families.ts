@@ -10,6 +10,7 @@ import { getRtoOfficeDetails } from "@/data/rto-office-details";
 import { getRtoLocal } from "@/data/rto-local";
 import { RTO_AGENTS } from "@/data/rto-agents";
 import { isIndexedVltdCity } from "@/lib/seo-scope";
+import { getStateRules } from "@/data/vltd-state-rules";
 import { rtosInState, rtoStateHref } from "@/lib/rto-code";
 import { UPDATED, latest } from "./dates";
 import { RULES_AS_OF, VEHICLE_PAGE_SLUGS, getMatrixState, stateVehiclePairs } from "@/data/vltd-matrix";
@@ -33,6 +34,7 @@ function pages(): SitemapEntry[] {
     ...VEHICLE_HELP.map((v) => entry(`/services/${v.slug}`, v.updated)),
     entry("/tools", UPDATED.tools),
     entry("/tools/ais-140-checker", UPDATED.tools),
+    entry("/tools/panic-button-calculator", UPDATED.tools),
     entry("/tools/fitness-checklist", UPDATED.tools),
     entry("/tools/vltd-price", UPDATED.tools),
     // RTO partner programme: the hub only. Its 36 state pages are a noindex template.
@@ -60,7 +62,7 @@ function vltd(): SitemapEntry[] {
   for (const slug of VEHICLE_PAGE_SLUGS) out.push(entry(`/vltd/vehicle/${slug}`, latest(UPDATED.vltdVehicle, RULES_AS_OF)));
   for (const { state, vehicle } of stateVehiclePairs()) out.push(entry(`/vltd/${state.slug}/${vehicle.slug}`, latest(UPDATED.vltdVehicle, RULES_AS_OF)));
   for (const state of getAllStates()) {
-    out.push(entry(`/vltd/${state.slug}`, getMatrixState(state.slug) ? latest(UPDATED.vltdState, RULES_AS_OF) : UPDATED.vltdState));
+    out.push(entry(`/vltd/${state.slug}`, getMatrixState(state.slug) ? latest(UPDATED.vltdState, RULES_AS_OF) : latest(UPDATED.vltdState, getStateRules(state.slug)?.updated)));
     for (const city of state.cities) {
       if (!isIndexedVltdCity(state.slug, city.slug)) continue;
       out.push(entry(vltdHrefForCity(state.slug, city.slug)!, latest(UPDATED.vltdLocal, ...city.rtos.map((r) => getRtoLocal(r.code)?.updated))));

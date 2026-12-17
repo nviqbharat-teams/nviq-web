@@ -116,7 +116,7 @@ export default function VltdIndexPage() {
         title="AIS 140 & mines VLTD, fitted at your door"
         highlight="fitted at your door"
         intro="For trucks, mining dumpers, buses, school vans and taxis. We fit the device at your yard, depot or mine, tag it to your vehicle on Vahan, and you track the vehicle live on your phone."
-        points={["1 emergency panic button", "Technician comes to you", "Tagged on Vahan", "Live tracking app included"]}
+        points={["Panic buttons by seat count", "Technician comes to you", "Tagged on Vahan", "Live tracking app included"]}
         contact={{ message: WA_MESSAGE, track: "vltd_hub_hero" }}
       >
         <QuickLeadForm variant="kit" topic="AIS 140 VLTD fitment (VLTD hub)" source="vltd_hub" productOfInterest="ais_140_vltd" />
@@ -189,6 +189,11 @@ export default function VltdIndexPage() {
         <SectionHead id="steps-title" title="How fitment works" sub="You don't have to visit the RTO for the tracker." />
         <Steps steps={STEPS} />
         <p className="mt-10 text-slate-600">
+          Bus or taxi?{" "}
+          <Link href="/tools/panic-button-calculator" className={textLink}>
+            Check how many panic buttons it needs
+          </Link>
+          {" · "}
           Already have a device?{" "}
           <Link href="/guides/vltd-status-check" className={textLink}>
             Check its status

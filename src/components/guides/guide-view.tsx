@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import QuickLeadForm from "@/components/quick-lead-form";
 import { BASE_URL } from "@/components/landing/landing-shared";
 import { ORGANIZATION_LD } from "@/lib/contact";
-import { KitPage, PageHero, Section, SectionHead, Steps, FaqSection, FinalCta, textLink } from "@/components/landing/kit";
+import { KitPage, PageHero, Section, FaqSection, FinalCta, textLink } from "@/components/landing/kit";
+import { GuideSections } from "@/components/guides/guide-sections";
 import { GUIDE_AUTHOR, GUIDE_SOURCES, getGuide, hasHindiGuide, type Guide } from "@/data/guides";
 
 // Readers of these guides already have a device that is not working: offer a check, not a price.
@@ -117,33 +117,13 @@ export default function GuideView({ guide }: { guide: Guide }) {
             )}
           </p>
 
-          {guide.sections.map((s) => (
-            <section key={s.h2} className="mt-14">
-              <SectionHead title={s.h2} />
-              {s.paras?.map((p) => (
-                <p key={p} className="mt-4 text-lg leading-relaxed text-slate-700">
-                  {p}
-                </p>
-              ))}
-              {s.list && (
-                <ul className="mt-5 list-disc space-y-2 pl-6 text-lg leading-relaxed text-slate-700">
-                  {s.list.map((li) => (
-                    <li key={li}>{li}</li>
-                  ))}
-                </ul>
-              )}
-              {s.steps && (
-                <div className="mt-6">
-                  <Steps steps={s.steps} />
-                </div>
-              )}
-              {s.images?.map((img) => (
-                <Image key={img.src} src={img.src} alt={img.alt} width={img.width} height={img.height} className="mt-6 h-auto w-full border border-[#D9DEE6]" />
-              ))}
-            </section>
-          ))}
+          <GuideSections sections={guide.sections} />
 
           <p className="mt-12">
+            <Link href="/tools/panic-button-calculator" className={textLink}>
+              {guide.lang === "hi" ? "सीटों के हिसाब से पैनिक बटन" : "Panic buttons by seats"}
+            </Link>
+            {" · "}
             <Link href="/tools/ais-140-checker" className={textLink}>
               {t.tools} →
             </Link>

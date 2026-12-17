@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "What is included in the VLTD price?",
-    a: "The AIS 140 device, 1 emergency panic button, installation, 1-year SIM and data, and tagging and activation on Vahan.",
+    a: "The AIS 140 device, panic button, installation, 1-year SIM and data, and tagging and activation on Vahan. Buses and taxis need more than one button, so tell us the seating capacity and the quote will state how many are included.",
   },
   {
     q: "What changes the price?",

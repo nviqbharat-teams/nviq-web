@@ -12,12 +12,16 @@ export const rtoCodeSlug = (code: string) => code.toLowerCase();
 /** "TN-57" -> "TN 57" (how people type it) */
 export const spokenCode = (code: string) => code.replace("-", " ");
 
+/** Plate letters that mean the same state as the ones in our list: Telangana (TG, listed as TS) and Odisha (old OR, now OD). */
+export const STATE_CODE_ALIAS: Record<string, string> = { TG: "TS", OR: "OD" };
+
 /** Accepts "tn-57", "tn57", "TN 57", "tn-057" and returns the matching RTO. */
 export function findRtoByCodeParam(param: string): FlattenedRto | undefined {
   const m = decodeURIComponent(param).toUpperCase().replace(/[^A-Z0-9]/g, "").match(/^([A-Z]{2})0*(\d{1,3}[A-Z]?)$/);
   if (!m) return undefined;
   const num = m[2].replace(/^(\d)([A-Z]?)$/, "0$1$2"); // 1 -> 01
-  return ALL_INDIA_RTOS.find((r) => r.code === `${m[1]}-${num}`) ?? ALL_INDIA_RTOS.find((r) => r.code === `${m[1]}-${m[2]}`);
+  const st = STATE_CODE_ALIAS[m[1]] ?? m[1];
+  return ALL_INDIA_RTOS.find((r) => r.code === `${st}-${num}`) ?? ALL_INDIA_RTOS.find((r) => r.code === `${st}-${m[2]}`);
 }
 
 export const findStateBySlug = (slug: string) => ALL_INDIA_STATES.find((s) => s.slug === slug);
@@ -35,8 +39,25 @@ export function rtoCodeHref(rto: { code: string; stateSlug: string }): string {
 
 const codeNumber = (code: string) => parseInt(code.split("-")[1], 10);
 
+/**
+ * Codes whose district we could not confirm (17 December 2026): no official table lists them
+ * and published lists contradict our entry. Not shown on /rto-code until an official source settles them.
+ */
+export const UNCONFIRMED_CODES: ReadonlySet<string> = new Set([
+  "MP-72", "MP-73", "MP-74",
+  "WB-43", "WB-44", "WB-48", "WB-71", "WB-89", "WB-90", "WB-91",
+]);
+
+/** Drops labels that are ours, not the office's: "Satna Cement Hub DTO" -> "Satna DTO". */
+export const cleanOfficeName = (name: string) =>
+  name
+    .replace(/\(([^)]*?)\s*(?:IT|Mining|Trucking|Fleet|Garment) Hub\)/g, (_, place: string) => (place ? `(${place})` : ""))
+    .replace(/\s(?:(?:Auto|Cement|Ceramic|Coal Mining|Energy|Glass|Granite|Industrial|Manganese|Marble|Mineral|Mining|Textile & Coach|Textile|Trucking) Hub)\b/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
 export function rtosInState(stateSlug: string): FlattenedRto[] {
-  return ALL_INDIA_RTOS.filter((r) => r.stateSlug === stateSlug).sort((a, b) => codeNumber(a.code) - codeNumber(b.code) || a.code.localeCompare(b.code));
+  return ALL_INDIA_RTOS.filter((r) => r.stateSlug === stateSlug && !UNCONFIRMED_CODES.has(r.code)).sort((a, b) => codeNumber(a.code) - codeNumber(b.code) || a.code.localeCompare(b.code));
 }
 
 export function rtosInDistrict(rto: FlattenedRto): FlattenedRto[] {

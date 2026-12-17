@@ -288,8 +288,8 @@ export const VLTD_LOCATIONS: StateData[] = [
         majorIndustries: ["Coal Mining Heavy Haul", "Power Plant Coal Tippers", "Heavy Earthmoving Equipment"],
         rtos: [
           {
-            code: "MP-53",
-            slug: "mp-53",
+            code: "MP-66",
+            slug: "mp-66",
             name: "Singrauli DTO Office",
             officeAddress: "Waidhan, Singrauli, Madhya Pradesh 486886",
             majorHubs: ["Waidhan Coal Corridor", "Jayant Mining Zone", "Nigahi Quarry Area"],

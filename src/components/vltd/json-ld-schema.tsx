@@ -7,6 +7,8 @@ interface JsonLdSchemaProps {
   url: string;
   locationName: string;
   faqs?: { q: string; a: string }[];
+  /** false on pages about a place where we do not offer the service. */
+  service?: boolean;
   breadcrumbs: { name: string; item: string }[];
 }
 
@@ -16,6 +18,7 @@ export default function JsonLdSchema({
   url,
   locationName,
   faqs,
+  service = true,
   breadcrumbs,
 }: JsonLdSchemaProps) {
   // Breadcrumb Schema
@@ -69,10 +72,12 @@ export default function JsonLdSchema({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
+      {service && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        />
+      )}
       {faqSchema && (
         <script
           type="application/ld+json"

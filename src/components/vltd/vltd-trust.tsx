@@ -4,7 +4,7 @@ import { publicPrice } from "@/lib/pricing";
 import { proofFor } from "@/lib/proof";
 import { stateApproval } from "@/lib/approvals";
 
-const COVERS = ["AIS 140 device with 1 panic button", "Fitting at your place", "SIM and data for 1 year", "Tagging and activation on Vahan"];
+const COVERS = ["AIS 140 device with panic button (the quote states how many, by seats)", "Fitting at your place", "SIM and data for 1 year", "Tagging and activation on Vahan"];
 
 export function VltdPriceSection({ place, tone = "grey" }: { place?: string; tone?: "white" | "grey" }) {
   const price = publicPrice();

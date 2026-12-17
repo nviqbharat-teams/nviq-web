@@ -4906,6 +4906,11 @@ export const ALL_INDIA_STATES: MasterState[] = [
             "code": "MP-41",
             "slug": "mp-41",
             "name": "Dewas DTO"
+          },
+          {
+            "code": "MP-55",
+            "slug": "mp-55",
+            "name": "Bagli DTO"
           }
         ],
         "slug": "dewas"
@@ -5035,14 +5040,9 @@ export const ALL_INDIA_STATES: MasterState[] = [
         "name": "Singrauli",
         "rtos": [
           {
-            "code": "MP-53",
-            "slug": "mp-53",
-            "name": "Singrauli Energy Hub DTO"
-          },
-          {
             "code": "MP-66",
             "slug": "mp-66",
-            "name": "Singrauli Rural DTO"
+            "name": "Singrauli DTO"
           }
         ],
         "slug": "singrauli"
@@ -5062,8 +5062,8 @@ export const ALL_INDIA_STATES: MasterState[] = [
         "name": "Anuppur",
         "rtos": [
           {
-            "code": "MP-55",
-            "slug": "mp-55",
+            "code": "MP-65",
+            "slug": "mp-65",
             "name": "Anuppur DTO"
           }
         ],
@@ -5073,8 +5073,8 @@ export const ALL_INDIA_STATES: MasterState[] = [
         "name": "Alirajpur",
         "rtos": [
           {
-            "code": "MP-65",
-            "slug": "mp-65",
+            "code": "MP-69",
+            "slug": "mp-69",
             "name": "Alirajpur DTO"
           }
         ],
@@ -5106,8 +5106,8 @@ export const ALL_INDIA_STATES: MasterState[] = [
         "name": "Agar Malwa",
         "rtos": [
           {
-            "code": "MP-69",
-            "slug": "mp-69",
+            "code": "MP-70",
+            "slug": "mp-70",
             "name": "Agar Malwa DTO"
           }
         ],
@@ -5117,23 +5117,12 @@ export const ALL_INDIA_STATES: MasterState[] = [
         "name": "Niwari",
         "rtos": [
           {
-            "code": "MP-70",
-            "slug": "mp-70",
+            "code": "MP-71",
+            "slug": "mp-71",
             "name": "Niwari DTO"
           }
         ],
         "slug": "niwari"
-      },
-      {
-        "name": "Maihar",
-        "rtos": [
-          {
-            "code": "MP-71",
-            "slug": "mp-71",
-            "name": "Maihar DTO"
-          }
-        ],
-        "slug": "maihar"
       },
       {
         "name": "Mauganj",
@@ -5167,6 +5156,17 @@ export const ALL_INDIA_STATES: MasterState[] = [
           }
         ],
         "slug": "nagda"
+      },
+      {
+        "name": "Sidhi",
+        "rtos": [
+          {
+            "code": "MP-53",
+            "slug": "mp-53",
+            "name": "Sidhi DTO"
+          }
+        ],
+        "slug": "sidhi"
       }
     ],
     "slug": "madhya-pradesh"
@@ -17410,9 +17410,9 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "MP-53",
     "slug": "mp-53",
-    "rtoName": "Singrauli Energy Hub DTO",
-    "cityName": "Singrauli",
-    "citySlug": "singrauli",
+    "rtoName": "Sidhi DTO",
+    "cityName": "Sidhi",
+    "citySlug": "sidhi",
     "stateName": "Madhya Pradesh",
     "stateSlug": "madhya-pradesh",
     "stateCode": "MP",
@@ -17421,7 +17421,7 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "MP-66",
     "slug": "mp-66",
-    "rtoName": "Singrauli Rural DTO",
+    "rtoName": "Singrauli DTO",
     "cityName": "Singrauli",
     "citySlug": "singrauli",
     "stateName": "Madhya Pradesh",
@@ -17443,9 +17443,9 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "MP-55",
     "slug": "mp-55",
-    "rtoName": "Anuppur DTO",
-    "cityName": "Anuppur",
-    "citySlug": "anuppur",
+    "rtoName": "Bagli DTO",
+    "cityName": "Dewas",
+    "citySlug": "dewas",
     "stateName": "Madhya Pradesh",
     "stateSlug": "madhya-pradesh",
     "stateCode": "MP",
@@ -17454,9 +17454,9 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "MP-65",
     "slug": "mp-65",
-    "rtoName": "Alirajpur DTO",
-    "cityName": "Alirajpur",
-    "citySlug": "alirajpur",
+    "rtoName": "Anuppur DTO",
+    "cityName": "Anuppur",
+    "citySlug": "anuppur",
     "stateName": "Madhya Pradesh",
     "stateSlug": "madhya-pradesh",
     "stateCode": "MP",
@@ -17487,6 +17487,17 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
   {
     "code": "MP-69",
     "slug": "mp-69",
+    "rtoName": "Alirajpur DTO",
+    "cityName": "Alirajpur",
+    "citySlug": "alirajpur",
+    "stateName": "Madhya Pradesh",
+    "stateSlug": "madhya-pradesh",
+    "stateCode": "MP",
+    "isUt": false
+  },
+  {
+    "code": "MP-70",
+    "slug": "mp-70",
     "rtoName": "Agar Malwa DTO",
     "cityName": "Agar Malwa",
     "citySlug": "agar-malwa",
@@ -17496,22 +17507,11 @@ export const ALL_INDIA_RTOS: FlattenedRto[] = [
     "isUt": false
   },
   {
-    "code": "MP-70",
-    "slug": "mp-70",
+    "code": "MP-71",
+    "slug": "mp-71",
     "rtoName": "Niwari DTO",
     "cityName": "Niwari",
     "citySlug": "niwari",
-    "stateName": "Madhya Pradesh",
-    "stateSlug": "madhya-pradesh",
-    "stateCode": "MP",
-    "isUt": false
-  },
-  {
-    "code": "MP-71",
-    "slug": "mp-71",
-    "rtoName": "Maihar DTO",
-    "cityName": "Maihar",
-    "citySlug": "maihar",
     "stateName": "Madhya Pradesh",
     "stateSlug": "madhya-pradesh",
     "stateCode": "MP",
