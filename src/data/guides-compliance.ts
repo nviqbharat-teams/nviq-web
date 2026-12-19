@@ -83,7 +83,7 @@ export const COMPLIANCE_GUIDES_EN: Guide[] = [
         h2: "How many panic buttons does a vehicle need?",
         paras: [
           "The 2017 text says every passenger and the driver must be able to reach a button. For a passenger car it asks for two buttons on each passenger row and one for the driver. For a bus it asks for buttons that all passengers can see and reach, for example every 2 metres on both sides, and one for each row reserved for women.",
-          "States now use their own counts. Odisha and Kerala ask for at least 2 buttons up to 7 seats, 3 for 8 to 13, 4 for 14 to 23 and 5 for 24 or more, driver's button included. The inspector's view decides. Tell any seller, us included, your vehicle type and seat count, and ask how many buttons your RTO will expect before you agree on a price.",
+          "States now use their own counts. Odisha and Kerala set statutory minimums starting at 2 buttons up to 7 seats, 3 for 8–13, 4 for 14–23 and 5 for 24+, while per-window/row placement on both sides uses 3–4 (5–7 seats), 7 (8–13 seats), 9 (14–23 seats) and 11–15 (24+ seats), driver's button included. The inspector's view decides — confirm with your RTO before agreeing on a price.",
         ],
       },
       {

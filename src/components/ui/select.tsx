@@ -220,7 +220,10 @@ function ListSelect({
                 data-selected={isSel ? "" : undefined}
                 onMouseMove={() => active !== i && setActive(i)}
                 onMouseDown={(e) => e.preventDefault()}
-                onClick={() => choose(i)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  choose(i);
+                }}
                 className={menuItemCls(square)}
               >
                 <span className="min-w-0 flex-1">

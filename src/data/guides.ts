@@ -337,7 +337,7 @@ const EN: Guide[] = [
       { q: "What is AIS 140?", a: "AIS 140 is the Automotive Industry Standard for intelligent transport systems in public transport vehicles. It sets how VLTD tracking devices and their emergency button must work." },
       { q: "What is the difference between VLTD and VLTS?", a: "The VLTD is the device in the vehicle. VLTS is the state's tracking system that receives its data, such as the VLTS portal in Rajasthan." },
       { q: "Is VLTD mandatory for private cars?", a: "No. Private (white plate) cars and vehicles that need no permit are exempt under Rule 125H." },
-      { q: "How many panic buttons does a vehicle need?", a: "It depends on the seats. Under the table Odisha and Kerala publish, up to 7 seats need 2, 8 to 13 seats need 3, 14 to 23 seats need 4, and 24 or more need at least 5, counting the driver's button. A truck needs 1. Other states can differ, so check the panic button calculator and confirm with your RTO." },
+      { q: "How many panic buttons does a vehicle need?", a: "1 for a truck (driver), at least 3 for a 5-seater taxi (1 driver + 2 passenger), 4 for a 3-row 7-seater, 7 for an 8–13 seater tempo, 9 for a 14–23 seater minibus, and 11–15 for a 24+ seater bus when fitting 1 per window/seating side on both sides (Odisha/Kerala SOP minimums start at 2, 3, 4 and 5). Confirm with your RTO." },
     ],
     leadTopic: "AIS 140 VLTD (general enquiry)",
     related: ["ais-140-compliance", "which-vehicles-need-vltd", "check-approved-vltd", "vltd-price"],
@@ -1105,22 +1105,24 @@ const EN: Guide[] = [
     keywords: ["VLTD panic button", "panic button in bus", "how many panic buttons", "panic button test fitness", "AIS 140 emergency button", "panic button not working", "AIS 140 VLTD device with panic button", "panic button wiring and installation for commercial vehicle", "panic button mandatory for commercial permit", "panic button for taxi price", "panic button for yellow board car price", "panic button certificate download", "panic button recharge online", "panic button challan"],
     eyebrow: "Panic button",
     answer:
-      "An AIS-140 VLTD works with an emergency (panic) button that sends an alert to the state backend. How many you need depends on the seats: 1 for a truck, at least 2 for a car taxi, and at least 5 for a bus with 24 seats or more under the table Odisha and Kerala publish. The state backend tests the button before it activates the device, and since the Supreme Court order of 13 May 2026 no public service vehicle gets fitness or a permit unless the VLTD and emergency button are verified on Vahan.",
+      "An AIS-140 VLTD works with emergency (panic) buttons that send an alert to the state backend. Every seating row or window side needs its own button plus 1 separate driver button: 1 for a truck, at least 3 for a 5-seater taxi, and 11–15 across both window sides for a 24+ seater bus (Odisha and Kerala SOP minimums start at 2 for taxis and 5 for buses). Since the Supreme Court order of 13 May 2026, no public service vehicle gets fitness or a permit unless the VLTD and panic buttons are verified on Vahan.",
     points: ["Alert must reach the state backend", "Tested before activation", "Checked again at fitness"],
     sections: [
       {
         h2: "How many panic buttons, by seating capacity",
         paras: [
-          "Odisha and Kerala publish the same seat table. Count from the seating capacity on the RC. Rows reserved for women can need their own button on top.",
-          "West Bengal and Meghalaya go by row and length instead: at least one button on each passenger row of a car, and about every 2 metres on both sides of a bus. Many states publish no number we could find, so confirm with your RTO. The panic button calculator under Free tools on this site does the count for you.",
+          "Every seating bay / window side on both the left and right sides of the aisle needs its own accessible panic button, plus 1 separate button for the driver. Rows reserved for women also need direct button access.",
+          "Note: Odisha and Kerala's older SOP tables list statutory minimums starting at 2 (up to 7 seats), 3 (8–13), 4 (14–23) and 5 (24+ seats), whereas row- and 2-metre-based rules (such as West Bengal and Meghalaya) require a button on each passenger row and along both window sides. Confirm the exact count with your RTO or use the panic button calculator under Free tools.",
         ],
         table: {
-          head: ["Seats", "Driver", "Passengers", "Total"],
+          head: ["Seats", "Driver", "Passengers (both sides)", "Total"],
           rows: [
-            ["Up to 7", "1", "1", "2"],
-            ["8 to 13", "1", "2", "3"],
-            ["14 to 23", "1", "3", "4"],
-            ["24 or more", "1", "4 or more", "5 or more"],
+            ["Up to 5 (Taxi / Cab)", "1", "2 (front + rear row)", "3"],
+            ["6 to 7 (SUV / Van)", "1", "3 (1 per row)", "4"],
+            ["8 to 13 (Tempo / Van)", "1", "6 (3 left + 3 right)", "7"],
+            ["14 to 23 (Minibus)", "1", "8 (4 left + 4 right)", "9"],
+            ["24 to 35 (Bus)", "1", "10 (5 left + 5 right)", "11"],
+            ["36+ (Full Bus)", "1", "12–14 (6–7 per side)", "13–15"],
             ["Truck (any)", "1", "0", "1"],
           ],
         },
@@ -1205,7 +1207,7 @@ const EN: Guide[] = [
       { q: "Is a panic button compulsory in a private car?", a: "No. The rule is for public service vehicles such as taxis and buses, and for national permit goods vehicles. A private car with a white number plate does not need one." },
       { q: "Can a faulty panic button stop fitness?", a: "Yes. If the button's alert does not reach the state backend, activation or the fitness check can fail." },
       { q: "Do trucks need a panic button too?", a: "Yes. A national-permit truck needs 1 emergency panic button, for the driver." },
-      { q: "How many panic buttons does a vehicle need?", a: "It depends on the seats. Under the table Odisha and Kerala publish, up to 7 seats need 2, 8 to 13 seats need 3, 14 to 23 seats need 4, and 24 or more need at least 5, counting the driver's button. A truck needs 1. Other states can differ, so check the panic button calculator and confirm with your RTO." },
+      { q: "How many panic buttons does a vehicle need?", a: "1 for a truck (driver), at least 3 for a 5-seater taxi (1 driver + 2 passenger), 4 for a 3-row 7-seater, 7 for an 8–13 seater tempo, 9 for a 14–23 seater minibus, and 11–15 for a 24+ seater bus when fitting 1 per window/seating side on both sides (Odisha/Kerala SOP minimums start at 2, 3, 4 and 5). Confirm with your RTO." },
     ],
     leadTopic: "VLTD panic button",
     related: ["vltd-certificate", "vltd-renewal", "vltd-price", "vltd-inspection-checklist", "vltd-not-showing-in-vahan"],
@@ -1371,6 +1373,171 @@ const EN: Guide[] = [
       { name: "Supreme Court order, S. Rajaseekaran v. Union of India, 13 May 2026", url: "https://indiankanoon.org/doc/74316463/" },
       { name: "Free Press Journal: NP permit services resume in Maharashtra", url: "https://www.freepressjournal.in/mumbai/np-permit-services-resume-smoothly-in-maharashtra-after-transport-department-intervention" },
     ],
+  },
+  {
+    slug: "gps-tracker-battery-drain-wiring-fixes",
+    lang: "en",
+    title: "GPS Tracker Draining Truck Battery? Wiring & Alert Fixes",
+    searchTitle: "GPS Tracker Draining Truck Battery? Wiring & Alert Fixes",
+    metaDescription:
+      "Truck battery dead because of the GPS tracker? Fix wrong ignition wiring, power-cut alerts and battery drain on AIS-140 VLTDs, step by step.",
+    keywords: [
+      "GPS tracker battery drain",
+      "GPS tracker ignition wire problem",
+      "main power disconnected alert GPS",
+      "VLTD battery drain truck",
+      "GPS tracker wiring 24V truck",
+      "ignition always on GPS tracker",
+    ],
+    eyebrow: "Wiring & battery troubleshooting",
+    answer:
+      "A working AIS-140 VLTD should not drain a healthy truck or bus battery. When it does, the ignition wire is usually wired to a constant 12V/24V supply so the device never sleeps. Connect main power to a fused constant line, ignition to a true ACC wire, and ground to bare chassis metal.",
+    points: [
+      "Main power (+) on fused constant 12V/24V supply",
+      "Ignition wire on true ACC (0V with key OFF)",
+      "Clean, bare-metal chassis ground (–)",
+    ],
+    sections: [
+      {
+        h2: "Quick summary: symptom, likely cause and fix",
+        table: {
+          head: ["Symptom", "Likely cause", "Fix"],
+          rows: [
+            ["Battery dead after 2–3 days parked", "Ignition wire on constant supply, device never sleeps", "Move ignition wire to ACC/ignition-switched circuit"],
+            ["App shows \"Ignition ON\" all night", "Same as above", "Same as above"],
+            ["\"Main power disconnected\" every time key is off", "Main power wired to ACC instead of constant", "Move main power (+) to fused constant supply"],
+            ["Power-cut alert when driver turns off master switch", "Power taken after battery isolator", "Decide wiring with installer; inform state backend if required; avoid tamper"],
+            ["Device restarts when engine cranks", "Voltage dip, poor ground, thin wire", "Better ground, correct fuse holder, check battery health"],
+            ["Location stops a few hours after parking", "Internal backup battery empty (main power lost)", "Restore main power; backup battery is designed for about 4 hours only"],
+            ["\"Low battery\" alert", "Vehicle battery weak or device backup battery old", "Test vehicle battery; ask provider to check device battery"],
+            ["\"Device tampered\" alert", "Cut wires, opened case, or panic wiring disturbed", "Inspect harness; never cut or bypass, this is reported to the backend"],
+            ["Random \"ignition ON/OFF\" flicker while driving", "Loose ignition tap or corroded connector", "Re-crimp or solder, insulate, secure harness"],
+          ],
+        },
+      },
+      {
+        h2: "How an AIS-140 device uses power",
+        paras: [
+          "You will fix the problem faster if you know what the AIS-140 standard requires the device to do.",
+        ],
+        list: [
+          "Runs on 12V and 24V vehicles: Designed for 12V DC and/or 24V DC systems (most Indian trucks and buses run on 24V), and must cope with voltage dips down to ~9V during engine cranking.",
+          "Small internal backup battery: Must run for at least 4 hours on internal battery if main power is cut — meant for emergencies and theft, not all-night operation.",
+          "Needs ignition ON/OFF status: Every data packet carries ignition status (1 = ON, 0 = OFF). AIS-140 also requires a non-permanent power line connected after ignition.",
+          "Sends data faster when moving: As often as every 5 seconds while running, versus up to 10 minutes in sleep / ignition OFF mode. Wrong ignition wiring keeps it awake all night.",
+          "Raises power-related alerts: Main battery disconnect/reconnect, Low battery, Ignition ON/OFF, and Device tampered go to your platform and, for VLTDs, to the state backend.",
+          "Stores data offline: Holds at least 40,000 position logs in memory and uploads them later, so a power or network drop often shows up as a burst of old points.",
+        ],
+      },
+      {
+        h2: "The 3 wires that cause 90% of problems",
+        paras: [
+          "Safety note: Wiring work on commercial vehicles should be done by a trained auto-electrician or your VLTD provider's technician. Disconnect the battery negative before cutting into any harness.",
+        ],
+        table: {
+          head: ["Wire", "Must connect to", "Common wrong connection"],
+          rows: [
+            ["Main power (+)", "Constant battery supply, through an inline fuse", "ACC/ignition wire (causes power-cut alerts every key-off)"],
+            ["Ground (–)", "Clean, unpainted chassis point or battery negative", "Painted bolt, rusty body panel, dashboard plastic bracket"],
+            ["Ignition / ACC", "Wire that is live only when key is ON", "Constant supply (device never sleeps -> battery drain)"],
+          ],
+        },
+      },
+      {
+        h2: "Step-by-step: diagnose GPS tracker battery drain",
+        paras: ["You need a digital multimeter (DC volts and DC amps up to 10A) and access to the fleet app."],
+        steps: [
+          {
+            title: "Check the app first (5 minutes)",
+            text: "Open last night's history/trip report. If it shows Ignition ON all night while parked and location points every few seconds, the ignition wire is on a constant supply.",
+          },
+          {
+            title: "Check the vehicle battery itself",
+            text: "With engine OFF for at least 1 hour, measure across each 12V battery (check each separately on a 24V truck). Roughly 12.6V+ is healthy, ~12.2V half charged, below ~12.0V is low. With engine running, charging voltage should be clearly higher; get a load test if the battery is over 2–3 years old.",
+          },
+          {
+            title: "Confirm the ignition wire",
+            text: "Set multimeter to DC volts with black probe on chassis ground. Key OFF must read 0V (or very close); Key ON must read battery voltage (~12V or 24V). If it reads full voltage with key OFF, move it to a true ACC/ignition circuit.",
+          },
+          {
+            title: "Confirm the main power wire",
+            text: "Measure at the device's main power (+) wire. It must show battery voltage both with key OFF and key ON. If it drops to 0V with key OFF, move it to a fused constant supply.",
+          },
+          {
+            title: "Check the ground",
+            text: "Measure voltage between the device's ground wire and battery negative while powered; it should be ~0V. Any noticeable reading means a bad ground — move it to clean bare metal with a proper ring terminal.",
+          },
+          {
+            title: "Measure sleep current draw (workshop check)",
+            text: "Wait 15–20 minutes after key OFF, then put the multimeter in series on the main power fuse (amps mode) and compare with the datasheet sleep current. If sleep current matches driving current, recheck ignition wiring and ask your provider to verify OTA sleep settings.",
+          },
+          {
+            title: "Verify in the app",
+            text: "Turn key ON -> app should show Ignition ON within a minute. Turn key OFF -> app should show Ignition OFF with no 'Main power disconnected' alert, and overnight points should be spaced out in sleep mode.",
+          },
+        ],
+      },
+      {
+        h2: "Special case: trucks with a battery isolator (master switch)",
+        paras: [
+          "Many trucks, tankers and buses have a battery isolator switch that cuts all power when parked. If the tracker is wired after this switch, the device loses main power every night, raises a main battery disconnect alert, runs on its internal backup battery for about 4 hours, then goes silent until morning.",
+        ],
+        list: [
+          "Talk to your VLTD provider and installer before changing anything: wiring before the isolator keeps the device alive with a small permanent load; wiring after isolates the battery but causes nightly power-cut alerts.",
+          "For tankers and hazardous goods vehicles, follow your safety rules for the isolator — never bypass a safety isolator without approval.",
+          "If your state backend monitors power-cut alerts, ask your provider how isolator-equipped vehicles should be configured so you are not flagged.",
+        ],
+      },
+      {
+        h2: "Common mistakes & field errors (and how to fix them)",
+        unordered: true,
+        steps: [
+          { title: "Using a \"T-tap\" or twisted wire joint", text: "Truck vibration loosens these, causing ignition flicker, restarts and false alerts. Use proper crimp connectors or solder joints with heat-shrink, and tie the harness away from moving parts." },
+          { title: "No inline fuse on main power", text: "A short can damage the harness or cause a fire. Always fit an inline fuse close to the power tap at the manual's rated value." },
+          { title: "Ground on a painted bracket", text: "Causes unstable voltage, cranking restarts and wrong readings. Use bare-metal chassis ground with a ring terminal or battery negative." },
+          { title: "Ignition taken from a delayed-off circuit", text: "Some vehicles keep circuits live for a few minutes after key off, making trips look longer. Pick an ignition circuit that drops quickly on key-off." },
+          { title: "Blaming the tracker for an old battery", text: "Removing the tracker won't save a dying battery. Always run a load test (Step 2) first." },
+          { title: "Driver disconnecting the device to \"save battery\"", text: "Raises tamper and power-cut alerts to the state backend and can mark the VLTD inactive on Vahan, blocking fitness and permits. Fix the wiring and set a strict no-touch policy." },
+          { title: "Device fitted in a hot or wet spot", text: "Engine heat or floor water damages the device and backup battery. Mount under the dashboard or in a dry, ventilated spot with sky view for the GPS antenna." },
+          { title: "Old device with a worn backup battery", text: "Causes frequent 'Low battery' alerts and instant data loss on power cut. Ask your provider to check device health or replace an outdated unit." },
+        ],
+      },
+      {
+        h2: "Wiring checklist for new installations",
+        list: [
+          "Main power (+) on constant supply, with inline fuse",
+          "Ground (–) on bare-metal chassis or battery negative",
+          "Ignition wire on true ACC/ignition circuit (0V with key OFF)",
+          "All joints crimped/soldered and heat-shrunk",
+          "Harness tied away from heat and moving parts",
+          "Panic button wiring intact and tested",
+          "Device mounted in a dry place, antenna with clear sky view",
+          "App shows Ignition ON/OFF correctly",
+          "No \"Main power disconnected\" alert on normal key-off",
+          "VLTD shows active on Vahan after installation",
+        ],
+      },
+      {
+        h2: "How NViQ handles this for you",
+        paras: [
+          "Most battery-drain complaints we see from fleets come from rushed installations, not from the device. NViQ's AIS-140 VLTD installations follow a fixed wiring checklist: fused constant power, true ignition tap and a proper chassis ground, checked with a meter before handover.",
+          "In the NViQ fleet app, ignition status, main power alerts, battery voltage alerts and tamper alerts appear on one screen so you catch an always-on ignition wire the very next morning — long before the battery dies or the device goes inactive on Vahan.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Does a GPS tracker drain truck battery?", a: "A correctly wired AIS-140 tracker uses very little power in sleep mode and should not drain a healthy battery. Drain usually means the ignition wire is on a constant supply, so the device never sleeps, or the vehicle battery is already weak." },
+      { q: "Why does my GPS tracker show ignition ON all the time?", a: "The ignition wire is connected to a constant 12V/24V supply instead of an ignition-switched wire. Check with a multimeter: the ignition tap must read 0V when the key is OFF. Move it to a true ACC/ignition circuit." },
+      { q: "What does \"main power disconnected\" mean on a GPS tracker?", a: "It means the device lost its main vehicle supply — from a master switch, blown fuse, loose wire, main power wired to ACC, or someone unplugging the device. The tracker then switches to its internal backup battery." },
+      { q: "How long does the AIS-140 GPS device backup battery last?", a: "The AIS-140 standard requires at least 4 hours of normal operation on the internal battery when main power is removed. After that, the device stops sending data until main power returns." },
+      { q: "Can I disconnect the GPS tracker at night to save battery?", a: "Not for a VLTD vehicle. Disconnecting raises power-cut and tamper alerts at the state backend and can make your VLTD show inactive on Vahan, blocking fitness and permit renewal. Fix the wiring instead." },
+      { q: "Can a GPS tracker work on a 24V truck?", a: "Yes. AIS-140 devices are designed for both 12V and 24V vehicles. Make sure the installer uses the correct fuse and checks voltage at the device." },
+      { q: "Why does my tracker restart when I start the engine?", a: "During cranking, voltage can drop sharply. A poor ground, thin wires, or a weak battery makes this worse. Improve the ground, check battery health, and tap power from a solid point." },
+      { q: "How do I check if my GPS tracker is causing battery drain?", a: "Check the app for overnight ignition status, then verify with a multimeter: ignition tap 0V with key OFF, main power at battery voltage with key OFF, and sleep current against the datasheet. Do a battery load test to rule out a weak battery." },
+    ],
+    leadTopic: "GPS battery drain & VLTD wiring fix",
+    related: ["vltd-device-offline", "vltd-replacement", "vltd-not-showing-in-vahan", "vltd-vahan-errors", "vltd-inspection-checklist", "vltd-panic-buttons"],
+    reviewed: "2026-12-17",
   },
 ];
 
@@ -1949,14 +2116,16 @@ const HI: Guide[] = [
     sections: [
       {
         h2: "कितने पैनिक बटन लगते हैं",
-        paras: ["यह ओडिशा और केरल की तालिका है। RC में लिखी सीटें गिनें। दूसरे राज्यों में संख्या अलग हो सकती है, इसलिए अपने RTO से पक्का करें।"],
+        paras: ["रास्ते के दोनों तरफ (बाईं और दाईं खिड़की) हर बैठने की पंक्ति/बे के लिए 1 बटन और ड्राइवर के लिए 1 अलग बटन लगता है। (ओडिशा और केरल की पुरानी तालिका में न्यूनतम संख्या 2, 3, 4 और 5 से शुरू होती है; अपने RTO से पक्का करें।)"],
         table: {
-          head: ["सीटें", "ड्राइवर", "सवारी", "कुल"],
+          head: ["सीटें", "ड्राइवर", "सवारी (दोनों तरफ)", "कुल"],
           rows: [
-            ["7 तक", "1", "1", "2"],
-            ["8 से 13", "1", "2", "3"],
-            ["14 से 23", "1", "3", "4"],
-            ["24 या ज़्यादा", "1", "4 या ज़्यादा", "5 या ज़्यादा"],
+            ["5 तक (टैक्सी)", "1", "2 (आगे + पिछली पंक्ति)", "3"],
+            ["6 से 7 (SUV / वैन)", "1", "3 (हर पंक्ति में 1)", "4"],
+            ["8 से 13 (टेम्पो)", "1", "6 (3 बाएं + 3 दाएं)", "7"],
+            ["14 से 23 (मिनीबस)", "1", "8 (4 बाएं + 4 दाएं)", "9"],
+            ["24 से 35 (बस)", "1", "10 (5 बाएं + 5 दाएं)", "11"],
+            ["36+ (बड़ी बस)", "1", "12–14 (6–7 दोनों तरफ)", "13–15"],
             ["ट्रक", "1", "0", "1"],
           ],
         },
@@ -2010,7 +2179,7 @@ const HI: Guide[] = [
       { q: "गाड़ी में पैनिक बटन क्या होता है?", a: "यह इमरजेंसी बटन है। खतरे में दबाने पर गाड़ी की लोकेशन के साथ अलर्ट राज्य के कंट्रोल रूम को जाता है।" },
       { q: "क्या प्राइवेट कार में पैनिक बटन ज़रूरी है?", a: "नहीं। नियम टैक्सी और बस जैसी सवारी गाड़ियों और नेशनल परमिट वाली माल गाड़ियों के लिए है।" },
       { q: "क्या सिर्फ पैनिक बटन खरीदकर लगा सकते हैं?", a: "अगर VLTD पहले से चालू है और सिर्फ बटन खराब है, तो हां। VLTD न हो तो अकेला बटन अलर्ट नहीं भेज सकता और फिटनेस में काम नहीं आएगा।" },
-      { q: "टैक्सी में कितने पैनिक बटन चाहिए?", a: "ओडिशा और केरल की तालिका में 7 सीट तक कम से कम 2: एक ड्राइवर और एक सवारी के लिए। कुछ राज्य हर सीट कतार में बटन मांगते हैं।" },
+      { q: "टैक्सी में कितने पैनिक बटन चाहिए?", a: "5-सीटर टैक्सी में कम से कम 3 (1 ड्राइवर + 1 आगे सवारी + 1 पिछली पंक्ति) और 3-पंक्ति वाली 7-सीटर में 4 बटन।" },
     ],
     leadTopic: "पैनिक बटन और VLTD (हिंदी)",
     related: ["vltd-price", "vltd-certificate", "vltd-renewal", "vltd-not-showing-in-vahan"],
@@ -2024,6 +2193,91 @@ const HI: Guide[] = [
       { name: "Odisha: SOP for VLT devices (panic buttons by seating capacity)", url: "https://vltd.odishatransport.gov.in/SOP_VLTD_REGISTRATION.pdf" },
       { name: "Kerala Motor Vehicles Department: vehicle tracking guidelines, 2018", url: "http://surakshamitr.org/files/Guidelines_VTMS.pdf" },
     ],
+  },
+  {
+    slug: "gps-tracker-battery-drain-wiring-fixes",
+    lang: "hi",
+    title: "GPS ट्रैकर से ट्रक की बैटरी डाउन? वायरिंग और अलर्ट के समाधान",
+    searchTitle: "GPS ट्रैकर से ट्रक बैटरी डाउन? वायरिंग और अलर्ट ठीक करें",
+    metaDescription:
+      "GPS ट्रैकर की वजह से ट्रक की बैटरी खत्म हो रही है? AIS-140 VLTD में गलत इग्निशन वायरिंग, मेन पावर कट अलर्ट और बैटरी ड्रेन को स्टेप-बाय-स्टेप ठीक करें।",
+    keywords: [
+      "GPS tracker battery drain",
+      "GPS tracker ignition wire problem",
+      "main power disconnected alert GPS",
+      "VLTD battery drain truck",
+      "GPS tracker wiring 24V truck",
+      "ignition always on GPS tracker",
+    ],
+    eyebrow: "वायरिंग और बैटरी जांच",
+    answer:
+      "सही लगा AIS-140 VLTD स्वस्थ ट्रक या बस की बैटरी डाउन नहीं करता। बैटरी खत्म होने की मुख्य वजह गलत वायरिंग है — खासकर इग्निशन तार का लगातार 12V/24V सप्लाई से जुड़ा होना, जिससे डिवाइस रात भर सोता नहीं। मेन पावर को फ्यूज़्ड कॉन्स्टेंट लाइन, इग्निशन को सही ACC तार और अर्थिंग को साफ चेसिस पर जोड़ें।",
+    points: [
+      "मेन पावर (+) फ्यूज़ के साथ लगातार 12V/24V सप्लाई पर",
+      "इग्निशन तार सही ACC पर (चाबी बंद पर 0V)",
+      "अर्थिंग (–) साफ, बिना पेंट वाले चेसिस पॉइंट पर",
+    ],
+    sections: [
+      {
+        h2: "सारांश तालिका: समस्या, कारण और समाधान",
+        table: {
+          head: ["समस्या", "संभावित कारण", "समाधान"],
+          rows: [
+            ["2–3 दिन खड़ी रहने पर बैटरी डेड", "इग्निशन तार कॉन्स्टेंट सप्लाई पर, डिवाइस स्लीप मोड में नहीं जाता", "इग्निशन तार को सही ACC/इग्निशन-स्विच्ड लाइन पर बदलें"],
+            ["ऐप में रात भर 'Ignition ON' दिखना", "वही कारण", "इग्निशन तार को सही ACC लाइन पर जोड़ें"],
+            ["हर बार चाबी बंद पर 'Main power disconnected' अलर्ट", "मेन पावर कॉन्स्टेंट की जगह ACC पर जुड़ी है", "मेन पावर (+) को फ्यूज़्ड कॉन्स्टेंट सप्लाई पर जोड़ें"],
+            ["मास्टर स्विच बंद करने पर पावर-कट अलर्ट", "पावर बैटरी आइसोलेटर के बाद से ली गई है", "इंस्टॉलर से वायरिंग तय करें; राज्य बैकएंड नियम देखें; टेम्पर से बचें"],
+            ["इंजन स्टार्ट (क्रैंक) करते समय डिवाइस रीस्टार्ट", "वोल्टेज ड्रॉप, ढीली अर्थिंग, पतला तार", "बेहतर अर्थिंग, सही फ्यूज़ होल्डर और बैटरी जांच कराएं"],
+            ["पार्किंग के कुछ घंटे बाद लोकेशन रुक जाना", "आंतरिक बैकअप बैटरी खत्म (मेन पावर कट)", "मेन पावर बहाल करें; बैकअप बैटरी सिर्फ ~4 घंटे के लिए होती है"],
+            ["'Low battery' अलर्ट", "गाड़ी की बैटरी कमज़ोर या डिवाइस बैटरी पुरानी", "गाड़ी की बैटरी टेस्ट कराएं; प्रदाता से डिवाइस बैटरी जांचें"],
+            ["'Device tampered' अलर्ट", "तार काटे गए, बॉक्स खुला या पैनिक बटन वायरिंग हिली", "हार्नेस जांचें; तार न काटें, यह राज्य बैकएंड पर रिपोर्ट होता है"],
+            ["चलते समय बार-बार Ignition ON/OFF फ्लिकर", "ढीला इग्निशन टैप या जंग लगा कनेक्टर", "सही क्रिम्प/सोल्डर करके हीट-श्रिंक से सुरक्षित करें"],
+          ],
+        },
+      },
+      {
+        h2: "ये 3 तार 90% समस्याएं पैदा करते हैं",
+        paras: [
+          "सुरक्षा नोट: कमर्शियल गाड़ियों में वायरिंग का काम प्रशिक्षित ऑटो-इलेक्ट्रीशियन या VLTD प्रदाता के टेक्नीशियन से ही कराएं। किसी भी तार को काटने से पहले बैटरी का नेगेटिव टर्मिनल हटा दें।",
+        ],
+        table: {
+          head: ["तार", "कहां जुड़ना चाहिए", "आम गलत कनेक्शन"],
+          rows: [
+            ["मेन पावर (+)", "इनलाइन फ्यूज़ के साथ कॉन्स्टेंट बैटरी सप्लाई", "ACC/इग्निशन तार (चाबी बंद पर पावर-कट अलर्ट)"],
+            ["अर्थिंग / ग्राउंड (–)", "साफ, बिना पेंट वाला चेसिस या बैटरी नेगेटिव", "पेंट वाला बोल्ट, जंग लगा पैनल या प्लास्टिक ब्रैकेट"],
+            ["इग्निशन / ACC", "ऐसा तार जिसमें सिर्फ चाबी ON पर करंट आए", "कॉन्स्टेंट सप्लाई (डिवाइस कभी सोता नहीं -> बैटरी ड्रेन)"],
+          ],
+        },
+      },
+      {
+        h2: "बैटरी ड्रेन जांचने के 7 आसान कदम",
+        steps: [
+          { title: "पहले ऐप चेक करें (5 मिनट)", text: "पिछली रात की ट्रिप/हिस्ट्री रिपोर्ट देखें। अगर गाड़ी खड़ी रहने पर भी रात भर Ignition ON और हर कुछ सेकंड में पॉइंट दिख रहे हैं, तो इग्निशन तार कॉन्स्टेंट सप्लाई पर है।" },
+          { title: "गाड़ी की बैटरी खुद जांचें", text: "इंजन कम से कम 1 घंटे बंद रखने के बाद प्रत्येक 12V बैटरी पर वोल्टेज मापें (~12.6V+ स्वस्थ, ~12.2V आधा चार्ज, 12.0V से नीचे कम)। 24V ट्रक में दोनों बैटरी अलग जांचें और 2–3 साल से पुरानी बैटरी का लोड टेस्ट कराएं।" },
+          { title: "इग्निशन तार की जांच", text: "मल्टीमीटर को DC वोल्ट पर रखें। चाबी OFF पर 0V और चाबी ON पर बैटरी वोल्टेज (~12V या 24V) आना चाहिए। चाबी OFF पर भी वोल्टेज आए तो उसे सही ACC लाइन पर बदलें।" },
+          { title: "मेन पावर तार की जांच", text: "चाबी OFF और ON दोनों में बैटरी वोल्टेज दिखना चाहिए। अगर चाबी OFF पर 0V हो जाए तो मेन पावर ACC पर है — इसे फ्यूज़्ड कॉन्स्टेंट सप्लाई पर जोड़ें।" },
+          { title: "अर्थिंग (ग्राउंड) जांचें", text: "पावर चालू रहते समय डिवाइस के ग्राउंड तार और बैटरी नेगेटिव के बीच वोल्टेज ~0V होना चाहिए। ज़्यादा रीडिंग दिखे तो पेंट खुरचकर साफ धातु पर रिंग टर्मिनल से कसें।" },
+          { title: "स्लीप करंट मापें (वर्कशॉप)", text: "चाबी OFF के 15–20 मिनट बाद मेन पावर फ्यूज़ पर सीरीज में एम्पियर मापें और डेटाशीट के स्लीप करंट से मिलाएं।" },
+          { title: "ऐप में पुष्टि करें", text: "चाबी ON पर 1 मिनट में Ignition ON दिखे और चाबी OFF पर बिना 'Main power disconnected' अलर्ट के Ignition OFF दिखे।" },
+        ],
+      },
+      {
+        h2: "NViQ आपकी कैसे मदद करता है",
+        paras: [
+          "फ्लिट में बैटरी ड्रेन की ज़्यादातर शिकायतें जल्दबाज़ी में की गई वायरिंग से आती हैं, डिवाइस से नहीं। NViQ के AIS-140 VLTD इंस्टॉलेशन में फ्यूज़्ड कॉन्स्टेंट पावर, सही इग्निशन टैप और साफ चेसिस ग्राउंड की मीटर जांच के बाद ही हैंडओवर होता है।",
+          "NViQ ऐप में इग्निशन स्थिति, मेन पावर अलर्ट, बैटरी वोल्टेज और टेम्पर अलर्ट एक ही स्क्रीन पर दिखते हैं, ताकि गलत वायरिंग अगली ही सुबह पकड़ में आ जाए।",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "क्या GPS ट्रैकर ट्रक की बैटरी डाउन करता है?", a: "सही वायरिंग वाला AIS-140 ट्रैकर स्लीप मोड में बहुत कम बिजली लेता है और स्वस्थ बैटरी डाउन नहीं करता। ड्रेन का मतलब आमतौर पर इग्निशन तार कॉन्स्टेंट सप्लाई पर होना या बैटरी का कमज़ोर होना है।" },
+      { q: "मेरे GPS में इग्निशन हमेशा ON क्यों दिखता है?", a: "इग्निशन तार कॉन्स्टेंट 12V/24V सप्लाई से जुड़ा है। मल्टीमीटर से जांचें: चाबी OFF पर 0V आना चाहिए। इसे सही ACC/इग्निशन लाइन पर बदलें।" },
+      { q: "'Main power disconnected' अलर्ट का क्या मतलब है?", a: "डिवाइस को गाड़ी से मेन सप्लाई मिलनी बंद हो गई है — मास्टर स्विच बंद होने, फ्यूज़ उड़ने, ढीले तार या ACC पर मेन पावर जुड़ने से ऐसा होता है। इसके बाद डिवाइस ~4 घंटे की बैकअप बैटरी पर चलता है।" },
+      { q: "क्या बैटरी बचाने के लिए रात में VLTD का तार निकाल सकते हैं?", a: "VLTD गाड़ियों में नहीं। तार निकालने से राज्य बैकएंड पर पावर-कट और टेम्पर अलर्ट जाते हैं और Vahan पर VLTD निष्क्रिय दिख सकता है, जिससे फिटनेस और परमिट रुक जाता है।" },
+    ],
+    leadTopic: "GPS बैटरी ड्रेन और VLTD वायरिंग सुधार (हिंदी)",
+    related: ["vltd-not-showing-in-vahan", "vltd-replacement", "vltd-certificate", "vltd-panic-buttons"],
+    reviewed: "2026-12-17",
   },
 ];
 

@@ -3,11 +3,11 @@
 // Site-wide "Get the NViQ VLTD app" band, rendered above the footer on every page.
 // Not shown inside the app webview, on live-share links, on RTO / partner pages (they are
 // for agents, not vehicle owners) or on the home page (it has its own app section).
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { BellRing, MapPin, Power, Route, Share2, Shapes } from "lucide-react";
 import { useIsApp } from "@/context/is-app-context";
 import { isHindiPath, isInquiryOnlyPath } from "@/lib/nav-context";
-import AppPreview from "@/components/home/app-preview";
 import GooglePlayBadge, { PlayLogo } from "./google-play-badge";
 
 const COPY = {
@@ -98,22 +98,17 @@ export default function AppDownloadBand() {
           <p className="mt-4 text-sm text-slate-400">{t.note}</p>
         </div>
 
-        {/* Phone mockup with floating notification cards */}
-        <div className="relative mx-auto w-full max-w-[340px] pb-4 lg:max-w-[360px]" aria-hidden="true">
-          <div className="absolute inset-x-6 bottom-0 top-10 rounded-full bg-[#1D5BD8]/30 blur-3xl" />
-          <div className="relative">
-            <AppPreview />
-          </div>
-          <div className="absolute -left-4 top-24 hidden rounded-xl bg-white px-3 py-2 text-[#18202E] shadow-xl sm:block motion-safe:animate-[float_6s_ease-in-out_infinite]">
-            <p className="flex items-center gap-1.5 text-sm font-bold">
-              <span className="h-2 w-2 rounded-full bg-[#0F8A4B]" />
-              {t.floatA}
-            </p>
-            <p className="text-[11px] text-slate-500">{t.floatAsub}</p>
-          </div>
-          <div className="absolute -right-4 bottom-24 hidden rounded-xl bg-white px-3 py-2 text-[#18202E] shadow-xl sm:block motion-safe:animate-[float_6s_ease-in-out_3s_infinite]">
-            <p className="text-sm font-bold">{t.floatB}</p>
-            <p className="text-[11px] text-slate-500">{t.floatBsub}</p>
+        {/* Combined NViQ Fleet Dashboard + Geofence showcase image */}
+        <div className="relative mx-auto w-full max-w-[420px] lg:max-w-[480px]">
+          <div className="relative overflow-hidden rounded-3xl">
+            <Image
+              src="/nviq-app-showcase.jpg"
+              alt={hindi ? "NViQ फ्लीट डैशबोर्ड और जियोफेंस कंट्रोल मोबाइल ऐप" : "NViQ Fleet Dashboard and Geofence Control mobile app"}
+              width={960}
+              height={1200}
+              className="h-auto w-full object-contain"
+              sizes="(max-width: 1024px) 420px, 480px"
+            />
           </div>
         </div>
       </div>
