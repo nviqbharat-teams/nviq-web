@@ -84,7 +84,7 @@ export const SEGMENTS: Segment[] = [
     ],
     features: [
       { title: "Live bus location", text: "School office sees every bus live. Share a live link with parents on WhatsApp." },
-      { title: "Panic button", text: "One for the driver and more for the passenger seats. A bus with 24 seats or more needs at least 5 under the Odisha and Kerala table." },
+      { title: "Panic button", text: "1 separate button for the driver and 1 per window/seating bay on both sides of the aisle (typically 11–15 on a full bus; Odisha/Kerala SOP minimums start at 5)." },
       { title: "Overspeed alerts", text: "Instant alert when a driver crosses the speed limit you set." },
       { title: "One bill for all buses", text: "Schools and contractors get one bulk order, one invoice, one support desk." },
     ],

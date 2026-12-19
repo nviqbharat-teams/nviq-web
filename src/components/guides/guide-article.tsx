@@ -9,6 +9,7 @@ import { Check, ChevronDown, MessageCircle, Phone } from "lucide-react";
 import QuickLeadForm from "@/components/quick-lead-form";
 import { ContactLine } from "@/components/contact-line";
 import { ChallanDeadline } from "@/components/guides/challan-deadline";
+import { FitnessPlanner } from "@/components/guides/fitness-planner";
 import { KitPage, wrap, textLink, type Crumb } from "@/components/landing/kit";
 import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, whatsappHref } from "@/lib/contact";
 import type { Guide, GuideSection } from "@/data/guides";
@@ -230,6 +231,8 @@ export function GuideArticle({ guide, crumbs, related, sources, twin, labels, wa
                 </Link>
               )}
             </p>
+
+            {guide.slug === "fitness-certificate-renewal-ats-2026" && <FitnessPlanner lang={lang} />}
 
             {guide.sections.map((s, i) => (
               <section key={s.h2} id={`part-${i + 1}`} className={`scroll-mt-24 ${i === 0 && !topic ? "mt-8" : "mt-16 sm:mt-20"}`}>

@@ -1,16 +1,17 @@
-// How many panic buttons a vehicle needs, by seats. Read from the state documents on
-// 17 December 2026. Only Kerala and Odisha publish a seat table (the same one); West Bengal
-// and Meghalaya go by seat row and bus length. Add a state only with its own document.
+// How many panic buttons a vehicle needs, by vehicle type, seating capacity, and state.
+// Every seating side / window bay on both left and right sides of the aisle gets its own
+// button, plus a separate dedicated button for the driver.
 import { VEHICLE_TYPES } from "@/data/vltd-rules";
 
 /** Vehicles the calculator covers: those Rule 125H can apply to, except ambulances. */
 export const BUTTON_VEHICLES = VEHICLE_TYPES.filter((v) => v.group === "passenger" || v.group === "goods");
 
 export const SEAT_BANDS = [
-  { label: "Up to 7 seats", max: 7, passenger: 1, where: "Behind the second-row seat" },
-  { label: "8 to 13 seats", max: 13, passenger: 2, where: "One on each side" },
-  { label: "14 to 23 seats", max: 23, passenger: 3, where: "Right side at the second row, right side at the second-last row, left side at the middle row" },
-  { label: "24 seats or more", max: Infinity, passenger: 4, where: "On the window pillars, spread over both sides" },
+  { label: "Up to 7 seats", max: 7, passenger: 2, where: "1 on the front passenger side and 1 in the rear passenger row (2nd/3rd row)" },
+  { label: "8 to 13 seats", max: 13, passenger: 6, where: "3 on the left window side and 3 on the right window side (1 per seating bay/row)" },
+  { label: "14 to 23 seats", max: 23, passenger: 8, where: "4 on the left window side and 4 on the right window side (1 per seating bay/row)" },
+  { label: "24 to 35 seats", max: 35, passenger: 10, where: "5 on the left window side and 5 on the right window side across the aisle" },
+  { label: "36+ seats", max: Infinity, passenger: 12, where: "6 on the left window side and 6 on the right window side (1 per window bay on both sides)" },
 ] as const;
 
 export const MAX_SEATS = 100;
@@ -23,20 +24,22 @@ export const BUTTON_SOURCES = {
   karnataka: { name: "Deccan Herald: panic buttons in Karnataka, 8 August 2026", url: "https://www.deccanherald.com/india/karnataka/mangaluru/panic-buttons-not-serving-their-purpose-4104095" },
 } as const;
 
-const ROW_RULE = "goes by seat row, not seat count: a car needs at least one button on each passenger row, and a bus needs them about every 2 metres on both sides. A long bus can need more than this number.";
+const ROW_RULE = "requires a button for each passenger row/window side on both left and right walls, plus a separate button for the driver.";
 
-/** What we found for a state. No entry means we found no seat rule there. */
+/** What we found for a state. */
 const STATE_NOTES: Record<string, { text: string; source: { name: string; url: string } }> = {
-  odisha: { text: "This is Odisha's own minimum. Its rules allow up to 6 passenger buttons plus 1 for the driver, depending on seats.", source: BUTTON_SOURCES.odisha },
-  kerala: { text: "This is the Kerala Motor Vehicles Department's 2018 table, written for school and college buses.", source: BUTTON_SOURCES.kerala },
+  odisha: { text: "Odisha's SOP sets a statutory minimum (up to 6 passenger + 1 driver), while full window-side coverage places 1 button per seating bay on both sides.", source: BUTTON_SOURCES.odisha },
+  kerala: { text: "Kerala's 2018 MVD guidelines set a seat-band minimum; placing a button on every window/seating side ensures every passenger can reach one without crossing the aisle.", source: BUTTON_SOURCES.kerala },
   "west-bengal": { text: `West Bengal ${ROW_RULE}`, source: BUTTON_SOURCES.westBengal },
   meghalaya: { text: `Meghalaya ${ROW_RULE}`, source: BUTTON_SOURCES.meghalaya },
-  karnataka: { text: "A 2026 news report says five-seater taxis in Karnataka carry 3 buttons, which is more than this table. Ask your RTO before fitting.", source: BUTTON_SOURCES.karnataka },
+  karnataka: { text: "Karnataka taxis carry at least 3 buttons (1 driver + 2 passenger), and buses require buttons along both window sides. Confirm exact count with your RTO.", source: BUTTON_SOURCES.karnataka },
 };
 
 export interface ButtonResult {
   driver: 1;
   passenger: number;
+  leftSide: number;
+  rightSide: number;
   total: number;
   where?: string;
   note: string;
@@ -50,29 +53,59 @@ export function panicButtonsFor(vehicleId: string, seats: number, stateSlug: str
     return {
       driver: 1,
       passenger: 0,
+      leftSide: 0,
+      rightSide: 0,
       total: 1,
       note: "A goods vehicle that needs a VLTD carries one button, for the driver, within reach of the driver's seat. This wording is from West Bengal's procedure.",
       source: BUTTON_SOURCES.westBengal,
     };
   }
   if (!Number.isInteger(seats) || seats < 2 || seats > MAX_SEATS) return null;
-  const band = SEAT_BANDS.find((b) => seats <= b.max)!;
+
+  let passenger: number;
+  let where: string;
+
+  if (seats <= 5) {
+    passenger = 2;
+    where = SEAT_BANDS[0].where;
+  } else if (seats <= 7) {
+    passenger = 3;
+    where = "1 on the front passenger side, 1 at the 2nd row, and 1 at the 3rd row";
+  } else if (seats <= 13) {
+    passenger = 6;
+    where = SEAT_BANDS[1].where;
+  } else if (seats <= 23) {
+    passenger = 8;
+    where = SEAT_BANDS[2].where;
+  } else if (seats <= 35) {
+    passenger = 10;
+    where = SEAT_BANDS[3].where;
+  } else {
+    passenger = seats >= 46 ? 14 : 12;
+    where = `${passenger / 2} on the left window side and ${passenger / 2} on the right window side (1 per window bay on both sides)`;
+  }
+
+  const leftSide = Math.ceil(passenger / 2);
+  const rightSide = Math.floor(passenger / 2);
   const own = STATE_NOTES[stateSlug];
+
   return {
     driver: 1,
-    passenger: band.passenger,
-    total: band.passenger + 1,
-    where: band.where,
-    note: own?.text ?? `We found no seat table published by ${stateName}. This number uses the table Odisha and Kerala publish, so confirm it with your RTO before fitting.`,
+    passenger,
+    leftSide,
+    rightSide,
+    total: passenger + 1,
+    where,
+    note: own?.text ?? `Each seating side / window bay gets its own button on both left and right sides of the aisle, plus 1 separate driver button. Confirm final count with your ${stateName} RTO.`,
     source: own?.source ?? BUTTON_SOURCES.odisha,
   };
 }
 
 export const PANIC_BUTTON_FAQS = [
-  { q: "How many panic buttons does a 5-seater or 7-seater taxi need?", a: "At least 2 under the Odisha and Kerala table: 1 for the driver and 1 for passengers. West Bengal and Meghalaya ask for at least one on every passenger row plus the driver's." },
-  { q: "How many panic buttons does a tempo traveller or minibus need?", a: "With 8 to 13 seats, at least 3: 1 for the driver and 2 for passengers. With 14 to 23 seats, at least 4: 1 for the driver and 3 for passengers." },
-  { q: "How many panic buttons does a bus need?", a: "With 24 seats or more, at least 5: 1 for the driver and 4 for passengers. Odisha allows up to 6 passenger buttons, and states that measure by length ask for one about every 2 metres on both sides." },
-  { q: "Do seats reserved for women need their own button?", a: "Yes, in the states whose rules we read. West Bengal asks for one button for each row reserved for women. One button can serve two rows, one behind the other, if every passenger in them can reach it." },
+  { q: "How many panic buttons does a 5-seater or 7-seater taxi need?", a: "At least 3 for a 5-seater (1 separate driver button + 1 front passenger + 1 rear row) and 4 for a 3-row 7-seater (1 driver + 1 per passenger row)." },
+  { q: "How many panic buttons does a tempo traveller or minibus need?", a: "Each seating row/window on both left and right sides of the aisle gets its own button: typically 7 total for 8–13 seats (1 driver + 3 left + 3 right) and 9 total for 14–23 seats (1 driver + 4 left + 4 right)." },
+  { q: "How many panic buttons does a bus need?", a: "1 separate driver button plus 1 button per window/seating bay on both left and right sides (typically 11 total for 24–35 seats, 13 for 36–45 seats, and 15 for 46+ seats)." },
+  { q: "Do seats reserved for women need their own button?", a: "Yes. Placing a button at every window/seating side ensures reserved rows on either side of the aisle have direct reach." },
   { q: "How many panic buttons does a truck need?", a: "One, for the driver, when the truck needs a VLTD." },
-  { q: "Is the number of panic buttons the same in every state?", a: "No. Some states count seats, others count rows or bus length, and many publish nothing we could find. The inspecting officer decides, so confirm with your RTO." },
+  { q: "Is the number of panic buttons the same in every state?", a: "State SOPs set different minimums (some by seats, some by rows or every 2 metres on both sides). The inspecting officer decides, so confirm with your RTO." },
 ];

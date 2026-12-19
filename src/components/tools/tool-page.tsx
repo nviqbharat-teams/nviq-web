@@ -22,6 +22,8 @@ export default function ToolPage({
   h1,
   intro,
   faqs,
+  lang = "en",
+  twin,
   children,
 }: {
   path: string;
@@ -29,15 +31,16 @@ export default function ToolPage({
   h1: string;
   intro: string;
   faqs: { q: string; a: string }[];
+  lang?: "en" | "hi";
+  twin?: { href: string; label: string };
   children: React.ReactNode;
 }) {
-  const crumbs = [
-    { name: "Home", href: "/" },
-    { name: "Free Tools", href: "/tools" },
-    { name },
-  ];
+  const crumbs =
+    lang === "hi"
+      ? [{ name: "होम", href: "/hi" }, { name: "मुफ्त टूल", href: "/tools" }, { name }]
+      : [{ name: "Home", href: "/" }, { name: "Free Tools", href: "/tools" }, { name }];
   return (
-    <main className="min-h-screen bg-white text-gray-900">
+    <main lang={lang} className="min-h-screen bg-white text-gray-900">
       <FaqJsonLd faqs={faqs} breadcrumbs={crumbs.map((c) => ({ name: c.name, item: `${BASE_URL}${c.href ?? path}` }))} />
       <script
         type="application/ld+json"
@@ -55,18 +58,25 @@ export default function ToolPage({
       />
       <Breadcrumbs items={crumbs} />
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-10">
-        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-          Free tool · No sign-up
-        </span>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+            {lang === "hi" ? "मुफ्त टूल · बिना लॉगिन" : "Free tool · No sign-up"}
+          </span>
+          {twin && (
+            <Link href={twin.href} hrefLang={lang === "en" ? "hi" : "en"} className="text-sm font-semibold text-[#1D5BD8] underline underline-offset-4">
+              {twin.label}
+            </Link>
+          )}
+        </div>
         <h1 className="mt-3 text-3xl sm:text-4xl font-black tracking-tight">{h1}</h1>
         <p className="mt-3 text-gray-700">{intro}</p>
         <div id="quick-lead" className="mt-8 scroll-mt-24">
           {children}
         </div>
         <FaqList faqs={faqs} />
-        <ContactLine className="mt-6 text-gray-700" />
+        <ContactLine lang={lang} className="mt-6 text-gray-700" />
         <section className="mt-12">
-          <h2 className="text-lg font-black mb-3">More free tools</h2>
+          <h2 className="text-lg font-black mb-3">{lang === "hi" ? "और मुफ्त टूल" : "More free tools"}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {TOOLS.filter((t) => t.href !== path).map((t) => (
               <Link key={t.href} href={t.href} className="rounded-xl border border-gray-200 p-4 hover:border-blue-400">

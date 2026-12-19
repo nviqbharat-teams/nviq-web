@@ -4,6 +4,7 @@ import ToolPage, { toolStates } from "@/components/tools/tool-page";
 import { PanicButtonCalculator } from "@/components/tools/panic-button-calculator";
 import { BASE_URL } from "@/components/landing/landing-shared";
 import { BUTTON_SOURCES, PANIC_BUTTON_FAQS, SEAT_BANDS } from "@/data/panic-buttons";
+import { enAlternates } from "@/lib/hreflang";
 
 const path = "/tools/panic-button-calculator";
 const title = "How Many Panic Buttons? Check by Seating Capacity";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   title,
   description,
   keywords: ["how many panic buttons in bus", "panic button as per seating capacity", "panic button for taxi", "ais 140 panic button quantity", "school bus panic button rules"],
-  alternates: { canonical: `${BASE_URL}${path}` },
+  alternates: enAlternates(path, true),
   openGraph: { title, description, url: `${BASE_URL}${path}`, siteName: "NViQ", locale: "en_IN", type: "website" },
 };
 
@@ -26,8 +27,9 @@ export default function Page() {
       path={path}
       name="Panic button calculator"
       h1="How many panic buttons does my vehicle need?"
-      intro="Enter the seating capacity printed on your RC. You get the number of buttons, where they go, and whether you are short."
+      intro="Enter the seating capacity printed on your RC. You get the number of buttons and where each one goes."
       faqs={PANIC_BUTTON_FAQS}
+      twin={{ href: "/hi/tools/panic-button-calculator", label: "हिंदी में देखें" }}
     >
       <PanicButtonCalculator states={toolStates()} defaultState="rajasthan" />
       <section className="mt-12" aria-labelledby="table-title">
