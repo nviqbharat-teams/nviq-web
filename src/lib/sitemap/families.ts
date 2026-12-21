@@ -96,6 +96,7 @@ function rtoAgent(): SitemapEntry[] {
 function hindi(): SitemapEntry[] {
   return [
     entry("/hi", UPDATED.hiHome),
+    entry("/hi/tools/panic-button-calculator", UPDATED.tools),
     ...GUIDES_HI.map((g) => entry(`/hi/guides/${g.slug}`, g.reviewed)),
     ...VEHICLE_HELP.map((v) => entry(`/hi/services/${v.slug}`, v.updated)),
   ];
