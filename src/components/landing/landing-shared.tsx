@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { canActivate } from "@/lib/approvals";
 import { rtoLabel } from "@/lib/rto-label";
 import { ChevronRight, MessageCircle } from "lucide-react";
 import { ORGANIZATION_LD, whatsappHref } from "@/lib/contact";
@@ -23,22 +24,22 @@ export function getPriorityStates(): StateData[] {
 
 export function Breadcrumbs({ items }: { items: { name: string; href?: string }[] }) {
   return (
-    <div className="border-b border-gray-100 bg-gray-50/80">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 text-xs text-gray-500 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+    <nav aria-label="Breadcrumb" className="border-b border-gray-100 bg-gray-50/80">
+      <ol className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 text-xs text-gray-500 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
         {items.map((b, i) => (
-          <span key={b.name} className="flex items-center gap-1.5">
-            {i > 0 && <ChevronRight className="h-3 w-3 shrink-0" />}
+          <li key={b.name} className="flex items-center gap-1.5">
+            {i > 0 && <ChevronRight className="h-3 w-3 shrink-0" aria-hidden="true" />}
             {b.href ? (
               <Link href={b.href} className="hover:text-gray-900 transition-colors">
                 {b.name}
               </Link>
             ) : (
-              <span className="text-blue-600 font-bold">{b.name}</span>
+              <span aria-current="page" className="text-blue-600 font-bold">{b.name}</span>
             )}
-          </span>
+          </li>
         ))}
-      </div>
-    </div>
+      </ol>
+    </nav>
   );
 }
 
@@ -124,6 +125,7 @@ export function StateLinks({
 
 /** Up to `limit` RTO links in a state (internal links into the /vltd RTO pages). */
 export function StateRtoLinks({ state, limit = 16 }: { state: StateData; limit?: number }) {
+  if (!canActivate(state.slug)) return null; // those RTO pages redirect to the state page
   const rtos = state.cities.flatMap((c) => c.rtos.map((r) => ({ c, r }))).slice(0, limit);
   const total = state.cities.reduce((n, c) => n + c.rtos.length, 0);
   return (
@@ -171,6 +173,16 @@ export function FaqList({ faqs, title = "Frequently asked questions" }: { faqs: 
       </div>
     </section>
   );
+}
+
+/** BreadcrumbList JSON-LD for pages that show a breadcrumb but have no FAQ block. */
+export function BreadcrumbJsonLd({ items }: { items: { name: string; href: string }[] }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: b.name, item: `${BASE_URL}${b.href}` })),
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
 
 export function FaqJsonLd({

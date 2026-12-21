@@ -126,7 +126,7 @@ export default function QuickLeadForm({
     const vehicles = fleet === "50+" ? 50 : Number(fleet.split("–").pop()) || 1;
     // Open WhatsApp inside the tap itself: phones block window.open() once an
     // await has run, which left visitors on "WhatsApp is opening…" with no chat.
-    trackLead("whatsapp_click", `${source}_form`);
+    trackLead("whatsapp_click", `${source}_form`, "form");
     window.open(
       whatsappHref(
         `${intent === "check" ? `Hi NViQ, please check my vehicle: ${topic}.` : `Hi NViQ, please send today's price for ${topic}.`}${name.trim() ? `\nName: ${name.trim()}` : ""}\nVehicles: ${fleet}${vehicleNo ? `\nVehicle no: ${vehicleNo}` : ""}${contextLine ? `\nDetails: ${contextLine}` : ""}\nMy number: ${digits}\n(Ref: ${getRefCode()})`

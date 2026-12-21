@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { TOOLS } from "@/components/tools/tool-page";
-import { BASE_URL, Breadcrumbs } from "@/components/landing/landing-shared";
+import { BASE_URL, BreadcrumbJsonLd, Breadcrumbs } from "@/components/landing/landing-shared";
 
 const title = "Free VLTD & RTO Tools for Vehicle Owners";
 const description = "Free tools: check if your vehicle needs AIS 140 VLTD, count panic buttons by seats, get a fitness document checklist, and get a VLTD quote for your fleet.";
@@ -17,6 +17,7 @@ export const metadata: Metadata = {
 export default function ToolsHub() {
   return (
     <main className="min-h-screen bg-white text-gray-900">
+      <BreadcrumbJsonLd items={[{ name: "Home", href: "/" }, { name: "Free Tools", href: "/tools" }]} />
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Free Tools" }]} />
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10">
         <h1 className="text-3xl sm:text-4xl font-black tracking-tight">Free tools for vehicle owners & RTO agents</h1>

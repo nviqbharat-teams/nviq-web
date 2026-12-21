@@ -1,3 +1,4 @@
+import { canActivate } from "@/lib/approvals";
 // Helpers for the /rto-code pages ("TN 57 which district?" style searches).
 import {
   ALL_INDIA_RTOS,
@@ -74,7 +75,7 @@ export function neighbourCodes(rto: FlattenedRto, span = 3): FlattenedRto[] {
 /** Link to the RTO partner programme page for this office's state (partner pages stop at state level). */
 export function partnerHref(rto: FlattenedRto): string {
   const state = ALL_INDIA_STATES.find((s) => s.slug === rto.stateSlug);
-  return state ? `/rto-partner/${state.slug}` : "/rto-partner";
+  return state && canActivate(state.slug) ? `/rto-partner/${state.slug}` : "/rto-partner";
 }
 
 export const officeName = (rto: FlattenedRto) => getRtoRegionName(rto.rtoName, rto.cityName);

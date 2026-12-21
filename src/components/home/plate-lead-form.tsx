@@ -46,7 +46,7 @@ export default function PlateLeadForm({ lang = "en" }: { lang?: Lang }) {
     const who = name.trim();
     trackEvent("hero_form_submit", { form: "home_hero", vehicle_count: fleet, has_vehicle_no: !!vno });
     // Open WhatsApp inside the tap itself: phones block window.open() after an await.
-    trackLead("whatsapp_click", "home_plate_form");
+    trackLead("whatsapp_click", "home_plate_form", "form");
     window.open(
       whatsappHref(
         `${t.waIntro}${who ? `\nName: ${who}` : ""}\nVehicles: ${fleet}${vno ? `\nVehicle no: ${vno}` : ""}\nMy number: ${digits}\n(Ref: ${getRefCode()})`

@@ -14,6 +14,7 @@ import {
   type CityData,
   type RtoOffice,
 } from "./vltd-locations";
+import { canActivate } from "@/lib/approvals";
 import { ALL_INDIA_STATES, type MasterState, type MasterCity } from "./india-rto-master";
 
 export type { StateData, CityData, RtoOffice };
@@ -249,6 +250,7 @@ export function getSiblingRtos(
  */
 export function vltdHrefForCode(stateSlug: string, code: string, preferDistrict = false): string | undefined {
   const state = getStateBySlug(stateSlug);
+  if (!state || !canActivate(state.slug)) return undefined;
   const wanted = code.toUpperCase();
   for (const city of state?.cities ?? []) {
     const rto = city.rtos.find((r) => r.code.toUpperCase() === wanted);
@@ -270,7 +272,7 @@ export function isPushState(stateSlug: string): boolean {
  */
 export function vltdHrefForCity(stateSlug: string, citySlug: string): string | undefined {
   const m = getCityBySlug(stateSlug, citySlug);
-  if (!m) return undefined;
+  if (!m || !canActivate(m.state.slug)) return undefined; // no city pages where we cannot activate
   return m.city.rtos.length === 1
     ? `/vltd/${m.state.slug}/${m.city.slug}/${m.city.rtos[0].slug}`
     : `/vltd/${m.state.slug}/${m.city.slug}`;

@@ -12,6 +12,24 @@ import { rtoLabel } from "@/lib/rto-label";
 
 export const TITLE_BUDGET = 53;
 
+export const DESCRIPTION_BUDGET = 158;
+
+/**
+ * Keeps a meta description under what Google shows (about 155 to 160 characters). Cuts at the
+ * last full sentence that fits, else the last clause break, else the last word. A text that
+ * already fits is returned unchanged.
+ */
+export function fitDescription(text: string, max = DESCRIPTION_BUDGET): string {
+  const t = text.replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const head = t.slice(0, max);
+  const sentence = Math.max(head.lastIndexOf(". "), head.lastIndexOf("? "), head.lastIndexOf("! "));
+  if (sentence >= 80) return head.slice(0, sentence + 1);
+  const clause = Math.max(head.lastIndexOf("; "), head.lastIndexOf(", "), head.lastIndexOf(": "));
+  if (clause >= 100) return `${head.slice(0, clause)}.`;
+  return `${head.replace(/\s+\S*$/, "").replace(/[,;:.\s]+$/, "")}…`;
+}
+
 export function fitTitle(...candidates: string[]): string {
   return candidates.find((c) => c.length <= TITLE_BUDGET) ?? candidates[candidates.length - 1];
 }
@@ -27,6 +45,7 @@ export function vltdStateTitle(state: StateData, rtoCount: number): string {
     `VLTD Dealer in ${state.name}: AIS 140 VLTD Tracking, All ${rtoCount} RTOs`,
     `VLTD Dealer in ${state.name}: AIS 140 VLTD Fitment`,
     `VLTD in ${state.name}: AIS 140 VLTD Fitment`,
+    `VLTD in ${state.name}`,
   );
 }
 

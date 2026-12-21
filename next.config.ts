@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { NO_ACTIVATION_STATES } from "./src/lib/approvals";
 
 const nextConfig: NextConfig = {
   // Preview and production copies on *.vercel.app and *.amplifyapp.com must never be
@@ -46,6 +47,14 @@ const nextConfig: NextConfig = {
         destination: "https://www.naviqbharat.com/:path*",
         statusCode: 301,
       },
+      // States where we cannot activate: /rto-partner/<state> sends everyone to /rto-partner
+      // (temporary, this can change). Its district/RTO URLs go there in one hop too, not
+      // through /rto-partner/<state> first. Must stay above the generic rule below.
+      ...NO_ACTIVATION_STATES.map((state) => ({
+        source: `/rto-partner/${state}/:rest+`,
+        destination: "/rto-partner",
+        statusCode: 307,
+      })),
       // One page per RTO: the partner programme stops at state level. Old district and
       // RTO partner URLs (/rto-partner/{state}/{district}[/{rto}]) move to the state page.
       // /rto-partner/invite is a real page and is left alone.

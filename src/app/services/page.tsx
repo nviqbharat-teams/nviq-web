@@ -30,7 +30,7 @@ import { HeroEyebrow } from "@/components/hero/hero-text";
 // in one clear next step (form or WhatsApp) so no visitor leaves without a way
 // to ask for a price. Claims here match the rest of the site; no invented numbers.
 
-const title = "All NViQ Services: AIS 140 & Mines VLTD, Live Tracking, RTO Work & Partner Program";
+const title = "All NViQ Services: AIS 140 VLTD, Tracking & RTO Work";
 const description =
   "Everything NViQ does in one place: AIS 140 and mines VLTD fitment with Vahan tagging, live tracking on the same device, fitness, permit and RC work, and a partner programme for RTO agents.";
 

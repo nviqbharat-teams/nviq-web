@@ -24,7 +24,7 @@ import { whatsappHref } from "@/lib/contact";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
-  title: "About NViQ Bharat — Vehicle Intelligence & Compliance Management Platform",
+  title: "About NViQ Bharat: Vehicle Compliance & Fleet Platform",
   description:
     "NViQ Bharat brings vehicle intelligence, fleet management and digital RTO compliance services together on one platform for corporates, multi-fleet operators, logistics companies and schools across India.",
 };

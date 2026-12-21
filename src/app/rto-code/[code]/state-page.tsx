@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import type { MasterState } from "@/data/india-rto-master";
+import { ALL_INDIA_STATES, type MasterState } from "@/data/india-rto-master";
 import { getRtoOfficeDetails, type RtoOfficeDetails } from "@/data/rto-office-details";
 import { formatFactDate, getMatrixState, stateFacts } from "@/data/vltd-matrix";
 import { getStateRules } from "@/data/vltd-state-rules";
@@ -9,6 +9,13 @@ import { canActivate } from "@/lib/approvals";
 import { UNCONFIRMED_CODES, cleanOfficeName, rtoCodeSlug, rtoStateHref, rtosInState, spokenCode } from "@/lib/rto-code";
 
 const BASE = "https://www.naviqbharat.com";
+
+/** Three states either side in A to Z order, so every state page is linked from a few others, not only the hub. */
+function nearbyStates(state: MasterState) {
+  const sorted = [...ALL_INDIA_STATES].sort((a, b) => a.name.localeCompare(b.name));
+  const i = sorted.findIndex((x) => x.slug === state.slug);
+  return sorted.filter((_, j) => j !== i && Math.abs(j - i) <= 3);
+}
 
 /** One page per state listing every code (Google manual action on /rto-code/, Dec 2026). */
 function stateData(state: MasterState) {
@@ -52,7 +59,9 @@ const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en
 
 export function stateRtoMetadata(state: MasterState): Metadata {
   const { rtos, districts, first, last, area } = stateData(state);
-  const title = `${state.name} RTO Codes: ${rtos.length} ${state.code} Codes and Districts`;
+  const fullTitle = `${state.name} RTO Codes: ${rtos.length} ${state.code} Codes and Districts`;
+  // The layout adds " | NViQ" (7 characters); keep the whole title under 60.
+  const title = fullTitle.length <= 53 ? fullTitle : `${state.name} RTO Codes: ${rtos.length} ${state.code} Codes`.length <= 53 ? `${state.name} RTO Codes: ${rtos.length} ${state.code} Codes` : `${state.name} RTO Codes`;
   const description = `List of ${rtos.length} RTO codes in ${state.name} (${spokenCode(first.code)} to ${spokenCode(last.code)}), with the RTO office and district for each, across ${districts} ${
     districts > 1 ? "districts" : "district"
   } of the ${area}.`;
@@ -224,6 +233,17 @@ export function StateRtoCodes({ state }: { state: MasterState }) {
         <Link href="/rto-code" className={textLink}>
           RTO codes of other states, and how to read a number plate
         </Link>
+        <p className="mt-4 text-sm text-slate-700">
+          Other states:{" "}
+          {nearbyStates(state).map((o, i) => (
+            <span key={o.slug}>
+              {i > 0 && ", "}
+              <Link href={rtoStateHref(o.slug)} className={textLink}>
+                {o.name} RTO codes
+              </Link>
+            </span>
+          ))}
+        </p>
         <p className="mt-5 max-w-3xl text-slate-600">
           NViQ is a private company that fits vehicle tracking devices. This is not a government website and we are not an RTO. For official work, use the office&rsquo;s own contact details or parivahan.gov.in.
         </p>

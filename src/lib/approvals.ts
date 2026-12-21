@@ -14,7 +14,8 @@ export const STATE_APPROVALS: Record<string, { portal: string; url: string; en: 
  * States where our devices cannot be activated (owner confirmed Assam on 2026-12-17). Their
  * pages keep the rules but take no VLTD orders. Remove a state once activation works there.
  */
-const NO_ACTIVATION: ReadonlySet<string> = new Set(["assam"]);
+export const NO_ACTIVATION_STATES: readonly string[] = ["assam"];
+const NO_ACTIVATION: ReadonlySet<string> = new Set(NO_ACTIVATION_STATES);
 
 export const canActivate = (stateSlug: string) => !NO_ACTIVATION.has(stateSlug);
 

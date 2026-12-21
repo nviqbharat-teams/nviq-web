@@ -201,13 +201,27 @@ function gtagSafe(_command: string, _name: string, _params: Record<string, unkno
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.naviqbharat.com/api";
 
+/** Where a lead came from: a form the visitor filled in, or a tap on a call / WhatsApp / app link. */
+export type LeadSource = "form" | "call" | "whatsapp" | "app";
+
+const DEFAULT_LEAD_SOURCE: Record<LeadEvent, LeadSource> = {
+  call_click: "call",
+  whatsapp_click: "whatsapp",
+  app_download_click: "app",
+  quote_submit: "form",
+  partner_lead_submit: "form",
+  documents_upload: "form",
+};
+
 /** Report a lead action to GA4 (key event) and the backend session log. Never throws. */
-export function trackLead(event: LeadEvent, label = ""): void {
+export function trackLead(event: LeadEvent, label = "", source?: LeadSource): void {
   if (typeof window === "undefined") return;
   try {
     const geo = getPageGeo(window.location.pathname);
     const touch = getFirstTouch();
-    gtagSafe("event", event, {
+    const leadSource = source ?? DEFAULT_LEAD_SOURCE[event];
+    const params = {
+      lead_source: leadSource,
       page_path: window.location.pathname,
       // VLTD pages and guides report their kind (state_hub, vehicle, state_vehicle, guide,
       // fleet, city, rto); other pages keep the URL section as before.
@@ -218,7 +232,11 @@ export function trackLead(event: LeadEvent, label = ""): void {
       priority_tier: geo.priorityTier,
       lead_label: label.slice(0, 100),
       first_source: touch?.utm.source || (touch?.referrer ? safeHost(touch.referrer) : "direct"),
-    });
+    };
+    gtagSafe("event", event, params);
+    // GA4's standard lead event, fired once per saved form so forms can be reported (and set
+    // as a key event) apart from call and WhatsApp taps.
+    if (event === "quote_submit" || event === "partner_lead_submit") gtagSafe("event", "generate_lead", params);
 
     const sessionId = localStorage.getItem("nviq_session_id");
     if (!sessionId) return;

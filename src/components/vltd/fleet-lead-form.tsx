@@ -37,7 +37,7 @@ export default function FleetLeadForm() {
     setError("");
     setLoading(true);
     const summary = `Fleet size: ${size}\nVehicles: ${mix.join(", ") || "not given"}\nStates: ${states.join(", ") || "not given"}`;
-    trackLead("whatsapp_click", "fleet_form");
+    trackLead("whatsapp_click", "fleet_form", "form");
     window.open(whatsappHref(`Hi NViQ, I need a fleet quote for AIS 140 VLTD.\n${summary}\nMy number: ${digits}\n(Ref: ${getRefCode()})`), "_blank");
     try {
       await submitInquiry({

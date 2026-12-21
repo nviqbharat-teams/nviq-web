@@ -312,7 +312,7 @@ export const SEARCH_GUIDES_EN: Guide[] = [
       { q: "Can I fix a panic button error myself?", a: "Check that the button is not stuck or visibly broken, but wiring and the backend test need the dealer, because the button must pass the state's test before activation." },
     ],
     leadTopic: "VLTD offline / not sending data",
-    related: ["vltd-status-check", "vltd-not-showing-in-vahan", "vltd-renewal", "vltd-replacement", "vltd-panic-buttons"],
+    related: ["vltd-status-check", "vltd-not-showing-in-vahan", "vltd-renewal", "vltd-replacement", "vltd-panic-buttons", "gps-tracker-battery-drain-wiring-fixes"],
     reviewed: "2026-12-15",
   },
   {
