@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { BASE_URL } from "@/components/landing/landing-shared";
+import { BASE_URL, BreadcrumbJsonLd } from "@/components/landing/landing-shared";
 import { KitPage, PageHero, Section, SectionHead } from "@/components/landing/kit";
 import QuickLeadForm from "@/components/quick-lead-form";
 import { guidePath } from "@/components/guides/guide-view";
@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 export default function GuidesHub() {
   return (
     <KitPage>
+      <BreadcrumbJsonLd items={[{ name: "Home", href: "/" }, { name: "VLTD Guides", href: "/guides" }]} />
       <PageHero
         crumbs={[{ name: "Home", href: "/" }, { name: "VLTD Guides" }]}
         eyebrow="Free help · English & हिंदी"

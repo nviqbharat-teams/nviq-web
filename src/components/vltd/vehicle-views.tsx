@@ -44,7 +44,7 @@ import {
   type Vehicle,
 } from "@/data/vltd-matrix";
 import { stateApproval } from "@/lib/approvals";
-import { fitTitle } from "@/lib/vltd-titles";
+import { fitDescription, fitTitle } from "@/lib/vltd-titles";
 
 const BASE = "https://www.naviqbharat.com";
 
@@ -161,9 +161,9 @@ export function vehicleMeta(v: Vehicle): Metadata {
     `VLTD for ${v.short}: Rules & Fitment`,
     `${v.short} VLTD Rules`,
   );
-  const description = term
+  const description = fitDescription(term
     ? `Applying for or renewing a ${term.phrase}? ${CHECKS[kindOf(v)][0].text} Required in ${required} of ${MATRIX_STATES.length} states we cover; fitted at your yard.`
-    : `Does a ${v.short.toLowerCase()} need an AIS 140 VLTD? ${v.why} Required in ${required} of ${MATRIX_STATES.length} states we cover; state-by-state status, what gets checked and documents. Updated ${formatFactDate(RULES_AS_OF)}.`;
+    : `Does a ${v.short.toLowerCase()} need an AIS 140 VLTD? ${v.why} Required in ${required} of ${MATRIX_STATES.length} states we cover; state-by-state status, what gets checked and documents. Updated ${formatFactDate(RULES_AS_OF)}.`);
   const url = `${BASE}${vehicleHref(v)}`;
   return {
     title,
@@ -298,9 +298,9 @@ export function stateVehicleMeta(s: StateMatrixData, v: Vehicle): Metadata {
     `${v.short} VLTD in ${s.name}`,
   );
   const latest = stateFacts(s, v.slug)[0];
-  const description = `${STATUS_TEXT[st].label}: ${v.short.toLowerCase()} in ${s.name} need an AIS 140 VLTD${term ? ` for the ${term.phrase}` : ""}. ${
+  const description = fitDescription(`${STATUS_TEXT[st].label}: ${v.short.toLowerCase()} in ${s.name} need an AIS 140 VLTD${term ? ` for the ${term.phrase}` : ""}. ${
     latest ? `${latest.text.slice(0, 90).replace(/\s\S*$/, "")}…` : v.why
-  } Fitment across ${s.cities.slice(0, 3).map((c) => c.name).join(", ")}.`;
+  } Fitment across ${s.cities.slice(0, 3).map((c) => c.name).join(", ")}.`);
   const url = `${BASE}${stateVehicleHref(s, v)}`;
   return {
     title,

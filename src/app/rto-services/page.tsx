@@ -2,12 +2,12 @@ import { Metadata } from "next";
 import { X } from "lucide-react";
 import RtoServiceInquiryForm from "@/components/rto/rto-service-inquiry-form";
 import { SERVICE_OPTIONS } from "@/components/landing/rto-service-view";
-import { BASE_URL, getPriorityStates } from "@/components/landing/landing-shared";
+import { BASE_URL, BreadcrumbJsonLd, getPriorityStates } from "@/components/landing/landing-shared";
 import Link from "next/link";
 import { KitPage, PageHero, Section, SectionHead, Steps, LinkRows, ChipLinks, FinalCta, AnchorButton, textLink } from "@/components/landing/kit";
 import { RTO_SERVICES } from "@/data/rto-services";
 
-const title = "RTO Services for Commercial Vehicles | Fitness, RC Transfer, NOC";
+const title = "RTO Services for Trucks & Buses: Fitness, RC, NOC";
 const description =
   "Fitness certificate, goods permit, new registration, RC transfer, NOC and loan removal for commercial vehicles. Vahan checked and the total cost told before any work starts.";
 
@@ -34,6 +34,7 @@ const NOT_NEEDED = [
 export default function RtoServicesHub() {
   return (
     <KitPage>
+      <BreadcrumbJsonLd items={[{ name: "Home", href: "/" }, { name: "RTO services", href: "/rto-services" }]} />
       <PageHero
         crumbs={[{ name: "Home", href: "/" }, { name: "RTO services" }]}
         eyebrow="Commercial vehicle RTO work"

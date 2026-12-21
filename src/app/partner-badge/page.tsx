@@ -1,3 +1,4 @@
+import { canActivate } from "@/lib/approvals";
 import { Metadata } from "next";
 import Link from "next/link";
 import PartnerBadgeBuilder, { type BadgeRto } from "@/components/tools/partner-badge-builder";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 function badgeRtos(): BadgeRto[] {
-  return getAllStates().flatMap((s) =>
+  return getAllStates().filter((s) => canActivate(s.slug)).flatMap((s) =>
     s.cities.flatMap((c) => c.rtos.map((r) => ({ s: s.slug, sn: s.name, c: c.slug, cn: c.name, r: r.slug, code: r.code })))
   );
 }

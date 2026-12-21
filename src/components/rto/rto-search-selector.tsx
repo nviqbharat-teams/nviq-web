@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
+import { canActivate } from "@/lib/approvals";
 import {
   ALL_INDIA_STATES,
   searchAllIndiaRtos,
@@ -328,7 +329,7 @@ export default function RtoSearchSelector() {
             return (
               <Link
                 key={st.slug}
-                href={`/rto-partner/${st.slug}`}
+                href={canActivate(st.slug) ? `/rto-partner/${st.slug}` : "/rto-partner"}
                 className="p-4 rounded-xl bg-white border border-gray-200 hover:border-blue-400 hover:shadow-md transition-all flex flex-col justify-between group shadow-2xs"
               >
                 <div>

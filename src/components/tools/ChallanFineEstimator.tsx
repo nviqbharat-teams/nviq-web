@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import QuickLeadForm from "@/components/quick-lead-form";
 
 type VehicleId = "truck" | "pickup" | "bus" | "taxi" | "tanker";
 
@@ -1111,6 +1112,21 @@ export default function ChallanFineEstimator({ ctaHref = "/contact" }: { ctaHref
                   → Talk to NaviqBharat on WhatsApp
                 </a>
               </p>
+            </div>
+
+            <div className="mt-5">
+              <QuickLeadForm
+                topic={`Pending challan help for ${currentVehicle.label}`}
+                source="tool_challan_estimator"
+                productOfInterest="general"
+                context={{
+                  vehicleCategory: currentVehicle.label,
+                  offences: lines.map((l) => l.label).join("; "),
+                  estimatedFine: totalDisplay ?? "",
+                }}
+                heading="Send this result to our team on WhatsApp"
+                subheading="Share your number and vehicle. We check the challan on Vahan and tell you the steps and the cost to clear it."
+              />
             </div>
           </>
         )}

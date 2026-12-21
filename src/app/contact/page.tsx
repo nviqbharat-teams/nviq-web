@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import ContactClient from "./contact-client";
 
 export const metadata: Metadata = {
-  title: "Contact Us | NViQ AIS 140 VLTD & Mines VLTD Support India",
+  title: "Contact NViQ: AIS 140 VLTD & Mines VLTD Support",
   description:
     "Get in touch with NViQ Technologies for AIS 140 VLTD fitment, RTO consultant partnerships, or commercial fleet tracking support across India.",
   keywords: [
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     "fleet gps contact india",
   ],
   openGraph: {
-    title: "Contact Us | NViQ AIS 140 VLTD & Mines VLTD Support India",
+    title: "Contact NViQ: AIS 140 VLTD & Mines VLTD Support",
     description:
       "Get in touch with NViQ Technologies for AIS 140 VLTD fitment, or dealer inquiries.",
     url: "https://www.naviqbharat.com/contact",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Us | NViQ AIS 140 VLTD & Mines VLTD Support India",
+    title: "Contact NViQ: AIS 140 VLTD & Mines VLTD Support",
     description:
       "Get in touch with NViQ Technologies for AIS 140 VLTD fitment, or dealer inquiries.",
     images: ["/logo.jpeg"],

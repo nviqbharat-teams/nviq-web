@@ -79,7 +79,7 @@ export default function ServiceLeadForm({
       rtoWork: { slug, label, group: "vehicle" },
     }).catch(() => {});
     trackEvent("service_form_submit", { service: slug });
-    trackLead("whatsapp_click", source);
+    trackLead("whatsapp_click", source, "form");
 
     // 2. Open WhatsApp with the request filled in.
     const href = whatsappHref(`${waIntro}\nVehicle no: ${vno}\nMy number: ${digits}\n(Ref: ${getRefCode()})`);

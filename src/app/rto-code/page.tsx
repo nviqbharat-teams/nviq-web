@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { ALL_INDIA_STATES } from "@/data/india-rto-master";
 import Link from "next/link";
+import { BreadcrumbJsonLd } from "@/components/landing/landing-shared";
 import { KitPage, PageHero, Section, SectionHead, FaqSection, textLink } from "@/components/landing/kit";
 import RtoCodeLookup from "@/components/rto/rto-code-lookup";
 import { RTO_CODE_FAQS, RTO_CODE_SOURCES } from "@/data/rto-code-faqs";
@@ -34,6 +35,7 @@ export default function RtoCodeIndexPage() {
   const states = [...ALL_INDIA_STATES].sort((a, b) => a.name.localeCompare(b.name));
   return (
     <KitPage>
+      <BreadcrumbJsonLd items={[{ name: "Home", href: "/" }, { name: "RTO Codes", href: "/rto-code" }]} />
       <PageHero
         crumbs={[{ name: "Home", href: "/" }, { name: "RTO Codes" }]}
         eyebrow="All India RTO codes"

@@ -196,7 +196,7 @@ const ALL_RTO_SERVICES: RtoService[] = [
     slug: "commercial-vehicle-registration",
     name: "New Commercial Vehicle Registration",
     short: "New Registration",
-    searchTitle: "New Commercial Vehicle Registration | VLTD Before Registration",
+    searchTitle: "New Commercial Vehicle Registration with VLTD",
     metaDescription:
       "Register a new truck, bus or taxi. VLTD fitted before registration and updated on Vahan, so delivery is not delayed. For owners and dealers.",
     intro:
