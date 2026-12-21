@@ -37,6 +37,7 @@ function pages(): SitemapEntry[] {
     entry("/tools/panic-button-calculator", UPDATED.tools),
     entry("/tools/fitness-checklist", UPDATED.tools),
     entry("/tools/vltd-price", UPDATED.tools),
+    entry("/tools/challan-fine-estimator", UPDATED.tools),
     // RTO partner programme: the hub only. Its 36 state pages are a noindex template.
     entry("/rto-partner", UPDATED.partner),
   ];

@@ -1,14 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Preview and production copies on *.vercel.app must never be indexed. The live site
-  // (www.naviqbharat.com) does not match. The Amplify default domain is handled in the
-  // Amplify console instead: there, the app cannot be sure which host the visitor used.
+  // Preview and production copies on *.vercel.app and *.amplifyapp.com must never be
+  // indexed. The live site (www.naviqbharat.com) does not match.
   async headers() {
     return [
       {
         source: "/:path*",
         has: [{ type: "host", value: "(?<host>.*)\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(?<host>.*)\\.amplifyapp\\.com" }],
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];

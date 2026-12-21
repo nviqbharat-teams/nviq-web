@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Check } from "lucide-react";
 import RtoServiceInquiryForm from "@/components/rto/rto-service-inquiry-form";
 import { RTO_SERVICES, type RtoService } from "@/data/rto-services";
@@ -113,6 +114,15 @@ export default function RtoServiceView({ svc, state }: { svc: RtoService; state?
               ))}
             </ul>
             <p className="mt-4 text-sm text-slate-500">Exact list and fees vary by state and vehicle. We confirm after checking Vahan.</p>
+            {svc.slug === "fitness-certificate" && (
+              <p className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-slate-700">
+                Pending challans can stop your fitness file.{" "}
+                <Link href="/tools/challan-fine-estimator" className={textLink}>
+                  Estimate your challan amount for free
+                </Link>
+                , pay it on Parivahan, then book your fitness slot.
+              </p>
+            )}
           </div>
         </div>
       </Section>

@@ -157,22 +157,22 @@ export const VEHICLE_HELP: VehicleHelp[] = [
     ],
     en: {
       short: "Challan help",
-      title: "Check & Clear Pending Vehicle Challans (e-Challan Help)",
+      title: "Check & Pay Commercial Vehicle e-Challan Fine (2026 Help)",
       description:
-        "Pending e-challans holding up fitness, RC transfer or NOC? Send your vehicle number: we list every challan, help you pay online ones and tell you what goes to the court.",
-      eyebrow: "e-Challan · pending fines",
-      h1: "Find and clear pending challans on your vehicle",
+        "Estimate truck, bus & taxi challan fines under the MV Act (Jan Vishwas 2026) and get help checking and paying pending e-challans before fitness, RC transfer or NOC.",
+      eyebrow: "e-Challan · 2026 MV Act fines & clearance",
+      h1: "Truck, Bus & Taxi Challan: Check Fine Amount and Clear Pending Challans (2026)",
       intro:
-        "Unpaid challans can hold up fitness, RC transfer and NOC work. Send your vehicle number and we list every pending challan, help you pay the ones that can be paid online and tell you which ones need the court.",
-      points: ["Every pending challan listed", "Online ones paid, receipt on WhatsApp", "Honest advice on court challans"],
-      whatTitle: "What we help with",
+        "Calculate your Motor Vehicles Act challan amount below, or send your vehicle number to list every pending e-challan, pay online ones on Parivahan, and settle court challans before fitness or RC transfer.",
+      points: ["Instant 2026 fine estimate", "Every pending challan listed", "Online payment & receipt on WhatsApp"],
+      whatTitle: "What We Help With",
       what: [
         { title: "Challan check", text: "All pending e-challans on the vehicle number, with date, offence and amount." },
         { title: "Online payment", text: "Challans that can be paid online, paid on the official e-challan system." },
         { title: "Court challans", text: "Which challans have gone to a virtual or regular court, and the steps to settle them." },
         { title: "Before RTO work", text: "A clean check before fitness, transfer or NOC so the application is not stopped." },
       ],
-      stepsTitle: "How it works",
+      stepsTitle: "How to Check Pending Challans on Your Vehicle",
       steps: [
         { title: "Send your vehicle number", text: "Fill in the form or message us on WhatsApp." },
         { title: "We list the challans", text: "You see every pending challan and our service charge before you pay anything." },
@@ -187,16 +187,24 @@ export const VEHICLE_HELP: VehicleHelp[] = [
       note: "We cannot cancel or reduce a valid challan. If you think a challan is wrong, it has to be disputed with the traffic police or the court; we tell you where.",
       faqs: [
         {
-          q: "Can pending challans stop my RTO work?",
-          a: "Yes. Many RTOs do not process fitness, RC transfer or NOC while challans are pending on the vehicle. Clearing them first saves a second trip.",
+          q: "What is the fine for truck overloading in 2026?",
+          a: "₹20,000 plus ₹2,000 per excess tonne under s.194(1), plus unloading charges. On NH toll plazas there is also 2× toll for 10–40% overload and 4× above 40% (since 15 Apr 2026).",
         },
         {
-          q: "Can you get my challan cancelled or reduced?",
-          a: "No. A valid fine has to be paid as issued. If a challan is wrong, it can be disputed with the issuing police or the court, and we tell you how.",
+          q: "What changed in challans after the Jan Vishwas Act 2026?",
+          a: "Several offences moved from criminal fines to civil penalties. First-time s.177, s.177A and s.194F cases now get a written warning. No-permit is ₹10,000 first time and ₹20,000 repeat. No-insurance became the higher of 3× premium or ₹5,000 (5× or ₹10,000 repeat).",
         },
         {
-          q: "Why can't some challans be paid online?",
-          a: "Challans sent to a virtual or regular court are settled there. We tell you which ones they are and what the next step is.",
+          q: "Is there a fine if the AIS-140 VLTD is not working?",
+          a: "No fixed central fine, but fitness and permit renewals stay blocked until the VLTD is active and tagged on Vahan.",
+        },
+        {
+          q: "What is the fine for extra passengers in a bus?",
+          a: "₹200 for every extra passenger under s.194A, and the vehicle can be held until they get down.",
+        },
+        {
+          q: "Can a pending challan stop fitness renewal?",
+          a: "Yes. Many RTOs won't process fitness, RC transfer or NOC with challans pending. Clear them on echallan.parivahan.gov.in first.",
         },
       ],
       formHeading: "Check challans on my vehicle",
