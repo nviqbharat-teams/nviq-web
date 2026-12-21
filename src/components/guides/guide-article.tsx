@@ -240,6 +240,24 @@ export function GuideArticle({ guide, crumbs, related, sources, twin, labels, wa
                 <Body s={s} />
               </section>
             ))}
+            {lang === "en" && guide.slug === "rajasthan-vltd-rules" && (
+              <p className="mt-8 max-w-[65ch] rounded-[12px] bg-[#F2F4F7] p-5 leading-relaxed text-slate-800">
+                Got stopped at a Rajasthan check-post for overloading or a permit issue? Work out the amount before you pay with our free{" "}
+                <Link href="/tools/challan-fine-estimator" className={textLink}>
+                  truck &amp; bus challan fine calculator
+                </Link>
+                . It shows the MV Act figure for first-time and repeat offences.
+              </p>
+            )}
+            {lang === "en" && guide.slug === "vltd-not-showing-in-vahan" && (
+              <p className="mt-8 max-w-[65ch] rounded-[12px] bg-[#F2F4F7] p-5 leading-relaxed text-slate-800">
+                While your VLTD tagging is pending, clear any old challans too. RTOs usually won&apos;t renew fitness with challans pending. Check what each one should cost with the{" "}
+                <Link href="/tools/challan-fine-estimator" className={textLink}>
+                  commercial vehicle challan fine estimator
+                </Link>
+                .
+              </p>
+            )}
             <ul className="mt-8 space-y-3">
               {(topic ? [topic.link] : [{ href: "/tools/ais-140-checker", label: labels.tools }, { href: "/tools/panic-button-calculator", label: t.panic }]).map((l) => (
                 <li key={l.href}>

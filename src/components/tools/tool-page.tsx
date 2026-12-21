@@ -14,6 +14,7 @@ export const TOOLS = [
   { href: "/tools/panic-button-calculator", name: "How many panic buttons do I need?", text: "Enter your seating capacity. See the number of buttons and where they go." },
   { href: "/tools/fitness-checklist", name: "Fitness document checklist", text: "Every document and fitting your vehicle needs before the fitness inspection." },
   { href: "/tools/vltd-price", name: "VLTD price for your fleet", text: "What the price covers, and a quote for your vehicle count." },
+  { href: "/tools/challan-fine-estimator", name: "Challan fine estimator", text: "Estimate 2026 MV Act fines for overloading, no permit, insurance, speeding & more." },
 ];
 
 export default function ToolPage({

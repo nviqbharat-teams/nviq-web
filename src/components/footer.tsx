@@ -44,6 +44,7 @@ const COLUMNS = [
       { href: "/tools/panic-button-calculator", label: "Panic buttons by seats" },
       { href: "/tools/fitness-checklist", label: "Fitness checklist" },
       { href: "/tools/vltd-price", label: "Get today's price" },
+      { href: "/tools/challan-fine-estimator", label: "Challan fine estimator" },
     ],
   },
   {
