@@ -7,6 +7,7 @@ import NeedsGrid from "@/components/home/needs-grid";
 import PlanPillars from "@/components/home/plan-pillars";
 import HowItWorks from "@/components/home/how-it-works";
 import SegmentSplit from "@/components/home/segment-split";
+import FuelPrices from "@/components/home/fuel-prices";
 import HomeFaq from "@/components/home/home-faq";
 import SectionHead from "@/components/home/section-head";
 import { homeJsonLd } from "@/components/home/home-schema";
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
 // home, src/app/hi/page.tsx, renders the same sections 1–7 in Hindi):
 //   1 hero + quote form · 2 trust & govt portals · 3 services + VLTD checker
 //   4 yearly plan (4 cards, app badge) · 5 three steps · 6 single vs fleet
+//   6b petrol/diesel price by city (backend API, hourly revalidate)
 //   7 top six FAQs (FAQPage schema) · 8 state / RTO / truck directory, then the footer.
 // Only claims already made elsewhere on the site.
 
@@ -122,6 +124,7 @@ export default function Home() {
       <PlanPillars waHref={WA_GENERAL} />
       <HowItWorks />
       <SegmentSplit />
+      <FuelPrices />
       <HomeFaq faqs={HOME_TOP_FAQS} waHref={WA_GENERAL} />
 
       {/* 8. DIRECTORY: local pages for people and crawlers */}
