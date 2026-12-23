@@ -4,6 +4,7 @@ const DISALLOW = [
   "/rto-partner/invite",
   "/rto-partner/invite/*",
   "/api/",
+  "/fuel-prices", // price list for visitors, not for bots or scrapers
   "/*?*isApp=*",
   "/*?*isapp=*",
   "/*?*token=*",
