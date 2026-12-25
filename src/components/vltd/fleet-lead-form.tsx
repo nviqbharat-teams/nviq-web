@@ -38,20 +38,22 @@ export default function FleetLeadForm() {
     setLoading(true);
     const summary = `Fleet size: ${size}\nVehicles: ${mix.join(", ") || "not given"}\nStates: ${states.join(", ") || "not given"}`;
     trackLead("whatsapp_click", "fleet_form", "form");
+    // Start the save first: on phones the page is suspended once WhatsApp opens.
+    const saving = submitInquiry({
+      inquiryType: "fleet_inquiry",
+      fullName: name.trim() || "Website Visitor",
+      email: "",
+      phoneNumber: digits,
+      businessName: "N/A",
+      numberOfVehicles: size === "100+" ? 100 : Number(size.split("–").pop()) || 10,
+      fleetSize: size === "100+" ? 100 : Number(size.split("–").pop()) || 10,
+      message: `Fleet page request. ${summary.replace(/\n/g, ". ")}.`,
+      productOfInterest: "ais_140_vltd",
+      sourceElement: "fleet_form",
+    });
     window.open(whatsappHref(`Hi NViQ, I need a fleet quote for AIS 140 VLTD.\n${summary}\nMy number: ${digits}\n(Ref: ${getRefCode()})`), "_blank");
     try {
-      await submitInquiry({
-        inquiryType: "fleet_inquiry",
-        fullName: name.trim() || "Website Visitor",
-        email: "",
-        phoneNumber: digits,
-        businessName: "N/A",
-        numberOfVehicles: size === "100+" ? 100 : Number(size.split("–").pop()) || 10,
-        fleetSize: size === "100+" ? 100 : Number(size.split("–").pop()) || 10,
-        message: `Fleet page request. ${summary.replace(/\n/g, ". ")}.`,
-        productOfInterest: "ais_140_vltd",
-        sourceElement: "fleet_form",
-      });
+      await saving;
     } catch {
       // WhatsApp is already open, so the lead is not lost.
     } finally {
@@ -71,7 +73,7 @@ export default function FleetLeadForm() {
       <p className="mt-1 text-sm text-slate-600">Fleet price per vehicle, on request. One visit, one invoice.</p>
       {done ? (
         <div className="mt-5 border-l-4 border-[#0F8A4B] bg-emerald-50 p-4 text-sm text-emerald-950" role="status">
-          <p className="font-semibold">Request sent. WhatsApp is opening with your fleet details.</p>
+          <p className="font-semibold">Request saved. WhatsApp is opening with your fleet details. Our fleet team will connect with you shortly.</p>
           <p className="mt-1">
             If it did not open,{" "}
             <a className="font-semibold underline" href={whatsappHref("Hi NViQ, I want a fleet quote.")} target="_blank" rel="noopener noreferrer">

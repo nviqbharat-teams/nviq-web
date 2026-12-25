@@ -4,7 +4,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { submitInquiry, trackEvent } from "@/lib/api";
 import { Select } from "@/components/ui/select";
-import { SALES_PHONES_DISPLAY, SUPPORT_PHONE_DISPLAY } from "@/lib/contact";
+import { SALES_PHONES_DISPLAY, SUPPORT_PHONE_DISPLAY, whatsappHref } from "@/lib/contact";
+import { getRefCode, trackLead } from "@/lib/lead-attribution";
 import { PhoneText } from "@/components/phone-text";
 
 export default function ContactClient() {
@@ -46,7 +47,19 @@ export default function ContactClient() {
       productOfInterest: "general",
     };
 
-    const res = await submitInquiry(payload);
+    // Open WhatsApp inside the tap itself (phones block it after an await) while the
+    // inquiry is saved at the same time.
+    const digits = form.phone.replace(/\D/g, "").slice(-10);
+    const saving = submitInquiry(payload);
+    trackLead("whatsapp_click", "contact-form", "form");
+    window.open(
+      whatsappHref(
+        `Hi NViQ, I sent a message from the Contact page.\nName: ${form.name.trim()}${form.fleet ? `\nFleet size: ${form.fleet}` : ""}${form.message.trim() ? `\nMessage: ${form.message.trim()}` : ""}\nMy number: ${digits}\n(Ref: ${getRefCode()})`
+      ),
+      "_blank"
+    );
+
+    const res = await saving;
     setLoading(false);
     if (res.success) {
       setSubmitted(true);
@@ -148,7 +161,7 @@ export default function ContactClient() {
                     We&apos;ve Got Your Message!
                   </h3>
                   <p className="text-[15px] text-slate-500 leading-relaxed max-w-[360px]">
-                    Our team will reach out to you within 24-48 hours on your phone number or email.
+                    Your details are saved and WhatsApp is opening with your message. The respective NViQ team will connect with you on your phone number or email.
                   </p>
                   <button
                     type="button"

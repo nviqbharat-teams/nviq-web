@@ -44,7 +44,7 @@ const LABELS = {
     vno: "Vehicle number (optional)",
     submit: "Get my price on WhatsApp",
     sending: "Sending…",
-    done: "✓ Request received. WhatsApp is opening: send the message and we reply with the price.",
+    done: "✓ Request received and saved. WhatsApp is opening: send the message. Our team will connect with you shortly.",
     invalid: "Please enter a valid 10-digit mobile number",
   },
   hi: {
@@ -60,7 +60,7 @@ const LABELS = {
     vno: "गाड़ी नंबर (वैकल्पिक)",
     submit: "WhatsApp पर मेरा रेट पाएं",
     sending: "भेज रहे हैं…",
-    done: "✓ रिक्वेस्ट मिल गई। WhatsApp खुल रहा है: मैसेज भेजें, हम रेट भेजेंगे।",
+    done: "✓ रिक्वेस्ट मिल गई और सेव हो गई। WhatsApp खुल रहा है: मैसेज भेजें। हमारी टीम जल्द आपसे संपर्क करेगी।",
     invalid: "कृपया सही 10 अंकों का मोबाइल नंबर डालें",
   },
 } as const;
@@ -71,14 +71,14 @@ const CHECK_LABELS = {
     sub: "We tell you what to fix and who can fix it. Monday to Saturday, 9 am to 7 pm.",
     vno: "Vehicle number",
     submit: "Check my vehicle on WhatsApp",
-    done: "✓ Request received. WhatsApp is opening: send the message and add a photo of the device label.",
+    done: "✓ Request received. WhatsApp is opening: send the message and add a photo of the device label. Our team will connect with you shortly.",
   },
   hi: {
     heading: "अपना गाड़ी नंबर भेजें",
     sub: "हम बताएंगे कि क्या ठीक करना है और कौन करेगा। सोमवार से शनिवार, सुबह 9 से शाम 7 बजे।",
     vno: "गाड़ी नंबर",
     submit: "WhatsApp पर गाड़ी चेक कराएं",
-    done: "✓ रिक्वेस्ट मिल गई। WhatsApp खुल रहा है: मैसेज भेजें और डिवाइस के लेबल की फोटो जोड़ें।",
+    done: "✓ रिक्वेस्ट मिल गई। WhatsApp खुल रहा है: मैसेज भेजें और डिवाइस के लेबल की फोटो जोड़ें। हमारी टीम जल्द आपसे संपर्क करेगी।",
   },
 } as const;
 
@@ -127,6 +127,18 @@ export default function QuickLeadForm({
     // Open WhatsApp inside the tap itself: phones block window.open() once an
     // await has run, which left visitors on "WhatsApp is opening…" with no chat.
     trackLead("whatsapp_click", `${source}_form`, "form");
+    // Start the save first: on phones the page is suspended once WhatsApp opens.
+    const saving = submitInquiry({
+      inquiryType: "fleet_inquiry",
+      fullName: name.trim() || "Website Visitor",
+      email: "",
+      phoneNumber: digits,
+      businessName: "N/A",
+      numberOfVehicles: vehicles,
+      message: `${topic}. Vehicles: ${fleet}.${vehicleNo ? ` Vehicle no: ${vehicleNo}.` : ""}${contextLine ? ` Details: ${contextLine}.` : ""}`,
+      productOfInterest,
+      sourceElement: source,
+    });
     window.open(
       whatsappHref(
         `${intent === "check" ? `Hi NViQ, please check my vehicle: ${topic}.` : `Hi NViQ, please send today's price for ${topic}.`}${name.trim() ? `\nName: ${name.trim()}` : ""}\nVehicles: ${fleet}${vehicleNo ? `\nVehicle no: ${vehicleNo}` : ""}${contextLine ? `\nDetails: ${contextLine}` : ""}\nMy number: ${digits}\n(Ref: ${getRefCode()})`
@@ -134,17 +146,7 @@ export default function QuickLeadForm({
       "_blank"
     );
     try {
-      await submitInquiry({
-        inquiryType: "fleet_inquiry",
-        fullName: name.trim() || "Website Visitor",
-        email: "",
-        phoneNumber: digits,
-        businessName: "N/A",
-        numberOfVehicles: vehicles,
-        message: `${topic}. Vehicles: ${fleet}.${vehicleNo ? ` Vehicle no: ${vehicleNo}.` : ""}${contextLine ? ` Details: ${contextLine}.` : ""}`,
-        productOfInterest,
-        sourceElement: source,
-      });
+      await saving;
     } finally {
       setLoading(false);
       setDone(true);

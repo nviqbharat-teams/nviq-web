@@ -3,6 +3,7 @@
 import React, { useEffect, useId, useState } from "react";
 import { whatsappHref } from "@/lib/contact";
 import { submitInquiry, trackEvent } from "@/lib/api";
+import { getRefCode, trackLead } from "@/lib/lead-attribution";
 import { Select } from "@/components/ui/select";
 
 export type LeadPlan = "starter" | "professional" | "enterprise";
@@ -115,7 +116,19 @@ export function LeadModal({ open, plan, onClose }: LeadModalProps) {
       productOfInterest: "gps_fleet_tracking",
     };
 
-    const res = await submitInquiry(payload);
+    // Open WhatsApp inside the tap itself: phones block window.open() once an await has run.
+    // The inquiry is saved at the same time, so the lead is kept even if WhatsApp is not sent.
+    const digits = form.phone.replace(/\D/g, "").slice(-10);
+    const saving = submitInquiry(payload);
+    trackLead("whatsapp_click", `lead-modal-${plan}`, "form");
+    window.open(
+      whatsappHref(
+        `Hi NViQ, I want the ${PLAN_LABELS[plan]} plan.${form.fullName.trim() ? `\nName: ${form.fullName.trim()}` : ""}\nVehicles: ${form.fleetSize || "not given"}\nMy number: ${digits}\n(Ref: ${getRefCode()})`
+      ),
+      "_blank"
+    );
+
+    const res = await saving;
     setLoading(false);
     if (res.success) {
       setSubmitted(true);
@@ -168,7 +181,7 @@ export function LeadModal({ open, plan, onClose }: LeadModalProps) {
           <div className="lead-modal__success" role="status">
             <p className="lead-modal__success-title">Request received</p>
             <p className="lead-modal__success-text">
-              Our team will call you shortly with your {PLAN_LABELS[plan].toLowerCase()} price. Need it right now? <a href={whatsappHref("Hi NViQ, I want today's price.")} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>.
+              Your details are saved and WhatsApp is opening: send the message to confirm. Our sales team will connect with you shortly with your {PLAN_LABELS[plan].toLowerCase()} price. WhatsApp did not open? <a href={whatsappHref("Hi NViQ, I want today's price.")} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>.
             </p>
             <button type="button" className="lead-modal__submit" onClick={onClose}>
               Close
@@ -229,7 +242,7 @@ export function LeadModal({ open, plan, onClose }: LeadModalProps) {
             )}
 
             <button type="submit" className="lead-modal__submit" disabled={loading}>
-              {loading ? "Activating Plan..." : PLAN_CTA[plan]}
+              {loading ? "Sending..." : PLAN_CTA[plan]}
               {!loading && <span aria-hidden="true">→</span>}
             </button>
           </form>
