@@ -47,6 +47,18 @@ export default function PlateLeadForm({ lang = "en" }: { lang?: Lang }) {
     trackEvent("hero_form_submit", { form: "home_hero", vehicle_count: fleet, has_vehicle_no: !!vno });
     // Open WhatsApp inside the tap itself: phones block window.open() after an await.
     trackLead("whatsapp_click", "home_plate_form", "form");
+    // Start the save first: on phones the page is suspended once WhatsApp opens.
+    const saving = submitInquiry({
+      inquiryType: "fleet_inquiry",
+      fullName: who || "Website Visitor",
+      email: "",
+      phoneNumber: digits,
+      businessName: "N/A",
+      numberOfVehicles: vehicles,
+      message: `Home page price request${lang === "hi" ? " (Hindi)" : ""}. Vehicles: ${fleet}.${vno ? ` Vehicle no: ${vno}.` : ""}`,
+      productOfInterest: "ais_140_vltd",
+      sourceElement: lang === "hi" ? "hi_home_plate_form" : "home_plate_form",
+    });
     window.open(
       whatsappHref(
         `${t.waIntro}${who ? `\nName: ${who}` : ""}\nVehicles: ${fleet}${vno ? `\nVehicle no: ${vno}` : ""}\nMy number: ${digits}\n(Ref: ${getRefCode()})`
@@ -54,17 +66,7 @@ export default function PlateLeadForm({ lang = "en" }: { lang?: Lang }) {
       "_blank"
     );
     try {
-      await submitInquiry({
-        inquiryType: "fleet_inquiry",
-        fullName: who || "Website Visitor",
-        email: "",
-        phoneNumber: digits,
-        businessName: "N/A",
-        numberOfVehicles: vehicles,
-        message: `Home page price request${lang === "hi" ? " (Hindi)" : ""}. Vehicles: ${fleet}.${vno ? ` Vehicle no: ${vno}.` : ""}`,
-        productOfInterest: "ais_140_vltd",
-        sourceElement: lang === "hi" ? "hi_home_plate_form" : "home_plate_form",
-      });
+      await saving;
     } catch {
       // WhatsApp is already open, so the lead is not lost if the API is down.
     } finally {
