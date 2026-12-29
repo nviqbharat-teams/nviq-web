@@ -1,3 +1,4 @@
+import { VltdExtras } from "@/components/vltd/vltd-extras";
 import { Metadata } from "next";
 import { localRobots } from "@/lib/seo-scope";
 import { notFound } from "next/navigation";
@@ -78,7 +79,7 @@ export default async function TruckCategoryDetailPage({ params }: Props) {
   const waMessage = `Hi NViQ, I need AIS 140 VLTD fitment & certificate for ${cat.title}. Please share quotation.`;
 
   return (
-    <KitPage>
+    <KitPage theme="vltd">
       <JsonLdSchema
         pageTitle={`${cat.title} AIS 140 VLTD Fitment`}
         description={cat.shortDesc}
@@ -155,6 +156,8 @@ export default async function TruckCategoryDetailPage({ params }: Props) {
         </Section>
       )}
 
+
+      <VltdExtras blocks={["checker", "included", "app"]} />
 
       <FaqSection faqs={catFaqs} title={`${cat.title} questions`} track="trucks_category_faq_call" />
 

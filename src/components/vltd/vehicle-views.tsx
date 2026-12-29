@@ -2,6 +2,9 @@
 // vehicle in one state). Everything regulatory comes from src/data/vltd-matrix.ts;
 // "what gets checked" and "documents" below are grouped by kind of vehicle and only
 // restate those facts.
+import { VltdExtras } from "@/components/vltd/vltd-extras";
+import { RelatedRtoWork } from "@/components/vltd/vltd-sections";
+import { canActivate } from "@/lib/approvals";
 import Link from "next/link";
 import type { Metadata } from "next";
 import QuickLeadForm from "@/components/quick-lead-form";
@@ -201,7 +204,7 @@ export function VehicleView({ v }: { v: Vehicle }) {
   ];
 
   return (
-    <KitPage>
+    <KitPage theme="vltd">
       <JsonLdSchema pageTitle={`VLTD for ${v.name}`} description={answer} url={url} locationName="India" faqs={faqs} breadcrumbs={crumbs} />
       <PageHero
         crumbs={[{ name: "Home", href: "/" }, { name: "AIS 140 VLTD", href: "/vltd" }, { name: v.short }]}
@@ -258,6 +261,8 @@ export function VehicleView({ v }: { v: Vehicle }) {
         facts={[...(kind === "psv" && v.slug !== "pre-2019-psv" ? [] : national), ...stateLevel]}
       />
 
+      <VltdExtras blocks={["checker", "included", "app"]} />
+
       <FaqSection faqs={faqs} title={`${v.short} VLTD questions`} track="vltd_vehicle_faq_call" />
 
       {/* Each row of the state table links to that state's page, so no separate state list here. */}
@@ -270,6 +275,8 @@ export function VehicleView({ v }: { v: Vehicle }) {
           .
         </p>
       </Section>
+
+      <RelatedRtoWork tone="white" />
 
       <SourcesSection
         facts={[...national, ...stateLevel]}
@@ -346,7 +353,7 @@ export function StateVehicleView({ s, v }: { s: StateMatrixData; v: Vehicle }) {
   ];
 
   return (
-    <KitPage>
+    <KitPage theme="vltd">
       <JsonLdSchema pageTitle={`VLTD for ${v.name} in ${s.name}`} description={faqs[0].a} url={url} locationName={s.name} faqs={faqs} breadcrumbs={crumbs} />
       <PageHero
         crumbs={[{ name: "Home", href: "/" }, { name: "AIS 140 VLTD", href: "/vltd" }, { name: s.name, href: `/vltd/${s.slug}` }, { name: v.short }]}
@@ -392,6 +399,8 @@ export function StateVehicleView({ s, v }: { s: StateMatrixData; v: Vehicle }) {
 
       <PlacesSection state={s} showMining={kind === "mining"} showCities={kind !== "mining" || s.miningBelts.length === 0} tone="grey" />
 
+      <VltdExtras blocks={["app", "coverage"]} stateSlug={s.slug} stateName={s.name} />
+
       <FaqSection faqs={faqs} title={`${v.short} VLTD in ${s.name}: questions`} track="vltd_state_vehicle_faq_call" />
 
       <Section tone="grey" labelledBy="more-title">
@@ -411,6 +420,8 @@ export function StateVehicleView({ s, v }: { s: StateMatrixData; v: Vehicle }) {
           </div>
         )}
       </Section>
+
+      {canActivate(s.slug) && <RelatedRtoWork stateSlug={s.slug} stateName={s.name} tone="white" />}
 
       <SourcesSection facts={[...own, ...national]} />
 

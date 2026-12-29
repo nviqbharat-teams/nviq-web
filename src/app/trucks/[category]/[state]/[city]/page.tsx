@@ -1,3 +1,4 @@
+import { VltdExtras } from "@/components/vltd/vltd-extras";
 import { Metadata } from "next";
 import { localRobots } from "@/lib/seo-scope";
 import { notFound } from "next/navigation";
@@ -88,7 +89,7 @@ export default async function CityTruckCategoryPage({ params }: Props) {
   const otherCats = TRUCK_CATEGORIES.filter((tc) => tc.slug !== cat.slug && city.dominantCategories.includes(tc.slug));
 
   return (
-    <KitPage>
+    <KitPage theme="vltd">
       <JsonLdSchema
         pageTitle={`${city.name} ${cat.title} AIS 140 VLTD Fitment (${rtoCodesStr})`}
         description={`Doorstep AIS 140 fitment for ${cat.title} in ${city.name} (${rtoCodesStr}).`}
@@ -151,6 +152,8 @@ export default async function CityTruckCategoryPage({ params }: Props) {
         </Section>
       )}
 
+
+      <VltdExtras blocks={["checker", "included", "app"]} />
 
       <FaqSection faqs={cityCatFaqs} title={`${city.name} ${cat.title} questions`} track="trucks_city_faq_call" />
 

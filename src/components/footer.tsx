@@ -10,7 +10,7 @@ import { subscribeNewsletter, trackEvent } from "@/lib/api";
 import { useIsApp } from "@/context/is-app-context";
 import { SALES_PHONES_DISPLAY, SITE_DISPLAY, SUPPORT_PHONE_DISPLAY } from "@/lib/contact";
 import { PhoneText } from "@/components/phone-text";
-import { isInquiryOnlyPath, pageWhatsappHref } from "@/lib/nav-context";
+import { isChromelessPath, isHomePath, isInquiryOnlyPath, isRtoPath, pageWhatsappHref } from "@/lib/nav-context";
 import GooglePlayBadge from "@/components/app/google-play-badge";
 
 // Links grouped by what a visitor is looking for, not one long list.
@@ -19,8 +19,7 @@ const COLUMNS = [
     title: "Services",
     links: [
       { href: "/vltd", label: "AIS 140 VLTD fitment" },
-      { href: "/rto-services", label: "RTO services" },
-      { href: "/rto-services/fitness-certificate", label: "Fitness certificate" },
+      { href: "/rto-services", label: "Other RTO services" },
       { href: "/truck-passing/rajasthan", label: "Rajasthan truck passing" },
       { href: "/trucks", label: "Truck fleet VLTD tracking" },
       { href: "/services", label: "All services" },
@@ -40,6 +39,7 @@ const COLUMNS = [
   {
     title: "Free tools",
     links: [
+      { href: "/tools", label: "All free tools" },
       { href: "/tools/ais-140-checker", label: "Does my vehicle need VLTD?" },
       { href: "/tools/panic-button-calculator", label: "Panic buttons by seats" },
       { href: "/tools/fitness-checklist", label: "Fitness checklist" },
@@ -62,6 +62,53 @@ const COLUMNS = [
   },
 ];
 
+// Footer columns on RTO pages (/rto-services, /rto-agent, /rto-partner): RTO work and partners first.
+const RTO_COLUMNS = [
+  {
+    title: "RTO services",
+    links: [
+      { href: "/rto-services", label: "All RTO services" },
+      { href: "/rto-services/fitness-certificate", label: "Fitness certificate" },
+      { href: "/rto-services/national-permit", label: "National permit" },
+      { href: "/rto-services/goods-permit", label: "Goods carriage permit" },
+      { href: "/rto-services/tourist-permit", label: "All India tourist permit" },
+      { href: "/rto-services/taxi-permit", label: "Taxi / cab permit" },
+      { href: "/rto-services/bus-permit", label: "Bus permit" },
+    ],
+  },
+  {
+    title: "Vehicle papers",
+    links: [
+      { href: "/rto-services/commercial-vehicle-registration", label: "New vehicle registration" },
+      { href: "/rto-services/rc-transfer", label: "RC transfer" },
+      { href: "/rto-services/noc-other-state", label: "NOC for other state" },
+      { href: "/rto-services/hypothecation-removal", label: "Hypothecation removal" },
+      { href: "/tools/fitness-checklist", label: "Fitness checklist" },
+      { href: "/tools/challan-fine-estimator", label: "Challan fine estimator" },
+    ],
+  },
+  {
+    title: "RTO partners",
+    links: [
+      { href: "/rto-partner", label: "RTO Partner Program" },
+      { href: "/rto-partner#apply", label: "Apply as a partner" },
+      { href: "/partner-badge", label: "Partner badge" },
+      { href: "/rto-agent", label: "Find an RTO agent" },
+      { href: "/rto-code", label: "RTO codes" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { href: "/about", label: "About NViQ" },
+      { href: "/contact", label: "Contact us" },
+      { href: "/faq", label: "FAQ" },
+      { href: "/vltd", label: "AIS 140 VLTD fitment" },
+      { href: "/hi", label: "हिंदी में देखें" },
+    ],
+  },
+];
+
 /** Pages without a lead form of their own: the newsletter form would compete with it elsewhere. */
 const NEWSLETTER_PATHS = new Set(["/about", "/faq", "/case-studies"]);
 
@@ -76,6 +123,8 @@ export default function Footer() {
   const pathname = usePathname() || "/";
   const isContactPage = pathname === "/contact";
   const isApp = useIsApp();
+  const rto = isRtoPath(pathname);
+  const columns = rto ? RTO_COLUMNS : COLUMNS;
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -98,13 +147,13 @@ export default function Footer() {
     }
   };
 
-  if (isApp || pathname.startsWith("/live/")) return null;
+  if (isApp || pathname.startsWith("/live/") || isChromelessPath(pathname)) return null;
 
   return (
-    <footer data-app-hide="true" className={`bg-[#18202E] text-white${isContactPage ? " hidden md:block" : ""}`}>
+    <footer data-app-hide="true" className={`bg-[#07122A] text-white${isContactPage ? " hidden md:block" : ""}`}>
       {/* Contact band: the one thing someone scrolling this far usually wants.
           Not on RTO services / RTO partner pages, which take inquiries by form only. */}
-      {!isInquiryOnlyPath(pathname) && (
+      {!isInquiryOnlyPath(pathname) && !isHomePath(pathname) && (
       <div className="border-b border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <div>
@@ -117,7 +166,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               data-track="footer_whatsapp"
-              className={`flex h-12 items-center justify-center gap-2 bg-[#0F8A4B] px-6 font-bold text-white transition-colors hover:bg-[#0B7440] ${focusRing}`}
+              className={`flex h-12 items-center justify-center gap-2 bg-[#1D5BD8] px-6 font-bold text-white transition-colors hover:bg-[#164BB5] ${focusRing}`}
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               WhatsApp us
@@ -138,7 +187,9 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-sm leading-relaxed text-slate-300">
-              AIS 140 trackers fitted at your door, tagged on Vahan, and an app to watch every vehicle live.
+              {rto
+                ? "RTO work done for you: fitness, permits, registration, RC transfer and NOC. And a partner programme for RTO agents."
+                : "AIS 140 trackers fitted at your door, tagged on Vahan, and an app to watch every vehicle live."}
             </p>
 
             {!isInquiryOnlyPath(pathname) && (
@@ -230,7 +281,7 @@ export default function Footer() {
 
           {/* Link columns */}
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
-            {COLUMNS.map((col) => (
+            {columns.map((col) => (
               <div key={col.title}>
                 <h3 className="font-semibold text-white">{col.title}</h3>
                 <ul className="mt-4 space-y-3">

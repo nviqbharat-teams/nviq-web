@@ -106,7 +106,7 @@ const ALL_RTO_SERVICES: RtoService[] = [
       "Share vehicle number and seating capacity",
       "We check fitness, tax and VLTD",
       "VLTD fitted if missing",
-      "Tourist permit applied online on the national permit portal",
+      "Tourist permit applied online on the Parivahan portal",
     ],
     faqs: [
       {
@@ -280,12 +280,235 @@ const ALL_RTO_SERVICES: RtoService[] = [
     ],
     relatedSegments: ["truck-transporter", "taxi-cab"],
   },
+  {
+    slug: "duplicate-rc",
+    name: "Duplicate RC (Lost, Stolen or Damaged)",
+    short: "Duplicate RC",
+    searchTitle: "Duplicate RC for Truck, Bus & Taxi: Form 26, Police Report",
+    metaDescription:
+      "Lost, stolen or damaged RC? Form 26, police report and financier signature explained, with document check and filing help for commercial vehicles.",
+    intro:
+      "A lost or damaged registration certificate blocks fitness, permit and transfer work. The RC is replaced on Form 26. We check your papers on Vahan, tell you what the RTO will ask for and file the application.",
+    vltdNeeded: false,
+    vltdNote: "Not needed for this work.",
+    whoNeeds: ["Owners whose RC is lost, stolen or destroyed", "Owners whose RC is torn, faded or defaced", "Fleet owners replacing RCs of several vehicles"],
+    documents: [
+      "Form 26, signed by the registered owner",
+      "Copy of the police report, if the RC was lost, stolen or destroyed",
+      "Damaged RC (to surrender), if it is damaged and not lost",
+      "Owner ID and address proof",
+      "Insurance, PUC and tax papers (some states ask; we confirm after checking Vahan)",
+      "Financier's signature on Form 26, if the vehicle is under a loan",
+    ],
+    steps: [
+      "Send an inquiry with your vehicle number",
+      "We check the vehicle on Vahan for tax, challans and loan entries",
+      "Police report and Form 26 prepared with you",
+      "Application filed and followed until the new RC is issued",
+    ],
+    faqs: [
+      {
+        q: "Do I need a police report for a duplicate RC?",
+        a: "If the RC is lost or destroyed, the rule is to report it to the police station in whose area it happened and tell the RTO in writing. For a damaged RC you surrender the damaged one instead.",
+      },
+      {
+        q: "Can I get a duplicate RC if my vehicle is on a loan?",
+        a: "Yes, but the financier has to sign Form 26 as well. Ask the lender early, because this is the step that usually takes longest.",
+      },
+    ],
+    relatedSegments: ["truck-transporter", "taxi-cab", "bus-operator"],
+  },
+  {
+    slug: "rc-address-change",
+    name: "Address Change in RC",
+    short: "RC Address Change",
+    searchTitle: "Address Change in RC: Form 33, 30-Day Rule, Documents",
+    metaDescription:
+      "Change the address on your truck, bus or taxi RC. The 30-day rule, Form 33, documents, and what to do if you move to another state.",
+    intro:
+      "When you move house or your business address changes, the owner has to tell the RTO within 30 days, using Form 33. We check the file on Vahan, prepare the documents and submit the change.",
+    vltdNeeded: false,
+    vltdNote: "Not needed for this work. If the vehicle carries a VLTD, the owner's contact details on it should match the new address and mobile.",
+    whoNeeds: ["Owners who changed their residence", "Businesses that changed their office address", "Buyers whose RC still shows the seller's address"],
+    documents: [
+      "Form 33, signed by the registered owner",
+      "Original RC",
+      "Proof of the new address",
+      "Owner ID",
+      "Insurance and PUC (some states ask)",
+      "Fee receipt",
+    ],
+    steps: [
+      "Send an inquiry with your vehicle number and the new address",
+      "We check the RC, challans and loan entries on Vahan",
+      "Form 33 and the address proof prepared and checked",
+      "Application filed and followed until the RC shows the new address",
+    ],
+    faqs: [
+      {
+        q: "How soon must I report a change of address?",
+        a: "Within 30 days of the change. The law makes an exception for an absence that is temporary and not meant to last more than six months.",
+      },
+      {
+        q: "I am moving to another state. Is Form 33 enough?",
+        a: "No. If the vehicle will be kept in another state, you need an NOC from your current RTO and a new registration mark in the new state. See our NOC for other state page.",
+      },
+    ],
+    relatedSegments: ["truck-transporter", "taxi-cab"],
+  },
+  {
+    slug: "hypothecation-addition",
+    name: "Add Loan (Hypothecation) to RC",
+    short: "Hypothecation Addition",
+    searchTitle: "Add Hypothecation to RC: Form 34 for Commercial Vehicles",
+    metaDescription:
+      "Took a loan on a truck, bus or taxi? Get the lender's name entered in the RC with Form 34. Documents, common mistakes and filing help.",
+    intro:
+      "When a vehicle is financed, the lender's name must be entered in the RC. If it was not done at registration, or you refinanced, it is added later with Form 34. We check the RC and the lender's papers and file it.",
+    vltdNeeded: false,
+    vltdNote: "Not needed for this work.",
+    whoNeeds: ["Owners who took a loan on a registered vehicle", "Owners who moved their loan to a new lender", "Lenders and dealers asking for the entry before disbursal"],
+    documents: [
+      "Form 34, signed by the registered owner",
+      "Original RC",
+      "The lender's papers that the RTO asks for, usually the loan agreement details or a letter from the lender",
+      "Insurance and PUC",
+      "Owner ID and address proof",
+    ],
+    steps: [
+      "Send an inquiry with your vehicle number and the lender's name",
+      "We check the RC for an existing loan entry and for pending challans",
+      "Form 34 and the lender's papers checked against the RC",
+      "Application filed and followed until the RC shows the lender",
+    ],
+    faqs: [
+      {
+        q: "Which form adds a lender's name to the RC?",
+        a: "Form 34. It is the application to enter a hire-purchase, lease or hypothecation agreement in the RC, under Section 51 of the Motor Vehicles Act.",
+      },
+      {
+        q: "My RC already shows an old lender. Can I add a new one?",
+        a: "The old entry has to be ended first with Form 35, signed by the owner and that lender. See our hypothecation removal page.",
+      },
+    ],
+    relatedSegments: ["truck-transporter", "taxi-cab", "vehicle-dealer"],
+  },
+  {
+    slug: "road-tax",
+    name: "Road Tax Payment and Refund",
+    short: "Road Tax",
+    searchTitle: "Road Tax for Commercial Vehicles: Payment, Receipt, Refund",
+    metaDescription:
+      "Pay road tax for a truck, bus or taxi, fix tax shown as unpaid on Vahan, or claim a refund after a state change. Documents and common mistakes.",
+    intro:
+      "Road tax is set by each state, so the amount and the period depend on where the vehicle is registered and what it is. Unpaid or wrongly recorded tax stops fitness, permit and transfer. We check what Vahan shows, tell you what is due and handle the payment or the refund file.",
+    vltdNeeded: false,
+    vltdNote: "Not needed for this work.",
+    whoNeeds: ["Owners whose tax is due or expired", "Owners whose paid tax does not show on Vahan", "Owners claiming a refund after selling, scrapping or changing state"],
+    documents: [
+      "RC",
+      "Previous tax receipt, if you have it",
+      "Permit details, for permit vehicles",
+      "Owner ID",
+      "NOC and documents of the new registration, for a refund claim after changing state",
+    ],
+    steps: [
+      "Send an inquiry with your vehicle number",
+      "We check tax status, class and seating on Vahan",
+      "You get the amount due and the period it covers before anything is paid",
+      "Tax paid on the official portal and the receipt checked on Vahan",
+    ],
+    faqs: [
+      {
+        q: "Who decides how much road tax I pay?",
+        a: "The state where the vehicle is registered. Each state has its own tax law and rate table, and the amount usually depends on the vehicle class and its seats or weight. We confirm the exact figure for your vehicle before you pay.",
+      },
+      {
+        q: "I paid the tax but Vahan still shows it as due. What now?",
+        a: "Keep the payment receipt and ask the RTO to update the record. We can check the status for you and follow it up.",
+      },
+    ],
+    relatedSegments: ["truck-transporter", "bus-operator", "taxi-cab"],
+  },
+  {
+    slug: "hsrp",
+    name: "High Security Registration Plate (HSRP)",
+    short: "HSRP",
+    searchTitle: "HSRP for Trucks, Buses & Taxis: Booking and Fitment Help",
+    metaDescription:
+      "Book and fit the high security registration plate for a commercial vehicle. Who needs it, what the fitness test checks and how to avoid wrong entries.",
+    intro:
+      "A high security registration plate is part of the vehicle's registration rules and is checked at fitness. Booking, fees and deadlines are set state by state. We check your vehicle details, book the plate on your state's official system and follow the fitment.",
+    vltdNeeded: false,
+    vltdNote: "Not needed for this work.",
+    whoNeeds: ["Owners of vehicles registered before 1 April 2019 that still have an old plate", "Owners replacing a damaged or lost plate", "Owners whose fitness is blocked by the plate"],
+    documents: [
+      "RC or the vehicle registration number",
+      "Chassis and engine numbers, as printed on the RC",
+      "Owner ID and mobile number linked to the vehicle",
+      "Police report, if the plate was lost or stolen (some states)",
+    ],
+    steps: [
+      "Send an inquiry with your vehicle number and state",
+      "We check the vehicle class and details on Vahan",
+      "Plate booked on your state's official HSRP system",
+      "Fitment date followed and the plate checked",
+    ],
+    faqs: [
+      {
+        q: "Do vehicles registered before April 2019 need an HSRP?",
+        a: "States have been ordering older vehicles to fit one, each with its own dates and booking system. Check your state transport website or ask us; we tell you the rule for your state.",
+      },
+      {
+        q: "Is the HSRP checked at fitness?",
+        a: "Yes. The 2026 fitness rules list the high security number plate among the items that have their own check, so a missing or wrong plate can hold up the certificate.",
+      },
+    ],
+    relatedSegments: ["truck-transporter", "bus-operator", "taxi-cab"],
+  },
+  {
+    slug: "challan",
+    name: "Challan and Blacklist Clearance",
+    short: "Challan Clearance",
+    searchTitle: "Clear Pending Challans on a Commercial Vehicle: Check, Pay, Unblock",
+    metaDescription:
+      "Pending e-challans can block fitness, transfer and permit work. How to check them, pay online or in court, and get the vehicle unblocked on Vahan.",
+    intro:
+      "A vehicle with unpaid challans can find its RTO work stuck: fitness, transfer, loan entries. We check the challans on the official portal, tell you which can be paid online and which are with a court, and follow the clearance until the work can go ahead.",
+    vltdNeeded: false,
+    vltdNote: "Not needed for this work.",
+    whoNeeds: ["Owners whose fitness, permit or transfer is held for challans", "Buyers of a used vehicle checking its dues", "Fleet owners with challans across many vehicles"],
+    documents: [
+      "Vehicle registration number",
+      "Challan numbers, if you have them",
+      "RC",
+      "Mobile number linked to the vehicle, for the OTP",
+      "Court order or receipt, for challans that went to court",
+    ],
+    steps: [
+      "Send an inquiry with your vehicle number",
+      "We check every challan on the official e-challan portal",
+      "You get the list: payable online, with a court, or disputed",
+      "Payment made, the record updated, and the blocked work taken forward",
+    ],
+    faqs: [
+      {
+        q: "Can I pay every challan online?",
+        a: "Challans still with the enforcing authority can be paid on the e-challan portal using the challan number or vehicle number and an OTP. A challan that has gone to court has to be settled in that court first.",
+      },
+      {
+        q: "Which RTO work do unpaid challans block?",
+        a: "Some states' transport departments say that challans sent to court block services such as ownership transfer and hypothecation changes. Pending challans can also hold up fitness. We check what applies in your state.",
+      },
+    ],
+    relatedSegments: ["truck-transporter", "bus-operator", "taxi-cab"],
+  },
 ];
 
-// Permit, bus and taxi searches are VLTD deals, not RTO deals (decided 2026-12-02): the
-// owner counts how many VLTD leads come in, and these permits are issued only with an
-// AIS 140 VLTD on Vahan. Their RTO pages 308 to the matching VLTD vehicle page
-// (src/lib/vltd-canonical.ts) and leave the sitemaps, menus and RTO copy.
+// Permit, bus and taxi pages. They were VLTD-only landing pages (308 to the VLTD vehicle
+// pages) from 2026-12-02. On 2026-12-29 the owner asked for their own RTO pages again, each
+// with a VLTD section inside. The service pages are live; the /[state] copies still go to the
+// VLTD state pages (src/lib/vltd-canonical.ts) so no templated state page is created.
 // Service slug -> VLTD vehicle slug in src/data/vltd-matrix.ts.
 export const VLTD_PERMIT_SERVICES: Record<string, string> = {
   "national-permit": "national-permit-truck",
@@ -294,8 +517,8 @@ export const VLTD_PERMIT_SERVICES: Record<string, string> = {
   "bus-permit": "private-bus",
 };
 
-/** The RTO services that keep their own pages, menus and sitemap entries. */
-export const RTO_SERVICES: RtoService[] = ALL_RTO_SERVICES.filter((s) => !VLTD_PERMIT_SERVICES[s.slug]);
+/** Every RTO service, in menu order. */
+export const RTO_SERVICES: RtoService[] = ALL_RTO_SERVICES;
 
 export function getRtoService(slug: string): RtoService | undefined {
   return RTO_SERVICES.find((s) => s.slug === slug);

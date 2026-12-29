@@ -93,7 +93,7 @@ function Body({ s }: { s: GuideSection }) {
             {s.steps.map((st, i) => (
               <li key={st.title} className="group relative flex gap-5 pb-8 last:pb-0">
                 <span className="absolute bottom-0 left-[19px] top-10 w-[2px] bg-[#18202E]/15 group-last:hidden" aria-hidden="true" />
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border-2 border-[#18202E] bg-[#FFC61A] font-display text-lg font-bold" aria-hidden="true">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border-2 border-[var(--foil)] bg-[var(--board)] text-[var(--ox)] font-display text-lg font-bold" aria-hidden="true">
                   {i + 1}
                 </span>
                 <div className="min-w-0 pt-1.5">
@@ -131,18 +131,18 @@ export function GuideArticle({ guide, crumbs, related, sources, twin, labels, wa
   const checked = new Intl.DateTimeFormat(lang === "hi" ? "hi-IN" : "en-IN", { dateStyle: "long", timeZone: "UTC" }).format(new Date(guide.reviewed));
   const buttons = (
     <div className="mt-7 flex flex-wrap gap-3">
-      <a href={whatsappHref(waMessage)} target="_blank" rel="noopener noreferrer" data-track={`guide_${guide.slug}_hero_whatsapp`} className={`flex h-12 items-center gap-2 rounded-[10px] bg-[#0F8A4B] px-5 font-semibold text-white hover:bg-[#0B7440] ${ring}`}>
+      <a href={whatsappHref(waMessage)} target="_blank" rel="noopener noreferrer" data-track={`guide_${guide.slug}_hero_whatsapp`} className={`flex h-12 items-center gap-2 rounded-[10px] bg-[var(--action)] px-5 font-semibold text-white hover:bg-[#0B7440] ${ring}`}>
         <MessageCircle className="h-5 w-5" aria-hidden="true" />
         {t.whatsapp}
       </a>
-      <a href={SALES_TEL_HREF} data-track={`guide_${guide.slug}_hero_call`} aria-label={`${t.call} ${SALES_PHONE_DISPLAY}`} className={`flex h-12 items-center gap-2 rounded-[10px] border-2 border-[#18202E] px-5 font-semibold bg-white hover:bg-[#F2F4F7] ${ring}`}>
+      <a href={SALES_TEL_HREF} data-track={`guide_${guide.slug}_hero_call`} aria-label={`${t.call} ${SALES_PHONE_DISPLAY}`} className={`flex h-12 items-center gap-2 rounded-[10px] border-2 border-white/60 px-5 font-semibold text-white hover:bg-white/10 ${ring}`}>
         <Phone className="h-5 w-5" aria-hidden="true" />
         {SALES_PHONE_DISPLAY}
       </a>
     </div>
   );
   const form = (
-    <div id="quick-lead" className={`scroll-mt-24 self-start overflow-hidden rounded-[18px] bg-white ${topic ? "" : "border-[3px] border-[#18202E]"}`}>
+    <div id="quick-lead" className={`scroll-mt-24 self-start overflow-hidden rounded-[18px] bg-white `}>
       <QuickLeadForm variant="kit" lang={lang} topic={guide.leadTopic} source={`guide_${lang}_${guide.slug}`} productOfInterest={topic ? "general" : undefined} intent={intent} heading={topic ? t.help : undefined} />
     </div>
   );
@@ -150,7 +150,7 @@ export function GuideArticle({ guide, crumbs, related, sources, twin, labels, wa
     <ul className="space-y-0.5">
       {toc.map((x) => (
         <li key={x.id}>
-          <a href={`#${x.id}`} className={`block rounded-[8px] px-3 py-1.5 text-sm leading-snug text-slate-700 hover:bg-[#FFF3CC] hover:text-[#18202E] ${ring}`}>
+          <a href={`#${x.id}`} className={`block rounded-[8px] px-3 py-1.5 text-sm leading-snug text-slate-700 hover:bg-[var(--board)] hover:text-[#18202E] ${ring}`}>
             {x.name}
           </a>
         </li>
@@ -162,7 +162,7 @@ export function GuideArticle({ guide, crumbs, related, sources, twin, labels, wa
     <KitPage>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div lang={lang} className={lang === "hi" ? displayHi.variable : undefined} style={lang === "hi" ? { fontStretch: "85%" } : undefined}>
-        <header className="bg-[#FFC61A] pt-16 text-[#18202E]">
+        <header className="hm-dark pt-16">
           <div className={`${wrap} pb-12 pt-6 sm:pb-16`}>
             <nav aria-label="Breadcrumb" className="text-sm">
               <ol className="flex flex-wrap gap-x-2">
@@ -205,7 +205,7 @@ export function GuideArticle({ guide, crumbs, related, sources, twin, labels, wa
 
         <div className={`${wrap} py-12 sm:py-16 lg:grid lg:grid-cols-[15rem_minmax(0,46rem)] lg:gap-16 xl:grid-cols-[17rem_minmax(0,48rem)] xl:gap-24`}>
           <aside>
-            <details className="group mb-10 rounded-[12px] border-2 border-[#18202E] lg:hidden">
+            <details className="group mb-10 rounded-[12px] border border-[var(--line)] lg:hidden">
               <summary className={`flex cursor-pointer list-none items-center justify-between px-4 py-3 font-semibold [&::-webkit-details-marker]:hidden ${ring}`}>
                 {t.toc}
                 <ChevronDown className="h-5 w-5 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
@@ -325,7 +325,7 @@ export function GuideArticle({ guide, crumbs, related, sources, twin, labels, wa
             {topic ? (
               form
             ) : (
-              <a href={whatsappHref(waMessage)} target="_blank" rel="noopener noreferrer" data-track={`guide_${guide.slug}_whatsapp`} className={`flex h-14 items-center justify-center gap-2 rounded-[10px] bg-[#0F8A4B] px-8 text-lg font-bold text-white hover:bg-[#0B7440] lg:justify-self-end ${ring}`}>
+              <a href={whatsappHref(waMessage)} target="_blank" rel="noopener noreferrer" data-track={`guide_${guide.slug}_whatsapp`} className={`flex h-14 items-center justify-center gap-2 rounded-[10px] bg-[var(--action)] px-8 text-lg font-bold text-white hover:bg-[#0B7440] lg:justify-self-end ${ring}`}>
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
                 {t.whatsapp}
               </a>

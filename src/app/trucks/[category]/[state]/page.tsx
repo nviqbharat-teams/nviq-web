@@ -1,3 +1,4 @@
+import { VltdExtras } from "@/components/vltd/vltd-extras";
 import { Metadata } from "next";
 import { localRobots } from "@/lib/seo-scope";
 import { notFound } from "next/navigation";
@@ -94,7 +95,7 @@ export default async function StateTruckCategoryPage({ params }: Props) {
   const waMessage = `Hi NViQ, I need AIS 140 fitment for ${cat.title} in Rajasthan. Please share quotation.`;
 
   return (
-    <KitPage>
+    <KitPage theme="vltd">
       <JsonLdSchema
         pageTitle={`Rajasthan ${cat.title} AIS 140 VLTD Fitment`}
         description={`AIS 140 VLTD fitment for ${cat.title} across Rajasthan.`}
@@ -142,6 +143,8 @@ export default async function StateTruckCategoryPage({ params }: Props) {
         </div>
       </Section>
 
+
+      <VltdExtras blocks={["checker", "included", "app"]} />
 
       <FaqSection faqs={stateCatFaqs} title={`Rajasthan ${cat.title} questions`} track="trucks_state_faq_call" />
 

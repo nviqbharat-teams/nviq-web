@@ -3,9 +3,20 @@
 import { getPageGeo } from "@/lib/lead-attribution";
 import { whatsappHref } from "@/lib/contact";
 
+/**
+ * Pages shown without the site navbar, footer, sticky contact bar and app band: the client
+ * company profile (/profile), which is also printed to PDF.
+ */
+export function isChromelessPath(pathname: string): boolean {
+  return pathname === "/profile" || pathname.startsWith("/profile/");
+}
+
 export function isHindiPath(pathname: string): boolean {
   return pathname === "/hi" || pathname.startsWith("/hi/");
 }
+
+/** Hindi guide slugs with no English page. Keep in step with src/data/guides.ts. */
+const HINDI_ONLY_GUIDES = new Set(["vltd-kaise-lagwaye"]);
 
 /**
  * The same page in the other language, when it exists; else that language's home.
@@ -13,7 +24,11 @@ export function isHindiPath(pathname: string): boolean {
  * and /hi/rto-services/[service](/[state]).
  */
 export function languageTwinHref(pathname: string): string {
-  if (isHindiPath(pathname)) return pathname.replace(/^\/hi/, "") || "/";
+  if (isHindiPath(pathname)) {
+    // Hindi guides that have no English twin: the English URL would be a 404.
+    if (HINDI_ONLY_GUIDES.has(pathname.replace(/^\/hi\/guides\//, ""))) return "/guides";
+    return pathname.replace(/^\/hi/, "") || "/";
+  }
 
   const seg = pathname.split("/").filter(Boolean);
   const geo = getPageGeo(pathname);
@@ -36,6 +51,16 @@ export function isInquiryOnlyPath(pathname: string): boolean {
   return /^\/(rto-services|rto-agent|rto-partner)(\/|$)/.test(path);
 }
 
+/** RTO work pages: services, RTO agent and the RTO partner programme (English + Hindi). They get their own navbar and footer, not the VLTD ones. */
+export function isRtoPath(pathname: string): boolean {
+  return isInquiryOnlyPath(pathname);
+}
+
+/** The home pages (/ and /hi): enquiries come through the page's own form only, like the RTO pages. */
+export function isHomePath(pathname: string): boolean {
+  return pathname === "/" || pathname === "/hi";
+}
+
 export type NavCta =
   | { kind: "lead"; label: string }
   | { kind: "link"; label: string; href: string };
@@ -46,6 +71,9 @@ export function pageCta(pathname: string, hindi: boolean): NavCta {
   const root = path.split("/").filter(Boolean)[0] || "";
   const { rtoCode } = getPageGeo(path);
 
+  if (path === "/") {
+    return { kind: "link", href: "#quick-lead", label: hindi ? "रेट पाएं" : "Get price" };
+  }
   if (root === "rto-partner") {
     return { kind: "link", href: "#apply", label: hindi ? "पार्टनर बनें" : "Become a Partner" };
   }
@@ -55,7 +83,7 @@ export function pageCta(pathname: string, hindi: boolean): NavCta {
   if (root === "vltd" && rtoCode) {
     return { kind: "lead", label: hindi ? `${rtoCode} का रेट पाएं` : `Get ${rtoCode} Price` };
   }
-  return { kind: "lead", label: hindi ? "आज का रेट पाएं" : "Get today's price" };
+  return { kind: "lead", label: hindi ? "रेट पाएं" : "Get price" };
 }
 
 /** WhatsApp link with a message that already says what the visitor needs. */

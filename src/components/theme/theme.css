@@ -1,0 +1,1364 @@
+/* Site theme: the /profile look. Every rule is scoped to .hm, so no other page changes.
+   Tokens and the type scale are copied from src/app/profile/profile.css (same names, same values).
+   Palette: the site theme. Navy #0B1B34, white, light surface #F5F7FA, pale blue #E4ECFC, blue #1D5BD8 (on dark: #8DB2F7).
+   The tokens live in this file (imported by the home view), not in globals.css: the old --hm-* tokens in
+   globals.css could be missing from the compiled CSS, which left buttons and strips transparent. */
+
+.hm {
+  --ox: #0b1b34;
+  --ox-deep: #07122a;
+  --chalk: #ffffff;
+  --board: #e4ecfc;
+  --foil: #1d5bd8;
+  --action: #1d5bd8;
+  --action-hover: #164bb5;
+  --line: rgba(11, 27, 52, 0.14);
+  --ox-muted: #4b5563;
+  --surface: #f5f7fa;
+  --on-dark: #8db2f7;
+
+  --f-head: var(--font-display-face), 'Barlow Semi Condensed', var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --f-body: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --t-display: clamp(2.5rem, 4.6vw, 5rem); /* hero H1: the profile's display size would not fit beside the photo */
+  --t-h1: clamp(2.6rem, 6.4vw, 6.25rem);
+  --t-h2: clamp(2.3rem, 5vw, 4.75rem);
+  --t-h3: clamp(1.7rem, 3vw, 2.75rem);
+  --t-body: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  --t-small: 0.9375rem;
+  --px: clamp(22px, 6vw, 96px);
+  --py: clamp(72px, 11vw, 160px);
+
+  font-family: var(--f-body);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  color: var(--ox);
+  background: var(--chalk);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* Hindi: Devanagari faces first (Source Serif / Sans have no Devanagari). */
+.hm:lang(hi) {
+  --f-head: var(--font-home-serif-hi), var(--font-home-sans-hi), serif;
+  --f-body: var(--font-home-sans-hi), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.7;
+}
+.hm:lang(hi) .hm-h1,
+.hm:lang(hi) .hm-h2,
+.hm:lang(hi) .hm-display {
+  line-height: 1.2;
+}
+.hm *,
+.hm *::before,
+.hm *::after {
+  box-sizing: border-box;
+}
+/* Reset in the base layer so Tailwind utilities (mt-6, px-4...) on pages still win. */
+@layer base {
+:where(.hm) h1,
+:where(.hm) h2,
+:where(.hm) h3,
+:where(.hm) p,
+:where(.hm) ul,
+:where(.hm) ol,
+:where(.hm) dl,
+:where(.hm) dd,
+:where(.hm) figure {
+  margin: 0;
+  padding: 0;
+}
+:where(.hm) ul,
+:where(.hm) ol {
+  list-style: none;
+}
+:where(.hm) a {
+  color: inherit;
+}
+}
+.hm svg {
+  flex: none;
+}
+.hm :focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 3px;
+}
+.hm-dark :focus-visible {
+  outline-color: var(--board);
+}
+
+/* ---------- type (same faces and scale as /profile) ---------- */
+.hm-display,
+.hm-h1,
+.hm-h2,
+.hm-h3 {
+  font-family: var(--f-head);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.hm-display {
+  font-size: var(--t-display);
+  line-height: 1;
+  color: var(--chalk);
+}
+.hm-h1 {
+  font-size: var(--t-h1);
+  line-height: 0.96;
+}
+.hm-h2 {
+  font-size: var(--t-h2);
+  line-height: 0.98;
+  max-width: 13em;
+}
+.hm-h3 {
+  font-size: var(--t-h3);
+  line-height: 1.02;
+}
+.hm-label {
+  font-size: var(--t-small);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--foil);
+  margin-bottom: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.hm:lang(hi) .hm-label {
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.hm-label::before {
+  content: "";
+  width: 2.6rem;
+  height: 1px;
+  background: var(--foil);
+  flex: none;
+}
+.hm-body {
+  margin-top: 1.4rem;
+  max-width: 34em;
+}
+
+/* ---------- sections ---------- */
+.hm-sec {
+  padding: var(--py) var(--px);
+}
+.hm-in {
+  max-width: 1500px;
+  margin: 0 auto;
+}
+.hm-dark {
+  background: var(--ox);
+  color: var(--chalk);
+  --foil: var(--on-dark);
+}
+.hm-sand {
+  background: var(--board);
+}
+.hm-surface {
+  background: var(--surface);
+}
+.hm-dark .hm-body,
+.hm-dark .hm-muted {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ---------- buttons ---------- */
+.hm-btn {
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.6rem;
+  background: var(--action);
+  color: #fff !important;
+  border: 0;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.hm-btn:hover {
+  background: var(--action-hover);
+}
+.hm-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.hm-btn svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.hm-btn--light {
+  background: var(--chalk);
+  color: var(--ox) !important;
+}
+.hm-btn--light:hover {
+  background: var(--board);
+}
+.hm-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--foil);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.hm-link:hover {
+  text-decoration-color: var(--action);
+}
+
+/* ---------- form ---------- */
+.hm-form {
+  display: grid;
+  gap: 1rem 1.1rem;
+  background: var(--chalk);
+  color: var(--ox);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 12px;
+  border-top: 4px solid var(--action);
+}
+@media (min-width: 560px) {
+  .hm-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hm-form-submit,
+  .hm-form-error,
+  .hm-form-note {
+    grid-column: 1 / -1;
+  }
+}
+.hm-field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.hm-field label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ox-muted);
+}
+.hm:lang(hi) .hm-field label {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 0.9375rem;
+}
+.hm-field input,
+.hm-field select {
+  width: 100%;
+  min-width: 0;
+  height: 3.25rem;
+  padding: 0 0.9rem;
+  font: inherit;
+  font-size: 1.0625rem;
+  color: var(--ox);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  appearance: none;
+}
+.hm-field select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--ox) 50%), linear-gradient(135deg, var(--ox) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 2.4rem;
+}
+.hm-field input::placeholder {
+  color: rgba(11, 27, 52, 0.4);
+}
+.hm-field input:focus,
+.hm-field select:focus {
+  border-color: var(--ox);
+  outline: 2px solid var(--ox);
+  outline-offset: 0;
+}
+.hm-form-submit {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+.hm-form-error {
+  color: #c62828;
+  font-weight: 600;
+  font-size: var(--t-small);
+}
+.hm-form-note {
+  font-size: 0.875rem;
+  color: var(--ox-muted);
+}
+.hm-form--done {
+  gap: 0.4rem;
+}
+.hm-form-done-title {
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: 1.6rem;
+}
+
+/* ---------- photos ---------- */
+.hm-photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--ox-deep);
+}
+.hm-photo img {
+  object-fit: cover;
+}
+
+.hm-num {
+  font-family: var(--f-head);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  line-height: 1;
+  color: var(--foil);
+  min-width: 2.2em;
+}
+/* ---------- 5 steps ---------- */
+.hm-steps {
+  margin-top: clamp(3rem, 7vw, 5rem);
+  border-top: 1px solid var(--foil);
+  display: grid;
+}
+.hm-step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 2rem;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.hm-step-when {
+  font-size: var(--t-small);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #164bb5;
+}
+.hm:lang(hi) .hm-step-when {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.hm-step p {
+  margin-top: 0.4rem;
+  max-width: 32em;
+  color: var(--ox-muted);
+}
+@media (min-width: 900px) {
+  .hm-steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 3rem;
+    border-top: 0;
+  }
+  .hm-step {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 0.9rem;
+    border-top: 1px solid var(--foil);
+    border-bottom: 0;
+    padding: 1.6rem 0 0;
+  }
+  .hm-step .hm-num {
+    min-width: 0;
+  }
+}
+/* ---------- 9 FAQ and coverage ---------- */
+.hm-faq {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--foil);
+  max-width: 62rem;
+}
+.hm-faq details {
+  border-bottom: 1px solid var(--line);
+}
+.hm-faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 1.3rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+  line-height: 1.25;
+}
+.hm-faq summary::-webkit-details-marker {
+  display: none;
+}
+.hm-faq summary::after {
+  content: "+";
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--action);
+  transition: transform 0.2s;
+}
+.hm-faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+.hm-faq details p {
+  padding: 0 0 1.5rem;
+  max-width: 44em;
+  color: var(--ox-muted);
+}
+.hm-still {
+  margin-top: 1.6rem;
+  max-width: 44em;
+  color: var(--ox-muted);
+}
+.hm-still a {
+  font-weight: 600;
+}
+
+.hm-cover {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--foil);
+  display: grid;
+}
+.hm-cover-group {
+  display: grid;
+  gap: 1rem 3rem;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.hm-cover-group h3 {
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  line-height: 1.1;
+}
+.hm-cover-group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+}
+.hm-cover-group li a {
+  text-decoration: underline;
+  text-decoration-color: rgba(29, 91, 216, 0.5);
+  text-underline-offset: 4px;
+}
+.hm-cover-group li a:hover {
+  text-decoration-color: var(--action);
+  color: var(--action);
+}
+.hm-cover-group .hm-rtos {
+  gap: 0.35rem 0.9rem;
+  font-size: 0.9375rem;
+}
+.hm-cover-group .hm-rtos b {
+  font-weight: 600;
+}
+.hm-cover-group .hm-sub {
+  font-size: var(--t-small);
+  color: var(--ox-muted);
+  margin-top: -0.4rem;
+}
+@media (min-width: 900px) {
+  .hm-cover-group {
+    grid-template-columns: 0.55fr 1.6fr;
+  }
+}
+
+/* ---------- final form ---------- */
+.hm-final {
+  display: grid;
+  gap: 2.4rem;
+}
+@media (min-width: 960px) {
+  .hm-final {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+}
+.hm-final .hm-h2 {
+  font-size: var(--t-h3);
+  line-height: 1.05;
+}
+.hm-lang {
+  margin-top: 3rem;
+  font-size: var(--t-small);
+}
+
+/* =====================================================================
+   Page building blocks (src/components/theme/index.tsx)
+   ===================================================================== */
+.hm-in.hm-narrow {
+  max-width: 62rem;
+  margin-left: 0;
+}
+
+/* ---------- page hero ---------- */
+.hm-hero {
+  padding: calc(var(--header-height, 72px) + clamp(2.2rem, 5vw, 4.5rem)) var(--px) clamp(3rem, 7vw, 6rem);
+}
+.hm-hero--light {
+  background: var(--board);
+  color: var(--ox);
+  border-bottom: 1px solid var(--foil);
+}
+.hm-hero-notice {
+  margin-bottom: 1.2rem;
+  font-size: var(--t-small);
+}
+.hm-hero-grid {
+  margin-top: clamp(1.8rem, 4vw, 3rem);
+  display: grid;
+  gap: 2.4rem;
+}
+@media (min-width: 960px) {
+  .hm-hero-grid--form {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 4.5rem;
+    align-items: center;
+  }
+}
+.hm-hero-title {
+  font-size: clamp(2.4rem, 5.2vw, 4.75rem);
+  max-width: 14em;
+}
+.hm-hero-intro {
+  max-width: 36em;
+}
+.hm-dark .hm-hero-intro,
+.hm-hero.hm-dark .hm-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+.hm-points {
+  margin-top: 1.6rem;
+  display: grid;
+  gap: 0.55rem;
+}
+.hm-points li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: baseline;
+}
+.hm-points li::before {
+  content: "";
+  flex: none;
+  width: 1.4rem;
+  height: 1px;
+  background: var(--foil);
+  transform: translateY(-0.3em);
+}
+.hm-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.2rem;
+  align-items: center;
+}
+.hm-hero-form .hm-form {
+  box-shadow: 0 12px 40px rgba(7, 18, 42, 0.25);
+}
+
+/* ---------- breadcrumbs ---------- */
+.hm-crumbs {
+  overflow-x: auto;
+  font-size: 0.875rem;
+}
+.hm-crumbs ol {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.72);
+}
+.hm-crumbs li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.hm-crumbs svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+.hm-crumbs a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #fff;
+}
+.hm-crumbs [aria-current="page"] {
+  font-weight: 600;
+  color: #fff;
+}
+.hm-crumbs--light ol {
+  color: var(--ox-muted);
+}
+.hm-crumbs--light a:hover {
+  color: var(--action);
+}
+.hm-crumbs--light [aria-current="page"] {
+  color: var(--ox);
+}
+
+/* ---------- numbered list ---------- */
+.hm-nl {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--foil);
+}
+.hm-nl li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.4rem 2.4rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.hm-nl h3 {
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  letter-spacing: -0.012em;
+  line-height: 1.15;
+}
+.hm-nl p {
+  margin-top: 0.4rem;
+  max-width: 36em;
+  color: var(--ox-muted);
+}
+.hm-nl--dark li {
+  border-bottom-color: rgba(141, 178, 247, 0.35);
+}
+.hm-nl--dark p {
+  color: rgba(255, 255, 255, 0.8);
+}
+.hm-nl li.hm-nl-link {
+  display: block;
+  padding: 0;
+}
+.hm-nl-link a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.4rem 2.4rem;
+  padding: 1.6rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+.hm-nl-link a:hover h3 {
+  color: var(--action);
+}
+.hm-nl--dark .hm-nl-link a:hover h3 {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.hm-nl-tag {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  background: var(--action);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #fff;
+}
+.hm-nl-more {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--action);
+}
+.hm-nl--dark .hm-nl-more {
+  color: #fff;
+}
+.hm-nl-more::after {
+  content: " \2192";
+}
+@media (min-width: 900px) {
+  .hm-nl--2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4rem;
+  }
+}
+.hm-steps--2 {
+  max-width: 62rem;
+}
+@media (min-width: 900px) {
+  .hm-steps--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hm-steps--4 {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 2rem;
+  }
+}
+
+/* ---------- ruled rows (links or plain) ---------- */
+.hm-rows {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  border-top: 1px solid var(--foil);
+  display: grid;
+}
+.hm-rows > li {
+  border-bottom: 1px solid var(--line);
+}
+.hm-rows a,
+.hm-rows .hm-row {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.25rem 0;
+  text-decoration: none;
+}
+.hm-rows a > div,
+.hm-rows .hm-row > div {
+  flex: 1;
+  min-width: 0;
+}
+.hm-rows h3 {
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  line-height: 1.25;
+}
+.hm-rows p {
+  margin-top: 0.3rem;
+  color: var(--ox-muted);
+  font-size: 1rem;
+  max-width: 44em;
+}
+.hm-row-meta {
+  font-size: var(--t-small);
+  color: var(--ox-muted);
+  white-space: nowrap;
+}
+.hm-rows svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--action);
+  transition: transform 0.2s;
+}
+.hm-rows a:hover svg {
+  transform: translateX(4px);
+}
+.hm-rows a:hover h3 {
+  color: var(--action);
+}
+@media (min-width: 900px) {
+  .hm-rows--2 {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-rows svg {
+    transition: none;
+  }
+}
+
+/* ---------- chips ---------- */
+.hm-chips {
+  margin-top: 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+}
+.hm-chips a {
+  text-decoration: underline;
+  text-decoration-color: rgba(29, 91, 216, 0.5);
+  text-underline-offset: 4px;
+}
+.hm-chips a:hover,
+.hm-chips a[aria-current="page"] {
+  color: var(--action);
+  text-decoration-color: var(--action);
+}
+.hm-chips a[aria-current="page"] {
+  font-weight: 600;
+}
+
+/* ---------- fact strip (same rules as the home trust strip, reused) ---------- */
+.hm-trust {
+  background: var(--board);
+  border-top: 1px solid var(--foil);
+  border-bottom: 1px solid var(--foil);
+  padding: 0 var(--px);
+}
+.hm-trust ul {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.hm-trust li {
+  padding: 0.9rem 0.75rem 0.9rem 0;
+  border-bottom: 1px solid rgba(11, 27, 52, 0.14);
+}
+.hm-trust li:nth-child(even) {
+  padding-left: 0.9rem;
+  border-left: 1px solid rgba(11, 27, 52, 0.14);
+}
+.hm-trust li:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+.hm-trust b {
+  display: block;
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+.hm-trust span {
+  color: var(--ox-muted);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  display: block;
+}
+@media (min-width: 1024px) {
+  .hm-trust ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .hm-trust li {
+    padding: 1.6rem 1.5rem;
+    border-bottom: 0;
+    border-left: 1px solid rgba(11, 27, 52, 0.14);
+  }
+  .hm-trust li:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .hm-trust b {
+    font-size: 1.45rem;
+  }
+  .hm-trust span {
+    font-size: var(--t-small);
+  }
+}
+
+/* ---------- callout, table, prose ---------- */
+.hm-callout {
+  margin-top: 2rem;
+  padding: 1.4rem 1.6rem;
+  background: var(--board);
+  border-left: 4px solid var(--foil);
+  max-width: 56rem;
+}
+.hm-callout h3 {
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: 1.35rem;
+  margin-bottom: 0.4rem;
+}
+.hm-table-wrap {
+  margin-top: 2rem;
+  overflow-x: auto;
+}
+.hm-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+.hm-table-wrap th {
+  text-align: left;
+  font-family: var(--f-head);
+  font-weight: 600;
+  padding: 0.8rem 1rem 0.8rem 0;
+  border-bottom: 2px solid var(--foil);
+}
+.hm-table-wrap td {
+  padding: 0.8rem 1rem 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.hm-prose {
+  max-width: 46rem;
+}
+.hm-prose h2 {
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  margin: 2.6rem 0 0.8rem;
+}
+.hm-prose h3 {
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  margin: 1.8rem 0 0.5rem;
+}
+.hm-prose p,
+.hm-prose li {
+  margin-top: 0.8rem;
+}
+.hm-prose ul {
+  list-style: disc;
+  padding-left: 1.3rem;
+}
+.hm-prose ol {
+  list-style: decimal;
+  padding-left: 1.3rem;
+}
+.hm-prose a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--foil);
+  text-underline-offset: 4px;
+}
+
+/* contact sentence (ContactLine) inside a hero */
+.hm-contact {
+  max-width: 40em;
+  font-size: var(--t-small);
+  opacity: 0.92;
+}
+.hm-contact a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* stacked form card (QuickLeadForm variant "hm"): heading, note, then the fields */
+.hm-form--stack {
+  display: block;
+}
+.hm-form-heading {
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.1;
+}
+.hm-form-sub {
+  margin-top: 0.4rem;
+  color: var(--ox-muted);
+  font-size: var(--t-small);
+}
+.hm-form-grid {
+  margin-top: 1.2rem;
+  display: grid;
+  gap: 1rem 1.1rem;
+}
+@media (min-width: 560px) {
+  .hm-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hm-form-grid .hm-form-submit,
+  .hm-form-grid .hm-form-error {
+    grid-column: 1 / -1;
+  }
+}
+.hm-form-done {
+  margin-top: 1.2rem;
+  padding: 1rem 1.2rem;
+  background: var(--board);
+  border-left: 4px solid var(--foil);
+  font-weight: 600;
+}
+
+/* =====================================================================
+   Kit compatibility classes (src/components/landing/kit.tsx renders these)
+   ===================================================================== */
+.hm-sec--page {
+  padding-top: clamp(3.5rem, 7vw, 6.5rem);
+  padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
+}
+.hm-h2--page {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.04;
+  max-width: 16em;
+}
+.hm-head .hm-body {
+  margin-top: 1rem;
+  max-width: 38em;
+}
+.hm-body--dark {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+/* buttons */
+.hm-btn--ghost {
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  color: #fff !important;
+}
+.hm-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}
+.hm-hero--light .hm-btn--ghost {
+  border-color: var(--action);
+  color: var(--action) !important;
+}
+.hm-hero--light .hm-btn--ghost:hover {
+  background: #fff;
+}
+.hm-call-full {
+  display: none;
+}
+@media (min-width: 640px) {
+  .hm-call-short {
+    display: none;
+  }
+  .hm-call-full {
+    display: inline;
+  }
+}
+
+/* closing band */
+.hm-cta-in {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .hm-cta-in {
+    grid-template-columns: 1fr auto;
+    gap: 4rem;
+  }
+}
+.hm-cta .hm-h2 {
+  max-width: 18em;
+}
+.hm-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+.hm-cta .hm-btn {
+  background: #fff;
+  color: var(--ox) !important;
+}
+.hm-cta .hm-btn:hover {
+  background: var(--board);
+}
+.hm-directory {
+  margin-top: 2rem;
+}
+
+/* link rows (LinkRows) */
+.hm-lr {
+  border-top: 1px solid var(--foil);
+  display: grid;
+}
+.hm-lr li {
+  border-bottom: 1px solid var(--line);
+}
+.hm-lr a {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  text-decoration: none;
+  height: 100%;
+}
+.hm-lr-body {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.hm-lr-name {
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  line-height: 1.2;
+}
+.hm-lr a:hover .hm-lr-name,
+.hm-lr a[aria-current="page"] .hm-lr-name {
+  color: var(--action);
+}
+.hm-lr-text {
+  color: var(--ox-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.hm-lr-more {
+  margin-top: 0.2rem;
+  color: var(--action);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.hm-lr-more::after {
+  content: " \2192";
+}
+.hm-lr a:hover .hm-lr-more {
+  text-decoration: underline;
+}
+.hm-lr-tag {
+  flex: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ox-muted);
+  border: 1px solid var(--line);
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  max-width: 11rem;
+  text-align: right;
+}
+.hm-lr-tag--strong {
+  background: var(--action);
+  border-color: var(--action);
+  color: #fff;
+}
+@media (min-width: 700px) {
+  .hm-lr {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+  }
+}
+@media (min-width: 1100px) {
+  .hm-lr--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .hm-lr--4 {
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 2.4rem;
+  }
+}
+
+/* facts on navy */
+.hm-facts {
+  display: grid;
+  gap: 2rem 3rem;
+}
+@media (min-width: 640px) {
+  .hm-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.hm-facts dt {
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.05;
+  color: var(--foil);
+}
+.hm-facts dt.hm-fact-small {
+  font-size: 1.5rem;
+  color: inherit;
+}
+.hm-facts dd {
+  margin-top: 0.4rem;
+  opacity: 0.85;
+}
+.hm-callout--green {
+  border-left-color: #0f8a4b;
+}
+
+.hm-step h3 {
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.hm-step p {
+  margin-top: 0.4rem;
+}
+.hm-lr-stack a {
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 1.3rem 0;
+}
+.hm-lr-stack .hm-lr-tag {
+  max-width: none;
+  text-align: left;
+}
+
+/* =====================================================================
+   Skin for the older Tailwind forms (RTO enquiry, fleet, partner, service, contact).
+   They keep their own markup and logic; these rules give them the home form look.
+   ===================================================================== */
+.hm {
+  --k-submit: #1d5bd8;
+  --k-submit-hover: #164bb5;
+  --k-submit-ink: #ffffff;
+  --k-primary: #1d5bd8;
+  --k-primary-hover: #164bb5;
+  --k-primary-ink: #ffffff;
+  --k-ink: #0b1b34;
+  --k-hero: #0b1b34;
+  --k-accent: #8db2f7;
+}
+.hm div[class*="shadow-[0_24px_60px"],
+.hm div[class*="shadow-[0_16px_40px"] {
+  border-radius: 12px;
+  border: 0;
+  border-top: 4px solid var(--action);
+  box-shadow: 0 12px 40px rgba(7, 18, 42, 0.22);
+}
+.hm form input:not([type="checkbox"]):not([type="radio"]),
+.hm form select,
+.hm form textarea {
+  border-radius: 8px;
+  border-color: var(--line);
+  font-family: inherit;
+}
+.hm form input:not([type="checkbox"]):not([type="radio"]):focus,
+.hm form select:focus,
+.hm form textarea:focus {
+  border-color: var(--ox);
+  outline: 2px solid var(--ox);
+  outline-offset: 0;
+  box-shadow: none;
+}
+.hm form button[type="submit"] {
+  border-radius: 8px;
+}
+
+/* ---------- contact page ---------- */
+.hm-contact-grid {
+  display: grid;
+  gap: 3rem;
+}
+@media (min-width: 960px) {
+  .hm-contact-grid {
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 5rem;
+    align-items: start;
+  }
+}
+.hm-contact-info {
+  display: grid;
+  gap: 2rem;
+  border-top: 1px solid var(--foil);
+}
+.hm-contact-info > div {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.hm-contact-h {
+  font-size: var(--t-small);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--foil);
+  margin: 1.4rem 0 0.5rem;
+}
+.hm-contact-info p {
+  color: var(--ox-muted);
+}
+.hm-field--wide,
+.hm-consent {
+  grid-column: 1 / -1;
+}
+.hm-field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1.0625rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ox);
+  resize: vertical;
+}
+.hm-field textarea:focus {
+  border-color: var(--ox);
+  outline: 2px solid var(--ox);
+}
+.hm-consent {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  font-size: 0.875rem;
+  color: var(--ox-muted);
+}
+.hm-consent input {
+  margin-top: 0.25rem;
+  accent-color: var(--action);
+}
+
+/* ---------- legal pages (privacy, terms) ---------- */
+.hm-legal-title {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  margin-bottom: 0.6rem;
+}
+.hm-legal-h2 {
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.15;
+  margin-bottom: 0.7rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--foil);
+}
+.hm-legal-h3 {
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin: 1.2rem 0 0.4rem;
+}
+.hm-legal ul {
+  list-style: disc;
+  padding-left: 1.3rem;
+}
+
+/* breadcrumb bar for light pages (landing-shared Breadcrumbs) and small content blocks */
+.hm-crumbbar {
+  padding: calc(var(--header-height, 72px) + 0.9rem) var(--px) 0;
+  max-width: calc(1500px + 2 * var(--px));
+  margin: 0 auto;
+}
+.hm-block {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.hm-block-h {
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1.1;
+}
+.hm-block .hm-faq {
+  margin-top: 1.2rem;
+}
+.hm-page {
+  padding: 1.5rem var(--px) clamp(3rem, 7vw, 6rem);
+}
+.hm-page-in {
+  max-width: 62rem;
+  margin: 0 auto;
+}
+.hm-page-title {
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  line-height: 1;
+  max-width: 14em;
+}
+.hm-page-intro {
+  margin-top: 1rem;
+  max-width: 38em;
+  color: var(--ox-muted);
+}
+
+.hm-two {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: grid;
+  gap: 2rem 4rem;
+}
+@media (min-width: 800px) {
+  .hm-two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.hm-block-h--sm {
+  font-size: 1.35rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--foil);
+}
+.hm-bullets {
+  margin-top: 0.4rem;
+}
+.hm-bullets li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.hm-jump {
+  padding-top: 1.8rem;
+  padding-bottom: 0.5rem;
+}
+.hm-jump .hm-chips {
+  margin-top: 0;
+}

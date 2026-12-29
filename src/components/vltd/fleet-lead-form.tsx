@@ -150,7 +150,7 @@ export default function FleetLeadForm() {
           <button
             type="submit"
             disabled={loading}
-            className="flex h-13 w-full items-center justify-center gap-2 bg-[#0F8A4B] px-5 text-base font-bold text-white hover:bg-[#0B7440] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1D5BD8] disabled:opacity-70"
+            className="flex h-13 w-full items-center justify-center gap-2 bg-[#1D5BD8] px-5 text-base font-bold text-white hover:bg-[#164BB5] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1D5BD8] disabled:opacity-70"
           >
             <MessageCircle className="h-5 w-5" aria-hidden="true" />
             {loading ? "Sending…" : "Send fleet details on WhatsApp"}

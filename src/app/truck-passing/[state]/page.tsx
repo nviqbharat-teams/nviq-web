@@ -1,3 +1,4 @@
+import { plural } from "@/lib/utils";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllTruckCities, getAllTruckStateParams } from "@/data/rajasthan-trucks-master";
@@ -70,7 +71,7 @@ export default async function TruckPassingStatePage({ params }: Props) {
   ];
 
   return (
-    <KitPage>
+    <KitPage theme="vltd">
       <JsonLdSchema
         pageTitle="Rajasthan Truck Passing & AIS 140 VLTD Fitment"
         description="Doorstep AIS 140 fitment for commercial trucks, marble trollas, bajri dumpers, and bulkers across Rajasthan."
@@ -86,7 +87,7 @@ export default async function TruckPassingStatePage({ params }: Props) {
         title="Rajasthan truck passing & AIS 140 VLTD fitment"
         highlight="truck passing"
         intro="Doorstep fitment for marble trollas, bajri tippers, bulkers and freight fleets across Rajasthan. Tagged to your vehicle on Vahan."
-        points={["Fitment at transport nagars", "Tagged on Vahan", `${cities.length} cities covered`]}
+        points={["Fitment at transport nagars", "Tagged on Vahan", `${plural(cities.length, "city", "cities")} covered`]}
         waMessage="Hi NViQ, I need truck AIS 140 VLTD fitment & fitness certificate in Rajasthan."
         topic="Truck passing & AIS 140 fitment (Rajasthan)"
         source="truck_passing_rajasthan"

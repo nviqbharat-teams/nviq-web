@@ -1,4 +1,5 @@
 import { canActivate } from "@/lib/approvals";
+import { SitePage } from "@/components/theme";
 import { Metadata } from "next";
 import Link from "next/link";
 import PartnerBadgeBuilder, { type BadgeRto } from "@/components/tools/partner-badge-builder";
@@ -22,10 +23,10 @@ function badgeRtos(): BadgeRto[] {
 
 export default function PartnerBadgePage() {
   return (
-    <main className="min-h-screen bg-white text-gray-900">
+    <SitePage>
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "RTO Partner", href: "/rto-partner" }, { name: "Partner Badge" }]} />
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-10">
-        <h1 className="text-3xl sm:text-4xl font-black tracking-tight">Show customers you are an NViQ partner</h1>
+        <h1 className="hm-h1 hm-page-title">Show customers you are an NViQ partner</h1>
         <p className="mt-3 text-gray-700">
           RTO agents, dealers, schools and transporters working with NViQ can add this badge to their website or Google Business Profile
           website. Customers see you are authorised for AIS 140 VLTD, and can book fitment for your RTO in one click.
@@ -43,6 +44,6 @@ export default function PartnerBadgePage() {
           <Link href="/rto-partner" className="font-semibold text-blue-700 hover:underline">Join the RTO Partner Program</Link>.
         </p>
       </div>
-    </main>
+    </SitePage>
   );
 }

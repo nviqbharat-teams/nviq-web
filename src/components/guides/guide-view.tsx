@@ -43,7 +43,8 @@ export default function GuideView({ guide }: { guide: Guide }) {
   const t = T[guide.lang];
   const path = guidePath(guide);
   const url = `${BASE_URL}${path}`;
-  const twin = guide.lang === "en" ? hasHindiGuide(guide.slug) : true;
+  // A Hindi-only guide (no English page with the same slug) must not link to an English twin: that URL is a 404.
+  const twin = guide.lang === "en" ? hasHindiGuide(guide.slug) : Boolean(getGuide(guide.slug, "en"));
   const related = guide.related.map((s) => getGuide(s, guide.lang)).filter((g): g is Guide => Boolean(g));
   const crumbs = [{ name: t.home, href: guide.lang === "hi" ? "/hi" : "/" }, { name: t.hub, href: t.hubHref }, { name: guide.title }];
   const sources = guide.topic ? (guide.sources ?? []) : [...(guide.sources ?? []), ...GUIDE_SOURCES];

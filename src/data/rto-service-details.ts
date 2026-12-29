@@ -3,7 +3,7 @@
 // /[service]/[state] copies. Every rule was read in the linked source on 17 December 2026.
 // No fees: they differ by state and vehicle.
 import type { GuideSection } from "@/data/guides";
-import { CMVR_TEXT, FITNESS_2018, FITNESS_2026, OD_FITNESS, RJ_ORDER_05, SC_2026, VAHAN_HELP, VAHAN_SOP, mvAct } from "@/data/guides-rto";
+import { CMVR_TEXT, FITNESS_2018, FITNESS_2026, NP_PORTAL, OD_FITNESS, RJ_ORDER_05, SC_2026, VAHAN_HELP, VAHAN_SOP, mvAct } from "@/data/guides-rto";
 
 export type ServiceDetails = { sections: GuideSection[]; faqs: { q: string; a: string }[]; sources: { name: string; url: string }[] };
 
@@ -100,6 +100,147 @@ export const SERVICE_DETAILS: Record<string, ServiceDetails> = {
     ],
     faqs: [],
     sources: [CMVR_TEXT, SC_2026, TRIPURA_HAZ, RJ_ORDER_05],
+  },
+  "national-permit": {
+    sections: [
+      {
+        h2: "Why an ordinary goods permit is not enough outside your state",
+        paras: ["Section 88 of the Motor Vehicles Act says a permit given in one state is not valid in another state unless the other state's authority countersigns it. There is one exception for goods vehicles inside the same state: a goods permit from one region is valid in the other regions of that state without a countersignature. A national permit is the way a goods truck runs across India without asking each state in turn."],
+      },
+      {
+        h2: "How a national permit is given",
+        table: {
+          head: ["", "National permit"],
+          rows: [
+            ["Where the truck can run", "All of India"],
+            ["Authorisation", "For up to one year at a time, so it is renewed every year"],
+            ["Where you apply and pay", "The national permit portal"],
+            ["VLTD", "Required under Rule 125H and Rule 90. How strictly it is checked differs by state"],
+          ],
+        },
+      },
+      {
+        h2: "Why the VLTD matters here",
+        paras: ["A device that is only fitted is not enough. The permit file reads the vehicle's record on Vahan, and the device has to show as active there, with the emergency button. If the record shows no device, a dead one or a mismatch with the engine and chassis number, the file is held until it is fixed."],
+      },
+      {
+        h2: "Get these right before you open the portal",
+        steps: [
+          { title: "Fitness", text: "A valid fitness certificate, and for a vehicle that must carry a VLTD, one that passes the device check." },
+          { title: "Tax and insurance", text: "Both current and in the same name as the RC." },
+          { title: "Challans", text: "Clear anything pending on Vahan." },
+          { title: "Renew early", text: "Start well before the authorisation ends, so a document that fails does not leave the truck off the road." },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Can a state goods permit take my truck into another state?", a: "Not by itself. Under Section 88 a permit given in one state is not valid in another unless that state's authority countersigns it. A national permit is the route for running across India." },
+      { q: "Is a national permit valid for more than a year?", a: "The authorisation is given for up to one year at a time, so it needs renewing each year." },
+    ],
+    sources: [NP_PORTAL, mvAct(88, "validity of permits outside the region where granted"), CMVR_TEXT],
+  },
+  "tourist-permit": {
+    sections: [
+      {
+        h2: "Tourist permit or a state taxi permit?",
+        table: {
+          head: ["", "All India Tourist Permit", "State taxi or cab permit"],
+          rows: [
+            ["Where the vehicle can run", "Across India", "The state, or the area named on the permit"],
+            ["Rules", "All India Tourist Vehicles (Permit) Rules, 2023, in force since 1 May 2023", "The state's own permit process under the Motor Vehicles Act"],
+            ["Fee", "Depends on the passenger capacity of the vehicle, not counting the driver", "Set by the state"],
+            ["VLTD", "AIS 140 with panic button, active on Vahan", "AIS 140 with panic button, active on Vahan"],
+          ],
+        },
+      },
+      {
+        h2: "Why seating capacity must match",
+        paras: ["The fee is worked out from the number of passengers the vehicle carries, so the seating capacity on Vahan is what is used. If the RC shows a different number from the vehicle's real seats, the file is sent back. Check the figure before you apply, and ask the RTO to correct the RC first if it is wrong."],
+      },
+      {
+        h2: "Check these before you apply",
+        list: [
+          "Fitness, insurance and road tax are current",
+          "The AIS 140 VLTD shows as active on Vahan, with the emergency button",
+          "The vehicle is registered in a class that allows tourist use",
+          "The driver's licence has a valid badge for passenger vehicles",
+          "No challans are pending",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Does the tourist permit fee depend on the number of seats?", a: "Yes. Under the 2023 rules the fee depends on the passenger capacity of the vehicle, not counting the driver." },
+    ],
+    sources: [{ name: "All India Tourist Vehicles (Permit) Rules, 2023, in force 1 May 2023 (Telangana High Court copy)", url: "https://thc.nic.in/Central%20Governmental%20Rules/All%20India%20Tourist%20Vehicles%20(Permit)%20Rules,%202023.pdf" }, mvAct(88, "validity of permits outside the region where granted"), CMVR_TEXT],
+  },
+  "taxi-permit": {
+    sections: [
+      {
+        h2: "Which vehicles count as a taxi",
+        table: {
+          head: ["Type", "Passengers, not counting the driver"],
+          rows: [
+            ["Motor cab, the usual taxi (Section 2(25))", "Not more than six"],
+            ["Maxi cab, such as a tempo traveller (Section 2(22))", "More than six, not more than twelve"],
+          ],
+        },
+        paras: ["Both run for hire or reward on a permit, and both are registered as transport vehicles with a yellow plate."],
+      },
+      {
+        h2: "The permit is needed even when the taxi is empty",
+        paras: ["Section 66 says the owner of a motor vehicle must not use it as a transport vehicle in a public place except under a permit, whether or not the vehicle is carrying passengers at that moment."],
+      },
+      {
+        h2: "Where the permit is valid",
+        paras: ["A permit given by one regional authority is not valid in another region unless it is countersigned, and a permit given in one state is not valid in another state unless that state's authority countersigns it (Section 88). For long trips across states, tourist vehicles use the All India Tourist Permit instead."],
+      },
+      {
+        h2: "Changing a private car to a taxi",
+        paras: ["A private (white-plate) car is not a transport vehicle. To run it as a taxi, it has to be registered again as a transport vehicle with a yellow plate before the permit is applied for. The VLTD is needed once it is a taxi, not while it is private."],
+      },
+    ],
+    faqs: [
+      { q: "Can I run my taxi in another state on a state permit?", a: "Not unless that state's authority countersigns the permit (Section 88). For tourists across states, the All India Tourist Permit is the route." },
+      { q: "Does a tempo traveller need a taxi permit?", a: "A vehicle that carries more than six and not more than twelve passengers, not counting the driver, is a maxi cab and runs on a contract carriage permit with a VLTD." },
+    ],
+    sources: [mvAct(66, "necessity for permits"), mvAct(88, "validity of permits outside the region where granted"), mvAct(74, "grant of contract carriage permit"), CMVR_TEXT],
+  },
+  "bus-permit": {
+    sections: [
+      {
+        h2: "Stage carriage or contract carriage",
+        table: {
+          head: ["", "Stage carriage", "Contract carriage"],
+          rows: [
+            ["What it is", "Carries more than six passengers, not counting the driver, for hire, charging a separate fare to each passenger for the whole or part of the journey (Section 2(40))", "Hired as a whole under a contract, at a fixed or agreed rate, not seat by seat (Section 2(7))"],
+            ["Typical vehicle", "The route bus you board at a stop and buy a ticket on", "Sleeper and tourist coaches, staff buses and charter buses"],
+            ["VLTD", "AIS 140 with panic buttons, active on Vahan", "AIS 140 with panic buttons, active on Vahan"],
+          ],
+        },
+      },
+      {
+        h2: "Can one permit cover both?",
+        paras: ["Section 66 says a stage carriage permit may, subject to the conditions written in it, also authorise the use of the vehicle as a contract carriage. Whether yours does depends on the permit itself, so read its conditions before using the bus on charter work."],
+      },
+      {
+        h2: "School and college buses",
+        paras: ["An educational institution bus (Section 2(11)) is owned by a school, college or other institution and used only to carry its own students or staff. Hired buses and vans on school duty are covered by the same VLTD rule as other public service vehicles. The permit type for them differs by state."],
+      },
+      {
+        h2: "Applying for a whole fleet",
+        list: [
+          "Each bus has its own record on Vahan, so one bus without an active VLTD can hold up that bus's file",
+          "Seating capacity on Vahan must match the application for every bus",
+          "Give the route or contract details that match the type of permit applied for",
+          "Panic buttons are counted by seats, so check the number fitted against each bus",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Can a stage carriage permit be used for charter trips?", a: "Section 66 says it may, subject to the conditions written in the permit. Check those conditions first." },
+      { q: "What is the difference between stage and contract carriage?", a: "A stage carriage charges a separate fare to each passenger, as a route bus does. A contract carriage is hired as a whole under a contract, as a charter or staff bus is." },
+    ],
+    sources: [mvAct(66, "necessity for permits"), mvAct(72, "grant of stage carriage permit"), mvAct(74, "grant of contract carriage permit"), CMVR_TEXT],
   },
   "commercial-vehicle-registration": {
     sections: [
