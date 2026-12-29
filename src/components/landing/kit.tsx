@@ -3,17 +3,13 @@
 // display face, square edges, ruled lists instead of card grids, one blue band
 // for the final call to action. Server components only.
 import Link from "next/link";
-import { Barlow_Semi_Condensed } from "next/font/google";
+import { barlow } from "@/lib/fonts";
 import { Check, ChevronRight, MessageCircle, Phone } from "lucide-react";
 import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, whatsappHref } from "@/lib/contact";
 import { ContactLine } from "@/components/contact-line";
 import { HeroEyebrow, HeroHeadline, HeroIntro, HeroPoints } from "@/components/hero/hero-text";
 
-export const display = Barlow_Semi_Condensed({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display-face",
-});
+export const display = barlow;
 
 export const wrap = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 export const textLink =

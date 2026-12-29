@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Barlow_Semi_Condensed } from "next/font/google";
+import { barlow } from "@/lib/fonts";
 import {
   ArrowRight,
   ArrowRightLeft,
@@ -29,11 +29,7 @@ export const metadata: Metadata = {
     "NViQ Bharat brings vehicle intelligence, fleet management and digital RTO compliance services together on one platform for corporates, multi-fleet operators, logistics companies and schools across India.",
 };
 
-const display = Barlow_Semi_Condensed({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display-face",
-});
+const display = barlow;
 
 const wrap = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 const h2 = "font-display text-3xl font-semibold leading-[1.1] sm:text-[44px]";

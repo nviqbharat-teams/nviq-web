@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Barlow_Semi_Condensed } from "next/font/google";
+import { barlow } from "@/lib/fonts";
 import type { Metadata } from "next";
 import TravelHero from "@/components/home/travel-hero";
 import TrustBar from "@/components/home/trust-bar";
@@ -36,11 +36,7 @@ export const metadata: Metadata = {
 //   7 top six FAQs (FAQPage schema) · 8 state / RTO / truck directory, then the footer.
 // Only claims already made elsewhere on the site.
 
-const display = Barlow_Semi_Condensed({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display-face",
-});
+const display = barlow;
 
 const WA_GENERAL = whatsappHref("Hi NViQ, I need AIS 140 VLTD for my vehicle. Please share today's price.");
 
