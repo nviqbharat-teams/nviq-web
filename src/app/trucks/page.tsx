@@ -43,7 +43,7 @@ export default function TrucksIndexPage() {
   ];
 
   return (
-    <KitPage>
+    <KitPage theme="vltd">
       <JsonLdSchema
         pageTitle="Commercial Truck AIS 140 VLTD Passing Centers"
         description="AIS 140 VLTD fitment for heavy commercial trucks, trailers, and dumpers."

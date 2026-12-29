@@ -150,7 +150,7 @@ export default function ServiceLeadForm({
           <button
             type="submit"
             data-track={`service_${slug}_submit`}
-            className="flex h-12 w-full items-center justify-center gap-2 bg-[#0F8A4B] px-5 text-base font-bold text-white transition-colors hover:bg-[#0B7440] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1D5BD8]"
+            className="flex h-12 w-full items-center justify-center gap-2 bg-[var(--k-submit)] px-5 text-base font-bold text-[var(--k-submit-ink)] transition-colors hover:bg-[var(--k-submit-hover)] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1D5BD8]"
           >
             <MessageCircle className="h-5 w-5" aria-hidden="true" />
             {t.submit}

@@ -2331,3 +2331,101 @@ html.is-app [data-app-hide="true"] {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
 }
+
+/* ------------------------------------------------------------------
+   Landing-page kit themes (src/components/landing/kit.tsx).
+   One brand, two layouts: no data-theme keeps the previous look;
+   data-theme="vltd" is the product layout (navy + yellow, one yellow
+   primary button); data-theme="rto" is the service desk (light + blue).
+   ------------------------------------------------------------------ */
+:root {
+  --k-ink: #18202e;
+  --k-hero: #18202e;
+  --k-hero-ink: #ffffff;
+  --k-band: #1d5bd8;
+  --k-band-ink: #ffffff;
+  --k-accent: #60a5fa; /* accent on dark backgrounds */
+  --k-primary: #1d5bd8;
+  --k-primary-hover: #164bb5;
+  --k-primary-ink: #ffffff;
+  --k-submit: #0f8a4b;
+  --k-submit-hover: #0b7440;
+  --k-submit-ink: #ffffff;
+}
+
+[data-theme="vltd"] {
+  --k-ink: #0b1b34;
+  --k-hero: #0b1b34;
+  --k-band: #0b1b34;
+  --k-accent: #ffc20e;
+  --k-primary: #ffc20e;
+  --k-primary-hover: #e6ae00;
+  --k-primary-ink: #0b1b34;
+  --k-submit: #ffc20e;
+  --k-submit-hover: #e6ae00;
+  --k-submit-ink: #0b1b34;
+}
+
+.k-btn-wa {
+  background: #0f8a4b;
+  color: #fff;
+  border: 2px solid transparent;
+}
+.k-btn-wa:hover { background: #0b7440; }
+.k-btn-call { background: #fff; color: var(--k-ink); border: 2px solid transparent; }
+.k-btn-call:hover { background: #f1f5f9; }
+/* VLTD layout: yellow is the only solid button; call and WhatsApp are outlined. */
+[data-theme="vltd"] .k-btn-wa,
+[data-theme="vltd"] .k-btn-call {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+[data-theme="vltd"] .k-btn-wa:hover,
+[data-theme="vltd"] .k-btn-call:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+}
+/* The band's own button is the page's closing call: solid primary. */
+[data-theme="vltd"] .k-btn-wa-cta,
+[data-theme="vltd"] .k-btn-wa-cta:hover {
+  background: var(--k-primary);
+  color: var(--k-primary-ink);
+  border-color: transparent;
+}
+[data-theme="vltd"] .k-btn-wa-cta:hover { background: var(--k-primary-hover); }
+
+/* RTO layout: service desk. Light hero, blue is the only solid button colour. */
+[data-theme="rto"] {
+  --k-hero: #eef4fd;
+  --k-band: #1d5bd8;
+  --k-accent: #1d5bd8;
+  --k-primary: #1d5bd8;
+  --k-primary-hover: #164bb5;
+  --k-primary-ink: #ffffff;
+  --k-submit: #1d5bd8;
+  --k-submit-hover: #164bb5;
+  --k-submit-ink: #ffffff;
+}
+/* On the blue closing band the primary button turns white so it stays visible. */
+[data-theme="rto"] [data-boilerplate="cta"] {
+  --k-primary: #ffffff;
+  --k-primary-hover: #e8f0fd;
+  --k-primary-ink: #1d5bd8;
+}
+/* RTO layout: WhatsApp and call are outlined blue; on the blue band they follow the band's primary. */
+[data-theme="rto"] .k-btn-wa,
+[data-theme="rto"] .k-btn-call {
+  background: transparent;
+  color: #1d5bd8;
+  border-color: #1d5bd8;
+}
+[data-theme="rto"] .k-btn-wa:hover,
+[data-theme="rto"] .k-btn-call:hover { background: #e8f0fd; }
+[data-theme="rto"] .k-btn-wa-cta,
+[data-theme="rto"] .k-btn-wa-cta:hover {
+  background: #fff;
+  color: #1d5bd8;
+  border-color: transparent;
+}
+[data-theme="rto"] .k-btn-wa-cta:hover { background: #e8f0fd; }

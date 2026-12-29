@@ -34,9 +34,10 @@ const PLATES: [string, string][] = [
 export default function RtoCodeIndexPage() {
   const states = [...ALL_INDIA_STATES].sort((a, b) => a.name.localeCompare(b.name));
   return (
-    <KitPage>
+    <KitPage theme="rto">
       <BreadcrumbJsonLd items={[{ name: "Home", href: "/" }, { name: "RTO Codes", href: "/rto-code" }]} />
       <PageHero
+        tone="light"
         crumbs={[{ name: "Home", href: "/" }, { name: "RTO Codes" }]}
         eyebrow="All India RTO codes"
         title="Which district is this number plate from?"

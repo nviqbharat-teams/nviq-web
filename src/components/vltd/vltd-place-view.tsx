@@ -7,6 +7,7 @@ import QuickLeadForm from "@/components/quick-lead-form";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
 import RtoLocalSection from "@/components/vltd/rto-local-section";
 import { VltdPriceSection, VltdProofSection } from "@/components/vltd/vltd-trust";
+import { FitmentSteps, RelatedRtoWork } from "@/components/vltd/vltd-sections";
 import { FaqSection, KitPage, PageHero, Section, SectionHead, textLink } from "@/components/landing/kit";
 import type { CityData, RtoOffice, StateData } from "@/data/vltd-india";
 import { getRtoLocal } from "@/data/rto-local";
@@ -32,7 +33,7 @@ export function VltdPlaceView({ state, city, rto }: { state: StateData; city: Ci
   const wa = `Hi NViQ, I need an AIS 140 VLTD in ${city.name} (${codes}). Please share the price.`;
 
   return (
-    <KitPage>
+    <KitPage theme="vltd">
       <JsonLdSchema
         pageTitle={title}
         description={intro}
@@ -106,8 +107,10 @@ export function VltdPlaceView({ state, city, rto }: { state: StateData; city: Ci
         <RtoLocalSection key={r.code} local={local} rtoCode={r.code} cityName={city.name} />
       ))}
       <VltdPriceSection place={city.name} />
+      <FitmentSteps tone="grey" />
       <VltdProofSection stateSlug={state.slug} />
       {faqs.length > 0 && <FaqSection faqs={faqs} title={`Questions from ${city.name} customers`} track="vltd_place_faq" />}
+      <RelatedRtoWork stateSlug={state.slug} stateName={state.name} tone={faqs.length > 0 ? "white" : "grey"} />
     </KitPage>
   );
 }

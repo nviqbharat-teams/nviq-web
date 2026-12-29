@@ -10,7 +10,7 @@ import { subscribeNewsletter, trackEvent } from "@/lib/api";
 import { useIsApp } from "@/context/is-app-context";
 import { SALES_PHONES_DISPLAY, SITE_DISPLAY, SUPPORT_PHONE_DISPLAY } from "@/lib/contact";
 import { PhoneText } from "@/components/phone-text";
-import { isInquiryOnlyPath, pageWhatsappHref } from "@/lib/nav-context";
+import { isChromelessPath, isInquiryOnlyPath, pageWhatsappHref } from "@/lib/nav-context";
 import GooglePlayBadge from "@/components/app/google-play-badge";
 
 // Links grouped by what a visitor is looking for, not one long list.
@@ -98,7 +98,7 @@ export default function Footer() {
     }
   };
 
-  if (isApp || pathname.startsWith("/live/")) return null;
+  if (isApp || pathname.startsWith("/live/") || isChromelessPath(pathname)) return null;
 
   return (
     <footer data-app-hide="true" className={`bg-[#18202E] text-white${isContactPage ? " hidden md:block" : ""}`}>

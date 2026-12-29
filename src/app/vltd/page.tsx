@@ -1,3 +1,4 @@
+import { RelatedRtoWork } from "@/components/vltd/vltd-sections";
 import { Metadata } from "next";
 import QuickLeadForm from "@/components/quick-lead-form";
 import AppPreview from "@/components/home/app-preview";
@@ -99,7 +100,7 @@ export default function VltdIndexPage() {
   ];
 
   return (
-    <KitPage>
+    <KitPage theme="vltd">
       <JsonLdSchema
         pageTitle="AIS 140 & Mines VLTD Tracker India"
         description="AIS 140 VLTD fitted at your yard and tagged on Vahan."
@@ -245,6 +246,8 @@ export default function VltdIndexPage() {
       </Section>
 
       <FaqSection faqs={GENERAL_FAQS} track="vltd_faq_call" />
+
+      <RelatedRtoWork tone="white" />
 
       <FinalCta
         title="Fitness or permit due soon?"

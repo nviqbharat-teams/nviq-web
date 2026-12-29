@@ -1,3 +1,6 @@
+import RtoDeskSearch from "@/components/rto/rto-desk-search";
+import { ALL_INDIA_STATES } from "@/data/india-rto-master";
+import { rtosInState } from "@/lib/rto-code";
 import { Metadata } from "next";
 import { X } from "lucide-react";
 import RtoServiceInquiryForm from "@/components/rto/rto-service-inquiry-form";
@@ -33,15 +36,16 @@ const NOT_NEEDED = [
 
 export default function RtoServicesHub() {
   return (
-    <KitPage>
+    <KitPage theme="rto">
       <BreadcrumbJsonLd items={[{ name: "Home", href: "/" }, { name: "RTO services", href: "/rto-services" }]} />
       <PageHero
+        tone="light"
+        actions={<RtoDeskSearch services={RTO_SERVICES.map((s) => ({ name: s.name, href: `/rto-services/${s.slug}` }))} states={ALL_INDIA_STATES.filter((s) => rtosInState(s.slug).length).map((s) => ({ name: s.name, slug: s.slug, code: s.code }))} />}
         crumbs={[{ name: "Home", href: "/" }, { name: "RTO services" }]}
         eyebrow="Commercial vehicle RTO work"
         title="RTO work for commercial vehicles, done without running around"
         highlight="done without running around"
         intro="Fitness, registration, transfers and NOC. Send a short inquiry, we check Vahan, tell you what is pending and the total cost, and fit the AIS 140 VLTD in the same visit when the work needs it."
-        points={["Vahan checked before you pay", "Exact cost upfront", "VLTD in the same visit", "Across every RTO in the state"]}
       >
         <RtoServiceInquiryForm services={SERVICE_OPTIONS} source="rto_service_hub" />
       </PageHero>

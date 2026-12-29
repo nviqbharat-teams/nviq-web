@@ -70,7 +70,7 @@ export default async function TruckPassingStatePage({ params }: Props) {
   ];
 
   return (
-    <KitPage>
+    <KitPage theme="vltd">
       <JsonLdSchema
         pageTitle="Rajasthan Truck Passing & AIS 140 VLTD Fitment"
         description="Doorstep AIS 140 fitment for commercial trucks, marble trollas, bajri dumpers, and bulkers across Rajasthan."

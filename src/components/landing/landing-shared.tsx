@@ -188,11 +188,28 @@ export function BreadcrumbJsonLd({ items }: { items: { name: string; href: strin
 export function FaqJsonLd({
   faqs,
   breadcrumbs,
+  service,
 }: {
   faqs: { q: string; a: string }[];
   breadcrumbs: { name: string; item: string }[];
+  /** The service this page describes. No price: we publish none for RTO work. */
+  service?: { name: string; description: string; url: string; areaServed?: string };
 }) {
   const data = [
+    ...(service
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: service.name,
+            description: service.description,
+            url: service.url,
+            serviceType: service.name,
+            provider: ORGANIZATION_LD,
+            areaServed: service.areaServed ? { "@type": "AdministrativeArea", name: service.areaServed } : { "@type": "Country", name: "India" },
+          },
+        ]
+      : []),
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",

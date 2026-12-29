@@ -21,8 +21,12 @@ export const textLink =
 const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5BD8]";
 
 /** Root wrapper: loads the display face and sets the base colours. */
-export function KitPage({ children }: { children: React.ReactNode }) {
-  return <main className={`${display.variable} min-h-screen bg-white text-[#18202E]`}>{children}</main>;
+export function KitPage({ children, theme }: { children: React.ReactNode; theme?: "vltd" | "rto" }) {
+  return (
+    <main data-theme={theme} className={`${display.variable} min-h-screen bg-white text-[var(--k-ink)]`}>
+      {children}
+    </main>
+  );
 }
 
 export function SectionHead({ title, sub, dark = false, id }: { title: string; sub?: string; dark?: boolean; id?: string }) {
@@ -39,7 +43,7 @@ export function SectionHead({ title, sub, dark = false, id }: { title: string; s
 const TONES = {
   white: "bg-white",
   grey: "bg-[#F2F4F7]",
-  dark: "bg-[#18202E] text-white",
+  dark: "bg-[var(--k-hero)] text-white",
 } as const;
 
 export function Section({
@@ -64,19 +68,19 @@ export function Section({
 
 export type Crumb = { name: string; href?: string };
 
-function HeroCrumbs({ items }: { items: Crumb[] }) {
+function HeroCrumbs({ items, light = false }: { items: Crumb[]; light?: boolean }) {
   return (
     <nav aria-label="Breadcrumb" className="overflow-x-auto">
-      <ol className="flex items-center gap-1.5 whitespace-nowrap text-xs text-slate-400">
+      <ol className={`flex items-center gap-1.5 whitespace-nowrap text-xs ${light ? "text-slate-600" : "text-slate-400"}`}>
         {items.map((b, i) => (
           <li key={b.name} className="flex items-center gap-1.5">
             {i > 0 && <ChevronRight className="h-3 w-3 shrink-0" aria-hidden="true" />}
             {b.href ? (
-              <Link href={b.href} className="hover:text-white hover:underline hover:underline-offset-4">
+              <Link href={b.href} className={`hover:underline hover:underline-offset-4 ${light ? "hover:text-[#1D5BD8]" : "hover:text-white"}`}>
                 {b.name}
               </Link>
             ) : (
-              <span className="font-semibold text-slate-200" aria-current="page">
+              <span className={`font-semibold ${light ? "text-[#18202E]" : "text-slate-200"}`} aria-current="page">
                 {b.name}
               </span>
             )}
@@ -100,6 +104,7 @@ export function PageHero({
   formId = "quick-lead",
   notice,
   contact,
+  tone = "dark",
 }: {
   /** Tap-to-call and WhatsApp buttons right under the intro, with the contact line below them. */
   contact?: { message: string; track: string; lang?: "en" | "hi" };
@@ -115,28 +120,32 @@ export function PageHero({
   actions?: React.ReactNode;
   children?: React.ReactNode;
   formId?: string;
+  /** "light": the RTO service-desk hero (light background, dark text). */
+  tone?: "dark" | "light";
 }) {
+  const light = tone === "light";
   return (
-    <section className="bg-[#18202E] pt-16 text-white">
+    <section className={`pt-16 ${light ? "border-b border-[#D9DEE6] bg-[var(--k-hero)] text-[#18202E]" : "bg-[var(--k-hero)] text-white"}`}>
       <div className={`${wrap} pb-10 pt-5 sm:pb-16 sm:pt-6 lg:pb-20`}>
         {notice && <div className="mb-5">{notice}</div>}
-        {crumbs && <HeroCrumbs items={crumbs} />}
+        {crumbs && <HeroCrumbs items={crumbs} light={light} />}
         <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-8 sm:mt-8 sm:gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
           <div>
-            <HeroEyebrow>{eyebrow}</HeroEyebrow>
+            <HeroEyebrow tone={tone} square>{eyebrow}</HeroEyebrow>
             <HeroHeadline
+              tone={tone}
               title={title}
               highlight={highlight}
               className="mt-4 font-display text-[32px] font-bold leading-[1.06] sm:text-5xl sm:leading-[1.04] lg:text-[58px]"
             />
-            <HeroIntro className="mt-4 sm:mt-5">{intro}</HeroIntro>
+            <HeroIntro tone={tone} className="mt-4 sm:mt-5">{intro}</HeroIntro>
             {contact && (
               <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-7 sm:flex sm:gap-3">
                 <a
                   href={SALES_TEL_HREF}
                   data-track={`${contact.track}_call`}
                   aria-label={`Call NViQ on ${SALES_PHONE_DISPLAY}`}
-                  className="flex h-14 items-center justify-center gap-2 bg-white px-3 text-base font-bold text-[#18202E] hover:bg-slate-100 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-7"
+                  className="k-btn-call flex h-14 items-center justify-center gap-2 px-3 text-base font-bold focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-7"
                 >
                   <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
                   <span className="sm:hidden">Call now</span>
@@ -145,8 +154,8 @@ export function PageHero({
                 <WhatsAppButton message={contact.message} label="WhatsApp" track={`${contact.track}_whatsapp`} />
               </div>
             )}
-            {contact && <ContactLine lang={contact.lang} className="mt-4 text-sm text-slate-300" />}
-            {points && points.length > 0 && <HeroPoints points={points} className="mt-6 sm:mt-8" />}
+            {contact && <ContactLine lang={contact.lang} className={`mt-4 text-sm ${light ? "text-slate-700" : "text-slate-300"}`} />}
+            {points && points.length > 0 && <HeroPoints tone={tone} square points={points} className="mt-6 sm:mt-8" />}
             {actions && <div className="mt-6 sm:mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">{actions}</div>}
           </div>
           {children && (
@@ -161,14 +170,14 @@ export function PageHero({
 }
 
 /** Square buttons used in heroes and the final band. */
-export function WhatsAppButton({ message, label = "WhatsApp us", track }: { message: string; label?: string; track?: string }) {
+export function WhatsAppButton({ message, label = "WhatsApp us", track, cta = false }: { message: string; label?: string; track?: string; cta?: boolean }) {
   return (
     <a
       href={whatsappHref(message)}
       target="_blank"
       rel="noopener noreferrer"
       data-track={track}
-      className="flex h-14 items-center justify-center gap-2 bg-[#0F8A4B] px-7 text-base font-bold text-white hover:bg-[#0B7440] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className={`k-btn-wa ${cta ? "k-btn-wa-cta" : ""} flex h-14 items-center justify-center gap-2 px-7 text-base font-bold focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white`}
     >
       <MessageCircle className="h-5 w-5" aria-hidden="true" />
       {label}
@@ -180,7 +189,7 @@ export function AnchorButton({ href, children }: { href: string; children: React
   return (
     <a
       href={href}
-      className="flex h-14 items-center justify-center gap-2 bg-[#1D5BD8] px-7 text-base font-bold text-white hover:bg-[#164BB5] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className="flex h-14 items-center justify-center gap-2 bg-[var(--k-primary)] px-7 text-base font-bold text-[var(--k-primary-ink)] hover:bg-[var(--k-primary-hover)] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       {children}
     </a>
@@ -195,12 +204,12 @@ export function Steps({ steps }: { steps: { title: string; text?: string }[] }) 
       {steps.map((s, i) => (
         <li key={s.title}>
           <div className="flex items-center gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#18202E] font-display text-xl font-bold text-[#60A5FA]">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-[var(--k-hero)] font-display text-xl font-bold text-[var(--k-accent)]">
               {i + 1}
             </span>
             {i < steps.length - 1 && (
               <span
-                className="hidden h-[3px] flex-1 bg-[repeating-linear-gradient(90deg,#18202E_0_14px,transparent_14px_24px)] lg:block"
+                className="hidden h-[3px] flex-1 bg-[repeating-linear-gradient(90deg,var(--k-ink)_0_14px,transparent_14px_24px)] lg:block"
                 aria-hidden="true"
               />
             )}
@@ -341,7 +350,7 @@ export function FactGrid({ facts }: { facts: { value: string; text: string; big?
     <dl className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
       {facts.map((f) => (
         <div key={f.value}>
-          <dt className={f.big === false ? "font-display text-xl font-semibold" : "font-display text-4xl font-bold text-[#60A5FA]"}>{f.value}</dt>
+          <dt className={f.big === false ? "font-display text-xl font-semibold" : "font-display text-4xl font-bold text-[var(--k-accent)]"}>{f.value}</dt>
           <dd className="mt-2 leading-relaxed text-slate-300">{f.text}</dd>
         </div>
       ))}
@@ -417,14 +426,14 @@ export function FinalCta({
   primary?: React.ReactNode;
 }) {
   return (
-    <section data-boilerplate="cta" className="bg-[#1D5BD8] py-14 sm:py-20">
+    <section data-boilerplate="cta" className="bg-[var(--k-band)] py-14 sm:py-20">
       <div className={`${wrap} flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between`}>
         <div className="max-w-2xl">
           <h2 className="font-display text-3xl font-bold leading-[1.1] text-white sm:text-[44px]">{title}</h2>
           <p className="mt-3 text-lg text-white/85">{sub}</p>
         </div>
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-          {primary ?? (whatsappMessage && <WhatsAppButton message={whatsappMessage} track={`${track}_whatsapp`} />)}
+          {primary ?? (whatsappMessage && <WhatsAppButton cta message={whatsappMessage} track={`${track}_whatsapp`} />)}
         </div>
       </div>
     </section>

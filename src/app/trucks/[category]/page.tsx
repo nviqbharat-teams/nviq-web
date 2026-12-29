@@ -78,7 +78,7 @@ export default async function TruckCategoryDetailPage({ params }: Props) {
   const waMessage = `Hi NViQ, I need AIS 140 VLTD fitment & certificate for ${cat.title}. Please share quotation.`;
 
   return (
-    <KitPage>
+    <KitPage theme="vltd">
       <JsonLdSchema
         pageTitle={`${cat.title} AIS 140 VLTD Fitment`}
         description={cat.shortDesc}

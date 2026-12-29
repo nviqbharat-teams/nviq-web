@@ -223,7 +223,7 @@ export default function QuickLeadForm({
             <button
               type="submit"
               disabled={loading}
-              className={K ? "flex min-h-13 w-full sm:w-auto sm:flex-1 items-center justify-center gap-2 bg-[#0F8A4B] px-5 py-3 text-center text-base font-bold text-white hover:bg-[#0B7440] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1D5BD8] disabled:opacity-70" : "w-full sm:w-auto sm:flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-md hover:bg-emerald-700 disabled:opacity-70"}
+              className={K ? "flex min-h-13 w-full sm:w-auto sm:flex-1 items-center justify-center gap-2 bg-[var(--k-submit)] px-5 py-3 text-center text-base font-bold text-[var(--k-submit-ink)] hover:bg-[var(--k-submit-hover)] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1D5BD8] disabled:opacity-70" : "w-full sm:w-auto sm:flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-md hover:bg-emerald-700 disabled:opacity-70"}
             >
               {loading ? L.sending : L.submit}
               <ArrowRight className="h-4 w-4" />

@@ -94,7 +94,7 @@ export default async function StateTruckCategoryPage({ params }: Props) {
   const waMessage = `Hi NViQ, I need AIS 140 fitment for ${cat.title} in Rajasthan. Please share quotation.`;
 
   return (
-    <KitPage>
+    <KitPage theme="vltd">
       <JsonLdSchema
         pageTitle={`Rajasthan ${cat.title} AIS 140 VLTD Fitment`}
         description={`AIS 140 VLTD fitment for ${cat.title} across Rajasthan.`}

@@ -86,8 +86,8 @@ export function WhoNeedsTable({ state, lang = "en", tone = "white" }: { state: S
   const Row = ({ v, st }: { v: Vehicle; st: Status }) => {
     const href = hi ? undefined : vehicleLinkFor(state, v);
     return (
-      <tr className="border-b border-[#D9DEE6] align-top">
-        <td className="py-3 pr-4 font-semibold">
+      <tr className="block border-b border-[#D9DEE6] py-3 align-top sm:table-row sm:py-0">
+        <td className="block py-0.5 font-semibold sm:table-cell sm:py-3 sm:pr-4">
           {href ? (
             <Link href={href} className={textLink}>
               {hi ? v.nameHi : v.name}
@@ -98,17 +98,17 @@ export function WhoNeedsTable({ state, lang = "en", tone = "white" }: { state: S
             v.name
           )}
         </td>
-        <td className="py-3 pr-4">
+        <td className="block py-1 sm:table-cell sm:py-3 sm:pr-4">
           <StatusPill status={st} lang={lang} />
         </td>
-        <td className="py-3 text-[15px] leading-relaxed text-slate-700">
+        <td className="block py-0.5 text-[15px] leading-relaxed text-slate-700 sm:table-cell sm:py-3">
           {st === "check" ? (hi ? "साफ नहीं है: फिट कराने से पहले अपने RTO से पुष्टि करें।" : "Not clear: confirm with your RTO before fitting.") : hi ? STATUS_TEXT[st].meaningHi : v.why}
         </td>
       </tr>
     );
   };
   const head = (
-    <thead>
+    <thead className="hidden sm:table-header-group">
       <tr className="border-b-2 border-[#18202E] text-left text-[13px] text-slate-500">
         <th className="py-2 pr-4 font-semibold">{hi ? "वाहन" : "Vehicle"}</th>
         <th className="py-2 pr-4 font-semibold">{hi ? "स्थिति" : "Status"}</th>
@@ -128,9 +128,9 @@ export function WhoNeedsTable({ state, lang = "en", tone = "white" }: { state: S
           <UpdatedLine lang={lang} />
         </div>
         <div className="mt-6 overflow-x-auto">
-          <table className="w-full min-w-[560px] border-collapse">
+          <table className="block w-full border-collapse sm:table sm:min-w-[560px]">
             {head}
-            <tbody>
+            <tbody className="block sm:table-row-group">
               {needed.map((r) => (
                 <Row key={r.v.slug} {...r} />
               ))}
@@ -143,8 +143,8 @@ export function WhoNeedsTable({ state, lang = "en", tone = "white" }: { state: S
               {hi ? `ज़रूरी नहीं (${notNeeded.length})` : `Not required (${notNeeded.length})`}
             </summary>
             <div className="mt-3 overflow-x-auto">
-              <table className="w-full min-w-[560px] border-collapse">
-                <tbody>
+              <table className="block w-full border-collapse sm:table sm:min-w-[560px]">
+                <tbody className="block sm:table-row-group">
                   {notNeeded.map((r) => (
                     <Row key={r.v.slug} {...r} />
                   ))}

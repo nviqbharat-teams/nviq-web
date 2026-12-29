@@ -88,7 +88,7 @@ export default async function CityTruckCategoryPage({ params }: Props) {
   const otherCats = TRUCK_CATEGORIES.filter((tc) => tc.slug !== cat.slug && city.dominantCategories.includes(tc.slug));
 
   return (
-    <KitPage>
+    <KitPage theme="vltd">
       <JsonLdSchema
         pageTitle={`${city.name} ${cat.title} AIS 140 VLTD Fitment (${rtoCodesStr})`}
         description={`Doorstep AIS 140 fitment for ${cat.title} in ${city.name} (${rtoCodesStr}).`}

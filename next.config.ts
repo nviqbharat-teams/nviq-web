@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   // indexed. The live site (www.naviqbharat.com) does not match.
   async headers() {
     return [
+      // Client company profile and its PDF brochures: private, never indexed.
+      { source: "/profile", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/brochures/:file*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       {
         source: "/:path*",
         has: [{ type: "host", value: "(?<host>.*)\\.vercel\\.app" }],

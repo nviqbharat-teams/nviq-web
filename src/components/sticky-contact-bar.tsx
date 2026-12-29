@@ -7,14 +7,14 @@
 // Clicks are tracked by instrumentation-client (cta_click + whatsapp_click).
 import { usePathname } from "next/navigation";
 import { MessageCircle, Phone, Tag, Handshake, Send } from "lucide-react";
-import { isHindiPath, isInquiryOnlyPath, pageWhatsappHref } from "@/lib/nav-context";
+import { isChromelessPath, isHindiPath, isInquiryOnlyPath, pageWhatsappHref } from "@/lib/nav-context";
 import { SALES_TEL_HREF } from "@/lib/contact";
 import { useLeadModal } from "@/context/lead-modal-context";
 
 export default function StickyContactBar() {
   const pathname = usePathname() || "/";
   const { openLeadModal } = useLeadModal();
-  if (pathname.startsWith("/live/")) return null;
+  if (pathname.startsWith("/live/") || isChromelessPath(pathname)) return null;
 
   const hindi = isHindiPath(pathname);
   const wa = pageWhatsappHref(pathname, hindi);

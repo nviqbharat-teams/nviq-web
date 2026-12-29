@@ -12,7 +12,8 @@
     "check:dup": "npx tsx scripts/check-duplication.ts",
     "check:seo": "npx tsx scripts/check-seo.ts",
     "check:placeholders": "node scripts/check-placeholders.mjs",
-    "build:rto-picker": "npx tsx scripts/build-rto-picker.ts"
+    "build:rto-picker": "npx tsx scripts/build-rto-picker.ts",
+    "brochure": "npx tsx scripts/build-brochure.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
@@ -21,6 +22,7 @@
     "leaflet": "^1.9.4",
     "lucide-react": "^1.23.0",
     "next": "16.2.10",
+    "qrcode": "^1.5.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "shadcn": "^4.12.0",
@@ -33,6 +35,7 @@
     "@types/google.maps": "^3.58.1",
     "@types/leaflet": "^1.9.12",
     "@types/node": "^20",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

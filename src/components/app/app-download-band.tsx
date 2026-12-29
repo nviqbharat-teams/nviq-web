@@ -7,7 +7,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { BellRing, MapPin, Power, Route, Share2, Shapes } from "lucide-react";
 import { useIsApp } from "@/context/is-app-context";
-import { isHindiPath, isInquiryOnlyPath } from "@/lib/nav-context";
+import { isChromelessPath, isHindiPath, isInquiryOnlyPath } from "@/lib/nav-context";
 import GooglePlayBadge, { PlayLogo } from "./google-play-badge";
 
 const COPY = {
@@ -52,7 +52,7 @@ const COPY = {
 export default function AppDownloadBand() {
   const pathname = usePathname() || "/";
   const isApp = useIsApp();
-  if (isApp || pathname === "/" || pathname.startsWith("/live/") || isInquiryOnlyPath(pathname)) return null;
+  if (isApp || pathname === "/" || pathname.startsWith("/live/") || isChromelessPath(pathname) || isInquiryOnlyPath(pathname)) return null;
 
   const hindi = isHindiPath(pathname);
   const t = hindi ? COPY.hi : COPY.en;

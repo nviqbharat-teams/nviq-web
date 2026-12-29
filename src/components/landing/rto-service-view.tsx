@@ -9,7 +9,8 @@ import { segmentVltdHref } from "@/lib/vltd-vehicle-href";
 import { rtoWorkOptions } from "@/data/rto-works";
 import type { StateData } from "@/data/vltd-india";
 import { BASE_URL, FaqJsonLd, StateRtoLinks, getPriorityStates } from "./landing-shared";
-import { KitPage, PageHero, Section, SectionHead, Callout, Steps, ChipLinks, textLink, FaqSection, FinalCta, AnchorButton, wrap } from "./kit";
+import { canActivate } from "@/lib/approvals";
+import { KitPage, PageHero, Section, SectionHead, Callout, Steps, ChipLinks, LinkRows, textLink, FaqSection, FinalCta, AnchorButton, wrap } from "./kit";
 
 /** Service choices for the inquiry form, shortest labels first-class. */
 export const SERVICE_OPTIONS = rtoWorkOptions("en");
@@ -51,14 +52,32 @@ export default function RtoServiceView({ svc, state }: { svc: RtoService; state?
 
   const steps = svc.steps.map((st) => ({ title: st }));
 
+  // Where a VLTD is needed for this work: the VLTD page for the state (or all India) and the
+  // vehicle pages that match this service. Nothing for work that does not need a VLTD, and
+  // nothing in states where we cannot activate.
+  const vltdLinks: { href: string; name: string; text?: string }[] = [];
+  if (svc.vltdNeeded && (!state || canActivate(state.slug))) {
+    vltdLinks.push({
+      href: state ? `/vltd/${state.slug}` : "/vltd",
+      name: state ? `AIS 140 VLTD in ${state.name}` : "AIS 140 VLTD: rules, price and fitment",
+      text: "Who needs a VLTD, what the state checks and how we fit it.",
+    });
+    for (const s of segments) {
+      const href = segmentVltdHref(s.slug, state?.slug);
+      if (!vltdLinks.some((l) => l.href === href)) vltdLinks.push({ href, name: `VLTD for ${s.name}${where}` });
+    }
+  }
+
   return (
-    <KitPage>
+    <KitPage theme="rto">
       <FaqJsonLd
+        service={{ name: `${svc.name}${where}`, description: svc.metaDescription, url: `${BASE_URL}${serviceUrl(svc.slug, state?.slug)}`, areaServed: state?.name }}
         faqs={faqs}
         breadcrumbs={crumbs.map((c) => ({ name: c.name, item: `${BASE_URL}${c.href ?? serviceUrl(svc.slug, state?.slug)}` }))}
       />
 
       <PageHero
+        tone="light"
         crumbs={crumbs}
         eyebrow={svc.vltdNeeded ? "VLTD fitment included when needed" : "Commercial vehicle RTO work"}
         title={`${svc.name}${where}`}
@@ -158,6 +177,15 @@ export default function RtoServiceView({ svc, state }: { svc: RtoService; state?
       )}
 
       <FaqSection faqs={faqs} showContact={false} tone={state ? "grey" : "white"} />
+
+      {vltdLinks.length > 0 && (
+        <Section tone="white" id="vltd-requirement" labelledBy="vltd-req-title">
+          <SectionHead id="vltd-req-title" title={`VLTD requirement for ${svc.short.toLowerCase()}${where}`} sub={svc.vltdNote} />
+          <div className="mt-10">
+            <LinkRows items={vltdLinks} cols={3} />
+          </div>
+        </Section>
+      )}
 
       <FinalCta
         title={`Get your ${svc.short.toLowerCase()} done${where}.`}

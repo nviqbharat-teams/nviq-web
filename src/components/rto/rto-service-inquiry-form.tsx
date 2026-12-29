@@ -1,11 +1,11 @@
 "use client";
 
 // RTO work inquiry for vehicle owners. Inquiry only: no WhatsApp or call buttons.
-// Two steps, ordered for completion:
-//   1. State -> city (labelled with its RTO codes) -> RTO office if several, then the
-//      work from a dropdown, then name + mobile. Submitting saves the lead right away,
-//      so nobody is lost to a long form.
-//   2. Optional: vehicle number, government ID type and document photos. Offered only
+// Steps, ordered for completion:
+//   1. The work, then state -> city (labelled with its RTO codes) -> RTO office if several.
+//      Nothing is sent yet.
+//   2. Name + mobile. Submitting saves the lead right away, so nobody is lost to a long form.
+//   3. Optional: vehicle number, government ID type and document photos. Offered only
 //      after the lead is saved, framed as "get it done faster", with a clear Skip.
 //      Asking for ID up front scares people off; asking after they have committed
 //      ("foot in the door") gets far more uploads.
@@ -59,6 +59,9 @@ const T = {
     namePh: "e.g. Rajesh Sharma",
     phone: "Mobile number *",
     phonePh: "10-digit mobile",
+    next: "Next: your name and mobile",
+    back: "Back",
+    stepOf: (n: number) => `Step ${n} of 2`,
     submit: "Send inquiry",
     sending: "Sending…",
     trust: "Free to ask · Exact cost before work · No spam",
@@ -102,6 +105,9 @@ const T = {
     namePh: "जैसे राजेश शर्मा",
     phone: "मोबाइल नंबर *",
     phonePh: "10 अंकों का मोबाइल नंबर",
+    next: "आगे: नाम और मोबाइल",
+    back: "पीछे",
+    stepOf: (n: number) => `कदम ${n} / 2`,
     submit: "पूछताछ भेजें",
     sending: "भेज रहे हैं…",
     trust: "पूछना फ्री · काम से पहले सही खर्च · कोई स्पैम नहीं",
@@ -159,7 +165,7 @@ export default function RtoServiceInquiryForm({
 }) {
   const L = T[lang];
   const options: ServiceOption[] = [...services, { slug: "other", label: L.other, group: "other" }];
-  const [step, setStep] = useState<"ask" | "docs" | "done">("ask");
+  const [step, setStep] = useState<"work" | "contact" | "docs" | "done">("work");
   const picker = useRtoPicker();
   const [loc, setLoc] = useState<RtoLocation>({ stateSlug: defaultStateSlug, citySlug: defaultCitySlug, rtoCode: "" });
   const [service, setService] = useState(defaultService ?? "");
@@ -184,12 +190,19 @@ export default function RtoServiceInquiryForm({
   const field =
     "mt-1.5 h-12 w-full border border-slate-300 bg-white px-3 text-base text-[#18202E] placeholder-slate-400 focus:border-[#1D5BD8] focus:outline-none focus:ring-2 focus:ring-[#1D5BD8]/30";
   const primaryBtn =
-    "flex min-h-13 w-full items-center justify-center gap-2 bg-[#0F8A4B] px-5 py-3 text-base font-bold text-white hover:bg-[#0B7440] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1D5BD8] disabled:opacity-60";
+    "flex min-h-13 w-full items-center justify-center gap-2 bg-[var(--k-submit)] px-5 py-3 text-base font-bold text-[var(--k-submit-ink)] hover:bg-[var(--k-submit-hover)] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1D5BD8] disabled:opacity-60";
+
+  const onWork = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!chosen) return setError(L.errWork);
+    if (!loc.stateSlug) return setError(L.errState);
+    if (!loc.citySlug) return setError(L.errCity);
+    setError("");
+    setStep("contact");
+  };
 
   const onAsk = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!loc.stateSlug) return setError(L.errState);
-    if (!loc.citySlug) return setError(L.errCity);
     if (!chosen) return setError(L.errWork);
     if (!name.trim()) return setError(L.errName);
     if (digits.length !== 10) return setError(L.errPhone);
@@ -260,74 +273,117 @@ export default function RtoServiceInquiryForm({
   };
 
   return (
-    <div className="bg-white p-5 text-[#18202E] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] sm:p-7" lang={lang}>
-      {step === "ask" && (
+    <div className="border border-[#D9DEE6] bg-white p-5 text-[#18202E] shadow-[0_16px_40px_-24px_rgba(11,27,52,0.35)] sm:p-7" lang={lang}>
+      {(step === "work" || step === "contact") && (
         <>
-          <h2 className="font-display text-2xl font-semibold leading-tight">{heading ?? L.heading}</h2>
+          <p className="text-sm font-semibold text-slate-600" aria-live="polite">
+            {L.stepOf(step === "work" ? 1 : 2)}
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-semibold leading-tight">{heading ?? L.heading}</h2>
           <p className="mt-1 text-sm text-slate-600">{subheading ?? L.sub}</p>
 
-          <form onSubmit={onAsk} className="mt-5 space-y-5" noValidate>
-            <RtoLocationFields data={picker} value={loc} onChange={setLoc} lang={lang} fieldClass={pick} />
-
-            <div className="block">
-              <span className="text-sm font-semibold">{L.which}</span>
-              <div className="mt-1.5">
-                <Select
-                  aria-label={L.which}
-                  options={options.map((o) => ({ value: o.slug, label: o.label, hint: o.hint }))}
-                  value={service}
-                  onValueChange={setService}
-                  placeholder={L.whichPh}
-                  searchPlaceholder={lang === "hi" ? "काम खोजें, जैसे RC, लाइसेंस" : "Search, e.g. RC, licence"}
-                  className={pick}
-                />
-              </div>
-            </div>
-
-            {service === "other" && (
-              <input type="text" aria-label={L.other} value={otherText} onChange={(e) => setOtherText(e.target.value)} placeholder={L.otherPh} className={field} />
-            )}
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="block">
-                <span className="text-sm font-semibold">{L.name}</span>
-                <input type="text" required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder={L.namePh} className={field} />
-              </label>
-              <label className="block">
-                <span className="text-sm font-semibold">{L.phone}</span>
-                <div className="relative">
-                  <span className="absolute left-3 top-[1.15rem] select-none text-sm font-medium text-slate-500">+91</span>
-                  <input
-                    type="tel"
-                    inputMode="numeric"
-                    required
-                    maxLength={10}
-                    autoComplete="tel-national"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
-                    placeholder={L.phonePh}
-                    className={`${field} pl-11`}
+          {step === "work" && (
+            <form onSubmit={onWork} className="mt-5 space-y-5" noValidate>
+              <div className="block">
+                <span className="text-sm font-semibold">{L.which}</span>
+                <div className="mt-1.5">
+                  <Select
+                    aria-label={L.which}
+                    options={options.map((o) => ({ value: o.slug, label: o.label, hint: o.hint }))}
+                    value={service}
+                    onValueChange={setService}
+                    placeholder={L.whichPh}
+                    searchPlaceholder={lang === "hi" ? "काम खोजें, जैसे RC, लाइसेंस" : "Search, e.g. RC, licence"}
+                    className={pick}
                   />
                 </div>
-              </label>
-            </div>
+              </div>
 
-            {error && (
-              <p className="text-sm font-medium text-red-700" role="alert">
-                {error}
+              {service === "other" && (
+                <input type="text" aria-label={L.other} value={otherText} onChange={(e) => setOtherText(e.target.value)} placeholder={L.otherPh} className={field} />
+              )}
+
+              <RtoLocationFields data={picker} value={loc} onChange={setLoc} lang={lang} fieldClass={pick} />
+
+              {error && (
+                <p className="text-sm font-medium text-red-700" role="alert">
+                  {error}
+                </p>
+              )}
+
+              <button type="submit" className={primaryBtn}>
+                {L.next}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <p className="flex items-center justify-center gap-1.5 text-xs text-slate-500">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                {L.trust}
               </p>
-            )}
+            </form>
+          )}
 
-            <button type="submit" disabled={loading} className={primaryBtn}>
-              {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
-              {loading ? L.sending : L.submit}
-              {!loading && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
-            </button>
-            <p className="flex items-center justify-center gap-1.5 text-xs text-slate-500">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-              {L.trust}
-            </p>
-          </form>
+          {step === "contact" && (
+            <form onSubmit={onAsk} className="mt-5 space-y-5" noValidate>
+              <p className="border-l-4 border-[var(--k-submit)] bg-slate-50 p-3 text-sm text-slate-700">
+                <span className="font-semibold">{chosen?.slug === "other" ? otherText.trim() || chosen.label : chosen?.label}</span>
+                {" · "}
+                {[where.city, where.state].filter(Boolean).join(", ")}
+              </p>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <label className="block">
+                  <span className="text-sm font-semibold">{L.name}</span>
+                  <input type="text" required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder={L.namePh} className={field} />
+                </label>
+                <label className="block">
+                  <span className="text-sm font-semibold">{L.phone}</span>
+                  <div className="relative">
+                    <span className="absolute left-3 top-[1.15rem] select-none text-sm font-medium text-slate-500">+91</span>
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      required
+                      maxLength={10}
+                      autoComplete="tel-national"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
+                      placeholder={L.phonePh}
+                      className={`${field} pl-11`}
+                    />
+                  </div>
+                </label>
+              </div>
+
+              {error && (
+                <p className="text-sm font-medium text-red-700" role="alert">
+                  {error}
+                </p>
+              )}
+
+              <div className="flex flex-col gap-2 sm:flex-row-reverse">
+                <button type="submit" disabled={loading} className={`${primaryBtn} sm:flex-1`}>
+                  {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
+                  {loading ? L.sending : L.submit}
+                  {!loading && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setError("");
+                    setStep("work");
+                  }}
+                  disabled={loading}
+                  className="min-h-13 px-5 py-3 text-sm font-semibold text-slate-600 underline underline-offset-4 hover:text-[#18202E] disabled:opacity-60"
+                >
+                  {L.back}
+                </button>
+              </div>
+              <p className="flex items-center justify-center gap-1.5 text-xs text-slate-500">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                {L.trust}
+              </p>
+            </form>
+          )}
         </>
       )}
 

@@ -8,7 +8,7 @@ import logoImg from "@/app/logo.jpeg";
 
 import { useLeadModal } from "@/context/lead-modal-context";
 import { useIsApp } from "@/context/is-app-context";
-import { isHindiPath, isInquiryOnlyPath, languageTwinHref, pageCta, pageWhatsappHref } from "@/lib/nav-context";
+import { isChromelessPath, isHindiPath, isInquiryOnlyPath, languageTwinHref, pageCta, pageWhatsappHref } from "@/lib/nav-context";
 import { appPlayHref } from "@/lib/app-download";
 import GooglePlayBadge, { PlayLogo } from "@/components/app/google-play-badge";
 
@@ -85,7 +85,7 @@ export default function Navbar({ fixed = true }: NavbarProps) {
     ? { more: "और", wa: "WhatsApp", app: "ऐप", appMenu: "लाइव ट्रैकिंग ऐप: अपनी गाड़ी फ़ोन पर देखें", lang: "English", tagline: "AIS 140 VLTD फिटमेंट", trust: ["राजस्थान VLTS पोर्टल पर अप्रूव्ड वेंडर", "Vahan पर टैगिंग", "घर/यार्ड पर फिटमेंट"] }
     : { more: "More", wa: "WhatsApp", app: "Get App", appMenu: "Live tracking app: watch your vehicle on your phone", lang: "हिंदी", tagline: "AIS 140 VLTD fitment", trust: ["Approved vendor on the Rajasthan VLTS portal", "Tagged on Vahan", "Doorstep fitment at your yard"] };
 
-  const ctaClass = "items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-lg transition-all duration-200";
+  const ctaClass = "items-center justify-center gap-2 bg-[#0B1B34] hover:bg-[#12284A] text-white text-sm font-bold rounded-lg transition-all duration-200";
   const renderCta = (className: string, onDone?: () => void) =>
     cta.kind === "link" ? (
       <a href={cta.href} onClick={onDone} className={`${ctaClass} ${className}`}>{cta.label}</a>
@@ -98,7 +98,7 @@ export default function Navbar({ fixed = true }: NavbarProps) {
   const isContactPage = pathname === "/contact";
   const isApp = useIsApp();
 
-  if (isApp || pathname.startsWith("/live/")) return null;
+  if (isApp || pathname.startsWith("/live/") || isChromelessPath(pathname)) return null;
 
   return (
     <div data-app-hide="true" className={isContactPage ? "hidden md:block" : undefined}>
@@ -115,24 +115,19 @@ export default function Navbar({ fixed = true }: NavbarProps) {
         )}
 
         <header
-          className={`relative transition-all duration-300 ${menuOpen
-            ? "bg-white"
-            : scrolled
-            ? "bg-white/95 backdrop-blur-md shadow-[0_1px_20px_rgba(0,0,0,0.06)] border-b border-black/[0.05]"
-            : "bg-white/80 backdrop-blur-sm"
-            }`}
+          className={`relative border-b bg-white transition-shadow duration-300 ${scrolled && !menuOpen ? "border-gray-200 shadow-[0_2px_12px_rgba(11,27,52,0.08)]" : "border-gray-200"}`}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between h-16">
 
               {/* Logo */}
               <Link href="/" className="flex items-center gap-2.5 flex-shrink-0">
-                <Image src={logoImg} alt="NViQ Logo" width={32} height={32} className="object-cover rounded-sm" priority suppressHydrationWarning />
+                <Image src={logoImg} alt="NViQ Bharat logo" width={44} height={44} className="h-11 w-11 flex-none object-contain" priority suppressHydrationWarning />
                 <span className="flex flex-col leading-none">
-                  <span className="text-[17px] font-black tracking-tight text-gray-900">
+                  <span className="text-xl font-black tracking-tight text-[#0B1B34]">
                     NV<span className="text-blue-600">i</span>Q
                   </span>
-                  <span className="mt-1 hidden min-[360px]:flex items-center gap-1 text-[10px] font-semibold text-emerald-700 whitespace-nowrap">
+                  <span className="mt-1 hidden min-[360px]:flex items-center gap-1 text-[11px] font-semibold text-emerald-800 whitespace-nowrap">
                     <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M3 8.5l3 3 7-7" />
                     </svg>

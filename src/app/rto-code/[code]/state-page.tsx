@@ -97,10 +97,11 @@ export function StateRtoCodes({ state }: { state: MasterState }) {
   };
 
   return (
-    <KitPage>
+    <KitPage theme="rto">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <PageHero
+        tone="light"
         crumbs={[{ name: "Home", href: "/" }, { name: "RTO Codes", href: "/rto-code" }, { name: state.name }]}
         eyebrow={`${state.name} (${state.code})`}
         title={`${state.name} RTO codes`}

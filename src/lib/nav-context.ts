@@ -3,6 +3,14 @@
 import { getPageGeo } from "@/lib/lead-attribution";
 import { whatsappHref } from "@/lib/contact";
 
+/**
+ * Pages shown without the site navbar, footer, sticky contact bar and app band: the client
+ * company profile (/profile), which is also printed to PDF.
+ */
+export function isChromelessPath(pathname: string): boolean {
+  return pathname === "/profile" || pathname.startsWith("/profile/");
+}
+
 export function isHindiPath(pathname: string): boolean {
   return pathname === "/hi" || pathname.startsWith("/hi/");
 }
