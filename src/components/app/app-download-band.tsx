@@ -7,7 +7,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { BellRing, MapPin, Power, Route, Share2, Shapes } from "lucide-react";
 import { useIsApp } from "@/context/is-app-context";
-import { isChromelessPath, isHindiPath, isInquiryOnlyPath } from "@/lib/nav-context";
+import { isChromelessPath, isHindiPath, isHomePath, isInquiryOnlyPath } from "@/lib/nav-context";
 import GooglePlayBadge, { PlayLogo } from "./google-play-badge";
 
 const COPY = {
@@ -52,7 +52,7 @@ const COPY = {
 export default function AppDownloadBand() {
   const pathname = usePathname() || "/";
   const isApp = useIsApp();
-  if (isApp || pathname === "/" || pathname.startsWith("/live/") || isChromelessPath(pathname) || isInquiryOnlyPath(pathname)) return null;
+  if (isApp || isHomePath(pathname) || pathname.startsWith("/live/") || isChromelessPath(pathname) || isInquiryOnlyPath(pathname)) return null;
 
   const hindi = isHindiPath(pathname);
   const t = hindi ? COPY.hi : COPY.en;
@@ -61,12 +61,12 @@ export default function AppDownloadBand() {
     <section
       data-app-hide="true"
       aria-labelledby="app-band-title"
-      className="relative overflow-hidden bg-[#0B1220] text-white"
+      className="relative overflow-hidden bg-[#0B1B34] text-white"
     >
       {/* Soft glows and a faint map grid behind the content */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -left-32 top-0 h-96 w-96 rounded-full bg-[#1D5BD8]/35 blur-3xl" />
-        <div className="absolute -bottom-40 right-0 h-[28rem] w-[28rem] rounded-full bg-[#0F8A4B]/25 blur-3xl" />
+        <div className="absolute -bottom-40 right-0 h-[28rem] w-[28rem] rounded-full bg-[#1D5BD8]/20 blur-3xl" />
         <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px]" />
       </div>
 

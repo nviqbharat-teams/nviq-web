@@ -1,6 +1,7 @@
 // Hindi page views for /hi/*. Same structure and lead flow as the English pages,
 // wrapped in lang="hi" so browsers and Google read the content as Hindi.
 import Link from "next/link";
+import { SitePage } from "@/components/theme";
 import { GUIDES_HI } from "@/data/guides";
 import { rtoLabel } from "@/lib/rto-label";
 import { AlertTriangle, FileText, ListChecks, Info } from "lucide-react";
@@ -90,7 +91,7 @@ export function HiServiceView({ svc, state }: { svc: RtoService; state?: StateDa
     ...(state ? [{ name: stName }] : []),
   ];
   return (
-    <main lang="hi" className="min-h-screen bg-white text-gray-900">
+    <SitePage lang="hi">
       <FaqJsonLd faqs={faqs} breadcrumbs={crumbs.map((c) => ({ name: c.name, item: `${BASE_URL}${c.href ?? path}` }))} />
       <Breadcrumbs items={crumbs} />
       <LandingHero
@@ -148,7 +149,7 @@ export function HiServiceView({ svc, state }: { svc: RtoService; state?: StateDa
         </section>
         <EnglishLink href={path.replace(/^\/hi/, "")} />
       </div>
-    </main>
+    </SitePage>
   );
 }
 
@@ -183,7 +184,7 @@ export function HiRtoView({ state, city, rto }: { state: StateData; city: CityDa
   ];
   const nearby = getSiblingRtos(state, rto.code, 8);
   return (
-    <main lang="hi" className="min-h-screen bg-white text-gray-900">
+    <SitePage lang="hi">
       <FaqJsonLd faqs={c.faqs} breadcrumbs={crumbs.map((x) => ({ name: x.name, item: `${BASE_URL}${x.href ?? path}` }))} />
       <Breadcrumbs items={crumbs} />
       <LandingHero
@@ -245,7 +246,7 @@ export function HiRtoView({ state, city, rto }: { state: StateData; city: CityDa
         </section>
         <EnglishLink href={`/vltd/${state.slug}/${city.slug}/${rto.slug}`} />
       </div>
-    </main>
+    </SitePage>
   );
 }
 
@@ -274,7 +275,7 @@ export function HiStateView({ state }: { state: StateData }) {
   const path = `/hi/vltd/${state.slug}`;
   const crumbs: { name: string; href?: string }[] = [{ name: "होम", href: "/hi" }, { name: `${c.stName} VLTD` }];
   return (
-    <main lang="hi" className="min-h-screen bg-white text-gray-900">
+    <SitePage lang="hi">
       <FaqJsonLd faqs={c.faqs} breadcrumbs={crumbs.map((x) => ({ name: x.name, item: `${BASE_URL}${x.href ?? path}` }))} />
       <script
         type="application/ld+json"
@@ -352,6 +353,6 @@ export function HiStateView({ state }: { state: StateData }) {
         <EnglishLink href={`/vltd/${state.slug}`} />
       </div>
       {matrix && <SourcesSection lang="hi" facts={[...stateFacts(matrix).filter((f) => f.textHi), ...hiNational]} />}
-    </main>
+    </SitePage>
   );
 }

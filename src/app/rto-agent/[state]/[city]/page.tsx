@@ -107,7 +107,7 @@ export default async function RtoAgentCityPage({ params }: Props) {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-track="rto_agent_whatsapp"
-                  className={`${button} bg-[#0F8A4B] text-white hover:bg-[#0B7440]`}
+                  className={`${button} bg-[#1D5BD8] text-white hover:bg-[#164BB5]`}
                 >
                   WhatsApp
                 </a>

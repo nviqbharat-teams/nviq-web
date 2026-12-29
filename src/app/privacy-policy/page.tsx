@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SitePage } from "@/components/theme";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy-policy" },
@@ -9,12 +10,13 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="bg-white font-sans">
-      <main className="max-w-3xl mx-auto px-6 py-20">
+    <SitePage>
+      <main className="hm-sec hm-sec--page">
+       <div className="hm-in hm-narrow hm-legal">
 
         {/* Header */}
         <div className="mb-10 pb-8 border-b border-slate-200">
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-gray-900 mb-3">
+          <h1 className="hm-h1 hm-legal-title">
             Privacy Policy
           </h1>
           <p className="text-sm text-slate-400">Last Updated: July 2026</p>
@@ -25,7 +27,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 1 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">1. Introduction</h2>
+            <h2 className="hm-legal-h2">1. Introduction</h2>
             <p>
               NViQ Bharat (&quot;Company&quot;, &quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) is
               committed to protecting the privacy of our users. This Privacy Policy explains how we
@@ -39,29 +41,29 @@ export default function PrivacyPolicyPage() {
 
           {/* 2 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">2. Information We Collect</h2>
+            <h2 className="hm-legal-h2">2. Information We Collect</h2>
             <p>We may collect the following categories of information:</p>
 
-            <h3 className="font-semibold text-gray-800 mt-5 mb-2">2.1 Personal Information</h3>
+            <h3 className="hm-legal-h3">2.1 Personal Information</h3>
             <p>
               We collect personal details such as your full name, mobile number, email address, and
               company name when you register or interact with our services.
             </p>
 
-            <h3 className="font-semibold text-gray-800 mt-5 mb-2">2.2 Vehicle Information</h3>
+            <h3 className="hm-legal-h3">2.2 Vehicle Information</h3>
             <p>
               To provide fleet tracking, we collect vehicle-related data including the vehicle
               registration number, device ID, and vehicle type.
             </p>
 
-            <h3 className="font-semibold text-gray-800 mt-5 mb-2">2.3 Location Information</h3>
+            <h3 className="hm-legal-h3">2.3 Location Information</h3>
             <p>
               Our services rely on location data to function effectively. This includes real-time GPS
               location, route history, trip data, and geo-fence events generated during vehicle
               operation.
             </p>
 
-            <h3 className="font-semibold text-gray-800 mt-5 mb-2">2.4 Device Information</h3>
+            <h3 className="hm-legal-h3">2.4 Device Information</h3>
             <p>
               When you use our mobile application, we may collect technical information about your
               device, including the device model, operating system, IP address, app version, and
@@ -71,7 +73,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 3 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">3. How We Use Your Information</h2>
+            <h2 className="hm-legal-h2">3. How We Use Your Information</h2>
             <p>We use the information we collect to:</p>
             <ul className="list-disc list-inside mt-3 space-y-1.5 text-slate-600">
               <li>Provide real-time GPS tracking.</li>
@@ -86,7 +88,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 4 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">4. Background Location Permission</h2>
+            <h2 className="hm-legal-h2">4. Background Location Permission</h2>
             <p>
               The NViQ Bharat application may collect location data in the background to provide
               uninterrupted vehicle tracking, trip history, geo-fencing, and fleet monitoring, even
@@ -100,7 +102,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 5 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">5. Data Sharing</h2>
+            <h2 className="hm-legal-h2">5. Data Sharing</h2>
             <p>
               We do not sell your personal information. Your information may be shared only with
               authorized employees, technology and cloud service providers, government authorities
@@ -110,7 +112,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 6 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">6. Data Security</h2>
+            <h2 className="hm-legal-h2">6. Data Security</h2>
             <p>
               We use industry-standard security practices to protect your information, including
               encrypted communication, secure servers, controlled access to systems, and regular
@@ -124,7 +126,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 7 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">7. Data Retention</h2>
+            <h2 className="hm-legal-h2">7. Data Retention</h2>
             <p>
               We retain your information only for as long as necessary to provide our services,
               comply with legal obligations, resolve disputes, and enforce our agreements.
@@ -133,7 +135,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 8 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">8. Your Rights</h2>
+            <h2 className="hm-legal-h2">8. Your Rights</h2>
             <p>You may request:</p>
             <ul className="list-disc list-inside mt-3 space-y-1.5 text-slate-600">
               <li>Access to your personal information.</li>
@@ -146,7 +148,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 9 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">9. Third-Party Services</h2>
+            <h2 className="hm-legal-h2">9. Third-Party Services</h2>
             <p>
               The application may use trusted third-party services to provide essential
               functionality, including mapping services, push notification services, analytics
@@ -160,7 +162,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 10 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">
+            <h2 className="hm-legal-h2">
               10. Changes to This Privacy Policy
             </h2>
             <p>
@@ -172,7 +174,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 11 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">11. Contact Us</h2>
+            <h2 className="hm-legal-h2">11. Contact Us</h2>
             <p>
               If you have any questions regarding this Privacy Policy or our data practices, please
               contact us:
@@ -196,7 +198,8 @@ export default function PrivacyPolicyPage() {
           </section>
 
         </div>
+       </div>
       </main>
-    </div>
+    </SitePage>
   );
 }

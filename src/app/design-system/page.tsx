@@ -1,53 +1,70 @@
-// Internal preview of the design system. noindex, not in the sitemap, not linked.
+// Internal preview of the site theme (the home look). noindex, not in the sitemap, not linked.
+// Every block below is a component from src/components/theme, used by the real pages.
 import type { Metadata } from "next";
-import { BadgeCheck, FileText, MapPin, Truck, Wrench, ShieldCheck, Smartphone, Clock } from "lucide-react";
-import { AppBanner, ButtonLink, CardGrid, Faq, Hero, LeadForm, RelatedLinks, Section, ServiceCard, Steps, TrustStrip } from "@/components/ds";
+import QuickLeadForm from "@/components/quick-lead-form";
+import { BtnLink, Callout, ChipLinks, Faq, FactStrip, FinalCta, NumList, PageHero, Rows, Sec, SitePage, Steps, TableWrap, TextLink } from "@/components/theme";
 
 export const metadata: Metadata = { title: "Design system", robots: { index: false, follow: false } };
 
-const services = [
-  { value: "truck", label: "Truck" },
-  { value: "bus", label: "Bus" },
-  { value: "taxi", label: "Taxi" },
-];
-const states = [
-  { value: "rajasthan", label: "Rajasthan" },
-  { value: "gujarat", label: "Gujarat" },
-];
-
 export default function DesignSystem() {
   return (
-    <main>
-      <Hero
-        variant="photo"
+    <SitePage>
+      <PageHero
         crumbs={[{ name: "Home", href: "/" }, { name: "Design system" }]}
-        eyebrow="VLTD layout"
+        label="Page hero"
         title="AIS 140 VLTD fitted at your yard"
-        highlight="at your yard"
-        intro="Sample hero with a dark photo area and the enquiry form beside the text."
+        intro="Navy hero with the enquiry form beside the text. The light version is for service-desk pages."
         points={["Fitted where your vehicle is", "Tagged on Vahan"]}
-        actions={<ButtonLink href="#form">Get price</ButtonLink>}
+        actions={<BtnLink href="#form">Get price</BtnLink>}
       >
-        <LeadForm services={services} states={states} source="design_system" defaultState="rajasthan" />
-      </Hero>
-      <Hero variant="desk" eyebrow="RTO layout" title="RTO work, one desk" highlight="one desk" intro="Light service-desk hero for RTO pages." />
-      <Section id="trust" title="Trust strip" tone="surface">
-        <TrustStrip items={[{ icon: BadgeCheck, label: "Vahan tagging" }, { icon: Wrench, label: "Fitted at your place" }, { icon: ShieldCheck, label: "Approved device" }, { icon: Clock, label: "Mon to Sat" }]} />
-      </Section>
-      <Section id="cards" title="Service cards">
-        <CardGrid>
-          <ServiceCard icon={Truck} title="Trucks" text="One short sentence about the service." href="/vltd" />
-          <ServiceCard icon={FileText} title="Permit" text="One short sentence about the service." href="/rto-services/goods-permit" />
-          <ServiceCard icon={MapPin} title="Coverage" text="One short sentence about the service." />
-        </CardGrid>
-      </Section>
-      <Section id="steps" title="Steps" tone="surface">
-        <Steps steps={[{ title: "Send enquiry", text: "Tell us the vehicle and state." }, { title: "We fit it", text: "A technician comes to you." }, { title: "Tagged on Vahan", text: "You get the certificate." }]} />
-      </Section>
-      <Section id="app"><AppBanner placement="design_system" /></Section>
-      <Faq faqs={[{ q: "Sample question?", a: "Sample answer in plain words." }]} />
-      <Section id="related"><RelatedLinks links={[{ href: "/vltd", label: "VLTD fitment" }, { href: "/rto-services", label: "RTO services" }]} /></Section>
-      <p className="sr-only"><Smartphone aria-hidden="true" /></p>
-    </main>
+        <QuickLeadForm topic="Design system preview" source="design_system" />
+      </PageHero>
+      <PageHero tone="light" label="Light hero" title="RTO work, one desk" intro="Pale-blue hero for RTO pages." />
+      <FactStrip
+        label="Facts"
+        facts={[
+          { head: "Approved vendor", text: "On the Rajasthan VLTS portal" },
+          { head: "Doorstep fitment", text: "We fit where your vehicle is" },
+          { head: "1 year", text: "SIM and data included" },
+          { head: "Mon-Sat", text: "9 am to 7 pm" },
+        ]}
+      />
+      <Sec label="Section" title="Rows and links" sub="Heading, short text, optional link.">
+        <Rows items={[{ title: "Fitness certificate", text: "Documents and the VLTD check.", href: "/rto-services/fitness-certificate" }, { title: "Goods permit", text: "State and national permit.", href: "/rto-services/goods-permit" }]} />
+        <ChipLinks items={[{ href: "/vltd/rajasthan", name: "Rajasthan" }, { href: "/vltd/gujarat", name: "Gujarat", current: true }]} />
+        <p className="hm-body">
+          A <TextLink href="/vltd">text link</TextLink> inside a paragraph.
+        </p>
+      </Sec>
+      <Sec tone="dark" label="Numbered list" title="One price. Four things.">
+        <NumList dark items={[{ title: "Hardware", text: "Device and panic button." }, { title: "1-year SIM and data", text: "Already inside the price." }]} />
+      </Sec>
+      <Sec tone="surface" label="Steps" title="Three steps">
+        <Steps items={[{ title: "Share your number", when: "1 minute" }, { title: "We fit it", when: "30-45 min" }, { title: "Activated on Vahan", when: "After fitting" }]} />
+        <Callout title="Callout">Short note that needs to stand out.</Callout>
+        <TableWrap>
+          <table>
+            <thead>
+              <tr>
+                <th>State</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Rajasthan</td>
+                <td>Required</td>
+              </tr>
+            </tbody>
+          </table>
+        </TableWrap>
+      </Sec>
+      <Sec label="FAQ" title="Questions people ask">
+        <Faq items={[{ q: "Is a VLTD compulsory?", a: "Depends on the vehicle and the state." }]} />
+      </Sec>
+      <FinalCta title="One yearly price." text="Tell us your vehicle count.">
+        <BtnLink href="#form">Get my price</BtnLink>
+      </FinalCta>
+    </SitePage>
   );
 }

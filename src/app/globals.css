@@ -2332,104 +2332,13 @@ html.is-app [data-app-hide="true"] {
   50% { transform: translateY(-10px); }
 }
 
-/* ------------------------------------------------------------------
-   Landing-page kit themes (src/components/landing/kit.tsx).
-   One brand, two layouts: no data-theme keeps the previous look;
-   data-theme="vltd" is the product layout (navy, one blue
-   primary button, amber for highlights only); data-theme="rto" is the service desk (light + blue).
-   ------------------------------------------------------------------ */
+/* Submit-button colours for the older Tailwind forms (one blue primary). The theme also sets
+   these on .hm; this :root copy covers forms rendered outside a themed page, e.g. the lead modal. */
 :root {
-  --k-ink: #18202e;
-  --k-hero: #18202e;
-  --k-hero-ink: #ffffff;
-  --k-band: #1d5bd8;
-  --k-band-ink: #ffffff;
-  --k-accent: #60a5fa; /* accent on dark backgrounds */
-  --k-primary: #1d5bd8;
-  --k-primary-hover: #164bb5;
-  --k-primary-ink: #ffffff;
-  --k-submit: #0f8a4b;
-  --k-submit-hover: #0b7440;
-  --k-submit-ink: #ffffff;
-}
-
-[data-theme="vltd"] {
-  --k-ink: #0b1b34;
-  --k-hero: #0b1b34;
-  --k-band: #0b1b34;
-  /* amber is a highlight colour (a word in a headline, a marker), never a button */
-  --k-accent: #ffc20e;
-  --k-primary: #1d5bd8;
-  --k-primary-hover: #164bb5;
-  --k-primary-ink: #ffffff;
   --k-submit: #1d5bd8;
   --k-submit-hover: #164bb5;
   --k-submit-ink: #ffffff;
 }
-
-.k-btn-wa {
-  background: #0f8a4b;
-  color: #fff;
-  border: 2px solid transparent;
-}
-.k-btn-wa:hover { background: #0b7440; }
-.k-btn-call { background: #fff; color: var(--k-ink); border: 2px solid transparent; }
-.k-btn-call:hover { background: #f1f5f9; }
-/* VLTD layout: blue is the only solid button; call and WhatsApp are outlined. */
-[data-theme="vltd"] .k-btn-wa,
-[data-theme="vltd"] .k-btn-call {
-  background: transparent;
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.55);
-}
-[data-theme="vltd"] .k-btn-wa:hover,
-[data-theme="vltd"] .k-btn-call:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: #fff;
-}
-/* The band's own button is the page's closing call: solid primary. */
-[data-theme="vltd"] .k-btn-wa-cta,
-[data-theme="vltd"] .k-btn-wa-cta:hover {
-  background: var(--k-primary);
-  color: var(--k-primary-ink);
-  border-color: transparent;
-}
-[data-theme="vltd"] .k-btn-wa-cta:hover { background: var(--k-primary-hover); }
-
-/* RTO layout: service desk. Light hero, blue is the only solid button colour. */
-[data-theme="rto"] {
-  --k-hero: #eef4fd;
-  --k-band: #1d5bd8;
-  --k-accent: #1d5bd8;
-  --k-primary: #1d5bd8;
-  --k-primary-hover: #164bb5;
-  --k-primary-ink: #ffffff;
-  --k-submit: #1d5bd8;
-  --k-submit-hover: #164bb5;
-  --k-submit-ink: #ffffff;
-}
-/* On the blue closing band the primary button turns white so it stays visible. */
-[data-theme="rto"] [data-boilerplate="cta"] {
-  --k-primary: #ffffff;
-  --k-primary-hover: #e8f0fd;
-  --k-primary-ink: #1d5bd8;
-}
-/* RTO layout: WhatsApp and call are outlined blue; on the blue band they follow the band's primary. */
-[data-theme="rto"] .k-btn-wa,
-[data-theme="rto"] .k-btn-call {
-  background: transparent;
-  color: #1d5bd8;
-  border-color: #1d5bd8;
-}
-[data-theme="rto"] .k-btn-wa:hover,
-[data-theme="rto"] .k-btn-call:hover { background: #e8f0fd; }
-[data-theme="rto"] .k-btn-wa-cta,
-[data-theme="rto"] .k-btn-wa-cta:hover {
-  background: #fff;
-  color: #1d5bd8;
-  border-color: transparent;
-}
-[data-theme="rto"] .k-btn-wa-cta:hover { background: #e8f0fd; }
 
 /* ===========================================================================
    NViQ design tokens (Phase 1). One palette, one scale. Use these in new code.
@@ -2470,38 +2379,3 @@ html.is-app [data-app-hide="true"] {
     letter-spacing: -0.01em;
   }
 }
-
-/* ===========================================================================
-   Home page theme (/ and /hi): the /profile look. Maroon and cream, thin gold rules,
-   vermilion for the one action colour, serif headings. Scoped to .hm so no other page changes.
-   The home components use these variables instead of fixed colours.
-   =========================================================================== */
-.hm {
-  --hm-ink: #3d0f1a;
-  --hm-ink-deep: #2b0911;
-  --hm-chalk: #f5f3f0;
-  --hm-surface: #ece6e0;
-  --hm-tint: #f0e4dc;
-  --hm-blush: #efe0d0;
-  --hm-gold: #d9b77a;
-  --hm-gold-hover: #e6c78f;
-  --hm-foil: #b08d57;
-  --hm-action: #c23618;
-  --hm-action-hover: #a42c12;
-  --hm-go: #2f7d5b;
-  --hm-line: #dccfc7;
-  --hm-muted: #6e5a5f;
-  --font-display-face: var(--font-home-serif), Georgia, serif;
-  font-family: var(--font-home-sans), ui-sans-serif, system-ui, sans-serif;
-  background: var(--hm-chalk);
-  color: var(--hm-ink);
-}
-.hm h1, .hm h2, .hm h3, .hm h4 {
-  font-family: var(--font-home-serif), Georgia, serif;
-  font-weight: 600;
-  letter-spacing: -0.012em;
-  text-wrap: balance;
-}
-.hm .font-display { font-weight: 600; }
-.hm .hm-label { display: flex; align-items: center; gap: 0.9rem; }
-.hm .hm-label::before { content: ""; width: 2.4rem; height: 1px; background: var(--hm-foil); }

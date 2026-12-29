@@ -51,6 +51,16 @@ export function isInquiryOnlyPath(pathname: string): boolean {
   return /^\/(rto-services|rto-agent|rto-partner)(\/|$)/.test(path);
 }
 
+/** RTO work pages: services, RTO agent and the RTO partner programme (English + Hindi). They get their own navbar and footer, not the VLTD ones. */
+export function isRtoPath(pathname: string): boolean {
+  return isInquiryOnlyPath(pathname);
+}
+
+/** The home pages (/ and /hi): enquiries come through the page's own form only, like the RTO pages. */
+export function isHomePath(pathname: string): boolean {
+  return pathname === "/" || pathname === "/hi";
+}
+
 export type NavCta =
   | { kind: "lead"; label: string }
   | { kind: "link"; label: string; href: string };
@@ -61,6 +71,9 @@ export function pageCta(pathname: string, hindi: boolean): NavCta {
   const root = path.split("/").filter(Boolean)[0] || "";
   const { rtoCode } = getPageGeo(path);
 
+  if (path === "/") {
+    return { kind: "link", href: "#quick-lead", label: hindi ? "रेट पाएं" : "Get price" };
+  }
   if (root === "rto-partner") {
     return { kind: "link", href: "#apply", label: hindi ? "पार्टनर बनें" : "Become a Partner" };
   }

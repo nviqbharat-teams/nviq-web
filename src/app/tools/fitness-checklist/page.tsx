@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import ToolPage, { toolStates } from "@/components/tools/tool-page";
 import { FitnessChecklistTool } from "@/components/tools/vltd-tools";
 import { BASE_URL } from "@/components/landing/landing-shared";
+import { SERVICE_DETAILS } from "@/data/rto-service-details";
 
 const path = "/tools/fitness-checklist";
 const title = "Vehicle Fitness Certificate Document Checklist (Free Tool)";
@@ -27,6 +28,20 @@ const faqs = [
   },
 ];
 
+// The validity table, the VLTD checks and the e-SIM point are the same, source-checked text as on the
+// fitness certificate service page, so the two never disagree.
+const notes = [
+  {
+    h2: "How to use the checklist",
+    steps: [
+      { title: "Choose the vehicle and the state", text: "The list changes with the vehicle type and with what the state asks for." },
+      { title: "Tick what you already have", text: "Whatever is left unticked is what you still need to arrange." },
+      { title: "Share it or send it to us", text: "Share the list with your driver or office, or let us check the vehicle on Vahan and sort out what is pending." },
+    ],
+  },
+  ...(SERVICE_DETAILS["fitness-certificate"]?.sections ?? []).slice(0, 3),
+];
+
 export default function Page() {
   return (
     <ToolPage
@@ -35,6 +50,7 @@ export default function Page() {
       h1="Fitness certificate checklist for your vehicle"
       intro="Choose your vehicle and state to get the full list of documents and fittings checked at fitness. Tick what you have, then share the list or let us sort out what is pending."
       faqs={faqs}
+      notes={notes}
     >
       <FitnessChecklistTool states={toolStates()} defaultState="rajasthan" />
     </ToolPage>

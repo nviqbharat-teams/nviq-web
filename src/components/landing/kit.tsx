@@ -1,45 +1,45 @@
-// Design kit for the product landing pages (VLTD, GPS tracking, RTO services,
-// RTO partner). Same visual language as the home page: navy hero, road-sign
-// display face, square edges, ruled lists instead of card grids, one blue band
-// for the final call to action. Server components only.
+// Page kit for the product landing pages (VLTD, RTO services, RTO partner, trucks, guides, tools).
+// It now renders the site theme (the home look, see src/components/theme and theme.css): navy hero,
+// big headings, thin rules, one blue button, pale-blue and white bands. The function names and props
+// are unchanged, so every page that imports from here moved to the new look at once. Server components only.
 import Link from "next/link";
 import { barlow } from "@/lib/fonts";
-import { Check, ChevronRight, MessageCircle, Phone } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import { SALES_PHONE_DISPLAY, SALES_TEL_HREF, whatsappHref } from "@/lib/contact";
 import { ContactLine } from "@/components/contact-line";
-import { HeroEyebrow, HeroHeadline, HeroIntro, HeroPoints } from "@/components/hero/hero-text";
+import { SitePage, Breadcrumbs as ThemeCrumbs } from "@/components/theme";
 
 export const display = barlow;
 
-export const wrap = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
-export const textLink =
-  "font-semibold text-[#1D5BD8] underline decoration-[#1D5BD8]/30 underline-offset-4 hover:decoration-[#1D5BD8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5BD8]";
-const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5BD8]";
+export const wrap = "mx-auto max-w-[1500px] px-[var(--px)]";
+export const textLink = "hm-link";
 
-/** Root wrapper: loads the display face and sets the base colours. */
+const cx = (...a: (string | false | undefined | null)[]) => a.filter(Boolean).join(" ");
+
+/** Root wrapper: the themed page. `theme` is kept as a data attribute for older CSS hooks. */
 export function KitPage({ children, theme }: { children: React.ReactNode; theme?: "vltd" | "rto" }) {
   return (
-    <main data-theme={theme} className={`${display.variable} min-h-screen bg-white text-[var(--k-ink)]`}>
-      {children}
-    </main>
+    <SitePage className={display.variable}>
+      <div data-theme={theme}>{children}</div>
+    </SitePage>
   );
 }
 
 export function SectionHead({ title, sub, dark = false, id }: { title: string; sub?: string; dark?: boolean; id?: string }) {
   return (
-    <div className="max-w-2xl">
-      <h2 id={id} className={`font-display text-3xl font-semibold leading-[1.1] sm:text-[40px] ${dark ? "text-white" : "text-[#18202E]"}`}>
+    <div className="hm-head">
+      <h2 id={id} className="hm-h2 hm-h2--page">
         {title}
       </h2>
-      {sub && <p className={`mt-3 text-base leading-relaxed sm:text-lg ${dark ? "text-slate-300" : "text-slate-600"}`}>{sub}</p>}
+      {sub && <p className={cx("hm-body", dark && "hm-body--dark")}>{sub}</p>}
     </div>
   );
 }
 
 const TONES = {
-  white: "bg-white",
-  grey: "bg-[#F2F4F7]",
-  dark: "bg-[var(--k-hero)] text-white",
+  white: "",
+  grey: "hm-surface",
+  dark: "hm-dark",
 } as const;
 
 export function Section({
@@ -56,43 +56,19 @@ export function Section({
   labelledBy?: string;
 }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={`${TONES[tone]} scroll-mt-20 py-16 sm:py-24 ${className}`}>
-      <div className={wrap}>{children}</div>
+    <section id={id} aria-labelledby={labelledBy} className={cx("hm-sec hm-sec--page scroll-mt-16", TONES[tone], className)}>
+      <div className="hm-in">{children}</div>
     </section>
   );
 }
 
 export type Crumb = { name: string; href?: string };
 
-function HeroCrumbs({ items, light = false }: { items: Crumb[]; light?: boolean }) {
-  return (
-    <nav aria-label="Breadcrumb" className="overflow-x-auto">
-      <ol className={`flex items-center gap-1.5 whitespace-nowrap text-xs ${light ? "text-slate-600" : "text-slate-400"}`}>
-        {items.map((b, i) => (
-          <li key={b.name} className="flex items-center gap-1.5">
-            {i > 0 && <ChevronRight className="h-3 w-3 shrink-0" aria-hidden="true" />}
-            {b.href ? (
-              <Link href={b.href} className={`hover:underline hover:underline-offset-4 ${light ? "hover:text-[#1D5BD8]" : "hover:text-white"}`}>
-                {b.name}
-              </Link>
-            ) : (
-              <span className={`font-semibold ${light ? "text-[#18202E]" : "text-slate-200"}`} aria-current="page">
-                {b.name}
-              </span>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
-
-/** Navy hero: plain promise on the left, the lead form on the right. */
+/** Hero: plain promise on the left, the lead form (children) on the right. Navy, or pale blue with tone="light". */
 export function PageHero({
   crumbs,
   eyebrow,
   title,
-  highlight,
   intro,
   points,
   actions,
@@ -109,53 +85,49 @@ export function PageHero({
   crumbs?: Crumb[];
   eyebrow: string;
   title: string;
-  /** Phrase of the title to colour; auto-picked when omitted */
+  /** Kept for old callers; the new look does not colour part of the headline. */
   highlight?: string;
   intro: string;
   points?: string[];
   actions?: React.ReactNode;
   children?: React.ReactNode;
   formId?: string;
-  /** "light": the RTO service-desk hero (light background, dark text). */
+  /** "light": the RTO service-desk hero (pale blue background, dark text). */
   tone?: "dark" | "light";
 }) {
   const light = tone === "light";
   return (
-    <section className={`pt-16 ${light ? "border-b border-[#D9DEE6] bg-[var(--k-hero)] text-[#18202E]" : "bg-[var(--k-hero)] text-white"}`}>
-      <div className={`${wrap} pb-10 pt-5 sm:pb-16 sm:pt-6 lg:pb-20`}>
-        {notice && <div className="mb-5">{notice}</div>}
-        {crumbs && <HeroCrumbs items={crumbs} light={light} />}
-        <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-8 sm:mt-8 sm:gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+    <section className={cx("hm-hero", light ? "hm-hero--light" : "hm-dark")}>
+      <div className="hm-in">
+        {notice && <div className="hm-hero-notice">{notice}</div>}
+        {crumbs && <ThemeCrumbs items={crumbs} light={light} />}
+        <div className={cx("hm-hero-grid", !!children && "hm-hero-grid--form")}>
           <div>
-            <HeroEyebrow tone={tone} square>{eyebrow}</HeroEyebrow>
-            <HeroHeadline
-              tone={tone}
-              title={title}
-              highlight={highlight}
-              className="mt-4 font-display text-[32px] font-bold leading-[1.06] sm:text-5xl sm:leading-[1.04] lg:text-[58px]"
-            />
-            <HeroIntro tone={tone} className="mt-4 sm:mt-5">{intro}</HeroIntro>
+            <p className="hm-label">{eyebrow}</p>
+            <h1 className="hm-h1 hm-hero-title">{title}</h1>
+            <p className="hm-body hm-hero-intro">{intro}</p>
             {contact && (
-              <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-7 sm:flex sm:gap-3">
-                <a
-                  href={SALES_TEL_HREF}
-                  data-track={`${contact.track}_call`}
-                  aria-label={`Call NViQ on ${SALES_PHONE_DISPLAY}`}
-                  className="k-btn-call flex h-14 items-center justify-center gap-2 px-3 text-base font-bold focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-7"
-                >
-                  <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  <span className="sm:hidden">Call now</span>
-                  <span className="hidden sm:inline">{SALES_PHONE_DISPLAY}</span>
+              <div className="hm-actions">
+                <a href={SALES_TEL_HREF} data-track={`${contact.track}_call`} aria-label={`Call NViQ on ${SALES_PHONE_DISPLAY}`} className="hm-btn hm-btn--ghost">
+                  <Phone aria-hidden="true" />
+                  <span className="hm-call-short">{contact.lang === "hi" ? "अभी कॉल करें" : "Call now"}</span>
+                  <span className="hm-call-full">{SALES_PHONE_DISPLAY}</span>
                 </a>
-                <WhatsAppButton message={contact.message} label="WhatsApp" track={`${contact.track}_whatsapp`} />
+                <WhatsAppButton message={contact.message} label="WhatsApp" track={`${contact.track}_whatsapp`} ghost />
               </div>
             )}
-            {contact && <ContactLine lang={contact.lang} className={`mt-4 text-sm ${light ? "text-slate-700" : "text-slate-300"}`} />}
-            {points && points.length > 0 && <HeroPoints tone={tone} square points={points} className="mt-6 sm:mt-8" />}
-            {actions && <div className="mt-6 sm:mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">{actions}</div>}
+            {contact && <ContactLine lang={contact.lang} className="hm-contact" />}
+            {points && points.length > 0 && (
+              <ul className="hm-points">
+                {points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            )}
+            {actions && <div className="hm-actions">{actions}</div>}
           </div>
           {children && (
-            <div id={formId} className="scroll-mt-24">
+            <div id={formId} className="hm-hero-form scroll-mt-24">
               {children}
             </div>
           )}
@@ -165,17 +137,17 @@ export function PageHero({
   );
 }
 
-/** Square buttons used in heroes and the final band. */
-export function WhatsAppButton({ message, label = "WhatsApp us", track, cta = false }: { message: string; label?: string; track?: string; cta?: boolean }) {
+/** WhatsApp link styled as the theme button. `ghost` = outlined (inside heroes); `cta` = the closing band's button. */
+export function WhatsAppButton({ message, label = "WhatsApp us", track, cta = false, ghost = false }: { message: string; label?: string; track?: string; cta?: boolean; ghost?: boolean }) {
   return (
     <a
       href={whatsappHref(message)}
       target="_blank"
       rel="noopener noreferrer"
       data-track={track}
-      className={`k-btn-wa ${cta ? "k-btn-wa-cta" : ""} flex h-14 items-center justify-center gap-2 px-7 text-base font-bold focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white`}
+      className={cx("hm-btn", ghost && "hm-btn--ghost", cta && "hm-btn--cta")}
     >
-      <MessageCircle className="h-5 w-5" aria-hidden="true" />
+      <MessageCircle aria-hidden="true" />
       {label}
     </a>
   );
@@ -183,64 +155,53 @@ export function WhatsAppButton({ message, label = "WhatsApp us", track, cta = fa
 
 export function AnchorButton({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a
-      href={href}
-      className="flex h-14 items-center justify-center gap-2 bg-[var(--k-primary)] px-7 text-base font-bold text-[var(--k-primary-ink)] hover:bg-[var(--k-primary-hover)] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
-    >
+    <a href={href} className="hm-btn">
       {children}
     </a>
   );
 }
 
-/** Numbered sequence with dashed connectors, as on the home page. */
+/** Numbered steps: columns on desktop, a ruled list on phones. */
 export function Steps({ steps }: { steps: { title: string; text?: string }[] }) {
-  const cols = steps.length >= 4 ? "lg:grid-cols-4" : steps.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2";
   return (
-    <ol className={`mt-12 grid gap-10 sm:grid-cols-2 ${cols} lg:gap-8`}>
+    <ol className={cx("hm-steps", steps.length >= 4 && "hm-steps--4", steps.length === 2 && "hm-steps--2")}>
       {steps.map((s, i) => (
-        <li key={s.title}>
-          <div className="flex items-center gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-[var(--k-hero)] font-display text-xl font-bold text-[var(--k-accent)]">
-              {i + 1}
-            </span>
-            {i < steps.length - 1 && (
-              <span
-                className="hidden h-[3px] flex-1 bg-[repeating-linear-gradient(90deg,var(--k-ink)_0_14px,transparent_14px_24px)] lg:block"
-                aria-hidden="true"
-              />
-            )}
+        <li key={s.title} className="hm-step">
+          <span className="hm-num">{String(i + 1).padStart(2, "0")}</span>
+          <div>
+            <h3>{s.title}</h3>
+            {s.text && <p>{s.text}</p>}
           </div>
-          <h3 className="mt-5 font-display text-xl font-semibold">{s.title}</h3>
-          {s.text && <p className="mt-2 leading-relaxed text-slate-600">{s.text}</p>}
         </li>
       ))}
     </ol>
   );
 }
 
-/** Two-column ruled list of ticked items with a short explanation each. */
+/** Ruled list of items with a short explanation each (was a ticked list). */
 export function TickList({ items, cols = 2 }: { items: { title: string; text: string }[]; cols?: 1 | 2 }) {
   return (
-    <dl className={`grid content-start border-t border-[#D9DEE6] ${cols === 2 ? "sm:grid-cols-2 sm:gap-x-10" : ""}`}>
+    <ul className={cx("hm-rows", cols === 2 && "hm-rows--2")}>
       {items.map((it) => (
-        <div key={it.title} className="border-b border-[#D9DEE6] py-6">
-          <dt className="flex items-start gap-2.5 font-semibold">
-            <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#0F8A4B]" aria-hidden="true" />
-            {it.title}
-          </dt>
-          <dd className="mt-1.5 pl-[30px] leading-relaxed text-slate-600">{it.text}</dd>
-        </div>
+        <li key={it.title}>
+          <div className="hm-row">
+            <div>
+              <h3>{it.title}</h3>
+              <p>{it.text}</p>
+            </div>
+          </div>
+        </li>
       ))}
-    </dl>
+    </ul>
   );
 }
 
 /** Left-ruled callout box, e.g. "Is VLTD mandatory?". */
 export function Callout({ title, children, tone = "blue" }: { title: string; children: React.ReactNode; tone?: "blue" | "green" }) {
   return (
-    <div className={`border-l-4 bg-[#F2F4F7] p-6 ${tone === "blue" ? "border-[#1D5BD8]" : "border-[#0F8A4B]"}`}>
-      <h3 className="font-display text-xl font-semibold">{title}</h3>
-      <div className="mt-2 leading-relaxed text-slate-700">{children}</div>
+    <div className={cx("hm-callout", tone === "green" && "hm-callout--green")}>
+      <h3>{title}</h3>
+      <div>{children}</div>
     </div>
   );
 }
@@ -249,89 +210,38 @@ export function Callout({ title, children, tone = "blue" }: { title: string; chi
 export function LinkRows({
   items,
   cols = 3,
+  more,
 }: {
   items: { href: string; name: string; tag?: string; strong?: boolean; text?: string; current?: boolean }[];
   cols?: 2 | 3 | 4;
+  /** Label for a "see more" line under each description (the whole row is already the link). */
+  more?: string;
 }) {
-  const grid = cols === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : cols === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2";
   return (
-    <ul className={`grid border-t border-[#D9DEE6] sm:gap-x-10 ${grid}`}>
-      {items.map((it) =>
-        it.text ? (
-          <li key={it.href} className="flex border-b border-[#D9DEE6]">
-            <Link
-              href={it.href}
-              aria-current={it.current ? "page" : undefined}
-              className={`group flex w-full flex-col gap-2 py-5 ${focusRing}`}
-            >
-              {it.tag && (
-                <span
-                  className={`self-start px-2 py-0.5 text-xs font-semibold leading-snug ${
-                    it.strong ? "bg-[#1D5BD8] text-white" : "bg-[#F2F4F7] text-slate-600"
-                  }`}
-                >
-                  {it.tag}
-                </span>
-              )}
-              <span
-                className={`font-semibold leading-snug group-hover:text-[#1D5BD8] group-hover:underline group-hover:underline-offset-4 ${
-                  it.current ? "text-[#1D5BD8]" : ""
-                }`}
-              >
-                {it.name}
-              </span>
-              <span className="text-sm leading-relaxed text-slate-600 line-clamp-3">{it.text}</span>
-            </Link>
-          </li>
-        ) : (
-        <li key={it.href} className="border-b border-[#D9DEE6]">
-          <Link
-            href={it.href}
-            aria-current={it.current ? "page" : undefined}
-            className={`group flex items-start justify-between gap-4 py-4 ${focusRing}`}
-          >
-            <span className="min-w-0">
-              <span
-                className={`font-semibold group-hover:text-[#1D5BD8] group-hover:underline group-hover:underline-offset-4 ${
-                  it.current ? "text-[#1D5BD8]" : ""
-                }`}
-              >
-                {it.name}
-              </span>
-              {it.text && <span className="mt-1 block text-sm leading-relaxed text-slate-600 line-clamp-2">{it.text}</span>}
+    <ul className={cx("hm-lr", `hm-lr--${cols}`)}>
+      {items.map((it) => (
+        <li key={it.href} className={it.text ? "hm-lr-stack" : undefined}>
+          <Link href={it.href} aria-current={it.current ? "page" : undefined}>
+            <span className="hm-lr-body">
+              <span className="hm-lr-name">{it.name}</span>
+              {it.text && <span className="hm-lr-text">{it.text}</span>}
+              {it.text && more && <span className="hm-lr-more">{more}</span>}
             </span>
-            {it.tag && (
-              <span
-                className={`mt-0.5 shrink-0 px-2 py-0.5 text-xs font-semibold ${
-                  it.strong ? "bg-[#1D5BD8] text-white" : "bg-[#F2F4F7] text-slate-600"
-                }`}
-              >
-                {it.tag}
-              </span>
-            )}
+            {it.tag && <span className={cx("hm-lr-tag", it.strong && "hm-lr-tag--strong")}>{it.tag}</span>}
           </Link>
         </li>
-        ),
-      )}
+      ))}
     </ul>
   );
 }
 
-/** Inline row of square chips (states, related pages). */
+/** Inline row of links (states, cities, related pages). */
 export function ChipLinks({ items }: { items: { href: string; name: string; current?: boolean }[] }) {
   return (
-    <ul className="flex flex-wrap gap-2">
+    <ul className="hm-chips">
       {items.map((it) => (
         <li key={it.href}>
-          <Link
-            href={it.href}
-            aria-current={it.current ? "page" : undefined}
-            className={`inline-block border px-3.5 py-1.5 text-sm font-semibold transition-colors ${focusRing} ${
-              it.current
-                ? "border-[#18202E] bg-[#18202E] text-white"
-                : "border-[#C9D0DB] bg-white text-[#18202E] hover:border-[#1D5BD8] hover:text-[#1D5BD8]"
-            }`}
-          >
+          <Link href={it.href} aria-current={it.current ? "page" : undefined}>
             {it.name}
           </Link>
         </li>
@@ -340,14 +250,14 @@ export function ChipLinks({ items }: { items: { href: string; name: string; curr
   );
 }
 
-/** Big numbers / facts on navy. */
+/** Big numbers / facts, for navy sections. */
 export function FactGrid({ facts }: { facts: { value: string; text: string; big?: boolean }[] }) {
   return (
-    <dl className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
+    <dl className="hm-facts">
       {facts.map((f) => (
         <div key={f.value}>
-          <dt className={f.big === false ? "font-display text-xl font-semibold" : "font-display text-4xl font-bold text-[var(--k-accent)]"}>{f.value}</dt>
-          <dd className="mt-2 leading-relaxed text-slate-300">{f.text}</dd>
+          <dt className={f.big === false ? "hm-fact-small" : undefined}>{f.value}</dt>
+          <dd>{f.text}</dd>
         </div>
       ))}
     </dl>
@@ -370,43 +280,29 @@ export function FaqSection({
 }) {
   return (
     <Section tone={tone} id="faq" labelledBy="faq-title">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-        <div>
-          <SectionHead id="faq-title" title={title} />
-          {showContact && (
-          <p className="mt-4 leading-relaxed text-slate-600">
-            Still unsure?{" "}
-            <a href={whatsappHref("Hi NViQ, I have a question.")} target="_blank" rel="noopener noreferrer" data-track={track} className={textLink}>
-              Message us on WhatsApp
-            </a>
-            , Monday to Saturday, 9 am to 7 pm.
-          </p>
-          )}
-        </div>
-        <div className="border-t border-[#C9D0DB]">
-          {faqs.map((f) => (
-            <details key={f.q} className="group border-b border-[#C9D0DB]">
-              <summary
-                className={`flex cursor-pointer list-none items-start justify-between gap-6 py-5 font-semibold text-[#18202E] ${focusRing} [&::-webkit-details-marker]:hidden`}
-              >
-                <span className="text-[17px] leading-snug">{f.q}</span>
-                <span
-                  className="mt-0.5 font-display text-2xl leading-none text-[#1D5BD8] transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
-                  aria-hidden="true"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="max-w-2xl pb-6 leading-relaxed text-slate-700">{f.a}</p>
-            </details>
-          ))}
-        </div>
+      <SectionHead id="faq-title" title={title} />
+      <div className="hm-faq">
+        {faqs.map((f) => (
+          <details key={f.q}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
       </div>
+      {showContact && (
+        <p className="hm-still">
+          Still unsure?{" "}
+          <a href={whatsappHref("Hi NViQ, I have a question.")} target="_blank" rel="noopener noreferrer" data-track={track} className="hm-link">
+            Message us on WhatsApp
+          </a>
+          , Monday to Saturday, 9 am to 7 pm.
+        </p>
+      )}
     </Section>
   );
 }
 
-/** Blue band with one clear next step. */
+/** Closing band with one clear next step. */
 export function FinalCta({
   title,
   sub,
@@ -422,30 +318,28 @@ export function FinalCta({
   primary?: React.ReactNode;
 }) {
   return (
-    <section data-boilerplate="cta" className="bg-[var(--k-band)] py-14 sm:py-20">
-      <div className={`${wrap} flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between`}>
-        <div className="max-w-2xl">
-          <h2 className="font-display text-3xl font-bold leading-[1.1] text-white sm:text-[44px]">{title}</h2>
-          <p className="mt-3 text-lg text-white/85">{sub}</p>
+    <section data-boilerplate="cta" className="hm-sec hm-sec--page hm-dark hm-cta">
+      <div className="hm-in hm-cta-in">
+        <div>
+          <h2 className="hm-h2 hm-h2--page">{title}</h2>
+          <p className="hm-body">{sub}</p>
         </div>
-        <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-          {primary ?? (whatsappMessage && <WhatsAppButton cta message={whatsappMessage} track={`${track}_whatsapp`} />)}
-        </div>
+        <div className="hm-cta-actions">{primary ?? (whatsappMessage && <WhatsAppButton cta message={whatsappMessage} track={`${track}_whatsapp`} />)}</div>
       </div>
     </section>
   );
 }
 
-/** Small "Find us near you" directory band at the very bottom. */
+/** "Find us near you" directory band at the very bottom. */
 export function DirectoryBand({ title, sub, children }: { title: string; sub?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="border-t border-[#D9DEE6] py-14" aria-labelledby="directory-title">
-      <div className={wrap}>
-        <h2 id="directory-title" className="font-display text-2xl font-semibold">
+    <section className="hm-sec hm-sec--page hm-sand" aria-labelledby="directory-title">
+      <div className="hm-in">
+        <h2 id="directory-title" className="hm-h2 hm-h2--page">
           {title}
         </h2>
-        {sub && <p className="mt-1 text-slate-600">{sub}</p>}
-        <div className="mt-8">{children}</div>
+        {sub && <p className="hm-body">{sub}</p>}
+        <div className="hm-directory">{children}</div>
       </div>
     </section>
   );

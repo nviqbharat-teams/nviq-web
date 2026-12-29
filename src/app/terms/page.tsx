@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SitePage } from "@/components/theme";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
@@ -9,12 +10,13 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="bg-white font-sans">
-      <main className="max-w-3xl mx-auto px-6 py-20">
+    <SitePage>
+      <main className="hm-sec hm-sec--page">
+       <div className="hm-in hm-narrow hm-legal">
 
         {/* Header */}
         <div className="mb-10 pb-8 border-b border-slate-200">
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-gray-900 mb-3">
+          <h1 className="hm-h1 hm-legal-title">
             Terms &amp; Conditions
           </h1>
           <p className="text-sm text-slate-400">Last Updated: July 2026</p>
@@ -25,7 +27,7 @@ export default function TermsPage() {
 
           {/* 1 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">1. Acceptance of Terms</h2>
+            <h2 className="hm-legal-h2">1. Acceptance of Terms</h2>
             <p>
               By downloading, installing, accessing, or using the NViQ Bharat mobile application,
               website, GPS tracking devices, or fleet management services (&quot;Services&quot;), you
@@ -36,7 +38,7 @@ export default function TermsPage() {
 
           {/* 2 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">2. Services</h2>
+            <h2 className="hm-legal-h2">2. Services</h2>
             <p>
               NViQ Bharat provides a range of GPS and fleet management solutions, including GPS
               Tracking, Fleet Management, Driver Monitoring, Vehicle Monitoring, AIS-140 Compliance
@@ -51,7 +53,7 @@ export default function TermsPage() {
 
           {/* 3 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">3. User Responsibilities</h2>
+            <h2 className="hm-legal-h2">3. User Responsibilities</h2>
             <p>By using our Services, you agree to:</p>
             <ul className="list-disc list-inside mt-3 space-y-1.5 text-slate-600">
               <li>Provide accurate and up-to-date account information.</li>
@@ -67,7 +69,7 @@ export default function TermsPage() {
 
           {/* 4 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">4. GPS Tracking Disclaimer</h2>
+            <h2 className="hm-legal-h2">4. GPS Tracking Disclaimer</h2>
             <p>
               GPS tracking accuracy depends on several factors, including satellite availability,
               mobile network connectivity, device installation quality, and environmental and
@@ -81,7 +83,7 @@ export default function TermsPage() {
 
           {/* 5 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">5. Device Installation</h2>
+            <h2 className="hm-legal-h2">5. Device Installation</h2>
             <p>
               Customers are responsible for ensuring that GPS devices are installed correctly by
               qualified personnel. Unauthorized modifications, repairs, or tampering with the device
@@ -92,7 +94,7 @@ export default function TermsPage() {
 
           {/* 6 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">6. Subscription &amp; Payments</h2>
+            <h2 className="hm-legal-h2">6. Subscription &amp; Payments</h2>
             <p>
               Subscription charges must be paid according to the selected plan. Failure to renew a
               subscription may result in suspension or discontinuation of Services. Payments are
@@ -103,7 +105,7 @@ export default function TermsPage() {
 
           {/* 7 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">7. Intellectual Property</h2>
+            <h2 className="hm-legal-h2">7. Intellectual Property</h2>
             <p>
               All software, applications, dashboards, trademarks, logos, content, documentation,
               designs, and branding associated with NViQ Bharat are the exclusive intellectual
@@ -117,7 +119,7 @@ export default function TermsPage() {
 
           {/* 8 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">8. Limitation of Liability</h2>
+            <h2 className="hm-legal-h2">8. Limitation of Liability</h2>
             <p>
               To the maximum extent permitted by law, NViQ Bharat shall not be liable for any loss
               or damages arising from business interruption, loss of revenue or profits, GPS signal
@@ -133,7 +135,7 @@ export default function TermsPage() {
 
           {/* 9 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">9. Suspension or Termination</h2>
+            <h2 className="hm-legal-h2">9. Suspension or Termination</h2>
             <p>
               We reserve the right to suspend or terminate your account or access to the Services if
               you violate these Terms &amp; Conditions, misuse the platform or Services, fail to make
@@ -146,7 +148,7 @@ export default function TermsPage() {
 
           {/* 10 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">
+            <h2 className="hm-legal-h2">
               10. Changes to These Terms
             </h2>
             <p>
@@ -158,7 +160,7 @@ export default function TermsPage() {
 
           {/* 11 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">11. Governing Law</h2>
+            <h2 className="hm-legal-h2">11. Governing Law</h2>
             <p>
               These Terms &amp; Conditions shall be governed by and construed in accordance with the
               laws of India. Any disputes arising out of or relating to these Terms shall be subject
@@ -168,7 +170,7 @@ export default function TermsPage() {
 
           {/* 12 */}
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">12. Contact Information</h2>
+            <h2 className="hm-legal-h2">12. Contact Information</h2>
             <p>
               If you have any questions regarding these Terms &amp; Conditions, please contact us:
             </p>
@@ -191,7 +193,8 @@ export default function TermsPage() {
           </section>
 
         </div>
+       </div>
       </main>
-    </div>
+    </SitePage>
   );
 }

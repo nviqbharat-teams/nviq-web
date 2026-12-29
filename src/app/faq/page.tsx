@@ -1,6 +1,6 @@
 import { Metadata } from "next";
-import Link from "next/link";
-import { BASE_URL, Breadcrumbs, FaqJsonLd, FaqList } from "@/components/landing/landing-shared";
+import { BASE_URL, FaqJsonLd } from "@/components/landing/landing-shared";
+import { PageHero, Sec, Faq, ChipLinks, TextLink, SitePage } from "@/components/theme";
 import { ContactLine } from "@/components/contact-line";
 import { HOME_FAQS } from "@/data/faqs";
 import { SEGMENTS } from "@/data/segments";
@@ -46,7 +46,7 @@ export default function FaqPage() {
   const all = groups.flatMap((g) => g.faqs);
 
   return (
-    <main className="min-h-screen bg-white text-gray-900">
+    <SitePage>
       <FaqJsonLd
         faqs={all}
         breadcrumbs={[
@@ -54,35 +54,34 @@ export default function FaqPage() {
           { name: "FAQ", item: `${BASE_URL}/faq` },
         ]}
       />
-      <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "FAQ" }]} />
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-10">
-        <h1 className="text-3xl sm:text-4xl font-black tracking-tight">{title}</h1>
-        <p className="mt-3 text-gray-700">
-          {all.length} questions vehicle owners, schools, transporters and RTO agents ask us most. Need an answer for your vehicle? Use the{" "}
-          <Link href="/tools/ais-140-checker" className="font-bold text-blue-700 underline underline-offset-4">
-            free VLTD checker
-          </Link>
-          .
-        </p>
-        <ContactLine className="mt-3 text-gray-700" />
-
-        <nav aria-label="Topics" className="mt-6 flex flex-wrap gap-2">
-          {groups.map((g) => (
-            <a key={g.id} href={`#${g.id}`} className="rounded-full border border-gray-200 px-3 py-1 text-sm font-semibold text-gray-700 hover:border-blue-400">
-              {g.title}
-            </a>
-          ))}
+      <PageHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "FAQ" }]}
+        label="Questions and answers"
+        title={title}
+        intro={
+          <>
+            {all.length} questions vehicle owners, schools, transporters and RTO agents ask us most. Need an answer for your vehicle? Use the{" "}
+            <TextLink href="/tools/ais-140-checker" light>
+              free VLTD checker
+            </TextLink>
+            .
+          </>
+        }
+        actions={<ContactLine className="hm-contact" />}
+      />
+      <Sec tone="white" narrow>
+        <nav aria-label="Topics">
+          <ChipLinks items={groups.map((g) => ({ href: `#${g.id}`, name: g.title }))} />
         </nav>
-
-        {groups.map((g) => (
-          <div key={g.id} id={g.id} className="scroll-mt-24">
-            <FaqList faqs={g.faqs} title={g.title} />
-            <Link href={g.href} className="mt-3 inline-block text-sm font-bold text-blue-700">
-              More on {g.title} →
-            </Link>
-          </div>
-        ))}
-      </div>
-    </main>
+      </Sec>
+      {groups.map((g, i) => (
+        <Sec key={g.id} id={g.id} tone={i % 2 === 0 ? "surface" : "white"} title={g.title}>
+          <Faq items={g.faqs.map((f) => ({ q: f.q, a: f.a }))} />
+          <p className="hm-still">
+            <TextLink href={g.href}>More on {g.title}</TextLink>
+          </p>
+        </Sec>
+      ))}
+    </SitePage>
   );
 }

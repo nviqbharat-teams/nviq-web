@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { whatsappHref } from "@/lib/contact";
+import { SitePage } from "@/components/theme";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -31,8 +32,8 @@ export const metadata: Metadata = {
 
 const display = barlow;
 
-const wrap = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
-const h2 = "font-display text-3xl font-semibold leading-[1.1] sm:text-[44px]";
+const wrap = "mx-auto max-w-[1500px] px-[var(--px)]";
+const h2 = "hm-h2 hm-h2--page";
 
 const intelligence = [
   "Real-time VLTD tracking",
@@ -88,7 +89,7 @@ function CheckList({ items, dark = false }: { items: string[]; dark?: boolean })
     <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
       {items.map((item) => (
         <li key={item} className={`flex items-start gap-2.5 text-[15px] ${dark ? "text-slate-200" : "text-slate-700"}`}>
-          <Check className={`mt-0.5 h-5 w-5 shrink-0 ${dark ? "text-[#FFC83D]" : "text-[#1D5BD8]"}`} aria-hidden="true" />
+          <Check className={`mt-0.5 h-5 w-5 shrink-0 ${dark ? "text-[var(--on-dark)]" : "text-[#1D5BD8]"}`} aria-hidden="true" />
           <span>{item}</span>
         </li>
       ))}
@@ -170,53 +171,37 @@ function FleetArt() {
 
 export default function AboutPage() {
   return (
-    <div className={`${display.variable} bg-white text-[#18202E]`}>
-      {/* HERO: tagline on the left, intro and service links on the right, then a strip of road */}
-      <section className="relative overflow-hidden bg-[#EEF2F8]">
-        <div className={`${wrap} grid gap-8 pb-12 pt-24 sm:pt-28 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-16 lg:pb-16 lg:pt-32`}>
+    <SitePage className={display.variable}>
+      {/* HERO: tagline on the left, intro and service links on the right */}
+      <section className="hm-hero hm-dark">
+        <div className="hm-in grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16">
           <div>
-            <span className="inline-flex items-center gap-2.5 border-2 border-[#18202E] bg-[#FFC83D] py-1 pl-1 pr-4 font-display text-lg font-bold tracking-[0.08em] text-[#18202E]">
-              <span className="bg-[#1D5BD8] px-1.5 text-xs leading-6 tracking-normal text-white">IND</span>
-              NViQ BHARAT
-            </span>
-            <h1 className="mt-6 font-display text-[56px] font-bold leading-[0.95] text-[#18202E] sm:text-7xl lg:text-[88px]">
-              Drive with data.
-            </h1>
-            <p className="mt-4 font-display text-2xl font-semibold leading-snug text-[#1D5BD8] sm:text-[28px]">
+            <p className="hm-label">NViQ Bharat</p>
+            <h1 className="hm-h1 hm-hero-title">Drive with data.</h1>
+            <p className="hm-body" style={{ fontFamily: "var(--f-head)", fontSize: "clamp(1.4rem, 2.4vw, 1.9rem)", fontWeight: 600 }}>
               Vehicle Intelligence &amp; Compliance Management Platform
             </p>
           </div>
-          <div className="lg:border-l-4 lg:border-[#1D5BD8] lg:pl-8">
-            <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          <div>
+            <p className="hm-body hm-hero-intro">
               NViQ Bharat Technology Pvt. Ltd. is a technology-driven company focused on transforming the way
               businesses manage vehicles, fleets and regulatory compliance.
             </p>
-            <ul className="mt-7 flex flex-wrap gap-2" aria-label="What we do">
+            <ul className="hm-actions" aria-label="What we do">
               {[
                 { icon: MapPinned, label: "VLTD tracking" },
                 { icon: Route, label: "Fleet management" },
                 { icon: ShieldCheck, label: "RTO & compliance" },
               ].map(({ icon: Icon, label }) => (
                 <li key={label}>
-                  <a
-                    href="#what-title"
-                    className="inline-flex items-center gap-2 border border-[#D3DBE8] bg-white px-3.5 py-2 text-sm font-semibold text-[#18202E] transition-colors hover:border-[#1D5BD8] hover:text-[#1D5BD8]"
-                  >
-                    <Icon className="h-4 w-4 text-[#1D5BD8]" aria-hidden="true" />
+                  <a href="#what-title" className="hm-btn hm-btn--ghost">
+                    <Icon aria-hidden="true" />
                     {label}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
-        </div>
-
-        {/* road strip */}
-        <div className="relative h-12 bg-[#18202E] sm:h-14" aria-hidden="true">
-          <div
-            className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2"
-            style={{ backgroundImage: "repeating-linear-gradient(to right, #FFC83D 0 56px, transparent 56px 112px)" }}
-          />
         </div>
       </section>
 
@@ -262,7 +247,7 @@ export default function AboutPage() {
       </section>
 
       {/* WHO WE ARE */}
-      <section className="bg-[#F2F4F7] py-16 sm:py-20" aria-labelledby="who-title">
+      <section className="bg-[var(--surface)] py-16 sm:py-20" aria-labelledby="who-title">
         <div className={`${wrap} grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-20`}>
           <h2 id="who-title" className={h2}>Who we are</h2>
           <div className="space-y-4 text-[17px] leading-relaxed text-slate-600">
@@ -312,7 +297,7 @@ export default function AboutPage() {
                 art: <FleetArt />,
               },
             ].map(({ icon: Icon, title, lead, items, art, href, cta }) => (
-              <article key={title} className="flex flex-col overflow-hidden rounded-3xl border border-[#E3E7EE] bg-white">
+              <article key={title} className="flex flex-col overflow-hidden rounded-xl border border-[#E3E7EE] bg-white">
                 <div className="flex h-52 items-center justify-center bg-[#E8EFFC] px-6 sm:h-60">{art}</div>
                 <div className="flex flex-1 flex-col p-6 sm:p-8">
                   <div className="flex items-center gap-3">
@@ -335,10 +320,10 @@ export default function AboutPage() {
           </div>
 
           {/* Compliance: the widest service, given the full width and the dark surface */}
-          <article className="mt-5 overflow-hidden rounded-3xl bg-[#18202E] p-6 text-white sm:p-10 lg:p-12">
+          <article className="mt-5 overflow-hidden rounded-xl bg-[#18202E] p-6 text-white sm:p-10 lg:p-12">
             <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-14">
               <div>
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFC83D] text-[#18202E]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--action)] text-white">
                   <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 font-display text-3xl font-semibold leading-tight sm:text-4xl">
@@ -352,21 +337,21 @@ export default function AboutPage() {
                   Our objective is to provide customers with a single point of contact for managing their vehicle
                   compliance and RTO service requirements without repeatedly visiting RTO offices.
                 </p>
-                <p className="mt-6 border-l-4 border-[#FFC83D] pl-4 text-[15px] leading-relaxed text-white">
+                <p className="mt-6 border-l-4 border-[var(--on-dark)] pl-4 text-[15px] leading-relaxed text-white">
                   Through our digital platform and service network, we aim to make vehicle-related compliance more
                   accessible, transparent and convenient.
                 </p>
               </div>
               <div>
-                <h4 className="font-display text-lg font-semibold text-[#FFC83D]">Our service ecosystem includes</h4>
+                <h4 className="font-display text-lg font-semibold text-[var(--on-dark)]">Our service ecosystem includes</h4>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                   {compliance.map(({ icon: Icon, title, desc, href, wa }) => {
                     const inner = (
                       <>
                         <div className="flex items-center gap-2.5">
-                          <Icon className="h-5 w-5 shrink-0 text-[#FFC83D]" aria-hidden="true" />
+                          <Icon className="h-5 w-5 shrink-0 text-[var(--on-dark)]" aria-hidden="true" />
                           <span className="font-semibold group-hover:underline group-hover:underline-offset-4">{title}</span>
-                          <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-white/40 group-hover:text-[#FFC83D]" aria-hidden="true" />
+                          <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-white/40 group-hover:text-[var(--on-dark)]" aria-hidden="true" />
                         </div>
                         <p className="mt-2 text-sm leading-relaxed text-slate-300">{desc}</p>
                       </>
@@ -393,7 +378,7 @@ export default function AboutPage() {
       </section>
 
       {/* WHO WE SERVE */}
-      <section className="bg-[#F2F4F7] py-16 sm:py-24" aria-labelledby="serve-title">
+      <section className="bg-[var(--surface)] py-16 sm:py-24" aria-labelledby="serve-title">
         <div className={wrap}>
           <h2 id="serve-title" className={h2}>Who we serve</h2>
           <p className="mt-3 max-w-2xl text-base text-slate-600 sm:text-lg">
@@ -404,7 +389,7 @@ export default function AboutPage() {
               <li key={title} className="flex">
                 <Link
                   href={href}
-                  className="group flex flex-1 flex-col rounded-3xl border border-[#E3E7EE] bg-white p-6 transition-shadow hover:shadow-[0_18px_40px_-20px_rgba(24,32,46,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1D5BD8]"
+                  className="group flex flex-1 flex-col rounded-xl border border-[#E3E7EE] bg-white p-6 transition-shadow hover:shadow-[0_18px_40px_-20px_rgba(24,32,46,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1D5BD8]"
                 >
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8EFFC] text-[#1D5BD8]">
                     <Icon className="h-6 w-6" aria-hidden="true" />
@@ -452,10 +437,10 @@ export default function AboutPage() {
       </section>
 
       {/* VISION & MISSION */}
-      <section className="bg-[#1D5BD8] py-16 text-white sm:py-24" aria-label="Vision and mission">
+      <section className="hm-dark py-16 sm:py-24" aria-label="Vision and mission">
         <div className={`${wrap} grid gap-12 md:grid-cols-2 md:gap-16`}>
           <div>
-            <h2 className="font-display text-2xl font-semibold text-[#FFC83D]">Our corporate vision</h2>
+            <h2 className="font-display text-2xl font-semibold text-[var(--on-dark)]">Our corporate vision</h2>
             <p className="mt-4 font-display text-2xl font-medium leading-snug sm:text-[28px]">
               To become India&apos;s most trusted Vehicle Intelligence &amp; Compliance Management Platform, transforming
               the way businesses track, manage and operate their fleets while making vehicle-related compliance and RTO
@@ -463,8 +448,8 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="md:border-l md:border-white/25 md:pl-16">
-            <h2 className="font-display text-2xl font-semibold text-[#FFC83D]">Our corporate mission</h2>
-            <p className="mt-4 text-lg leading-relaxed text-blue-50">
+            <h2 className="font-display text-2xl font-semibold text-[var(--on-dark)]">Our corporate mission</h2>
+            <p className="mt-4 text-lg leading-relaxed text-white/85">
               To empower corporate organizations and multi-fleet operators with intelligent VLTD tracking, fleet
               management and end-to-end digital compliance solutions. We aim to improve operational efficiency, optimize
               costs, enhance vehicle safety and simplify regulatory processes through reliable, connected and data-driven
@@ -504,7 +489,7 @@ export default function AboutPage() {
       {/* COMPANY DETAILS */}
       <section className="pb-16 sm:pb-24" aria-label="Company details">
         <div className={wrap}>
-          <dl className="grid overflow-hidden rounded-3xl border border-[#E3E7EE] bg-[#F2F4F7] sm:grid-cols-3">
+          <dl className="grid overflow-hidden rounded-xl border border-[#E3E7EE] bg-[var(--surface)] sm:grid-cols-3">
             <div className="p-6 sm:p-8">
               <dt className="text-sm text-slate-500">Corporate Identity Number (CIN)</dt>
               <dd className="mt-1 font-display text-xl font-semibold tracking-wide">U62099RJ2026PTC113523</dd>
@@ -533,23 +518,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* CLOSING: the brand line on number-plate yellow, so it stands apart from the dark footer */}
-      <section className="bg-[#FFC83D] py-16 text-[#18202E] sm:py-20">
-        <div className={`${wrap} flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between`}>
+      {/* CLOSING */}
+      <section className="hm-sec hm-surface">
+        <div className="hm-in hm-cta-in">
           <div>
-            <p className="font-display text-xl font-semibold">NViQ Bharat. Drive with data.</p>
-            <h2 className="mt-3 max-w-3xl font-display text-4xl font-bold leading-[1.05] sm:text-6xl">
-              Smarter Fleets. Simplified Compliance. Better Business.
-            </h2>
+            <p className="hm-label">NViQ Bharat. Drive with data.</p>
+            <h2 className="hm-h2">Smarter fleets. Simplified compliance. Better business.</h2>
           </div>
-          <Link
-            href="/contact"
-            className="inline-flex shrink-0 items-center self-start bg-[#18202E] px-7 py-4 font-semibold text-white transition-colors hover:bg-[#2A3352] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18202E] lg:self-auto"
-          >
+          <Link href="/contact" className="hm-btn">
             Send an inquiry
+            <ArrowRight aria-hidden="true" />
           </Link>
         </div>
       </section>
-    </div>
+    </SitePage>
   );
 }

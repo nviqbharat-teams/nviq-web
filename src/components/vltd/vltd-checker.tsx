@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { VEHICLE_TYPES } from "@/data/vltd-rules";
 import { trackEvent } from "@/lib/track";
-import { buttonClass } from "@/components/ds/button";
 
 const field =
   "mt-1 block min-h-12 w-full rounded-[var(--radius-control)] border border-line bg-white px-4 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-600";
@@ -41,7 +40,7 @@ export default function VltdChecker({ states, defaultState = "rajasthan", defaul
           {states.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
         </select>
       </label>
-      <button type="submit" className={buttonClass("primary")}>
+      <button type="submit" className="hm-btn">
         Check now <ArrowRight className="size-4" aria-hidden="true" />
       </button>
     </form>

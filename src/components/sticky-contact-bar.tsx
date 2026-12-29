@@ -6,8 +6,8 @@
 // and the footer. Hidden inside the mobile app (html.is-app) and on the live-share page.
 // Clicks are tracked by instrumentation-client (cta_click + whatsapp_click).
 import { usePathname } from "next/navigation";
-import { MessageCircle, Phone, Tag, Handshake, Send } from "lucide-react";
-import { isChromelessPath, isHindiPath, isInquiryOnlyPath, pageWhatsappHref } from "@/lib/nav-context";
+import { MessageCircle, Phone, Tag, Handshake, Send, FileText } from "lucide-react";
+import { isChromelessPath, isHindiPath, isHomePath, isInquiryOnlyPath, pageWhatsappHref } from "@/lib/nav-context";
 import { SALES_TEL_HREF } from "@/lib/contact";
 import { useLeadModal } from "@/context/lead-modal-context";
 
@@ -35,6 +35,30 @@ export default function StickyContactBar() {
       openLeadModal("starter");
     }
   };
+
+  // The home pages take inquiries through the form only: one "Get my price" button, no call or WhatsApp.
+  if (isHomePath(pathname)) {
+    return (
+      <>
+        <div className="h-16 xl:hidden sticky-contact-spacer" aria-hidden="true" />
+        <nav
+          aria-label="Send inquiry"
+          className="sticky-contact-bar fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] p-2 backdrop-blur xl:hidden"
+          style={{ paddingBottom: "calc(0.5rem + env(safe-area-inset-bottom))" }}
+        >
+          <button
+            type="button"
+            data-track="sticky_get_price"
+            onClick={onPrice}
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#1D5BD8] text-base font-bold text-white active:bg-[#164BB5]"
+          >
+            <FileText className="h-5 w-5" aria-hidden="true" />
+            {hindi ? "तुरंत रेट पाएं" : "Get my price"}
+          </button>
+        </nav>
+      </>
+    );
+  }
 
   // RTO services and RTO partner pages take inquiries through the form only.
   if (inquiryOnly) {
@@ -72,7 +96,7 @@ export default function StickyContactBar() {
         <a
           href={SALES_TEL_HREF}
           data-track="sticky_call"
-          className="flex min-h-12 items-center justify-center gap-2 bg-[#18202E] text-sm font-bold text-white active:bg-black"
+          className="flex min-h-12 items-center justify-center gap-2 bg-[#0B1B34] text-sm font-bold text-white active:bg-black"
         >
           <Phone className="h-5 w-5" aria-hidden="true" />
           {t.call}
@@ -91,7 +115,7 @@ export default function StickyContactBar() {
           type="button"
           data-track="sticky_get_price"
           onClick={onPrice}
-          className="flex min-h-12 items-center justify-center gap-2 bg-[#0F8A4B] text-sm font-bold text-white active:bg-[#0B7440]"
+          className="flex min-h-12 items-center justify-center gap-2 bg-[#1D5BD8] text-sm font-bold text-white active:bg-[#164BB5]"
         >
           <Tag className="h-5 w-5" aria-hidden="true" />
           {t.price}

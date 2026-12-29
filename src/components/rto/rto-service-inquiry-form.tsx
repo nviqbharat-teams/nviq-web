@@ -10,7 +10,7 @@
 //      Asking for ID up front scares people off; asking after they have committed
 //      ("foot in the door") gets far more uploads.
 import React, { useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, FileUp, Loader2, Lock, ShieldCheck, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, FileUp, Loader2, Lock, X } from "lucide-react";
 import { submitInquiry, uploadInquiryDocuments } from "@/lib/api";
 import { Select } from "@/components/ui/select";
 import RtoLocationFields, { describeLocation, useRtoPicker, type RtoLocation } from "@/components/rto/rto-location-fields";
@@ -64,7 +64,6 @@ const T = {
     stepOf: (n: number) => `Step ${n} of 2`,
     submit: "Send inquiry",
     sending: "Sending…",
-    trust: "Free to ask · Exact cost before work · No spam",
     errWork: "Pick the work you need.",
     errName: "Please enter your name.",
     errPhone: "Please enter a valid 10-digit mobile number.",
@@ -110,7 +109,6 @@ const T = {
     stepOf: (n: number) => `कदम ${n} / 2`,
     submit: "पूछताछ भेजें",
     sending: "भेज रहे हैं…",
-    trust: "पूछना फ्री · काम से पहले सही खर्च · कोई स्पैम नहीं",
     errWork: "कौन सा काम चाहिए, वह चुनें।",
     errName: "कृपया अपना नाम लिखें।",
     errPhone: "कृपया सही 10 अंकों का मोबाइल नंबर डालें।",
@@ -149,6 +147,7 @@ export default function RtoServiceInquiryForm({
   heading,
   subheading,
   lang = "en",
+  variant,
 }: {
   services: ServiceOption[];
   /** Preselected service slug on a service page */
@@ -162,7 +161,10 @@ export default function RtoServiceInquiryForm({
   heading?: string;
   subheading?: string;
   lang?: "en" | "hi";
+  /** "banner": the compact two-row layout inside the hero. Changes the look only, not the steps or the submit code. */
+  variant?: "banner";
 }) {
+  const banner = variant === "banner";
   const L = T[lang];
   const options: ServiceOption[] = [...services, { slug: "other", label: L.other, group: "other" }];
   const [step, setStep] = useState<"work" | "contact" | "docs" | "done">("work");
@@ -273,17 +275,21 @@ export default function RtoServiceInquiryForm({
   };
 
   return (
-    <div className="border border-[#D9DEE6] bg-white p-5 text-[#18202E] shadow-[0_16px_40px_-24px_rgba(11,27,52,0.35)] sm:p-7" lang={lang}>
+    <div className={banner ? "rtb" : "border border-[#D9DEE6] bg-white p-5 text-[#18202E] shadow-[0_16px_40px_-24px_rgba(11,27,52,0.35)] sm:p-7"} lang={lang}>
       {(step === "work" || step === "contact") && (
         <>
-          <p className="text-sm font-semibold text-slate-600" aria-live="polite">
+          <p className={banner ? "rtb-step" : "text-sm font-semibold text-slate-600"} aria-live="polite">
             {L.stepOf(step === "work" ? 1 : 2)}
           </p>
-          <h2 className="mt-1 font-display text-2xl font-semibold leading-tight">{heading ?? L.heading}</h2>
-          <p className="mt-1 text-sm text-slate-600">{subheading ?? L.sub}</p>
+          {!banner && (
+            <>
+              <h2 className="mt-1 font-display text-2xl font-semibold leading-tight">{heading ?? L.heading}</h2>
+              <p className="mt-1 text-sm text-slate-600">{subheading ?? L.sub}</p>
+            </>
+          )}
 
           {step === "work" && (
-            <form onSubmit={onWork} className="mt-5 space-y-5" noValidate>
+            <form onSubmit={onWork} className={banner ? "rtb-form" : "mt-5 space-y-5"} noValidate>
               <div className="block">
                 <span className="text-sm font-semibold">{L.which}</span>
                 <div className="mt-1.5">
@@ -315,15 +321,11 @@ export default function RtoServiceInquiryForm({
                 {L.next}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
-              <p className="flex items-center justify-center gap-1.5 text-xs text-slate-500">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-                {L.trust}
-              </p>
             </form>
           )}
 
           {step === "contact" && (
-            <form onSubmit={onAsk} className="mt-5 space-y-5" noValidate>
+            <form onSubmit={onAsk} className={banner ? "rtb-form rtb-form--contact" : "mt-5 space-y-5"} noValidate>
               <p className="border-l-4 border-[var(--k-submit)] bg-slate-50 p-3 text-sm text-slate-700">
                 <span className="font-semibold">{chosen?.slug === "other" ? otherText.trim() || chosen.label : chosen?.label}</span>
                 {" · "}
@@ -378,10 +380,6 @@ export default function RtoServiceInquiryForm({
                   {L.back}
                 </button>
               </div>
-              <p className="flex items-center justify-center gap-1.5 text-xs text-slate-500">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-                {L.trust}
-              </p>
             </form>
           )}
         </>
