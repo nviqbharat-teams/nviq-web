@@ -103,6 +103,15 @@ export default function RtoServicesHub() {
         </div>
       </Section>
 
+      {/* RTO CODES: crawlable links so every state table (and from there every RTO) is reachable */}
+      <Section tone="grey" labelledBy="codes-title">
+        <SectionHead id="codes-title" title="Find your RTO code and office" sub="Look up the RTO code, district and office address for your state." />
+        <p className="mt-4"><Link href="/rto-code" className={textLink}>Search all RTO codes</Link></p>
+        <div className="mt-6">
+          <ChipLinks items={ALL_INDIA_STATES.filter((s) => rtosInState(s.slug).length).map((s) => ({ href: `/rto-code/${s.slug}`, name: s.name }))} />
+        </div>
+      </Section>
+
       <FinalCta
         title="Fitness or transfer due? Send an inquiry, we'll tell you what's pending."
         sub="Exact cost and document list before any work starts."

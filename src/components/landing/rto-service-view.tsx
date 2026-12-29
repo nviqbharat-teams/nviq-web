@@ -176,6 +176,24 @@ export default function RtoServiceView({ svc, state }: { svc: RtoService; state?
         </Section>
       )}
 
+      {/* PERMIT: the header's Permit link lands here. Link the other permit pages that really exist. */}
+      {svc.slug === "goods-permit" && !state && (
+        <Section tone="grey" id="permit-types" labelledBy="permit-types-title">
+          <SectionHead id="permit-types-title" title="Other permit types" sub="National and tourist permits need an AIS 140 VLTD on Vahan first, so they are handled on the VLTD pages." />
+          <div className="mt-10">
+            <LinkRows
+              items={[
+                { href: "/vltd/vehicle/national-permit-truck", name: "National permit trucks", text: "VLTD rules and fitment for national-permit goods vehicles." },
+                { href: "/vltd/vehicle/tourist-bus", name: "Tourist permit buses", text: "VLTD for tourist and staff buses." },
+                { href: "/vltd/vehicle/taxi", name: "Taxi and tourist cabs", text: "VLTD for taxis and tourist cabs." },
+              ]}
+              cols={3}
+            />
+          </div>
+          <p className="mt-6 text-slate-600">This page covers the state goods carriage permit.</p>
+        </Section>
+      )}
+
       <FaqSection faqs={faqs} showContact={false} tone={state ? "grey" : "white"} />
 
       {vltdLinks.length > 0 && (

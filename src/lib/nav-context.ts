@@ -15,13 +15,20 @@ export function isHindiPath(pathname: string): boolean {
   return pathname === "/hi" || pathname.startsWith("/hi/");
 }
 
+/** Hindi guide slugs with no English page. Keep in step with src/data/guides.ts. */
+const HINDI_ONLY_GUIDES = new Set(["vltd-kaise-lagwaye"]);
+
 /**
  * The same page in the other language, when it exists; else that language's home.
  * Hindi pages exist for: /hi, /hi/vltd/[state] and /hi/vltd/[state]/[city]/[rto] (main + focus + north belt),
  * and /hi/rto-services/[service](/[state]).
  */
 export function languageTwinHref(pathname: string): string {
-  if (isHindiPath(pathname)) return pathname.replace(/^\/hi/, "") || "/";
+  if (isHindiPath(pathname)) {
+    // Hindi guides that have no English twin: the English URL would be a 404.
+    if (HINDI_ONLY_GUIDES.has(pathname.replace(/^\/hi\/guides\//, ""))) return "/guides";
+    return pathname.replace(/^\/hi/, "") || "/";
+  }
 
   const seg = pathname.split("/").filter(Boolean);
   const geo = getPageGeo(pathname);
@@ -63,7 +70,7 @@ export function pageCta(pathname: string, hindi: boolean): NavCta {
   if (root === "vltd" && rtoCode) {
     return { kind: "lead", label: hindi ? `${rtoCode} का रेट पाएं` : `Get ${rtoCode} Price` };
   }
-  return { kind: "lead", label: hindi ? "आज का रेट पाएं" : "Get today's price" };
+  return { kind: "lead", label: hindi ? "रेट पाएं" : "Get price" };
 }
 
 /** WhatsApp link with a message that already says what the visitor needs. */

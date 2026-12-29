@@ -19,8 +19,7 @@ const COLUMNS = [
     title: "Services",
     links: [
       { href: "/vltd", label: "AIS 140 VLTD fitment" },
-      { href: "/rto-services", label: "RTO services" },
-      { href: "/rto-services/fitness-certificate", label: "Fitness certificate" },
+      { href: "/rto-services", label: "Other RTO services" },
       { href: "/truck-passing/rajasthan", label: "Rajasthan truck passing" },
       { href: "/trucks", label: "Truck fleet VLTD tracking" },
       { href: "/services", label: "All services" },
@@ -40,6 +39,7 @@ const COLUMNS = [
   {
     title: "Free tools",
     links: [
+      { href: "/tools", label: "All free tools" },
       { href: "/tools/ais-140-checker", label: "Does my vehicle need VLTD?" },
       { href: "/tools/panic-button-calculator", label: "Panic buttons by seats" },
       { href: "/tools/fitness-checklist", label: "Fitness checklist" },

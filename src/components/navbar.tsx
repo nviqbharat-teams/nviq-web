@@ -1,47 +1,31 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+// Site header. Only: logo, VLTD Fitment, Permit, language switch and ONE action button.
+// Everything else (RTO services, tools, guides, partner, about, contact) lives in the footer
+// and in the page content, so the header stays simple. The same items show in the mobile menu.
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
 import logoImg from "@/app/logo.jpeg";
 
 import { useLeadModal } from "@/context/lead-modal-context";
 import { useIsApp } from "@/context/is-app-context";
-import { isChromelessPath, isHindiPath, isInquiryOnlyPath, languageTwinHref, pageCta, pageWhatsappHref } from "@/lib/nav-context";
-import { appPlayHref } from "@/lib/app-download";
-import GooglePlayBadge, { PlayLogo } from "@/components/app/google-play-badge";
+import { isChromelessPath, isHindiPath, languageTwinHref, pageCta } from "@/lib/nav-context";
 
 // `match`: path prefix that marks the link active, when it differs from href.
-type NavLink = { href: string; label: string; hint?: string; badge?: string; match?: string };
+type NavLink = { href: string; label: string; match?: string };
 
-// Ordered by buyer intent: the core paid offer first, then other services,
-// then the partner (earn) offer and free tools. Trust/info pages sit under "More".
-const PRIMARY_EN: NavLink[] = [
-  { href: "/vltd", label: "VLTD Fitment", hint: "AIS 140 & mines VLTD, live tracking included" },
-  { href: "/rto-services", label: "RTO Services", hint: "Fitness, transfer, NOC help" },
-  { href: "/rto-partner", label: "RTO Partner", hint: "Wholesale rates for RTO agents", badge: "Earn" },
-  { href: "/tools", label: "Free Tools", hint: "VLTD checker, price calculator" },
+// Permit goes to the goods permit page. National, tourist and taxi permit pages are linked
+// from there (see rto-service-view.tsx), so the header does not list them.
+const LINKS_EN: NavLink[] = [
+  { href: "/vltd", label: "VLTD Fitment" },
+  { href: "/rto-services/goods-permit", label: "Permit", match: "/rto-services/goods-permit" },
 ];
-const MORE_EN: NavLink[] = [
-  { href: "/guides", label: "VLTD Guides", hint: "Vahan, certificate, renewal help" },
-  { href: "/services", label: "All Services", hint: "Everything we do, in one page" },
-  { href: "/case-studies", label: "Case Studies", hint: "Real fleets we've passed" },
-  { href: "/about", label: "About NViQ", hint: "Who we are" },
-  { href: "/contact", label: "Contact Us", hint: "Call, WhatsApp or visit" },
-];
-
-const PRIMARY_HI: NavLink[] = [
-  { href: "/hi/vltd/rajasthan", match: "/hi/vltd", label: "VLTD फिटमेंट", hint: "AIS 140 डिवाइस और Vahan टैगिंग" },
-  { href: "/hi#rto-services", match: "/hi/rto-services", label: "RTO सेवाएं", hint: "फिटनेस, परमिट, पासिंग" },
-  { href: "/rto-partner", label: "RTO पार्टनर", hint: "RTO एजेंट के लिए होलसेल रेट", badge: "कमाएं" },
-  { href: "/tools", label: "फ्री टूल्स", hint: "VLTD चेकर, रेट कैलकुलेटर" },
-];
-const MORE_HI: NavLink[] = [
-  { href: "/hi/guides/what-is-vltd", match: "/hi/guides", label: "VLTD गाइड", hint: "Vahan, सर्टिफिकेट, फिटनेस" },
-  { href: "/case-studies", label: "केस स्टडी", hint: "जिन फ्लीट की पासिंग कराई" },
-  { href: "/about", label: "हमारे बारे में", hint: "NViQ कौन है" },
-  { href: "/contact", label: "संपर्क करें", hint: "कॉल, WhatsApp या विज़िट" },
+const LINKS_HI: NavLink[] = [
+  { href: "/hi/vltd/rajasthan", match: "/hi/vltd", label: "VLTD फिटमेंट" },
+  { href: "/hi/rto-services/goods-permit", match: "/hi/rto-services/goods-permit", label: "परमिट" },
 ];
 
 interface NavbarProps {
@@ -52,41 +36,29 @@ interface NavbarProps {
 export default function Navbar({ fixed = true }: NavbarProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
   const { openLeadModal } = useLeadModal();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const isApp = useIsApp();
 
   // Close mobile menu on route change
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) {
     setLastPath(pathname);
     setMenuOpen(false);
-    setMoreOpen(false);
   }
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
-  const linkActive = (l: NavLink) => isActive(l.match ?? l.href);
-
   const isHindi = isHindiPath(pathname);
-  const primary = isHindi ? PRIMARY_HI : PRIMARY_EN;
-  const more = isHindi ? MORE_HI : MORE_EN;
-  const moreActive = more.some(linkActive);
+  const links = isHindi ? LINKS_HI : LINKS_EN;
+  const isActive = (l: NavLink) => {
+    const p = l.match ?? l.href;
+    return pathname === p || pathname.startsWith(p + "/");
+  };
   const langHref = languageTwinHref(pathname);
   const cta = pageCta(pathname, isHindi);
-  const waHref = pageWhatsappHref(pathname, isHindi);
-  const inquiryOnly = isInquiryOnlyPath(pathname);
-  const t = isHindi
-    ? { more: "और", wa: "WhatsApp", app: "ऐप", appMenu: "लाइव ट्रैकिंग ऐप: अपनी गाड़ी फ़ोन पर देखें", lang: "English", tagline: "AIS 140 VLTD फिटमेंट", trust: ["राजस्थान VLTS पोर्टल पर अप्रूव्ड वेंडर", "Vahan पर टैगिंग", "घर/यार्ड पर फिटमेंट"] }
-    : { more: "More", wa: "WhatsApp", app: "Get App", appMenu: "Live tracking app: watch your vehicle on your phone", lang: "हिंदी", tagline: "AIS 140 VLTD fitment", trust: ["Approved vendor on the Rajasthan VLTS portal", "Tagged on Vahan", "Doorstep fitment at your yard"] };
+  const tagline = isHindi ? "AIS 140 VLTD फिटमेंट" : "AIS 140 VLTD fitment";
 
-  const ctaClass = "items-center justify-center gap-2 bg-[#0B1B34] hover:bg-[#12284A] text-white text-sm font-bold rounded-lg transition-all duration-200";
-  const renderCta = (className: string, onDone?: () => void) =>
+  const ctaClass =
+    "min-h-11 items-center justify-center whitespace-nowrap rounded-lg bg-brand-600 px-4 text-sm font-bold text-white transition-colors hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600";
+  const renderCta = (className = "", onDone?: () => void) =>
     cta.kind === "link" ? (
       <a href={cta.href} onClick={onDone} className={`${ctaClass} ${className}`}>{cta.label}</a>
     ) : (
@@ -95,235 +67,81 @@ export default function Navbar({ fixed = true }: NavbarProps) {
       </button>
     );
 
-  const isContactPage = pathname === "/contact";
-  const isApp = useIsApp();
-
   if (isApp || pathname.startsWith("/live/") || isChromelessPath(pathname)) return null;
 
+  const linkCls = (active: boolean) =>
+    `inline-flex min-h-11 items-center rounded-lg px-3 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-brand-600 ${active ? "bg-brand-50 text-brand-700" : "text-navy-900 hover:bg-surface"}`;
+
   return (
-    <div data-app-hide="true" className={isContactPage ? "hidden md:block" : undefined}>
-      <div className={fixed ? "fixed top-0 left-0 right-0 z-50 flex flex-col" : "relative w-full z-50 flex flex-col"}>
-        {/* Dim the page behind the open mobile menu; tap to close */}
+    <div data-app-hide="true" className={pathname === "/contact" ? "hidden md:block" : undefined}>
+      <div className={fixed ? "fixed left-0 right-0 top-0 z-50 flex flex-col" : "relative z-50 flex w-full flex-col"}>
         {menuOpen && (
-          <button
-            type="button"
-            aria-label="Close menu"
-            tabIndex={-1}
-            onClick={() => setMenuOpen(false)}
-            className="xl:hidden fixed inset-0 bg-gray-900/40"
-          />
+          <button type="button" aria-label="Close menu" tabIndex={-1} onClick={() => setMenuOpen(false)} className="fixed inset-0 bg-navy-950/40 md:hidden" />
         )}
 
-        <header
-          className={`relative border-b bg-white transition-shadow duration-300 ${scrolled && !menuOpen ? "border-gray-200 shadow-[0_2px_12px_rgba(11,27,52,0.08)]" : "border-gray-200"}`}
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between h-16">
-
-              {/* Logo */}
-              <Link href="/" className="flex items-center gap-2.5 flex-shrink-0">
+        <header className="relative border-b border-line bg-white">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex h-16 items-center justify-between gap-2">
+              <Link href={isHindi ? "/hi" : "/"} className="flex flex-shrink-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-brand-600">
                 <Image src={logoImg} alt="NViQ Bharat logo" width={44} height={44} className="h-11 w-11 flex-none object-contain" priority suppressHydrationWarning />
                 <span className="flex flex-col leading-none">
-                  <span className="text-xl font-black tracking-tight text-[#0B1B34]">
-                    NV<span className="text-blue-600">i</span>Q
+                  <span className="text-xl font-black tracking-tight text-navy-900">
+                    NV<span className="text-brand-600">i</span>Q
                   </span>
-                  <span className="mt-1 hidden min-[360px]:flex items-center gap-1 text-[11px] font-semibold text-emerald-800 whitespace-nowrap">
-                    <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M3 8.5l3 3 7-7" />
-                    </svg>
-                    {t.tagline}
+                  <span className="mt-1 hidden items-center gap-1 whitespace-nowrap text-[11px] font-semibold text-success-700 min-[360px]:flex">
+                    {tagline}
                   </span>
                 </span>
               </Link>
 
-              {/* Desktop Nav */}
-              <nav className="hidden xl:flex items-center gap-0.5" aria-label="Main navigation">
-                {primary.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    title={link.hint}
-                    className={`relative inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-2 text-sm font-semibold rounded-lg transition-colors ${linkActive(link)
-                      ? "text-blue-700 bg-blue-50"
-                      : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"
-                      }`}
-                  >
-                    {link.label}
-                    {link.badge && (
-                      <span className="rounded-full bg-emerald-100 px-1.5 py-px text-[10px] font-bold text-emerald-700">
-                        {link.badge}
-                      </span>
-                    )}
+              {/* Desktop and tablet */}
+              <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+                {links.map((l) => (
+                  <Link key={l.href} href={l.href} aria-current={isActive(l) ? "page" : undefined} className={linkCls(isActive(l))}>
+                    {l.label}
                   </Link>
                 ))}
-
-                {/* More dropdown */}
-                <div
-                  className="relative"
-                  onMouseEnter={() => setMoreOpen(true)}
-                  onMouseLeave={() => setMoreOpen(false)}
-                >
-                  <button
-                    type="button"
-                    aria-haspopup="true"
-                    aria-expanded={moreOpen}
-                    onClick={() => setMoreOpen((o) => !o)}
-                    className={`inline-flex items-center gap-1 whitespace-nowrap px-3 py-2 text-sm font-semibold rounded-lg transition-colors ${moreActive || moreOpen
-                      ? "text-blue-700 bg-blue-50"
-                      : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"
-                      }`}
-                  >
-                    {t.more}
-                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`transition-transform ${moreOpen ? "rotate-180" : ""}`}>
-                      <path d="M4 6l4 4 4-4" />
-                    </svg>
-                  </button>
-                  {moreOpen && (
-                    <div className="absolute right-0 top-full pt-2 w-64">
-                      <div className="rounded-xl border border-gray-100 bg-white p-2 shadow-xl">
-                        {more.map((link) => (
-                          <Link
-                            key={link.href}
-                            href={link.href}
-                            className={`block rounded-lg px-3 py-2.5 transition-colors ${linkActive(link) ? "bg-blue-50" : "hover:bg-gray-50"}`}
-                          >
-                            <span className={`block text-sm font-semibold ${linkActive(link) ? "text-blue-700" : "text-gray-900"}`}>{link.label}</span>
-                            {link.hint && <span className="block text-xs text-gray-500">{link.hint}</span>}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
               </nav>
 
-              {/* Actions */}
               <div className="flex items-center gap-2">
                 <Link
                   href={langHref}
                   hrefLang={isHindi ? "en" : "hi"}
                   aria-label={isHindi ? "Switch to English" : "हिंदी में देखें"}
-                  className="inline-flex items-center rounded-full border border-gray-200 px-2.5 py-1 text-xs font-bold text-gray-700 hover:border-blue-400 hover:text-blue-700"
+                  className="inline-flex min-h-11 items-center rounded-full border border-line px-3 text-sm font-bold text-navy-900 hover:border-brand-600 focus-visible:outline-2 focus-visible:outline-brand-600"
                 >
-                  {t.lang}
+                  {isHindi ? "English" : "हिंदी"}
                 </Link>
-
-                {!inquiryOnly && (
-                <a
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t.wa}
-                  title={t.wa}
-                  className="hidden xl:flex items-center justify-center w-9 h-9 rounded-lg bg-[#25D366]/10 text-[#128C7E] hover:bg-[#25D366]/20"
-                >
-                  <WhatsAppIcon />
-                </a>
-                )}
-
-                {!inquiryOnly && (
-                <a
-                  href={appPlayHref("navbar", isHindi ? "hi" : "en")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-track="app_navbar"
-                  className="hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-black px-3 py-2 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  <PlayLogo className="h-4 w-4" />
-                  {t.app}
-                </a>
-                )}
-
-                {renderCta("hidden xl:inline-flex whitespace-nowrap px-4 py-2 shadow-sm hover:shadow-md hover:-translate-y-0.5")}
-
-                {/* Hamburger */}
+                {renderCta("hidden md:inline-flex")}
                 <button
                   type="button"
-                  className="xl:hidden flex items-center justify-center w-9 h-9 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
+                  className="flex size-11 items-center justify-center rounded-lg text-navy-900 hover:bg-surface focus-visible:outline-2 focus-visible:outline-brand-600 md:hidden"
                   aria-label={menuOpen ? "Close menu" : "Open menu"}
                   aria-expanded={menuOpen}
+                  aria-controls="mobile-menu"
                   onClick={() => setMenuOpen((o) => !o)}
                 >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                    {menuOpen ? (
-                      <path d="M6 6l12 12M18 6L6 18" />
-                    ) : (
-                      <>
-                        <path d="M4 6h16" />
-                        <path d="M4 12h16" />
-                        <path d="M4 18h16" />
-                      </>
-                    )}
-                  </svg>
+                  {menuOpen ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Mobile Dropdown */}
+          {/* Mobile menu: the same items as the desktop header */}
           {menuOpen && (
-            <div className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-gray-100 bg-white px-4 py-4 shadow-lg">
-              {/* Primary action first: what most visitors came for */}
-              {renderCta("flex w-full px-3 py-3", () => setMenuOpen(false))}
-              <ul className="mt-3 mb-3 space-y-1 px-1 text-xs text-gray-600">
-                {t.trust.map((line) => (
-                  <li key={line} className="flex items-center gap-1.5">
-                    <span className="text-emerald-600" aria-hidden="true">✓</span>
-                    {line}
-                  </li>
-                ))}
-              </ul>
-
+            <div id="mobile-menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-white px-4 py-4 shadow-lg md:hidden">
               <div className="flex flex-col gap-1">
-                {primary.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    className={`rounded-lg px-4 py-2.5 transition-colors ${linkActive(link) ? "bg-blue-50" : "hover:bg-gray-50"}`}
-                  >
-                    <span className={`flex items-center gap-2 text-sm font-semibold ${linkActive(link) ? "text-blue-700" : "text-gray-900"}`}>
-                      {link.label}
-                      {link.badge && (
-                        <span className="rounded-full bg-emerald-100 px-1.5 py-px text-[10px] font-bold text-emerald-700">{link.badge}</span>
-                      )}
-                    </span>
-                    {link.hint && <span className="block text-xs text-gray-500">{link.hint}</span>}
+                {links.map((l) => (
+                  <Link key={l.href} href={l.href} onClick={() => setMenuOpen(false)} aria-current={isActive(l) ? "page" : undefined} className={linkCls(isActive(l))}>
+                    {l.label}
                   </Link>
                 ))}
               </div>
-
-              <div className="mt-3 pt-3 border-t border-gray-100 flex flex-wrap gap-x-4 gap-y-2 px-4 text-sm">
-                {more.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    className={linkActive(link) ? "font-semibold text-blue-700" : "text-gray-600 hover:text-gray-900"}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-
-              {!inquiryOnly && (
-                <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-[#0B1220] p-3">
-                  <p className="text-sm font-semibold leading-snug text-white">{t.appMenu}</p>
-                  <GooglePlayBadge placement="mobile_menu" hindi={isHindi} size="sm" onDark />
-                </div>
-              )}
+              {renderCta("mt-4 flex w-full", () => setMenuOpen(false))}
             </div>
           )}
         </header>
       </div>
     </div>
-  );
-}
-
-function WhatsAppIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.46 9.48-9.46a9.4 9.4 0 0 1 6.7 2.78 9.4 9.4 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.53A11.33 11.33 0 0 0 12.04.63C5.76.63.65 5.74.65 12.02c0 2 .52 3.96 1.52 5.69L.55 23.63l6.05-1.59a11.38 11.38 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.34-8.07z" />
-    </svg>
   );
 }
