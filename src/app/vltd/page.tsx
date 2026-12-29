@@ -1,3 +1,4 @@
+import { VltdExtras } from "@/components/vltd/vltd-extras";
 import { RelatedRtoWork } from "@/components/vltd/vltd-sections";
 import { Metadata } from "next";
 import QuickLeadForm from "@/components/quick-lead-form";
@@ -244,6 +245,8 @@ export default function VltdIndexPage() {
           </Link>
         </p>
       </Section>
+
+      <VltdExtras blocks={["checker"]} />
 
       <FaqSection faqs={GENERAL_FAQS} track="vltd_faq_call" />
 

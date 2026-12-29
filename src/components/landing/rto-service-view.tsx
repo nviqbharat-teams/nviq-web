@@ -33,7 +33,7 @@ export function serviceFaqs(svc: RtoService, state?: StateData) {
     ...base,
     {
       q: `Do you handle ${svc.short.toLowerCase()} at every RTO in ${state.name}?`,
-      a: `Yes. We work across all ${state.cities.reduce((n, c) => n + c.rtos.length, 0)} RTOs in ${state.name} through our RTO partner network. Send an inquiry with your vehicle number and RTO and we confirm the timeline.`,
+      a: `Yes. We work across ${(() => { const n = state.cities.reduce((t, c) => t + c.rtos.length, 0); return n === 1 ? "the 1 RTO" : `all ${n} RTOs`; })()} in ${state.name} through our RTO partner network. Send an inquiry with your vehicle number and RTO and we confirm the timeline.`,
     },
   ];
 }

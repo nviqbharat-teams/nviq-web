@@ -1,5 +1,6 @@
 "use client";
 
+import { plural } from "@/lib/utils";
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { canActivate } from "@/lib/approvals";
@@ -88,7 +89,7 @@ export default function RtoSearchSelector() {
         {searchResults.length > 0 && (
           <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-2xl shadow-xl p-2 z-50 max-h-[380px] overflow-y-auto">
             <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 px-3 py-1.5 block">
-              Found {searchResults.length} RTO Offices Matching &ldquo;{query}&rdquo;
+              Found {plural(searchResults.length, "RTO Office")} Matching &ldquo;{query}&rdquo;
             </span>
             <div className="space-y-1">
               {searchResults.map((rto) => {
@@ -338,14 +339,14 @@ export default function RtoSearchSelector() {
                       {st.code}
                     </span>
                     <span className="text-[10px] text-gray-500 font-medium">
-                      {rtoCount} RTOs
+                      {plural(rtoCount, "RTO")}
                     </span>
                   </div>
                   <h3 className="text-sm font-bold text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-1">
                     {st.name}
                   </h3>
                   <span className="text-[11px] text-gray-500 block mt-0.5 line-clamp-1">
-                    {st.cities.length} Cities
+                    {plural(st.cities.length, "City", "Cities")}
                   </span>
                 </div>
                 <div className="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between text-[11px] font-semibold text-gray-500 group-hover:text-blue-600">

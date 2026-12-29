@@ -2335,8 +2335,8 @@ html.is-app [data-app-hide="true"] {
 /* ------------------------------------------------------------------
    Landing-page kit themes (src/components/landing/kit.tsx).
    One brand, two layouts: no data-theme keeps the previous look;
-   data-theme="vltd" is the product layout (navy + yellow, one yellow
-   primary button); data-theme="rto" is the service desk (light + blue).
+   data-theme="vltd" is the product layout (navy, one blue
+   primary button, amber for highlights only); data-theme="rto" is the service desk (light + blue).
    ------------------------------------------------------------------ */
 :root {
   --k-ink: #18202e;
@@ -2357,13 +2357,14 @@ html.is-app [data-app-hide="true"] {
   --k-ink: #0b1b34;
   --k-hero: #0b1b34;
   --k-band: #0b1b34;
+  /* amber is a highlight colour (a word in a headline, a marker), never a button */
   --k-accent: #ffc20e;
-  --k-primary: #ffc20e;
-  --k-primary-hover: #e6ae00;
-  --k-primary-ink: #0b1b34;
-  --k-submit: #ffc20e;
-  --k-submit-hover: #e6ae00;
-  --k-submit-ink: #0b1b34;
+  --k-primary: #1d5bd8;
+  --k-primary-hover: #164bb5;
+  --k-primary-ink: #ffffff;
+  --k-submit: #1d5bd8;
+  --k-submit-hover: #164bb5;
+  --k-submit-ink: #ffffff;
 }
 
 .k-btn-wa {
@@ -2374,7 +2375,7 @@ html.is-app [data-app-hide="true"] {
 .k-btn-wa:hover { background: #0b7440; }
 .k-btn-call { background: #fff; color: var(--k-ink); border: 2px solid transparent; }
 .k-btn-call:hover { background: #f1f5f9; }
-/* VLTD layout: yellow is the only solid button; call and WhatsApp are outlined. */
+/* VLTD layout: blue is the only solid button; call and WhatsApp are outlined. */
 [data-theme="vltd"] .k-btn-wa,
 [data-theme="vltd"] .k-btn-call {
   background: transparent;

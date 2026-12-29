@@ -1,3 +1,4 @@
+import { VltdExtras } from "@/components/vltd/vltd-extras";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FitmentSteps, RelatedRtoWork } from "@/components/vltd/vltd-sections";
@@ -167,6 +168,8 @@ export default async function StateDetailPage({ params }: Props) {
           </Link>
         </p>
       </Section>
+
+      {active && <VltdExtras blocks={["checker", "app", "coverage"]} stateSlug={state.slug} stateName={state.name} />}
 
       {state.stateFaqs.length > 0 && <FaqSection faqs={state.stateFaqs} title={`${state.name} VLTD questions`} track="vltd_state_faq" />}
       {active && <RelatedRtoWork stateSlug={state.slug} stateName={state.name} tone="grey" />}

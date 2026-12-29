@@ -1,3 +1,4 @@
+import { VltdExtras } from "@/components/vltd/vltd-extras";
 import { Metadata } from "next";
 
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
@@ -70,6 +71,8 @@ export default function TrucksIndexPage() {
 
       <RajasthanCityRows />
 
+
+      <VltdExtras blocks={["checker", "included", "app", "coverage"]} stateSlug="rajasthan" />
 
       <FaqSection faqs={faqs} title="Truck VLTD tracking questions" track="trucks_hub_faq_call" />
 

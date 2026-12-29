@@ -2,6 +2,7 @@
 // RTO offices (official contact details with a source), our own work there when we have it
 // (src/data/rto-local.ts) and the price. Generic copy (how fitting works, "why us", common
 // FAQs) lives once, on /vltd and in the guides. Do not add template paragraphs here.
+import { VltdExtras } from "@/components/vltd/vltd-extras";
 import Link from "next/link";
 import QuickLeadForm from "@/components/quick-lead-form";
 import JsonLdSchema from "@/components/vltd/json-ld-schema";
@@ -109,6 +110,7 @@ export function VltdPlaceView({ state, city, rto }: { state: StateData; city: Ci
       <VltdPriceSection place={city.name} />
       <FitmentSteps tone="grey" />
       <VltdProofSection stateSlug={state.slug} />
+      <VltdExtras blocks={["checker", "app", "coverage"]} stateSlug={state.slug} stateName={state.name} />
       {faqs.length > 0 && <FaqSection faqs={faqs} title={`Questions from ${city.name} customers`} track="vltd_place_faq" />}
       <RelatedRtoWork stateSlug={state.slug} stateName={state.name} tone={faqs.length > 0 ? "white" : "grey"} />
     </KitPage>

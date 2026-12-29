@@ -1,3 +1,4 @@
+import { VltdExtras } from "@/components/vltd/vltd-extras";
 import { Metadata } from "next";
 import { localRobots } from "@/lib/seo-scope";
 import { notFound } from "next/navigation";
@@ -155,6 +156,8 @@ export default async function TruckCategoryDetailPage({ params }: Props) {
         </Section>
       )}
 
+
+      <VltdExtras blocks={["checker", "included", "app"]} />
 
       <FaqSection faqs={catFaqs} title={`${cat.title} questions`} track="trucks_category_faq_call" />
 

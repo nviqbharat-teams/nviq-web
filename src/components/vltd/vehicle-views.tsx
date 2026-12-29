@@ -2,6 +2,7 @@
 // vehicle in one state). Everything regulatory comes from src/data/vltd-matrix.ts;
 // "what gets checked" and "documents" below are grouped by kind of vehicle and only
 // restate those facts.
+import { VltdExtras } from "@/components/vltd/vltd-extras";
 import { RelatedRtoWork } from "@/components/vltd/vltd-sections";
 import { canActivate } from "@/lib/approvals";
 import Link from "next/link";
@@ -260,6 +261,8 @@ export function VehicleView({ v }: { v: Vehicle }) {
         facts={[...(kind === "psv" && v.slug !== "pre-2019-psv" ? [] : national), ...stateLevel]}
       />
 
+      <VltdExtras blocks={["checker", "included", "app"]} />
+
       <FaqSection faqs={faqs} title={`${v.short} VLTD questions`} track="vltd_vehicle_faq_call" />
 
       {/* Each row of the state table links to that state's page, so no separate state list here. */}
@@ -395,6 +398,8 @@ export function StateVehicleView({ s, v }: { s: StateMatrixData; v: Vehicle }) {
       {(kind !== "psv" || v.slug === "pre-2019-psv") && <FactsSection title="The national rule" facts={national} id="national-title" tone="grey" />}
 
       <PlacesSection state={s} showMining={kind === "mining"} showCities={kind !== "mining" || s.miningBelts.length === 0} tone="grey" />
+
+      <VltdExtras blocks={["app", "coverage"]} stateSlug={s.slug} stateName={s.name} />
 
       <FaqSection faqs={faqs} title={`${v.short} VLTD in ${s.name}: questions`} track="vltd_state_vehicle_faq_call" />
 
