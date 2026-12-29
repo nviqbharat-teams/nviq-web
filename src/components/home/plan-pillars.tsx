@@ -11,7 +11,7 @@ const ICONS: LucideIcon[] = [Cpu, CardSim, Wrench, Smartphone];
 export default function PlanPillars({ lang = "en", waHref }: { lang?: Lang; waHref: string }) {
   const t = HOME_COPY[lang].plan;
   return (
-    <section id="plan" className="scroll-mt-20 bg-[#F2F4F7] py-16 sm:py-24" aria-labelledby="plan-title">
+    <section id="plan" className="scroll-mt-20 bg-[var(--hm-surface)] py-16 sm:py-24" aria-labelledby="plan-title">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHead id="plan-title" eyebrow={t.eyebrow} title={t.title} sub={t.sub} />
 
@@ -20,14 +20,14 @@ export default function PlanPillars({ lang = "en", waHref }: { lang?: Lang; waHr
             const Icon = ICONS[i];
             const isApp = i === ICONS.length - 1;
             return (
-              <li key={p.title} className="flex flex-col border border-[#E3E7EE] bg-white p-6">
+              <li key={p.title} className="flex flex-col border border-[var(--hm-line)] bg-white p-6">
                 <div className="flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#EAF1FE] text-[#1D5BD8]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--hm-tint)] text-[var(--hm-action)]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="font-mono text-sm font-semibold text-slate-400">0{i + 1}</span>
                 </div>
-                <h3 className="mt-5 font-display text-xl font-semibold leading-tight text-[#18202E]">{p.title}</h3>
+                <h3 className="mt-5 font-display text-xl font-semibold leading-tight text-[var(--hm-ink)]">{p.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{p.text}</p>
                 {isApp && (
                   <div className="mt-auto pt-5">

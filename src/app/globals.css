@@ -2470,3 +2470,38 @@ html.is-app [data-app-hide="true"] {
     letter-spacing: -0.01em;
   }
 }
+
+/* ===========================================================================
+   Home page theme (/ and /hi): the /profile look. Maroon and cream, thin gold rules,
+   vermilion for the one action colour, serif headings. Scoped to .hm so no other page changes.
+   The home components use these variables instead of fixed colours.
+   =========================================================================== */
+.hm {
+  --hm-ink: #3d0f1a;
+  --hm-ink-deep: #2b0911;
+  --hm-chalk: #f5f3f0;
+  --hm-surface: #ece6e0;
+  --hm-tint: #f0e4dc;
+  --hm-blush: #efe0d0;
+  --hm-gold: #d9b77a;
+  --hm-gold-hover: #e6c78f;
+  --hm-foil: #b08d57;
+  --hm-action: #c23618;
+  --hm-action-hover: #a42c12;
+  --hm-go: #2f7d5b;
+  --hm-line: #dccfc7;
+  --hm-muted: #6e5a5f;
+  --font-display-face: var(--font-home-serif), Georgia, serif;
+  font-family: var(--font-home-sans), ui-sans-serif, system-ui, sans-serif;
+  background: var(--hm-chalk);
+  color: var(--hm-ink);
+}
+.hm h1, .hm h2, .hm h3, .hm h4 {
+  font-family: var(--font-home-serif), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.hm .font-display { font-weight: 600; }
+.hm .hm-label { display: flex; align-items: center; gap: 0.9rem; }
+.hm .hm-label::before { content: ""; width: 2.4rem; height: 1px; background: var(--hm-foil); }

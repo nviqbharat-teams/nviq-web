@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { rtoLabel } from "@/lib/rto-label";
 import { getPriorityStates } from "@/components/landing/landing-shared";
-import { display } from "@/components/landing/kit";
+import { homeSerif, homeSans } from "@/lib/fonts";
 import TravelHero from "@/components/home/travel-hero";
 import TrustBar from "@/components/home/trust-bar";
 import NeedsGrid from "@/components/home/needs-grid";
@@ -44,7 +44,7 @@ const jsonLd = homeJsonLd(HOME_TOP_FAQS_HI, "hi");
 export default function HindiHome() {
   const states = toolStates().map(({ slug, name }) => ({ slug, name: stateHi(slug, name) }));
   return (
-    <main lang="hi" className={`${display.variable} min-h-screen bg-white text-gray-900`}>
+    <main lang="hi" className={`${homeSerif.variable} ${homeSans.variable} hm min-h-screen`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <TravelHero lang="hi" />
       <TrustBar lang="hi" />

@@ -40,17 +40,17 @@ export default function CheckerBanner({ lang = "en", states }: { lang?: Lang; st
     router.push(`/tools/ais-140-checker?${q.toString()}#quick-lead`);
   };
 
-  const field = "flex min-w-0 flex-col border border-white/15 bg-white px-3 py-2 text-left text-[#18202E]";
+  const field = "flex min-w-0 flex-col border border-white/15 bg-white px-3 py-2 text-left text-[var(--hm-ink)]";
   const label = "text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500";
 
   return (
-    <div className="mt-3 grid gap-5 bg-[#1D5BD8] p-5 text-white sm:mt-5 sm:p-7 lg:grid-cols-[1fr_1.3fr] lg:items-center lg:gap-10">
+    <div className="mt-3 grid gap-5 bg-[var(--hm-action)] p-5 text-white sm:mt-5 sm:p-7 lg:grid-cols-[1fr_1.3fr] lg:items-center lg:gap-10">
       <div className="flex items-start gap-4">
         <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/15 sm:flex">
           <ShieldQuestion className="h-6 w-6" aria-hidden="true" />
         </span>
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#FFC83D]">{t.tag}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--hm-gold)]">{t.tag}</p>
           <h3 className="mt-1 font-display text-2xl font-bold leading-tight sm:text-[28px]">{t.title}</h3>
           <p className="mt-1.5 text-sm text-white/80 sm:text-base">{t.sub}</p>
         </div>
@@ -84,7 +84,7 @@ export default function CheckerBanner({ lang = "en", states }: { lang?: Lang; st
         <button
           type="button"
           onClick={go}
-          className="flex h-full min-h-12 items-center justify-center gap-2 bg-[#FFC83D] px-6 font-bold text-[#18202E] transition-colors hover:bg-[#FFD866] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="flex h-full min-h-12 items-center justify-center gap-2 bg-[var(--hm-gold)] px-6 font-bold text-[var(--hm-ink)] transition-colors hover:bg-[var(--hm-gold-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           {t.cta}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -11,7 +11,7 @@ import SectionHead from "@/components/home/section-head";
 import CheckerBanner from "@/components/home/checker-banner";
 import { HOME_COPY, type Lang } from "@/components/home/home-copy";
 
-const focus = "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1D5BD8]";
+const focus = "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--hm-action)]";
 
 /* ---------- illustrations ---------- */
 
@@ -102,10 +102,10 @@ function PartnerArt() {
 type Service = { key: string; href: string; track: string; tint: string; Art: () => ReactNode };
 
 const SERVICES: Service[] = [
-  { key: "tracking", href: "/vltd#tracking", track: "home_service_tracking", tint: "bg-[#EAF1FE]", Art: TrackArt },
-  { key: "rto", href: "/rto-services", track: "home_service_rto", tint: "bg-[#FFF4D6]", Art: PapersArt },
+  { key: "tracking", href: "/vltd#tracking", track: "home_service_tracking", tint: "bg-[var(--hm-tint)]", Art: TrackArt },
+  { key: "rto", href: "/rto-services", track: "home_service_rto", tint: "bg-[var(--hm-blush)]", Art: PapersArt },
   { key: "replacement", href: "/guides/vltd-replacement", track: "home_service_replacement", tint: "bg-[#FDECEC]", Art: ReplaceArt },
-  { key: "partner", href: "/rto-partner", track: "home_service_partner", tint: "bg-[#EEF0FB]", Art: PartnerArt },
+  { key: "partner", href: "/rto-partner", track: "home_service_partner", tint: "bg-[var(--hm-tint)]", Art: PartnerArt },
 ];
 
 type Copy = (typeof HOME_COPY)[Lang]["services"];
@@ -115,9 +115,9 @@ function MainTile({ t }: { t: Copy }) {
     <Link
       href="/vltd"
       data-track="home_service_vltd"
-      className={`group flex flex-col rounded-3xl bg-[#18202E] p-6 text-white sm:col-span-2 sm:p-8 lg:row-span-2 ${focus}`}
+      className={`group flex flex-col rounded-3xl bg-[var(--hm-ink)] p-6 text-white sm:col-span-2 sm:p-8 lg:row-span-2 ${focus}`}
     >
-      <p className="text-sm font-semibold text-[#FFC83D]">{t.mainTag}</p>
+      <p className="text-sm font-semibold text-[var(--hm-gold)]">{t.mainTag}</p>
       <h3 className="mt-2 font-display text-[30px] font-bold leading-[1.05] sm:text-[40px]">{t.mainTitle}</h3>
       <p className="mt-3 max-w-md leading-relaxed text-white/75 sm:text-lg">{t.mainText}</p>
 
@@ -129,7 +129,7 @@ function MainTile({ t }: { t: Copy }) {
         ))}
       </ul>
 
-      <span className="inline-flex items-center gap-2 pt-6 font-semibold text-white underline decoration-[#FFC83D] decoration-2 underline-offset-4">
+      <span className="inline-flex items-center gap-2 pt-6 font-semibold text-white underline decoration-[var(--hm-gold)] decoration-2 underline-offset-4">
         {t.mainCta}
         <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
       </span>
@@ -144,7 +144,7 @@ function Tile({ service: need, t }: { service: Service; t: Copy }) {
     <Link
       href={need.href}
       data-track={need.track}
-      className={`group flex flex-col overflow-hidden rounded-3xl border border-[#E3E7EE] bg-white transition-shadow duration-200 hover:shadow-[0_18px_40px_-20px_rgba(24,32,46,0.45)] motion-reduce:transition-none ${focus}`}
+      className={`group flex flex-col overflow-hidden rounded-3xl border border-[var(--hm-line)] bg-white transition-shadow duration-200 hover:shadow-[0_18px_40px_-20px_rgba(24,32,46,0.45)] motion-reduce:transition-none ${focus}`}
     >
       <div className={`${need.tint} flex h-28 items-center justify-center px-3 pt-3 sm:h-36`}>
         <div className="h-full w-full max-w-[220px] transition-transform duration-300 group-hover:scale-[1.04] motion-reduce:transition-none">
@@ -153,10 +153,10 @@ function Tile({ service: need, t }: { service: Service; t: Copy }) {
       </div>
       <div className="flex flex-1 items-end justify-between gap-2 p-4 sm:p-5 lg:p-6">
         <div>
-          <h3 className="font-display text-[17px] font-semibold leading-tight text-[#18202E] sm:text-xl">{title}</h3>
+          <h3 className="font-display text-[17px] font-semibold leading-tight text-[var(--hm-ink)] sm:text-xl">{title}</h3>
           <p className="mt-1 text-[13px] text-slate-500 sm:text-sm">{hint}</p>
         </div>
-        <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F2F4F7] text-[#18202E] transition-colors group-hover:bg-[#1D5BD8] group-hover:text-white sm:flex">
+        <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--hm-surface)] text-[var(--hm-ink)] transition-colors group-hover:bg-[var(--hm-action)] group-hover:text-white sm:flex">
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </span>
       </div>
@@ -174,7 +174,7 @@ export default function NeedsGrid({ lang = "en", states }: { lang?: Lang; states
           <Link
             href="/services"
             data-track="home_services_all"
-            className={`inline-flex items-center gap-1.5 font-semibold text-[#1D5BD8] underline-offset-4 hover:underline sm:text-lg ${focus}`}
+            className={`inline-flex items-center gap-1.5 font-semibold text-[var(--hm-action)] underline-offset-4 hover:underline sm:text-lg ${focus}`}
           >
             {t.all}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

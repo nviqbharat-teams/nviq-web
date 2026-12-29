@@ -77,12 +77,12 @@ export default function PlateLeadForm({ lang = "en" }: { lang?: Lang }) {
 
   // Phone: 2×2 boxed tiles + full-width button. lg+: borderless segments of one bar.
   const cell =
-    "flex min-w-0 flex-col justify-center border border-slate-200 bg-slate-50 px-3 py-2 text-left focus-within:border-[#1D5BD8] focus-within:bg-white lg:border-0 lg:bg-transparent lg:px-5 lg:py-3 lg:hover:bg-slate-50";
+    "flex min-w-0 flex-col justify-center border border-slate-200 bg-slate-50 px-3 py-2 text-left focus-within:border-[var(--hm-action)] focus-within:bg-white lg:border-0 lg:bg-transparent lg:px-5 lg:py-3 lg:hover:bg-slate-50";
   const divider = "lg:border-l lg:border-slate-200";
   const label = "text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500 lg:text-[11px]";
 
   return (
-    <div id="quick-lead" className="scroll-mt-24 w-full text-[#18202E]">
+    <div id="quick-lead" className="scroll-mt-24 w-full text-[var(--hm-ink)]">
       {done ? (
         <div className="bg-white p-5 text-left shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]" role="status">
           <p className="font-semibold text-emerald-800">{t.done}</p>
@@ -166,7 +166,7 @@ export default function PlateLeadForm({ lang = "en" }: { lang?: Lang }) {
             type="submit"
             disabled={loading}
             data-track="home_hero_submit"
-            className="col-span-2 flex h-12 items-center justify-center gap-2 bg-[#0F8A4B] px-7 text-base font-bold text-white transition-colors hover:bg-[#0B7440] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1D5BD8] disabled:opacity-70 sm:col-span-4 lg:col-span-1 lg:h-auto"
+            className="col-span-2 flex h-12 items-center justify-center gap-2 bg-[var(--hm-action)] px-7 text-base font-bold text-white transition-colors hover:bg-[var(--hm-action-hover)] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--hm-action)] disabled:opacity-70 sm:col-span-4 lg:col-span-1 lg:h-auto"
           >
             <MessageCircle className="h-5 w-5" aria-hidden="true" />
             {loading ? t.sending : t.submit}

@@ -113,7 +113,7 @@ function FleetRoad() {
             key={name}
             className={`flex flex-col items-center ${size.includes("hidden lg:") ? "hidden lg:flex" : size.includes("hidden") ? "hidden sm:flex" : ""}`}
           >
-            <span className="mb-1.5 flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-[10px] sm:mb-2 sm:px-2.5 sm:py-1 font-bold text-[#18202E] shadow-lg sm:text-xs">
+            <span className="mb-1.5 flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-[10px] sm:mb-2 sm:px-2.5 sm:py-1 font-bold text-[var(--hm-ink)] shadow-lg sm:text-xs">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70 motion-reduce:hidden" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -127,8 +127,8 @@ function FleetRoad() {
         ))}
       </div>
       {/* asphalt with a dashed centre line */}
-      <div className="h-10 bg-[#141B30] sm:h-16">
-        <div className="h-1 bg-[#2A3352]" />
+      <div className="h-10 bg-[var(--hm-ink-deep)] sm:h-16">
+        <div className="h-1 bg-[var(--hm-ink-deep)]" />
         <div className="mt-3.5 h-[3px] bg-[repeating-linear-gradient(90deg,#FFD27A_0_36px,transparent_36px_72px)] opacity-80 sm:mt-6" />
       </div>
     </div>
@@ -145,10 +145,10 @@ function HighwayScene() {
     >
       <defs>
         <linearGradient id="th-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#0A1630" />
-          <stop offset="0.45" stopColor="#1E3F8A" />
-          <stop offset="0.72" stopColor="#E9875A" />
-          <stop offset="0.86" stopColor="#FFC97A" />
+          <stop offset="0" stopColor="#2b0911" />
+          <stop offset="0.45" stopColor="#6a1d2c" />
+          <stop offset="0.72" stopColor="#c2482b" />
+          <stop offset="0.86" stopColor="#e2a06a" />
         </linearGradient>
         <radialGradient id="th-sun" cx="0.5" cy="0.5" r="0.5">
           <stop offset="0" stopColor="#FFF4D6" />
@@ -156,8 +156,8 @@ function HighwayScene() {
           <stop offset="1" stopColor="#FFB45E" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="th-road" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2A3352" />
-          <stop offset="1" stopColor="#0C1222" />
+          <stop offset="0" stopColor="#4a1624" />
+          <stop offset="1" stopColor="#2b0911" />
         </linearGradient>
       </defs>
 
@@ -166,9 +166,9 @@ function HighwayScene() {
       <circle cx="1060" cy="590" r="58" fill="#FFF1CC" />
 
       {/* far, mid and near hills */}
-      <path d="M0 640 L120 590 L230 615 L360 560 L470 600 L600 548 L720 596 L860 552 L980 600 L1110 560 L1240 604 L1340 572 L1440 600 V900 H0Z" fill="#8A6A98" />
-      <path d="M0 680 Q180 620 340 664 T660 650 T980 668 T1300 640 T1440 656 V900 H0Z" fill="#3D3F78" />
-      <path d="M0 720 Q240 684 480 708 T960 704 T1440 714 V900 H0Z" fill="#1B2348" />
+      <path d="M0 640 L120 590 L230 615 L360 560 L470 600 L600 548 L720 596 L860 552 L980 600 L1110 560 L1240 604 L1340 572 L1440 600 V900 H0Z" fill="#7a3e4b" />
+      <path d="M0 680 Q180 620 340 664 T660 650 T980 668 T1300 640 T1440 656 V900 H0Z" fill="#4a1624" />
+      <path d="M0 720 Q240 684 480 708 T960 704 T1440 714 V900 H0Z" fill="#2b0911" />
 
     </svg>
   );
@@ -177,19 +177,19 @@ function HighwayScene() {
 export default function TravelHero({ lang = "en" }: { lang?: Lang }) {
   const t = HOME_COPY[lang].hero;
   return (
-    <section className="relative isolate flex h-[calc(100svh-57px)] min-h-[690px] max-h-[960px] sm:min-h-[600px] xl:h-[100svh] flex-col overflow-hidden pt-16 text-white">
+    <section className="relative isolate flex min-h-[540px] sm:h-[calc(100svh-57px)] sm:min-h-[600px] sm:max-h-[960px] xl:h-[100svh] flex-col overflow-hidden pt-16 text-white">
       <HighwayScene />
       <FleetRoad />
       {/* keeps the text readable over the brightest part of the sky */}
       <div className="absolute inset-0 -z-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(10,22,48,0.55),transparent_65%)]" aria-hidden="true" />
 
-      <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-start px-4 pb-[132px] pt-4 text-center sm:justify-center sm:px-6 sm:pb-[190px] lg:pb-[205px] short:justify-start short:pt-5 short:sm:pb-[150px]">
+      <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-start px-4 pb-[150px] pt-6 text-center sm:justify-center sm:px-6 sm:pb-[190px] lg:pb-[205px] short:justify-start short:pt-5 short:sm:pb-[150px]">
         <p className="hidden rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold tracking-wide text-white/90 ring-1 ring-inset ring-white/20 backdrop-blur-sm sm:block short:hidden">
           {t.badge}
         </p>
 
         <h1 className="text-balance font-display text-[26px] font-bold leading-[1.1] drop-shadow-[0_2px_20px_rgba(0,0,0,0.35)] sm:mt-5 sm:text-[38px] lg:text-[50px] short:mt-0 short:lg:text-[42px]">
-          {t.h1Lead} <span className="text-[#FFC83D]">{t.h1Accent}</span>
+          {t.h1Lead} <span className="text-[var(--hm-gold)]">{t.h1Accent}</span>
         </h1>
 
         <ul className="mt-3 flex flex-wrap justify-center gap-1.5 sm:mt-4 sm:gap-2" aria-label={lang === "hi" ? "हमारी खूबियां" : "Why NViQ"}>
@@ -198,7 +198,7 @@ export default function TravelHero({ lang = "en" }: { lang?: Lang }) {
               key={p}
               className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-2.5 py-1 text-xs font-semibold text-white ring-1 ring-inset ring-white/25 backdrop-blur-sm sm:px-3 sm:text-sm"
             >
-              <BadgeCheck className="h-3.5 w-3.5 text-[#FFC83D] sm:h-4 sm:w-4" aria-hidden="true" />
+              <BadgeCheck className="h-3.5 w-3.5 text-[var(--hm-gold)] sm:h-4 sm:w-4" aria-hidden="true" />
               {p}
             </li>
           ))}
@@ -211,7 +211,7 @@ export default function TravelHero({ lang = "en" }: { lang?: Lang }) {
         {/* Price anchor: the real starting price once the owner sets it (src/lib/pricing.ts). */}
         <p className="mt-3 text-[13px] font-medium text-white/90 sm:text-sm">
           {STARTING_PRICE_INR ? (
-            <span className="font-bold text-[#FFC83D]">{t.priceFrom(formatInr(STARTING_PRICE_INR))}</span>
+            <span className="font-bold text-[var(--hm-gold)]">{t.priceFrom(formatInr(STARTING_PRICE_INR))}</span>
           ) : (
             <>
               <span className="sm:hidden">{t.priceNoneShort}</span>

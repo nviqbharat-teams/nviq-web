@@ -40,29 +40,29 @@ export default function SegmentSplit({ lang = "en" }: { lang?: Lang }) {
 
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
           {/* SINGLE VEHICLE */}
-          <div className="border border-[#E3E7EE] p-6 sm:p-8">
+          <div className="border border-[var(--hm-line)] p-6 sm:p-8">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EAF1FE] text-[#1D5BD8]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--hm-tint)] text-[var(--hm-action)]">
                 <User className="h-5 w-5" aria-hidden="true" />
               </span>
-              <h3 className="font-display text-2xl font-semibold text-[#18202E]">{t.singleTitle}</h3>
+              <h3 className="font-display text-2xl font-semibold text-[var(--hm-ink)]">{t.singleTitle}</h3>
             </div>
             <p className="mt-2 text-slate-600">{t.singleSub}</p>
-            <ul className="mt-6 border-t border-[#E3E7EE]">
+            <ul className="mt-6 border-t border-[var(--hm-line)]">
               {singles.map((s) => (
-                <li key={s.slug} className="border-b border-[#E3E7EE]">
+                <li key={s.slug} className="border-b border-[var(--hm-line)]">
                   <SegmentLink
                     href={segmentVltdHref(s.slug)}
                     segment={s.slug}
                     kind="single"
-                    className="group flex items-center justify-between gap-4 py-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1D5BD8]"
+                    className="group flex items-center justify-between gap-4 py-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--hm-action)]"
                   >
-                    <span className="font-semibold text-[#18202E] group-hover:text-[#1D5BD8] group-hover:underline group-hover:underline-offset-4">
+                    <span className="font-semibold text-[var(--hm-ink)] group-hover:text-[var(--hm-action)] group-hover:underline group-hover:underline-offset-4">
                       {lang === "hi" ? SEGMENT_HI[s.slug] || s.name : s.name}
                     </span>
                     <span
                       className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                        s.needsVltd === "mandatory" ? "bg-[#1D5BD8] text-white" : "bg-white text-slate-600 ring-1 ring-inset ring-[#D9DEE6]"
+                        s.needsVltd === "mandatory" ? "bg-[var(--hm-action)] text-white" : "bg-white text-slate-600 ring-1 ring-inset ring-[var(--hm-line)]"
                       }`}
                     >
                       {t.labels[s.needsVltd]}
@@ -74,9 +74,9 @@ export default function SegmentSplit({ lang = "en" }: { lang?: Lang }) {
           </div>
 
           {/* FLEET / MINING */}
-          <div className="flex flex-col bg-[#18202E] p-6 text-white sm:p-8">
+          <div className="flex flex-col bg-[var(--hm-ink)] p-6 text-white sm:p-8">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#FFC83D]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[var(--hm-gold)]">
                 <Truck className="h-5 w-5" aria-hidden="true" />
               </span>
               <h3 className="font-display text-2xl font-semibold">{t.fleetTitle}</h3>
@@ -94,7 +94,7 @@ export default function SegmentSplit({ lang = "en" }: { lang?: Lang }) {
               href={segmentVltdHref("vehicle-dealer")}
               segment="vehicle-dealer"
               kind="fleet"
-              className="mt-6 inline-flex items-center gap-1.5 self-start font-semibold text-[#93C5FD] underline-offset-4 hover:underline"
+              className="mt-6 inline-flex items-center gap-1.5 self-start font-semibold text-[var(--hm-gold)] underline-offset-4 hover:underline"
             >
               {lang === "hi" ? "वाहन डीलर: रजिस्ट्रेशन से पहले VLTD" : "Vehicle dealers: VLTD before registration"}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

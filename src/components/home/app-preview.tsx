@@ -2,21 +2,21 @@
 // home page. Built in markup rather than an image so the text is crisp and correct.
 export default function AppPreview() {
   return (
-    <div className="mx-auto w-full max-w-[300px] rounded-[34px] border-[10px] border-[#18202E] bg-white shadow-[0_30px_60px_-25px_rgba(24,32,46,0.45)]" aria-hidden="true">
+    <div className="mx-auto w-full max-w-[300px] rounded-[34px] border-[10px] border-[var(--hm-ink)] bg-white shadow-[0_30px_60px_-25px_rgba(24,32,46,0.45)]" aria-hidden="true">
       <div className="flex items-center justify-between px-4 pt-3 text-[11px] font-semibold text-slate-500">
         <span>9:41</span>
-        <span className="h-1.5 w-14 rounded-full bg-[#18202E]" />
+        <span className="h-1.5 w-14 rounded-full bg-[var(--hm-ink)]" />
         <span>4G</span>
       </div>
 
       <div className="flex items-center justify-between px-4 pb-3 pt-2">
-        <span className="rounded-[4px] border-2 border-[#18202E] bg-[#1D5BD8] px-2 py-0.5 font-display text-sm font-bold tracking-wider text-white">
+        <span className="rounded-[4px] border-2 border-[var(--hm-ink)] bg-[var(--hm-action)] px-2 py-0.5 font-display text-sm font-bold tracking-wider text-white">
           RJ 14 GA 1234
         </span>
-        <span className="flex items-center gap-1.5 text-xs font-semibold text-[#0F8A4B]">
+        <span className="flex items-center gap-1.5 text-xs font-semibold text-[var(--hm-go)]">
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-[#0F8A4B] opacity-60 motion-safe:animate-ping" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0F8A4B]" />
+            <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--hm-action)] opacity-60 motion-safe:animate-ping" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--hm-action)]" />
           </span>
           Moving
         </span>
@@ -43,7 +43,7 @@ export default function AppPreview() {
         ].map(([v, l]) => (
           <div key={l} className="px-1 py-2.5">
             <dt className="sr-only">{l}</dt>
-            <dd className="text-[13px] font-bold text-[#18202E]">{v}</dd>
+            <dd className="text-[13px] font-bold text-[var(--hm-ink)]">{v}</dd>
             <dd className="text-[10px] text-slate-500">{l}</dd>
           </div>
         ))}
@@ -54,15 +54,15 @@ export default function AppPreview() {
           <span className="font-semibold text-red-800">Overspeed 84 km/h</span>
           <span className="ml-auto text-red-700/70">2 min ago</span>
         </li>
-        <li className="flex gap-2 border-l-[3px] border-[#1D5BD8] bg-blue-50 px-2 py-1.5">
+        <li className="flex gap-2 border-l-[3px] border-[var(--hm-action)] bg-blue-50 px-2 py-1.5">
           <span className="font-semibold text-blue-900">Left Kishangarh yard</span>
           <span className="ml-auto text-blue-900/60">9:05 am</span>
         </li>
       </ul>
 
       <div className="grid grid-cols-2 gap-2 px-4 pb-5">
-        <span className="bg-[#18202E] py-2 text-center text-[12px] font-semibold text-white">Share live link</span>
-        <span className="border border-slate-300 py-2 text-center text-[12px] font-semibold text-[#18202E]">Route history</span>
+        <span className="bg-[var(--hm-ink)] py-2 text-center text-[12px] font-semibold text-white">Share live link</span>
+        <span className="border border-slate-300 py-2 text-center text-[12px] font-semibold text-[var(--hm-ink)]">Route history</span>
       </div>
     </div>
   );
