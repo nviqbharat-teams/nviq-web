@@ -14,7 +14,11 @@ export type FunnelEvent =
   | "vltd_checker_complete"
   | "panic_button_check"
   | "segment_select"
-  | "service_form_submit";
+  | "service_form_submit"
+  | "popup_view"
+  | "popup_close"
+  | "reward_click"
+  | "qr_shown";
 
 type Payload = Record<string, string | number | boolean | undefined>;
 

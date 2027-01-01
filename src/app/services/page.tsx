@@ -1,10 +1,10 @@
 import { Metadata } from "next";
+import { SitePage, PageHero, Sec, FactStrip, ChipLinks, NumList, Rows, Faq, FinalCta } from "@/components/theme";
 import Link from "next/link";
 import {
   ArrowRight,
   BadgeCheck,
   Bell,
-  CheckCircle2,
   Clock,
   FileCheck2,
   Handshake,
@@ -16,14 +16,13 @@ import {
   Wrench,
 } from "lucide-react";
 import QuickLeadForm from "@/components/quick-lead-form";
-import { BASE_URL, Breadcrumbs, FaqJsonLd, FaqList } from "@/components/landing/landing-shared";
+import { BASE_URL, FaqJsonLd } from "@/components/landing/landing-shared";
 import { SEGMENTS } from "@/data/segments";
 import { segmentVltdHref } from "@/lib/vltd-vehicle-href";
 import { RTO_SERVICES } from "@/data/rto-services";
 import { VEHICLE_HELP } from "@/data/vehicle-help";
 import { TOOLS } from "@/components/tools/tool-page";
 import { whatsappHref } from "@/lib/contact";
-import { HeroEyebrow } from "@/components/hero/hero-text";
 
 // One page that explains everything NViQ does, in plain words a vehicle owner,
 // school, transporter or RTO agent understands at first read. Every section ends
@@ -167,7 +166,7 @@ const FAQS = [
 
 export default function ServicesPage() {
   return (
-    <main className="min-h-screen bg-white text-gray-900">
+    <SitePage>
       <FaqJsonLd
         faqs={FAQS}
         breadcrumbs={[
@@ -175,208 +174,106 @@ export default function ServicesPage() {
           { name: "Our Services", item: `${BASE_URL}/services` },
         ]}
       />
-      <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Our Services" }]} />
 
       {/* Hero: what we do, in one breath, with the form above the fold */}
-      <section className="border-b border-gray-200 bg-gradient-to-b from-blue-50/60 via-white to-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-7 sm:py-10 md:py-14 grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
-          <div className="lg:col-span-3">
-            <HeroEyebrow tone="light">Everything your commercial vehicle needs, in one place</HeroEyebrow>
-            <h1 className="mt-4 text-balance text-[28px] sm:text-5xl font-extrabold sm:font-black tracking-tight text-gray-900 leading-[1.15] sm:leading-[1.1]">
-              Keep your vehicle legal, tracked and earning.{" "}
-              <span className="text-blue-600">We handle the rest.</span>
-            </h1>
-            <p className="mt-3 sm:mt-5 line-clamp-3 sm:line-clamp-none text-[15px] sm:text-lg text-gray-700 leading-relaxed">
-              AIS 140 VLTD fitted at your doorstep and tagged on Vahan. VLTD tracking that saves
-              fuel and stops theft. RTO work done without the queues. One team for all of it.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href={whatsappHref("Hi NViQ, I want to know about your services and today's price.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-md hover:bg-emerald-700"
-              >
-                <MessageCircle className="h-4 w-4" /> WhatsApp for Price
-              </a>
-            </div>
-            <ul className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {TRUST.map(({ icon: Icon, label, sub }) => (
-                <li key={label} className="rounded-xl border border-gray-200 bg-white p-3">
-                  <Icon className="h-5 w-5 text-blue-600" />
-                  <div className="mt-2 text-sm font-black text-gray-900">{label}</div>
-                  <div className="text-[11px] text-gray-500">{sub}</div>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div id="quick-lead" className="lg:col-span-2 scroll-mt-24">
-            <QuickLeadForm topic="All services (services hub)" source="services_hub_hero" productOfInterest="general" />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Our Services" }]}
+        label="Everything your commercial vehicle needs, in one place"
+        title="Keep your vehicle legal, tracked and earning. We handle the rest."
+        intro="AIS 140 VLTD fitted at your doorstep and tagged on Vahan. VLTD tracking that saves fuel and stops theft. RTO work done without the queues. One team for all of it."
+        actions={
+          <a
+            href={whatsappHref("Hi NViQ, I want to know about your services and today's price.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hm-btn hm-btn--ghost"
+          >
+            <MessageCircle aria-hidden="true" /> WhatsApp for Price
+          </a>
+        }
+      >
+        <QuickLeadForm topic="All services (services hub)" source="services_hub_hero" productOfInterest="general" />
+      </PageHero>
+      <FactStrip facts={TRUST.map((t) => ({ head: t.label, text: t.sub }))} label="Why NViQ" />
 
       {/* Jump links: one tap to the service the visitor came for */}
-      <nav aria-label="Services" className="sticky top-16 z-30 border-b border-gray-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 flex gap-2 overflow-x-auto whitespace-nowrap">
-          {SERVICES.map((s) => (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              className="rounded-full border border-gray-300 px-4 py-1.5 text-sm font-semibold text-gray-800 hover:border-blue-500 hover:text-blue-700"
-            >
-              {s.name}
+      <Sec tone="white" className="hm-jump">
+        <nav aria-label="Services">
+          <ChipLinks items={SERVICES.map((s) => ({ href: `#${s.id}`, name: s.name }))} />
+        </nav>
+      </Sec>
+
+      {/* Each service: what it is, who it is for, what you get, next step */}
+      {SERVICES.map((s, i) => (
+        <Sec key={s.id} id={s.id} tone={i % 2 === 0 ? "surface" : "white"} label={s.tag} title={s.name} sub={s.oneLine}>
+          <p className="hm-body">{s.plain}</p>
+          <div className="hm-two">
+            <div>
+              <h3 className="hm-block-h hm-block-h--sm">Who it is for</h3>
+              <ul className="hm-bullets">
+                {s.who.map((w) => (
+                  <li key={w}>{w}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="hm-block-h hm-block-h--sm">What you get</h3>
+              <ul className="hm-bullets">
+                {s.gets.map((g) => (
+                  <li key={g}>{g}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          {s.id === "vltd" && (
+            <ChipLinks items={SEGMENTS.map((seg) => ({ href: segmentVltdHref(seg.slug), name: seg.name }))} />
+          )}
+          {s.id === "rto" && (
+            <ChipLinks
+              items={[
+                ...RTO_SERVICES.map((r) => ({ href: `/rto-services/${r.slug}`, name: r.short })),
+                ...VEHICLE_HELP.map((v) => ({ href: `/services/${v.slug}`, name: v.en.short })),
+              ]}
+            />
+          )}
+          <div className="hm-actions">
+            <Link href={s.href} className="hm-btn">
+              {s.cta} <ArrowRight aria-hidden="true" />
+            </Link>
+            <a href={whatsappHref(s.wa)} target="_blank" rel="noopener noreferrer" className="hm-link">
+              Ask on WhatsApp
             </a>
-          ))}
-        </div>
-      </nav>
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Each service: what it is, who it is for, what you get, next step */}
-        <div className="py-12 space-y-10">
-          {SERVICES.map((s, i) => {
-            const Icon = s.icon;
-            return (
-              <section
-                key={s.id}
-                id={s.id}
-                className={`scroll-mt-32 rounded-3xl border p-6 sm:p-8 ${i % 2 === 0 ? "border-gray-200 bg-white" : "border-blue-100 bg-blue-50/40"}`}
-              >
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-800">{s.tag}</span>
-                </div>
-                <h2 className="mt-4 text-2xl sm:text-3xl font-black tracking-tight">{s.name}</h2>
-                <p className="mt-2 text-lg font-semibold text-blue-700">{s.oneLine}</p>
-                <p className="mt-3 max-w-3xl text-gray-700 leading-relaxed">{s.plain}</p>
-
-                <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500">Who it is for</h3>
-                    <ul className="mt-3 space-y-2">
-                      {s.who.map((w) => (
-                        <li key={w} className="flex gap-2 text-sm text-gray-800">
-                          <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" /> {w}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500">What you get</h3>
-                    <ul className="mt-3 space-y-2">
-                      {s.gets.map((g) => (
-                        <li key={g} className="flex gap-2 text-sm text-gray-800">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> {g}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {s.id === "vltd" && (
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {SEGMENTS.map((seg) => (
-                      <Link
-                        key={seg.slug}
-                        href={segmentVltdHref(seg.slug)}
-                        className="rounded-full border border-gray-300 bg-white px-3 py-1 text-xs font-semibold text-gray-700 hover:border-blue-400"
-                      >
-                        {seg.name}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-                {s.id === "rto" && (
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {RTO_SERVICES.map((r) => (
-                      <Link
-                        key={r.slug}
-                        href={`/rto-services/${r.slug}`}
-                        className="rounded-full border border-gray-300 bg-white px-3 py-1 text-xs font-semibold text-gray-700 hover:border-blue-400"
-                      >
-                        {r.short}
-                      </Link>
-                    ))}
-                    {VEHICLE_HELP.map((v) => (
-                      <Link
-                        key={v.slug}
-                        href={`/services/${v.slug}`}
-                        className="rounded-full border border-gray-300 bg-white px-3 py-1 text-xs font-semibold text-gray-700 hover:border-blue-400"
-                      >
-                        {v.en.short}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <a
-                    href={whatsappHref(s.wa)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-700"
-                  >
-                    <MessageCircle className="h-4 w-4" /> Ask on WhatsApp
-                  </a>
-                  <Link
-                    href={s.href}
-                    className="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-3 text-sm font-bold text-gray-900 hover:border-blue-500"
-                  >
-                    {s.cta} <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </section>
-            );
-          })}
-        </div>
-
-        {/* How it works */}
-        <section className="py-12 border-t border-gray-100">
-          <h2 className="text-2xl sm:text-3xl font-black tracking-tight">From first message to certificate, in 4 steps</h2>
-          <p className="mt-2 text-gray-600">No RTO visit. No waiting for days. No paperwork you don&apos;t understand.</p>
-          <ol className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {STEPS.map((st) => (
-              <li key={st.n} className="rounded-2xl border border-gray-200 p-5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-sm font-black text-white">{st.n}</span>
-                <h3 className="mt-4 font-black text-gray-900">{st.title}</h3>
-                <p className="mt-1 text-sm text-gray-600">{st.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* After the sale: why customers stay */}
-        <section className="py-12 border-t border-gray-100">
-          <h2 className="text-2xl sm:text-3xl font-black tracking-tight">We don&apos;t disappear after the fitting</h2>
-          <p className="mt-2 max-w-2xl text-gray-600">
-            The fitting is day one. Here is what you keep getting for as long as the vehicle runs.
-          </p>
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {AFTER_SALE.map(({ icon: Icon, title: t, text }) => (
-              <div key={t} className="rounded-2xl border border-gray-200 p-5">
-                <Icon className="h-6 w-6 text-blue-600" />
-                <h3 className="mt-3 font-black text-gray-900">{t}</h3>
-                <p className="mt-1 text-sm text-gray-600">{text}</p>
-              </div>
-            ))}
           </div>
-          <div className="mt-6 flex flex-wrap gap-4 text-sm font-bold">
-            <Link href="/case-studies" className="text-blue-700 hover:underline">Read real customer stories →</Link>
-            <Link href="/about" className="text-blue-700 hover:underline">Who we are →</Link>
-          </div>
-        </section>
+        </Sec>
+      ))}
 
-        <FaqList faqs={FAQS} title="Questions people ask before they book" />
+      {/* How it works */}
+      <Sec tone="dark" label="How it works" title="From first message to certificate, in 4 steps" sub="No RTO visit. No waiting for days. No paperwork you don't understand.">
+        <NumList dark items={STEPS.map((st) => ({ title: st.title, text: st.text }))} />
+      </Sec>
 
-        <section className="my-14 rounded-3xl bg-gray-900 p-6 text-white sm:p-10">
-          <h2 className="text-2xl font-black tracking-tight sm:text-4xl">Fitness due? Permit stuck? New vehicle?</h2>
-          <a href="#quick-lead" className="mt-6 inline-flex h-12 items-center rounded-xl bg-emerald-600 px-6 font-bold hover:bg-emerald-700">
-            Go to the form
-          </a>
-        </section>
-      </div>
-    </main>
+      {/* After the sale: why customers stay */}
+      <Sec tone="white" label="After the fitting" title="We don't disappear after the fitting" sub="The fitting is day one. Here is what you keep getting for as long as the vehicle runs.">
+        <Rows cols={2} items={AFTER_SALE.map((a) => ({ title: a.title, text: a.text }))} />
+        <p className="hm-more">
+          <Link href="/case-studies" className="hm-link">
+            Read real customer stories
+          </Link>
+          <Link href="/about" className="hm-link">
+            Who we are
+          </Link>
+        </p>
+      </Sec>
+
+      <Sec tone="surface" label="Questions" title="Questions people ask before they book">
+        <Faq items={FAQS} />
+      </Sec>
+
+      <FinalCta title="Fitness due? Permit stuck? New vehicle?" text="Tell us your vehicle number and we reply with what is needed.">
+        <a href="#quick-lead" className="hm-btn">
+          Go to the form
+        </a>
+      </FinalCta>
+    </SitePage>
   );
 }

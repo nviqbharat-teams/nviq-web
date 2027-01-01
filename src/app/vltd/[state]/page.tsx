@@ -1,5 +1,7 @@
+import { VltdExtras } from "@/components/vltd/vltd-extras";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { FitmentSteps, RelatedRtoWork } from "@/components/vltd/vltd-sections";
 import Link from "next/link";
 import { getStateBySlug, getAllStateParams, vltdHrefForCity } from "@/data/vltd-india";
 import QuickLeadForm from "@/components/quick-lead-form";
@@ -83,7 +85,7 @@ export default async function StateDetailPage({ params }: Props) {
   const national = nationalFacts().filter((f) => f.id !== "morth-ev-exemption");
 
   return (
-    <KitPage>
+    <KitPage theme="vltd">
       <JsonLdSchema
         pageTitle={`AIS 140 VLTD fitment in ${state.name}`}
         service={active}
@@ -129,7 +131,8 @@ export default async function StateDetailPage({ params }: Props) {
       )}
 
       {active && <VltdPriceSection place={state.name} />}
-      {active && <VltdProofSection stateSlug={state.slug} />}
+      {active && <FitmentSteps tone="white" />}
+      {active && <VltdProofSection stateSlug={state.slug} tone="grey" />}
 
       <Section labelledBy="cities-title">
         {!active && (
@@ -166,7 +169,10 @@ export default async function StateDetailPage({ params }: Props) {
         </p>
       </Section>
 
+      {active && <VltdExtras blocks={["checker", "app", "coverage"]} stateSlug={state.slug} stateName={state.name} />}
+
       {state.stateFaqs.length > 0 && <FaqSection faqs={state.stateFaqs} title={`${state.name} VLTD questions`} track="vltd_state_faq" />}
+      {active && <RelatedRtoWork stateSlug={state.slug} stateName={state.name} tone="grey" />}
       {matrix && <SourcesSection facts={[...stateFacts(matrix), ...national]} />}
     </KitPage>
   );

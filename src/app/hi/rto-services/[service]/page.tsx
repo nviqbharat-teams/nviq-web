@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { permitServiceTarget } from "@/lib/vltd-canonical";
 import { HiServiceView } from "@/components/hi/hi-views";
-import { RTO_SERVICES, VLTD_PERMIT_SERVICES, getRtoService } from "@/data/rto-services";
+import { RTO_SERVICES, getRtoService } from "@/data/rto-services";
 import { RTO_SERVICES_HI } from "@/data/hi/rto-services-hi";
 import { localRobots } from "@/lib/seo-scope";
 import { hiTemplateAlternates } from "@/lib/hreflang";
@@ -11,7 +11,7 @@ type Props = { params: Promise<{ service: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [...RTO_SERVICES.map((s) => s.slug), ...Object.keys(VLTD_PERMIT_SERVICES)].map((service) => ({ service }));
+  return RTO_SERVICES.map((s) => ({ service: s.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

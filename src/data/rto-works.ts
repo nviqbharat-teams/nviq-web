@@ -16,20 +16,14 @@ const GROUP_LABEL: Record<RtoWorkGroup, { en: string; hi: string }> = {
 };
 
 const INDIVIDUAL_WORKS: RtoWork[] = [
-  { slug: "duplicate-rc", en: "Duplicate RC (lost or damaged)", hi: "डुप्लीकेट RC (खोई या खराब)", group: "vehicle" },
-  { slug: "rc-address-change", en: "Address change in RC", hi: "RC में पता बदलना", group: "vehicle" },
   { slug: "rc-correction", en: "Correction in RC (name, details)", hi: "RC में सुधार (नाम, जानकारी)", group: "vehicle" },
   { slug: "mobile-update", en: "Mobile number update in RC / DL", hi: "RC / DL में मोबाइल नंबर अपडेट", group: "vehicle" },
   { slug: "rc-renewal", en: "RC renewal (15-year private vehicle)", hi: "RC रिन्यूअल (15 साल पुरानी गाड़ी)", group: "vehicle" },
   { slug: "transfer-on-death", en: "Ownership transfer after owner's death", hi: "मालिक की मृत्यु के बाद नाम ट्रांसफर", group: "vehicle" },
-  { slug: "hypothecation-addition", en: "Add loan (hypothecation) to RC", hi: "RC में लोन (हाइपोथिकेशन) जोड़ना", group: "vehicle" },
   { slug: "re-registration-other-state", en: "Re-registration after moving state", hi: "दूसरे राज्य में दोबारा रजिस्ट्रेशन", group: "vehicle" },
   { slug: "bh-series", en: "BH series registration", hi: "BH सीरीज़ रजिस्ट्रेशन", group: "vehicle" },
-  { slug: "hsrp", en: "High security number plate (HSRP)", hi: "हाई सिक्योरिटी नंबर प्लेट (HSRP)", group: "vehicle" },
   { slug: "fancy-number", en: "VIP / choice number", hi: "VIP / पसंद का नंबर", group: "vehicle" },
   { slug: "vehicle-alteration", en: "Alteration (colour, CNG, engine) in RC", hi: "RC में बदलाव (रंग, CNG, इंजन)", group: "vehicle" },
-  { slug: "road-tax", en: "Road tax payment or refund", hi: "रोड टैक्स जमा या रिफंड", group: "vehicle" },
-  { slug: "challan", en: "Challan settlement", hi: "चालान निपटारा", group: "vehicle" },
   { slug: "rc-cancellation", en: "RC cancellation / scrapping", hi: "RC रद्द करना / स्क्रैप", group: "vehicle" },
   { slug: "learner-licence", en: "Learner licence", hi: "लर्नर लाइसेंस", group: "licence" },
   { slug: "driving-licence", en: "New driving licence", hi: "नया ड्राइविंग लाइसेंस", group: "licence" },
@@ -42,7 +36,7 @@ const INDIVIDUAL_WORKS: RtoWork[] = [
 ];
 
 // RC transfer, NOC and loan removal are asked by individuals too, so they sit with vehicle papers.
-const VEHICLE_SERVICE_SLUGS = new Set(["rc-transfer", "noc-other-state", "hypothecation-removal"]);
+const VEHICLE_SERVICE_SLUGS = new Set(["rc-transfer", "noc-other-state", "hypothecation-removal", "duplicate-rc", "rc-address-change", "hypothecation-addition", "road-tax", "hsrp", "challan"]);
 
 export const RTO_WORKS: RtoWork[] = [
   ...RTO_SERVICES.filter((s) => VEHICLE_SERVICE_SLUGS.has(s.slug)).map((s) => toWork(s.slug, "vehicle")),

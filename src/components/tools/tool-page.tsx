@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { SitePage } from "@/components/theme";
 import { getAllStates, hasMiningIntegration } from "@/data/vltd-india";
 import { BASE_URL, Breadcrumbs, FaqJsonLd, FaqList } from "@/components/landing/landing-shared";
 import { ContactLine } from "@/components/contact-line";
+import { GuideSections } from "@/components/guides/guide-sections";
+import type { GuideSection } from "@/data/guides";
 import type { ToolState } from "./vltd-tools";
 
 /** All states, priority order (RJ first), trimmed to what the client tools need. */
@@ -25,6 +28,7 @@ export default function ToolPage({
   faqs,
   lang = "en",
   twin,
+  notes,
   children,
 }: {
   path: string;
@@ -34,6 +38,8 @@ export default function ToolPage({
   faqs: { q: string; a: string }[];
   lang?: "en" | "hi";
   twin?: { href: string; label: string };
+  /** Long-form explanation under the tool: how to read the result, the rules behind it. */
+  notes?: GuideSection[];
   children: React.ReactNode;
 }) {
   const crumbs =
@@ -41,7 +47,7 @@ export default function ToolPage({
       ? [{ name: "होम", href: "/hi" }, { name: "मुफ्त टूल", href: "/tools" }, { name }]
       : [{ name: "Home", href: "/" }, { name: "Free Tools", href: "/tools" }, { name }];
   return (
-    <main lang={lang} className="min-h-screen bg-white text-gray-900">
+    <SitePage lang={lang}>
       <FaqJsonLd faqs={faqs} breadcrumbs={crumbs.map((c) => ({ name: c.name, item: `${BASE_URL}${c.href ?? path}` }))} />
       <script
         type="application/ld+json"
@@ -69,11 +75,16 @@ export default function ToolPage({
             </Link>
           )}
         </div>
-        <h1 className="mt-3 text-3xl sm:text-4xl font-black tracking-tight">{h1}</h1>
+        <h1 className="hm-h1 hm-page-title">{h1}</h1>
         <p className="mt-3 text-gray-700">{intro}</p>
         <div id="quick-lead" className="mt-8 scroll-mt-24">
           {children}
         </div>
+        {notes && notes.length > 0 && (
+          <div className="mt-12 max-w-3xl [&>section:first-child]:mt-0">
+            <GuideSections sections={notes} />
+          </div>
+        )}
         <FaqList faqs={faqs} />
         <ContactLine lang={lang} className="mt-6 text-gray-700" />
         <section className="mt-12">
@@ -88,6 +99,6 @@ export default function ToolPage({
           </div>
         </section>
       </div>
-    </main>
+    </SitePage>
   );
 }

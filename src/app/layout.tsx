@@ -1,30 +1,15 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { barlow, geistMono, inter } from "@/lib/fonts";
 import "./globals.css";
 import StickyContactBar from "@/components/sticky-contact-bar";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
 
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { LeadModalProvider } from "@/context/lead-modal-context";
 import { IsAppProvider } from "@/context/is-app-context";
 import AppDownloadBand from "@/components/app/app-download-band";
+import NewYearPopup from "@/components/app/new-year-popup";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.naviqbharat.com"),
@@ -93,7 +78,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} h-full antialiased`}
+      className={`${inter.variable} ${barlow.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -144,6 +129,7 @@ export default function RootLayout({
             <AppDownloadBand />
             <Footer />
             <StickyContactBar />
+            <NewYearPopup />
           </LeadModalProvider>
         </IsAppProvider>
       </body>

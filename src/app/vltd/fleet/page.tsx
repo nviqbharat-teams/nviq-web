@@ -28,7 +28,7 @@ const FAQS = [
 
 export default function FleetPage() {
   return (
-    <KitPage>
+    <KitPage theme="vltd">
       <JsonLdSchema
         pageTitle="Fleet VLTD fitment"
         description={DESCRIPTION}

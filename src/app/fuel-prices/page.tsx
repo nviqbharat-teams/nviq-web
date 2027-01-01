@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SitePage } from "@/components/theme";
 import Link from "next/link";
 import FuelTable from "@/components/home/fuel-table";
 import { fmtFuelDate, loadFuelPrices } from "@/lib/fuel-prices";
@@ -16,12 +17,12 @@ export default async function FuelPricesPage() {
   const data = await loadFuelPrices();
   const when = data ? fmtFuelDate(data.date) : "";
   return (
-    <main className="bg-white text-[#18202E]">
+    <SitePage>
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <p className="text-sm">
           <Link href="/" className="font-semibold text-[#1D5BD8] underline underline-offset-4">Home</Link> / Fuel prices
         </p>
-        <h1 className="mt-4 font-display text-3xl font-semibold leading-tight sm:text-5xl">Petrol and diesel price in every city today</h1>
+        <h1 className="hm-h1 hm-page-title">Petrol and diesel price in every city today</h1>
         {data ? (
           <>
             <p className="mt-4 text-slate-600">
@@ -33,6 +34,6 @@ export default async function FuelPricesPage() {
           <p className="mt-6 text-slate-600">Fuel prices are not available right now. Please check again in a few minutes.</p>
         )}
       </div>
-    </main>
+    </SitePage>
   );
 }

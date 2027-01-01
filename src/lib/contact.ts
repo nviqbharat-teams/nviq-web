@@ -5,8 +5,8 @@ export const SALES_TEL_HREF = `tel:${SALES_PHONE_E164}`;
 const SALES_WA_NUMBER = "919257038713";
 
 // All sales lines, shown together wherever numbers are listed (footer, Contact page, schema).
-// The first one is the main line used by call/WhatsApp buttons above.
-export const SALES_PHONES_DISPLAY = ["+91 92570 38713", "+91 92570 38711", "+91 92570 38712"] as const;
+// Listed in order 11, 12, 13. The call/WhatsApp buttons above use the main line (38713).
+export const SALES_PHONES_DISPLAY = ["+91 92570 38711", "+91 92570 38712", "+91 92570 38713"] as const;
 
 export function whatsappHref(message: string): string {
   return `https://wa.me/${SALES_WA_NUMBER}?text=${encodeURIComponent(message)}`;

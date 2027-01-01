@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { SitePage } from "@/components/theme";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -29,7 +30,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const seg = getSegment(c.segment);
   const state = getStateBySlug(c.stateSlug);
   return (
-    <main className="min-h-screen bg-white text-gray-900">
+    <SitePage>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -48,7 +49,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <div className="text-sm font-bold text-blue-700">
           {c.customer} · {c.city}{c.rtoCode ? ` (${c.rtoCode})` : ""} · {c.vehicles} vehicles
         </div>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-black tracking-tight">{c.title}</h1>
+        <h1 className="hm-h1 hm-page-title">{c.title}</h1>
         {c.photo && (
           <Image src={c.photo} alt={c.title} width={1200} height={675} className="mt-6 rounded-2xl border border-gray-200" />
         )}
@@ -77,6 +78,6 @@ export default async function CaseStudyPage({ params }: Props) {
           <QuickLeadForm topic={`Same as case study: ${c.title}`} source={`case_study_${c.slug}`} heading="Want the same for your vehicles?" />
         </div>
       </article>
-    </main>
+    </SitePage>
   );
 }

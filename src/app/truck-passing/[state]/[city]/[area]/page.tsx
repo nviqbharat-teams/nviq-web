@@ -93,7 +93,7 @@ export default async function TruckPassingAreaPage({ params }: Props) {
   const waMessage = `Hi NViQ, I need doorstep AIS 140 VLTD fitment at ${area.name}, ${city.name} for ${area.rtoCode} passing.`;
 
   return (
-    <KitPage>
+    <KitPage theme="vltd">
       <JsonLdSchema
         pageTitle={`${area.name} (${area.rtoCode}) Truck Passing & AIS 140 Fitment Center`}
         description={`Doorstep AIS 140 fitment at ${area.name}, ${city.name} under ${area.rtoCode} jurisdiction.`}

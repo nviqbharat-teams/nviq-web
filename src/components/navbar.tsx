@@ -1,48 +1,311 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+// ONE site header for every page: logo, VLTD | RTO Services | RTO Codes | Partners | More, the language
+// switch and one action button (its label follows the section: "Get price" on VLTD pages, "Send RTO inquiry"
+// on RTO pages; position and style never change). Menus are state-driven: they open on hover (mouse) or
+// click/Enter/Space, and close on outside click, Escape (focus goes back to the trigger), scroll and route
+// change. Phones get a full-height drawer with accordions and a fixed Call / WhatsApp bar.
+// Every link points at a page that exists; menus show the most-used links, the rest stay reachable from
+// the section pages ("View all").
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  BadgeCheck, BellRing, BookOpen, Briefcase, Bus, Car, ChevronDown, CircleAlert, CircleCheck, CircleHelp, ClipboardList,
+  Code2, FileCheck2, FilePlus2, FileText, Fuel, Gavel, GraduationCap, Handshake, Hash, History, IndianRupee, Info,
+  Landmark, LayoutGrid, Map, MapPin, Menu, MessageCircle, Phone, Pickaxe, Repeat, Route, Search, ShieldCheck, Smartphone, Truck,
+  Users, Wrench, X, Zap, type LucideIcon,
+} from "lucide-react";
 import logoImg from "@/app/logo.jpeg";
 
-import { useLeadModal } from "@/context/lead-modal-context";
 import { useIsApp } from "@/context/is-app-context";
-import { isHindiPath, isInquiryOnlyPath, languageTwinHref, pageCta, pageWhatsappHref } from "@/lib/nav-context";
-import { appPlayHref } from "@/lib/app-download";
-import GooglePlayBadge, { PlayLogo } from "@/components/app/google-play-badge";
+import { SALES_TEL_HREF } from "@/lib/contact";
+import { isChromelessPath, isHindiPath, isRtoPath, languageTwinHref, pageWhatsappHref } from "@/lib/nav-context";
 
-// `match`: path prefix that marks the link active, when it differs from href.
-type NavLink = { href: string; label: string; hint?: string; badge?: string; match?: string };
+type NavLeaf = { href: string; label: string };
+type NavGroup = { heading?: string; links: NavLeaf[] };
+/** `match`: path prefixes that mark the item active. */
+type NavItem = NavLeaf & { match: string[]; groups?: NavGroup[]; viewAll?: NavLeaf };
 
-// Ordered by buyer intent: the core paid offer first, then other services,
-// then the partner (earn) offer and free tools. Trust/info pages sit under "More".
-const PRIMARY_EN: NavLink[] = [
-  { href: "/vltd", label: "VLTD Fitment", hint: "AIS 140 & mines VLTD, live tracking included" },
-  { href: "/rto-services", label: "RTO Services", hint: "Fitness, transfer, NOC help" },
-  { href: "/rto-partner", label: "RTO Partner", hint: "Wholesale rates for RTO agents", badge: "Earn" },
-  { href: "/tools", label: "Free Tools", hint: "VLTD checker, price calculator" },
-];
-const MORE_EN: NavLink[] = [
-  { href: "/guides", label: "VLTD Guides", hint: "Vahan, certificate, renewal help" },
-  { href: "/services", label: "All Services", hint: "Everything we do, in one page" },
-  { href: "/case-studies", label: "Case Studies", hint: "Real fleets we've passed" },
-  { href: "/about", label: "About NViQ", hint: "Who we are" },
-  { href: "/contact", label: "Contact Us", hint: "Call, WhatsApp or visit" },
+const LINKS_EN: NavItem[] = [
+  {
+    href: "/rto-services", label: "RTO Services", match: ["/rto-services", "/hi/rto-services", "/rto-agent"],
+    groups: [
+      {
+        heading: "Permits",
+        links: [
+          { href: "/rto-services/national-permit", label: "National permit" },
+          { href: "/rto-services/goods-permit", label: "Goods carriage permit" },
+          { href: "/rto-services/tourist-permit", label: "All India tourist permit" },
+          { href: "/rto-services/taxi-permit", label: "Taxi / cab permit" },
+          { href: "/rto-services/bus-permit", label: "Bus permit" },
+        ],
+      },
+      {
+        heading: "Fitness & papers",
+        links: [
+          { href: "/rto-services/fitness-certificate", label: "Fitness certificate" },
+          { href: "/rto-services/commercial-vehicle-registration", label: "New vehicle registration" },
+          { href: "/rto-services/rc-transfer", label: "RC transfer" },
+          { href: "/rto-services/noc-other-state", label: "NOC for other state" },
+          { href: "/rto-services/hypothecation-removal", label: "Hypothecation removal" },
+        ],
+      },
+      {
+        heading: "Find help",
+        links: [
+          { href: "/rto-agent", label: "Find an RTO Agent" },
+          { href: "/rto-services", label: "All RTO services" },
+        ],
+      },
+    ],
+  },
+  { href: "/rto-code", label: "RTO Codes", match: ["/rto-code"] },
+  {
+    href: "/rto-partner", label: "Partners", match: ["/rto-partner", "/partner-badge"],
+    groups: [
+      {
+        heading: "For RTO agents & consultants",
+        links: [
+          { href: "/rto-partner", label: "Partner program" },
+          { href: "/rto-partner#apply", label: "Apply as a partner" },
+          { href: "/partner-badge", label: "Partner badge" },
+        ],
+      },
+    ],
+  },
+  {
+    href: "/guides", label: "More", match: ["/guides", "/hi/guides", "/tools", "/hi/tools", "/fuel-prices", "/about", "/case-studies", "/faq", "/contact", "/services"],
+    groups: [
+      {
+        heading: "Guides",
+        links: [
+          { href: "/guides", label: "Help guides" },
+        ],
+      },
+      {
+        heading: "Company",
+        links: [
+          { href: "/services", label: "All services" },
+          { href: "/about", label: "About NViQ" },
+          { href: "/case-studies", label: "Case studies" },
+          { href: "/faq", label: "FAQ" },
+          { href: "/contact", label: "Contact us" },
+        ],
+      },
+    ],
+  },
 ];
 
-const PRIMARY_HI: NavLink[] = [
-  { href: "/hi/vltd/rajasthan", match: "/hi/vltd", label: "VLTD फिटमेंट", hint: "AIS 140 डिवाइस और Vahan टैगिंग" },
-  { href: "/hi#rto-services", match: "/hi/rto-services", label: "RTO सेवाएं", hint: "फिटनेस, परमिट, पासिंग" },
-  { href: "/rto-partner", label: "RTO पार्टनर", hint: "RTO एजेंट के लिए होलसेल रेट", badge: "कमाएं" },
-  { href: "/tools", label: "फ्री टूल्स", hint: "VLTD चेकर, रेट कैलकुलेटर" },
+const LINKS_HI: NavItem[] = [
+  {
+    href: "/rto-services", label: "RTO सेवाएं", match: ["/rto-services", "/hi/rto-services", "/rto-agent"],
+    groups: [
+      {
+        heading: "परमिट",
+        links: [
+          { href: "/hi/rto-services/national-permit", label: "नेशनल परमिट" },
+          { href: "/hi/rto-services/goods-permit", label: "गुड्स कैरिज परमिट" },
+          { href: "/hi/rto-services/tourist-permit", label: "ऑल इंडिया टूरिस्ट परमिट" },
+          { href: "/hi/rto-services/taxi-permit", label: "टैक्सी / कैब परमिट" },
+          { href: "/hi/rto-services/bus-permit", label: "बस परमिट" },
+        ],
+      },
+      {
+        heading: "फिटनेस और वाहन के कागज़",
+        links: [
+          { href: "/hi/rto-services/fitness-certificate", label: "फिटनेस सर्टिफिकेट" },
+          { href: "/hi/rto-services/commercial-vehicle-registration", label: "नया वाहन रजिस्ट्रेशन" },
+          { href: "/hi/rto-services/rc-transfer", label: "RC ट्रांसफर" },
+          { href: "/hi/rto-services/noc-other-state", label: "दूसरे राज्य का NOC" },
+          { href: "/hi/rto-services/hypothecation-removal", label: "हाइपोथिकेशन हटवाना" },
+        ],
+      },
+      {
+        heading: "मदद",
+        links: [
+          { href: "/rto-agent", label: "RTO एजेंट खोजें" },
+          { href: "/rto-services", label: "सभी RTO सेवाएं" },
+        ],
+      },
+    ],
+  },
+  { href: "/rto-code", label: "RTO कोड", match: ["/rto-code"] },
+  {
+    href: "/rto-partner", label: "पार्टनर", match: ["/rto-partner", "/partner-badge"],
+    groups: [
+      {
+        heading: "RTO एजेंट और कंसल्टेंट के लिए",
+        links: [
+          { href: "/rto-partner", label: "पार्टनर प्रोग्राम" },
+          { href: "/rto-partner#apply", label: "पार्टनर के लिए आवेदन" },
+          { href: "/partner-badge", label: "पार्टनर बैज" },
+        ],
+      },
+    ],
+  },
+  {
+    href: "/hi/guides/vltd-kaise-lagwaye", label: "और", match: ["/guides", "/hi/guides", "/tools", "/hi/tools", "/fuel-prices", "/about", "/case-studies", "/faq", "/contact", "/services"],
+    groups: [
+      {
+        heading: "गाइड",
+        links: [
+          { href: "/hi/guides/vltd-kaise-lagwaye", label: "VLTD कैसे लगवाएं" },
+          { href: "/guides", label: "VLTD हेल्प गाइड" },
+        ],
+      },
+      {
+        heading: "कंपनी",
+        links: [
+          { href: "/services", label: "सभी सेवाएं" },
+          { href: "/about", label: "NViQ के बारे में" },
+          { href: "/case-studies", label: "केस स्टडी" },
+          { href: "/faq", label: "सवाल-जवाब" },
+          { href: "/contact", label: "संपर्क करें" },
+        ],
+      },
+    ],
+  },
 ];
-const MORE_HI: NavLink[] = [
-  { href: "/hi/guides/what-is-vltd", match: "/hi/guides", label: "VLTD गाइड", hint: "Vahan, सर्टिफिकेट, फिटनेस" },
-  { href: "/case-studies", label: "केस स्टडी", hint: "जिन फ्लीट की पासिंग कराई" },
-  { href: "/about", label: "हमारे बारे में", hint: "NViQ कौन है" },
-  { href: "/contact", label: "संपर्क करें", hint: "कॉल, WhatsApp या विज़िट" },
+
+// VLTD side only: the three-column Vehicle Services menu plus About and Contact, placed before "More".
+const TAIL_EN: NavItem[] = [
+  {
+    href: "/vltd", label: "Vehicle Services", match: ["/vltd", "/hi/vltd", "/trucks", "/truck-passing", "/tools", "/hi/tools", "/fuel-prices", "/services"],
+    groups: [
+      {
+        heading: "VLTD",
+        links: [
+          { href: "/vltd", label: "VLTD fitment & tagging" },
+          { href: "/vltd#tracking", label: "Live tracking" },
+          { href: "/vltd/fleet", label: "Fleet VLTD" },
+          { href: "/vltd#states", label: "State & RTO" },
+          { href: "/vltd", label: "View all VLTD pages" },
+        ],
+      },
+      {
+        heading: "RTO services",
+        links: [
+          { href: "/rto-services/fitness-certificate", label: "Fitness certificate" },
+          { href: "/rto-services/national-permit", label: "National permit" },
+          { href: "/rto-services/rc-transfer", label: "RC transfer" },
+          { href: "/rto-services/noc-other-state", label: "NOC for other state" },
+          { href: "/rto-services", label: "All RTO services" },
+        ],
+      },
+      {
+        heading: "Tools",
+        links: [
+          { href: "/tools/ais-140-checker", label: "VLTD check" },
+          { href: "/tools/vltd-price", label: "Today's price" },
+          { href: "/tools/fitness-checklist", label: "Fitness checklist" },
+          { href: "/tools/challan-fine-estimator", label: "Challan estimator" },
+          { href: "/fuel-prices", label: "Fuel prices" },
+          { href: "/tools", label: "All free tools" },
+        ],
+      },
+    ],
+  },
+  { href: "/about", label: "About", match: ["/about", "/case-studies"] },
+  { href: "/contact", label: "Contact", match: ["/contact"] },
 ];
+const TAIL_HI: NavItem[] = [
+  {
+    href: "/hi/vltd/rajasthan", label: "वाहन सेवाएं", match: ["/vltd", "/hi/vltd", "/trucks", "/truck-passing", "/tools", "/hi/tools", "/fuel-prices", "/services"],
+    groups: [
+      {
+        heading: "VLTD",
+        links: [
+          { href: "/hi/vltd/rajasthan", label: "VLTD फिटमेंट और टैगिंग" },
+          { href: "/vltd#tracking", label: "लाइव ट्रैकिंग" },
+          { href: "/vltd/fleet", label: "फ्लीट VLTD" },
+          { href: "/vltd#states", label: "राज्य और RTO" },
+          { href: "/hi/vltd/rajasthan", label: "सभी VLTD पेज देखें" },
+        ],
+      },
+      {
+        heading: "RTO सेवाएं",
+        links: [
+          { href: "/hi/rto-services/fitness-certificate", label: "फिटनेस सर्टिफिकेट" },
+          { href: "/hi/rto-services/national-permit", label: "नेशनल परमिट" },
+          { href: "/hi/rto-services/rc-transfer", label: "RC ट्रांसफर" },
+          { href: "/hi/rto-services/noc-other-state", label: "दूसरे राज्य का NOC" },
+          { href: "/rto-services", label: "सभी RTO सेवाएं" },
+        ],
+      },
+      {
+        heading: "टूल",
+        links: [
+          { href: "/tools/ais-140-checker", label: "VLTD जांच" },
+          { href: "/tools/vltd-price", label: "आज का रेट" },
+          { href: "/tools/fitness-checklist", label: "फिटनेस चेकलिस्ट" },
+          { href: "/tools/challan-fine-estimator", label: "चालान अनुमान" },
+          { href: "/fuel-prices", label: "ईंधन के दाम" },
+          { href: "/tools", label: "सभी मुफ्त टूल" },
+        ],
+      },
+    ],
+  },
+  { href: "/about", label: "हमारे बारे में", match: ["/about", "/case-studies"] },
+  { href: "/contact", label: "संपर्क", match: ["/contact"] },
+];
+
+// Icon for a menu link, picked from its path so the menu data above stays plain.
+const ICONS: [RegExp, LucideIcon][] = [
+  [/^\/vltd\/vehicle\/(school-bus|private-bus|tourist-bus)/, Bus],
+  [/^\/vltd\/vehicle\/(taxi|app-cab|private-as-taxi)/, Car],
+  [/^\/vltd\/vehicle\/maxi-cab/, Users],
+  [/^\/vltd\/vehicle\/(national-permit-truck)/, Truck],
+  [/^\/vltd\/vehicle\/mining-truck/, Pickaxe],
+  [/^\/vltd\/vehicle\/pre-2019-psv/, History],
+  [/^\/vltd\/vehicle\/ev-permit-exempt/, Zap],
+  [/^\/vltd#tracking/, MapPin],
+  [/^\/vltd#states/, Map],
+  [/^\/vltd\/fleet|^\/trucks/, Truck],
+  [/^\/truck-passing/, Route],
+  [/^\/hi\/vltd|^\/vltd/, ShieldCheck],
+  [/ais-140-checker/, CircleCheck],
+  [/panic-button/, BellRing],
+  [/vltd-price/, IndianRupee],
+  [/fitness-checklist/, ClipboardList],
+  [/challan/, Gavel],
+  [/vltd-not-showing|vltd-kaise/, CircleAlert],
+  [/^\/(hi\/)?guides/, BookOpen],
+  [/^\/tools/, Wrench],
+  [/fitness-certificate/, FileCheck2],
+  [/goods-permit/, FileText],
+  [/commercial-vehicle-registration/, FilePlus2],
+  [/rc-transfer|noc-other-state/, Repeat],
+  [/hypothecation/, Landmark],
+  [/^\/(hi\/)?rto-services/, FileCheck2],
+  [/^\/services/, LayoutGrid],
+  [/^\/rto-partner/, Handshake],
+  [/^\/(hi\/)?rto-services$/, LayoutGrid],
+  [/national-permit|tourist-permit|taxi-permit|bus-permit/, FileText],
+  [/^\/partner-badge/, BadgeCheck],
+  [/^\/fuel-prices/, Fuel],
+  [/^\/rto-code/, Hash],
+  [/^\/rto-agent/, Search],
+  [/^\/about/, Info],
+  [/^\/case-studies/, Briefcase],
+  [/^\/faq/, CircleHelp],
+  [/^\/contact/, Phone],
+];
+function ItemIcon({ link }: { link: NavLeaf }) {
+  return (
+    <span className="flex size-7 flex-none items-center justify-center rounded-md bg-brand-50 text-brand-700 transition-colors group-hover/item:bg-brand-600 group-hover/item:text-white">
+      {React.createElement(iconFor(link), { className: "size-4", "aria-hidden": true })}
+    </span>
+  );
+}
+function iconFor(l: NavLeaf): LucideIcon {
+  // API and Schools Specific both go to /contact, so tell them apart by label.
+  if (l.label === "API") return Code2;
+  if (/School|स्कूल/.test(l.label) && l.href === "/contact") return GraduationCap;
+  if (/Tracking|ट्रैकिंग/.test(l.label) && l.href === "/contact") return Smartphone;
+  return ICONS.find(([re]) => re.test(l.href))?.[1] ?? ShieldCheck;
+}
 
 interface NavbarProps {
   /** Whether the navbar should be fixed to the top (default: true) */
@@ -51,284 +314,257 @@ interface NavbarProps {
 
 export default function Navbar({ fixed = true }: NavbarProps) {
   const pathname = usePathname();
+  const isApp = useIsApp();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
-  const { openLeadModal } = useLeadModal();
+  // Desktop dropdown that is open (by label), and the mobile accordion that is open (null = follow the active page).
+  const [open, setOpen] = useState<string | null>(null);
+  const [openAcc, setOpenAcc] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const hoverAt = useRef(0); // a click right after a hover-open must not close the menu again
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Close mobile menu on route change
+  // Close everything on route change
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) {
     setLastPath(pathname);
     setMenuOpen(false);
-    setMoreOpen(false);
+    setOpenAcc(null);
+    setOpen(null);
   }
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
-  const linkActive = (l: NavLink) => isActive(l.match ?? l.href);
+  // Dropdowns: close on outside press, Escape (focus returns to the trigger) and page scroll.
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setOpen(null);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(null);
+      navRef.current?.querySelector<HTMLElement>(`[data-menu="${open}"]`)?.focus();
+    };
+    const onScroll = () => setOpen(null);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [open]);
+
+  // Mobile drawer: lock page scroll, close on Escape.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
+  const hoverOpen = useCallback((label: string, e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(hoverTimer.current);
+    hoverAt.current = Date.now();
+    setOpen(label);
+  }, []);
+  const hoverClose = useCallback((e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => setOpen(null), 150);
+  }, []);
 
   const isHindi = isHindiPath(pathname);
-  const primary = isHindi ? PRIMARY_HI : PRIMARY_EN;
-  const more = isHindi ? MORE_HI : MORE_EN;
-  const moreActive = more.some(linkActive);
+  const rto = isRtoPath(pathname) || /^\/(hi\/)?(rto-code|partner-badge)(\/|$)/.test(pathname);
+    const allLinks = isHindi ? LINKS_HI : LINKS_EN;
+  // RTO pages: the mirror image, so the VLTD item is left out.
+  // VLTD side: Vehicle Services, About, Contact, More. RTO side: only RTO Services, RTO Codes, Partners.
+  const tail = isHindi ? TAIL_HI : TAIL_EN;
+  const links = rto
+    ? allLinks.filter((l) => /^\/rto-/.test(l.href))
+    : [...tail, ...allLinks.filter((l) => l.href.includes("/guides"))];
+  const isActive = (l: NavLeaf) => {
+    const p = l.href.split("#")[0];
+    return pathname === p;
+  };
+  const itemActive = (l: NavItem) => l.match.some((m) => pathname === m || pathname.startsWith(m + "/"));
+  const activeLabel = links.find(itemActive)?.label;
   const langHref = languageTwinHref(pathname);
-  const cta = pageCta(pathname, isHindi);
-  const waHref = pageWhatsappHref(pathname, isHindi);
-  const inquiryOnly = isInquiryOnlyPath(pathname);
-  const t = isHindi
-    ? { more: "और", wa: "WhatsApp", app: "ऐप", appMenu: "लाइव ट्रैकिंग ऐप: अपनी गाड़ी फ़ोन पर देखें", lang: "English", tagline: "AIS 140 VLTD फिटमेंट", trust: ["राजस्थान VLTS पोर्टल पर अप्रूव्ड वेंडर", "Vahan पर टैगिंग", "घर/यार्ड पर फिटमेंट"] }
-    : { more: "More", wa: "WhatsApp", app: "Get App", appMenu: "Live tracking app: watch your vehicle on your phone", lang: "हिंदी", tagline: "AIS 140 VLTD fitment", trust: ["Approved vendor on the Rajasthan VLTS portal", "Tagged on Vahan", "Doorstep fitment at your yard"] };
+  const wa = pageWhatsappHref(pathname, isHindi);
 
-  const ctaClass = "items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-lg transition-all duration-200";
-  const renderCta = (className: string, onDone?: () => void) =>
-    cta.kind === "link" ? (
-      <a href={cta.href} onClick={onDone} className={`${ctaClass} ${className}`}>{cta.label}</a>
-    ) : (
-      <button type="button" onClick={() => { onDone?.(); openLeadModal("starter"); }} className={`${ctaClass} ${className}`}>
-        {cta.label}
-      </button>
-    );
+  // One button, same place and style everywhere. It jumps to the other business: RTO work from VLTD pages, VLTD from RTO pages.
+  const ctaLabel = rto ? (isHindi ? "VLTD चाहिए?" : "Want VLTD?") : isHindi ? "RTO का काम चाहिए?" : "Want RTO work?";
+  const ctaFallback = rto ? (isHindi ? "/hi" : "/") : "/rto-services";
+  const onCta = () => setMenuOpen(false);
+  const ctaClass =
+    "min-h-11 items-center justify-center whitespace-nowrap rounded-lg bg-brand-600 px-4 text-sm font-bold text-white transition-colors hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600";
+  const tagline = !rto ? (isHindi ? "VLTD और GPS ट्रैकिंग" : "VLTD & vehicle tracking") : isHindi ? "RTO सेवाएं" : "RTO services";
 
-  const isContactPage = pathname === "/contact";
-  const isApp = useIsApp();
+  if (isApp || pathname.startsWith("/live/") || isChromelessPath(pathname)) return null;
 
-  if (isApp || pathname.startsWith("/live/")) return null;
+  const linkCls = (active: boolean) =>
+    `inline-flex min-h-11 items-center rounded-lg px-3 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-brand-600 ${active ? "bg-brand-50 text-brand-700" : "text-navy-900 hover:bg-surface"}`;
+  const accOpen = (l: NavItem) => (openAcc ?? activeLabel) === l.label;
 
   return (
-    <div data-app-hide="true" className={isContactPage ? "hidden md:block" : undefined}>
-      <div className={fixed ? "fixed top-0 left-0 right-0 z-50 flex flex-col" : "relative w-full z-50 flex flex-col"}>
-        {/* Dim the page behind the open mobile menu; tap to close */}
-        {menuOpen && (
-          <button
-            type="button"
-            aria-label="Close menu"
-            tabIndex={-1}
-            onClick={() => setMenuOpen(false)}
-            className="xl:hidden fixed inset-0 bg-gray-900/40"
-          />
-        )}
-
-        <header
-          className={`relative transition-all duration-300 ${menuOpen
-            ? "bg-white"
-            : scrolled
-            ? "bg-white/95 backdrop-blur-md shadow-[0_1px_20px_rgba(0,0,0,0.06)] border-b border-black/[0.05]"
-            : "bg-white/80 backdrop-blur-sm"
-            }`}
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between h-16">
-
-              {/* Logo */}
-              <Link href="/" className="flex items-center gap-2.5 flex-shrink-0">
-                <Image src={logoImg} alt="NViQ Logo" width={32} height={32} className="object-cover rounded-sm" priority suppressHydrationWarning />
+    <div data-app-hide="true" className={pathname === "/contact" ? "hidden md:block" : undefined}>
+      <div className={fixed ? "fixed left-0 right-0 top-0 z-50 flex flex-col" : "relative z-50 flex w-full flex-col"}>
+        <header className="relative border-b border-line bg-white">
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex h-16 items-center justify-between gap-2">
+              <Link href={isHindi ? "/hi" : "/"} className="flex flex-shrink-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-brand-600">
+                <Image src={logoImg} alt="NViQ Bharat logo" width={44} height={44} className="h-11 w-11 flex-none object-contain" priority suppressHydrationWarning />
                 <span className="flex flex-col leading-none">
-                  <span className="text-[17px] font-black tracking-tight text-gray-900">
-                    NV<span className="text-blue-600">i</span>Q
+                  <span className="text-xl font-black tracking-tight text-navy-900">
+                    NV<span className="text-brand-600">i</span>Q
                   </span>
-                  <span className="mt-1 hidden min-[360px]:flex items-center gap-1 text-[10px] font-semibold text-emerald-700 whitespace-nowrap">
-                    <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M3 8.5l3 3 7-7" />
-                    </svg>
-                    {t.tagline}
-                  </span>
+                  <span className="mt-1 hidden items-center gap-1 whitespace-nowrap text-[11px] font-semibold text-success-700 min-[360px]:flex">{tagline}</span>
                 </span>
               </Link>
 
-              {/* Desktop Nav */}
-              <nav className="hidden xl:flex items-center gap-0.5" aria-label="Main navigation">
-                {primary.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    title={link.hint}
-                    className={`relative inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-2 text-sm font-semibold rounded-lg transition-colors ${linkActive(link)
-                      ? "text-blue-700 bg-blue-50"
-                      : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"
-                      }`}
-                  >
-                    {link.label}
-                    {link.badge && (
-                      <span className="rounded-full bg-emerald-100 px-1.5 py-px text-[10px] font-bold text-emerald-700">
-                        {link.badge}
-                      </span>
-                    )}
-                  </Link>
-                ))}
-
-                {/* More dropdown */}
-                <div
-                  className="relative"
-                  onMouseEnter={() => setMoreOpen(true)}
-                  onMouseLeave={() => setMoreOpen(false)}
-                >
-                  <button
-                    type="button"
-                    aria-haspopup="true"
-                    aria-expanded={moreOpen}
-                    onClick={() => setMoreOpen((o) => !o)}
-                    className={`inline-flex items-center gap-1 whitespace-nowrap px-3 py-2 text-sm font-semibold rounded-lg transition-colors ${moreActive || moreOpen
-                      ? "text-blue-700 bg-blue-50"
-                      : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"
-                      }`}
-                  >
-                    {t.more}
-                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`transition-transform ${moreOpen ? "rotate-180" : ""}`}>
-                      <path d="M4 6l4 4 4-4" />
-                    </svg>
-                  </button>
-                  {moreOpen && (
-                    <div className="absolute right-0 top-full pt-2 w-64">
-                      <div className="rounded-xl border border-gray-100 bg-white p-2 shadow-xl">
-                        {more.map((link) => (
-                          <Link
-                            key={link.href}
-                            href={link.href}
-                            className={`block rounded-lg px-3 py-2.5 transition-colors ${linkActive(link) ? "bg-blue-50" : "hover:bg-gray-50"}`}
-                          >
-                            <span className={`block text-sm font-semibold ${linkActive(link) ? "text-blue-700" : "text-gray-900"}`}>{link.label}</span>
-                            {link.hint && <span className="block text-xs text-gray-500">{link.hint}</span>}
-                          </Link>
-                        ))}
+              {/* Desktop */}
+              <nav ref={navRef} className="hidden h-full items-center gap-1 lg:flex" aria-label="Main navigation">
+                {links.map((l) =>
+                  l.groups ? (
+                    <div key={l.label} className="flex h-full items-center" onPointerEnter={(e) => hoverOpen(l.label, e)} onPointerLeave={hoverClose}>
+                      <button
+                        type="button"
+                        data-menu={l.label}
+                        aria-haspopup="true"
+                        aria-expanded={open === l.label}
+                        aria-controls={`menu-${l.label}`}
+                        onClick={() => setOpen((cur) => (cur === l.label && Date.now() - hoverAt.current > 500 ? null : l.label))}
+                        className={`${linkCls(itemActive(l))} gap-1`}
+                      >
+                        {l.label}
+                        <ChevronDown className={`size-4 transition-transform ${open === l.label ? "rotate-180" : ""}`} aria-hidden="true" />
+                      </button>
+                      <div id={`menu-${l.label}`} hidden={open !== l.label} className="absolute inset-x-4 top-full z-50 pt-1 sm:inset-x-6 lg:inset-x-8">
+                        <div className="mx-auto w-fit max-w-full overflow-y-auto rounded-xl border border-line bg-white p-3 shadow-lg" style={{ maxHeight: "calc(100dvh - 5rem)" }}>
+                          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+                            {l.groups.map((g) => (
+                              <div key={g.heading} className="w-64 min-w-0">
+                                {g.heading && <p className="px-3 pb-1 pt-1 text-sm font-bold text-slate-600">{g.heading}</p>}
+                                {g.links.map((c) => (
+                                  <Link key={c.label} href={c.href} onClick={() => setOpen(null)} className="group/item flex min-h-10 items-center gap-2.5 rounded-lg px-2 py-1 text-sm font-semibold leading-snug text-navy-900 hover:bg-surface focus-visible:outline-2 focus-visible:outline-brand-600">
+                                    <ItemIcon link={c} />
+                                    {c.label}
+                                  </Link>
+                                ))}
+                              </div>
+                            ))}
+                          </div>
+                          {l.viewAll && (
+                            <div className="mt-2 border-t border-line pt-2 text-center">
+                              <Link href={l.viewAll.href} onClick={() => setOpen(null)} className="inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-bold text-brand-700 hover:bg-surface focus-visible:outline-2 focus-visible:outline-brand-600">
+                                {l.viewAll.label}
+                              </Link>
+                            </div>
+                          )}
+                        </div>
                       </div>
                     </div>
-                  )}
-                </div>
+                  ) : (
+                    <Link key={l.href} href={l.href} aria-current={isActive(l) ? "page" : undefined} className={linkCls(itemActive(l))}>
+                      {l.label}
+                    </Link>
+                  ),
+                )}
               </nav>
 
-              {/* Actions */}
               <div className="flex items-center gap-2">
                 <Link
                   href={langHref}
                   hrefLang={isHindi ? "en" : "hi"}
                   aria-label={isHindi ? "Switch to English" : "हिंदी में देखें"}
-                  className="inline-flex items-center rounded-full border border-gray-200 px-2.5 py-1 text-xs font-bold text-gray-700 hover:border-blue-400 hover:text-blue-700"
+                  className="inline-flex min-h-11 items-center rounded-full border border-line px-3 text-sm font-bold text-navy-900 hover:border-brand-600 focus-visible:outline-2 focus-visible:outline-brand-600"
                 >
-                  {t.lang}
+                  {isHindi ? "English" : "हिंदी"}
                 </Link>
-
-                {!inquiryOnly && (
-                <a
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t.wa}
-                  title={t.wa}
-                  className="hidden xl:flex items-center justify-center w-9 h-9 rounded-lg bg-[#25D366]/10 text-[#128C7E] hover:bg-[#25D366]/20"
-                >
-                  <WhatsAppIcon />
-                </a>
-                )}
-
-                {!inquiryOnly && (
-                <a
-                  href={appPlayHref("navbar", isHindi ? "hi" : "en")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-track="app_navbar"
-                  className="hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-black px-3 py-2 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  <PlayLogo className="h-4 w-4" />
-                  {t.app}
-                </a>
-                )}
-
-                {renderCta("hidden xl:inline-flex whitespace-nowrap px-4 py-2 shadow-sm hover:shadow-md hover:-translate-y-0.5")}
-
-                {/* Hamburger */}
+                <Link href={ctaFallback} onClick={onCta} className={`${ctaClass} hidden lg:inline-flex`}>
+                  {ctaLabel}
+                </Link>
                 <button
                   type="button"
-                  className="xl:hidden flex items-center justify-center w-9 h-9 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
+                  className="flex size-11 items-center justify-center rounded-lg text-navy-900 hover:bg-surface focus-visible:outline-2 focus-visible:outline-brand-600 lg:hidden"
                   aria-label={menuOpen ? "Close menu" : "Open menu"}
                   aria-expanded={menuOpen}
+                  aria-controls="mobile-menu"
                   onClick={() => setMenuOpen((o) => !o)}
                 >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                    {menuOpen ? (
-                      <path d="M6 6l12 12M18 6L6 18" />
-                    ) : (
-                      <>
-                        <path d="M4 6h16" />
-                        <path d="M4 12h16" />
-                        <path d="M4 18h16" />
-                      </>
-                    )}
-                  </svg>
+                  {menuOpen ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
                 </button>
               </div>
             </div>
           </div>
-
-          {/* Mobile Dropdown */}
-          {menuOpen && (
-            <div className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-gray-100 bg-white px-4 py-4 shadow-lg">
-              {/* Primary action first: what most visitors came for */}
-              {renderCta("flex w-full px-3 py-3", () => setMenuOpen(false))}
-              <ul className="mt-3 mb-3 space-y-1 px-1 text-xs text-gray-600">
-                {t.trust.map((line) => (
-                  <li key={line} className="flex items-center gap-1.5">
-                    <span className="text-emerald-600" aria-hidden="true">✓</span>
-                    {line}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex flex-col gap-1">
-                {primary.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    className={`rounded-lg px-4 py-2.5 transition-colors ${linkActive(link) ? "bg-blue-50" : "hover:bg-gray-50"}`}
-                  >
-                    <span className={`flex items-center gap-2 text-sm font-semibold ${linkActive(link) ? "text-blue-700" : "text-gray-900"}`}>
-                      {link.label}
-                      {link.badge && (
-                        <span className="rounded-full bg-emerald-100 px-1.5 py-px text-[10px] font-bold text-emerald-700">{link.badge}</span>
-                      )}
-                    </span>
-                    {link.hint && <span className="block text-xs text-gray-500">{link.hint}</span>}
-                  </Link>
-                ))}
-              </div>
-
-              <div className="mt-3 pt-3 border-t border-gray-100 flex flex-wrap gap-x-4 gap-y-2 px-4 text-sm">
-                {more.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    className={linkActive(link) ? "font-semibold text-blue-700" : "text-gray-600 hover:text-gray-900"}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-
-              {!inquiryOnly && (
-                <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-[#0B1220] p-3">
-                  <p className="text-sm font-semibold leading-snug text-white">{t.appMenu}</p>
-                  <GooglePlayBadge placement="mobile_menu" hindi={isHindi} size="sm" onDark />
-                </div>
-              )}
-            </div>
-          )}
         </header>
+
+        {/* Mobile drawer: full height under the header, accordions, fixed Call / WhatsApp bar */}
+        {menuOpen && (
+          <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-50 flex flex-col bg-white lg:hidden">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-4 pb-6 pt-3">
+              <div className="flex flex-col gap-1">
+                {links.map((l) =>
+                  l.groups ? (
+                    <div key={l.label}>
+                      <button
+                        type="button"
+                        aria-expanded={accOpen(l)}
+                        aria-controls={`acc-${l.label}`}
+                        onClick={() => setOpenAcc(accOpen(l) ? "" : l.label)}
+                        className={`${linkCls(itemActive(l))} w-full justify-between gap-2`}
+                      >
+                        {l.label}
+                        <ChevronDown className={`size-4 transition-transform ${accOpen(l) ? "rotate-180" : ""}`} aria-hidden="true" />
+                      </button>
+                      <div id={`acc-${l.label}`} hidden={!accOpen(l)} className="flex flex-col gap-1 pb-2">
+                        {l.groups.map((g) => (
+                          <div key={g.heading} className="flex flex-col gap-1">
+                            {g.heading && <span className="px-3 pt-2 text-sm font-bold text-slate-600">{g.heading}</span>}
+                            {g.links.map((c) => (
+                              <Link key={c.label} href={c.href} onClick={() => setMenuOpen(false)} className={`${linkCls(false)} gap-2.5 pl-4 text-sm`}>
+                                <ItemIcon link={c} />
+                                {c.label}
+                              </Link>
+                            ))}
+                          </div>
+                        ))}
+                        {l.viewAll && (
+                          <Link href={l.viewAll.href} onClick={() => setMenuOpen(false)} className={`${linkCls(false)} pl-4 text-sm font-bold text-brand-700`}>
+                            {l.viewAll.label}
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  ) : (
+                    <Link key={l.href} href={l.href} onClick={() => setMenuOpen(false)} aria-current={isActive(l) ? "page" : undefined} className={linkCls(itemActive(l))}>
+                      {l.label}
+                    </Link>
+                  ),
+                )}
+              </div>
+              <Link href={ctaFallback} onClick={onCta} className={`${ctaClass} mt-4 flex w-full`}>
+                {ctaLabel}
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-2 border-t border-line bg-white p-2" style={{ paddingBottom: "calc(0.5rem + env(safe-area-inset-bottom))" }}>
+              <a href={SALES_TEL_HREF} data-track="drawer_call" className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-navy-900 text-sm font-bold text-white">
+                <Phone className="size-5" aria-hidden="true" />
+                {isHindi ? "कॉल करें" : "Call"}
+              </a>
+              <a href={wa} target="_blank" rel="noopener noreferrer" data-track="drawer_whatsapp" className="flex min-h-12 items-center justify-center gap-2 rounded-lg text-sm font-bold text-emerald-700 ring-1 ring-inset ring-emerald-600">
+                <MessageCircle className="size-5" aria-hidden="true" />
+                WhatsApp
+              </a>
+            </div>
+          </div>
+        )}
       </div>
     </div>
-  );
-}
-
-function WhatsAppIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.46 9.48-9.46a9.4 9.4 0 0 1 6.7 2.78 9.4 9.4 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.53A11.33 11.33 0 0 0 12.04.63C5.76.63.65 5.74.65 12.02c0 2 .52 3.96 1.52 5.69L.55 23.63l6.05-1.59a11.38 11.38 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.34-8.07z" />
-    </svg>
   );
 }

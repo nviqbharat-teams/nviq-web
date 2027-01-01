@@ -56,10 +56,11 @@ export default function VehicleHelpView({ svc, lang }: { svc: VehicleHelp; lang:
   const isEnChallanHelp = svc.slug === "challan-help" && lang === "en";
 
   return (
-    <KitPage>
+    <KitPage theme="rto">
       <div lang={hi ? "hi" : undefined}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
         <PageHero
+          tone="light"
           crumbs={[{ name: hi ? "होम" : "Home", href: prefix || "/" }, { name: hi ? "सेवाएं" : "Services", href: "/services" }, { name: c.short }]}
           eyebrow={c.eyebrow}
           title={c.h1}

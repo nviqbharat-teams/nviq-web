@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { canActivate } from "@/lib/approvals";
 import { rtoLabel } from "@/lib/rto-label";
-import { ChevronRight, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { ORGANIZATION_LD, whatsappHref } from "@/lib/contact";
 import {
   getAllStates,
@@ -10,7 +10,7 @@ import {
   FOCUS_STATE_CODES,
   type StateData,
 } from "@/data/vltd-india";
-import { HeroEyebrow, HeroHeadline, HeroIntro } from "@/components/hero/hero-text";
+import { Breadcrumbs as ThemeCrumbs, PageHero as ThemeHero } from "@/components/theme";
 
 export const BASE_URL = "https://www.naviqbharat.com";
 
@@ -24,22 +24,9 @@ export function getPriorityStates(): StateData[] {
 
 export function Breadcrumbs({ items }: { items: { name: string; href?: string }[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="border-b border-gray-100 bg-gray-50/80">
-      <ol className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 text-xs text-gray-500 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
-        {items.map((b, i) => (
-          <li key={b.name} className="flex items-center gap-1.5">
-            {i > 0 && <ChevronRight className="h-3 w-3 shrink-0" aria-hidden="true" />}
-            {b.href ? (
-              <Link href={b.href} className="hover:text-gray-900 transition-colors">
-                {b.name}
-              </Link>
-            ) : (
-              <span aria-current="page" className="text-blue-600 font-bold">{b.name}</span>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <div className="hm-crumbbar">
+      <ThemeCrumbs items={items} light />
+    </div>
   );
 }
 
@@ -61,34 +48,20 @@ export function LandingHero({
   whatsappLabel?: string;
 }) {
   return (
-    <section className="border-b border-gray-200 bg-gradient-to-b from-blue-50/60 via-white to-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-7 sm:py-10 md:py-14 grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
-        <div className="lg:col-span-3">
-          <HeroEyebrow tone="light">{badge}</HeroEyebrow>
-          <HeroHeadline
-            tone="light"
-            title={title}
-            className="mt-4 text-[28px] font-extrabold leading-[1.15] tracking-tight text-gray-900 sm:text-4xl sm:font-black"
-          />
-          <HeroIntro tone="light" className="mt-3 sm:mt-4 sm:text-base!">{intro}</HeroIntro>
-          {whatsappMessage && (
-          <div className="mt-5 flex gap-2 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">
-            <a
-              href={whatsappHref(whatsappMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 py-3 text-sm font-bold text-white shadow-md hover:bg-emerald-700 sm:px-5"
-            >
-              <MessageCircle className="h-4 w-4" /> {whatsappLabel ?? "WhatsApp for Price"}
-            </a>
-          </div>
-          )}
-        </div>
-        <div id="quick-lead" className="lg:col-span-2 scroll-mt-24">
-          {children}
-        </div>
-      </div>
-    </section>
+    <ThemeHero
+      label={badge}
+      title={title}
+      intro={intro}
+      actions={
+        whatsappMessage ? (
+          <a href={whatsappHref(whatsappMessage)} target="_blank" rel="noopener noreferrer" className="hm-btn hm-btn--ghost">
+            <MessageCircle aria-hidden="true" /> {whatsappLabel ?? "WhatsApp for Price"}
+          </a>
+        ) : undefined
+      }
+    >
+      {children}
+    </ThemeHero>
   );
 }
 
@@ -102,28 +75,21 @@ export function StateLinks({
   currentSlug?: string;
 }) {
   return (
-    <section className="mt-12">
-      <h2 className="text-lg font-black text-gray-900 mb-3">{title}</h2>
-      <div className="flex flex-wrap gap-2">
+    <section className="hm-block">
+      <h2 className="hm-block-h">{title}</h2>
+      <ul className="hm-chips">
         {getPriorityStates().map((s) => (
-          <Link
-            key={s.slug}
-            href={hrefFor(s.slug)}
-            className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors ${
-              s.slug === currentSlug
-                ? "border-blue-600 bg-blue-600 text-white"
-                : "border-gray-300 bg-white text-gray-800 hover:border-blue-400"
-            }`}
-          >
-            {s.name}
-          </Link>
+          <li key={s.slug}>
+            <Link href={hrefFor(s.slug)} aria-current={s.slug === currentSlug ? "page" : undefined}>
+              {s.name}
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
 
-/** Up to `limit` RTO links in a state (internal links into the /vltd RTO pages). */
 export function StateRtoLinks({ state, limit = 16 }: { state: StateData; limit?: number }) {
   if (!canActivate(state.slug)) return null; // those RTO pages redirect to the state page
   const rtos = state.cities.flatMap((c) => c.rtos.map((r) => ({ c, r }))).slice(0, limit);
@@ -158,16 +124,13 @@ export function StateRtoLinks({ state, limit = 16 }: { state: StateData; limit?:
 
 export function FaqList({ faqs, title = "Frequently asked questions" }: { faqs: { q: string; a: string }[]; title?: string }) {
   return (
-    <section className="mt-12">
-      <h2 className="text-xl font-black text-gray-900 mb-4">{title}</h2>
-      <div className="divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white">
+    <section className="hm-block">
+      <h2 className="hm-block-h">{title}</h2>
+      <div className="hm-faq">
         {faqs.map((f) => (
-          <details key={f.q} className="group p-5">
-            <summary className="cursor-pointer list-none font-bold text-gray-900 flex justify-between gap-4">
-              {f.q}
-              <span className="text-blue-600 group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p className="mt-3 text-sm text-gray-700 leading-relaxed">{f.a}</p>
+          <details key={f.q}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
           </details>
         ))}
       </div>
@@ -188,11 +151,28 @@ export function BreadcrumbJsonLd({ items }: { items: { name: string; href: strin
 export function FaqJsonLd({
   faqs,
   breadcrumbs,
+  service,
 }: {
   faqs: { q: string; a: string }[];
   breadcrumbs: { name: string; item: string }[];
+  /** The service this page describes. No price: we publish none for RTO work. */
+  service?: { name: string; description: string; url: string; areaServed?: string };
 }) {
   const data = [
+    ...(service
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: service.name,
+            description: service.description,
+            url: service.url,
+            serviceType: service.name,
+            provider: ORGANIZATION_LD,
+            areaServed: service.areaServed ? { "@type": "AdministrativeArea", name: service.areaServed } : { "@type": "Country", name: "India" },
+          },
+        ]
+      : []),
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",

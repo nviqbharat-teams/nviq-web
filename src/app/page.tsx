@@ -1,18 +1,8 @@
+import { SitePage } from "@/components/theme";
 import Link from "next/link";
-import { Barlow_Semi_Condensed } from "next/font/google";
 import type { Metadata } from "next";
-import TravelHero from "@/components/home/travel-hero";
-import TrustBar from "@/components/home/trust-bar";
-import NeedsGrid from "@/components/home/needs-grid";
-import PlanPillars from "@/components/home/plan-pillars";
-import HowItWorks from "@/components/home/how-it-works";
-import SegmentSplit from "@/components/home/segment-split";
-import FuelPrices from "@/components/home/fuel-prices";
-import HomeFaq from "@/components/home/home-faq";
-import SectionHead from "@/components/home/section-head";
+import HomeView, { CoverageGroup } from "@/components/home/home-view";
 import { homeJsonLd } from "@/components/home/home-schema";
-import { toolStates } from "@/components/tools/tool-page";
-import { whatsappHref } from "@/lib/contact";
 import { HOME_TOP_FAQS } from "@/data/faqs";
 
 // Title and description come from the root layout. This adds the hreflang pair with
@@ -28,21 +18,9 @@ export const metadata: Metadata = {
   },
 };
 
-// Home page, written for a vehicle owner reading on a phone. Section order (the Hindi
-// home, src/app/hi/page.tsx, renders the same sections 1–7 in Hindi):
-//   1 hero + quote form · 2 trust & govt portals · 3 services + VLTD checker
-//   4 yearly plan (4 cards, app badge) · 5 three steps · 6 single vs fleet
-//   6b petrol/diesel price by city (backend API, hourly revalidate)
-//   7 top six FAQs (FAQPage schema) · 8 state / RTO / truck directory, then the footer.
-// Only claims already made elsewhere on the site.
-
-const display = Barlow_Semi_Condensed({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display-face",
-});
-
-const WA_GENERAL = whatsappHref("Hi NViQ, I need AIS 140 VLTD for my vehicle. Please share today's price.");
+// Home page in the /profile look. The sections live in components/home/home-view.tsx and the
+// Hindi home (src/app/hi/page.tsx) renders the same view. Only claims already made elsewhere
+// on the site. The coverage links below are the old state / RTO / truck directory, unchanged.
 
 const DIRECTORY = [
   {
@@ -109,58 +87,23 @@ const DIRECTORY = [
 
 const jsonLd = homeJsonLd(HOME_TOP_FAQS);
 
-const wrap = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
-const link = "font-semibold text-[#1D5BD8] underline decoration-[#1D5BD8]/30 underline-offset-4 hover:decoration-[#1D5BD8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5BD8]";
-
 export default function Home() {
-  const states = toolStates().map(({ slug, name }) => ({ slug, name }));
   return (
-    <div className={`${display.variable} bg-white text-[#18202E]`}>
+    <SitePage>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-      <TravelHero />
-      <TrustBar />
-      <NeedsGrid states={states} />
-      <PlanPillars waHref={WA_GENERAL} />
-      <HowItWorks />
-      <SegmentSplit />
-      <FuelPrices />
-      <HomeFaq faqs={HOME_TOP_FAQS} waHref={WA_GENERAL} />
-
-      {/* 8. DIRECTORY: local pages for people and crawlers */}
-      <section className="py-16 sm:py-24" aria-labelledby="directory-title">
-        <div className={wrap}>
-          <SectionHead
-            id="directory-title"
-            eyebrow="Near you"
-            title="Find NViQ near your RTO"
-            sub={
-              <>
-                Fitment and RTO help, state by state.{" "}
-                <Link href="/vltd#states" className={link}>
-                  See every state
-                </Link>
-              </>
-            }
-          />
-          <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {DIRECTORY.map((col) => (
-              <div key={col.title}>
-                <h3 className="font-semibold">{col.title}</h3>
-                <ul className="mt-3 space-y-2 text-[15px]">
-                  {col.links.map(([name, href]) => (
-                    <li key={href}>
-                      <Link href={href} className="text-slate-600 underline-offset-4 hover:text-[#1D5BD8] hover:underline">
-                        {name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
+      <HomeView
+        faqs={HOME_TOP_FAQS}
+        coverage={DIRECTORY.map((col) => (
+          <CoverageGroup key={col.title} title={col.title} links={col.links as [string, string][]} />
+        ))}
+        coverageNote={
+          <p className="hm-body">
+            <Link href="/vltd#states" className="hm-link">
+              See every state
+            </Link>
+          </p>
+        }
+      />
+    </SitePage>
   );
 }

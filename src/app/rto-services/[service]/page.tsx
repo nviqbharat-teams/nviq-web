@@ -4,15 +4,14 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { permitServiceTarget } from "@/lib/vltd-canonical";
 import RtoServiceView, { serviceUrl } from "@/components/landing/rto-service-view";
 import { BASE_URL } from "@/components/landing/landing-shared";
-import { RTO_SERVICES, VLTD_PERMIT_SERVICES, getRtoService } from "@/data/rto-services";
+import { RTO_SERVICES, getRtoService } from "@/data/rto-services";
 
 type Props = { params: Promise<{ service: string }> };
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  // Moved permit slugs stay listed so the old URLs 308 to their VLTD page instead of 404.
-  return [...RTO_SERVICES.map((s) => s.slug), ...Object.keys(VLTD_PERMIT_SERVICES)].map((service) => ({ service }));
+  return RTO_SERVICES.map((s) => ({ service: s.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
