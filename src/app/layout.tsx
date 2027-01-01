@@ -9,6 +9,7 @@ import Footer from "@/components/footer";
 import { LeadModalProvider } from "@/context/lead-modal-context";
 import { IsAppProvider } from "@/context/is-app-context";
 import AppDownloadBand from "@/components/app/app-download-band";
+import NewYearPopup from "@/components/app/new-year-popup";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.naviqbharat.com"),
@@ -128,6 +129,7 @@ export default function RootLayout({
             <AppDownloadBand />
             <Footer />
             <StickyContactBar />
+            <NewYearPopup />
           </LeadModalProvider>
         </IsAppProvider>
       </body>
